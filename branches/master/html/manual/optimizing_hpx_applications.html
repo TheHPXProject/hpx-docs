@@ -3484,7 +3484,49 @@ The corresponding cmake configuration constant is
 </table>
 </div>
 <div class="pst-scrollable-table-container"><table class="table" id="id36">
-<caption><span class="caption-number">Table 48 </span><span class="caption-text"><a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">Parcel</span></a> layer performance counter <code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/&lt;cache_statistics&gt;</span></code></span><a class="headerlink" href="#id36" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 48 </span><span class="caption-text"><a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">Parcel</span></a> layer performance counters <code class="docutils literal notranslate"><span class="pre">/device_conduit/count/&lt;conduit&gt;/&lt;operation&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">/device_conduit/data/&lt;conduit&gt;/&lt;operation&gt;</span></code></span><a class="headerlink" href="#id36" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Counter type</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/device_conduit/count/&lt;conduit&gt;/&lt;operation&gt;</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">/device_conduit/data/&lt;conduit&gt;/&lt;operation&gt;</span></code></p>
+<p>where:</p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;conduit&gt;</span></code> is the device conduit in use (see
+<code class="docutils literal notranslate"><span class="pre">hpx.parcel.device_conduit</span></code>), e.g. <code class="docutils literal notranslate"><span class="pre">ucx</span></code> or <code class="docutils literal notranslate"><span class="pre">nccl</span></code>. A
+<a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> uses one device conduit at a time, so only the
+counters of that conduit exist.</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Counter instance formatting</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">locality#*/total</span></code></p>
+<p>where <code class="docutils literal notranslate"><span class="pre">*</span></code> is the <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> id of the <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> the
+chunks moved by the device conduit should be queried for. The
+<a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> id is a (zero based) number identifying the
+<a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a>.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Description</p></td>
+<td><p>Returns the number of chunks (<code class="docutils literal notranslate"><span class="pre">count</span></code>) or bytes (<code class="docutils literal notranslate"><span class="pre">data</span></code>) the device
+conduit has sent or received (see <code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code>): chunks of device
+memory, and chunks of host memory where the conduit moves them (see
+<code class="docutils literal notranslate"><span class="pre">hpx.parcel.conduit_host_chunks</span></code>).</p>
+<p>The performance counters exist only while a device conduit is in use.
+They are available only if the compile time constant
+<code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
+core library (which is not defined by default). The corresponding cmake
+configuration constant is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_COUNTERS</span></code>.</p>
+<p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="id37">
+<caption><span class="caption-number">Table 49 </span><span class="caption-text"><a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">Parcel</span></a> layer performance counter <code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/&lt;cache_statistics&gt;</span></code></span><a class="headerlink" href="#id37" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3523,8 +3565,8 @@ The corresponding cmake configuration constant is
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id37">
-<caption><span class="caption-number">Table 49 </span><span class="caption-text"><a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">Parcel</span></a> layer performance counter <code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/cache-reservation-failures</span></code></span><a class="headerlink" href="#id37" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id38">
+<caption><span class="caption-number">Table 50 </span><span class="caption-text"><a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">Parcel</span></a> layer performance counter <code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/cache-reservation-failures</span></code></span><a class="headerlink" href="#id38" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3567,8 +3609,8 @@ The corresponding cmake configuration constant is
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id38">
-<caption><span class="caption-number">Table 50 </span><span class="caption-text"><a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">Parcel</span></a> layer performance counters <code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/cache-connections</span></code> and <code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/cache-max-connections</span></code></span><a class="headerlink" href="#id38" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id39">
+<caption><span class="caption-number">Table 51 </span><span class="caption-text"><a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">Parcel</span></a> layer performance counters <code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/cache-connections</span></code> and <code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/cache-max-connections</span></code></span><a class="headerlink" href="#id39" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3610,8 +3652,8 @@ The corresponding cmake configuration constant is
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id39">
-<caption><span class="caption-number">Table 51 </span><span class="caption-text"><a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">Parcel</span></a> layer performance counter <code class="docutils literal notranslate"><span class="pre">/parcelqueue/length/&lt;operation&gt;</span></code></span><a class="headerlink" href="#id39" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id40">
+<caption><span class="caption-number">Table 52 </span><span class="caption-text"><a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">Parcel</span></a> layer performance counter <code class="docutils literal notranslate"><span class="pre">/parcelqueue/length/&lt;operation&gt;</span></code></span><a class="headerlink" href="#id40" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3636,8 +3678,8 @@ identifying the <a class="reference internal" href="../terminology.html#term-Loc
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id40">
-<caption><span class="caption-number">Table 52 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/cumulative</span></code></span><a class="headerlink" href="#id40" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id41">
+<caption><span class="caption-number">Table 53 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/cumulative</span></code></span><a class="headerlink" href="#id41" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3682,8 +3724,8 @@ constant <code class="docutils literal notranslate"><span class="pre">HPX_WITH_T
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id41">
-<caption><span class="caption-number">Table 53 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/average</span></code></span><a class="headerlink" href="#id41" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id42">
+<caption><span class="caption-number">Table 54 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/average</span></code></span><a class="headerlink" href="#id42" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3727,8 +3769,8 @@ of measure for this counter is nanosecond [ns].</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id42">
-<caption><span class="caption-number">Table 54 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/average-overhead</span></code></span><a class="headerlink" href="#id42" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id43">
+<caption><span class="caption-number">Table 55 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/average-overhead</span></code></span><a class="headerlink" href="#id43" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3773,8 +3815,8 @@ unit of measure for this counter is nanosecond [ns].</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id43">
-<caption><span class="caption-number">Table 55 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/cumulative-phases</span></code></span><a class="headerlink" href="#id43" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id44">
+<caption><span class="caption-number">Table 56 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/cumulative-phases</span></code></span><a class="headerlink" href="#id44" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3818,8 +3860,8 @@ nanosecond [ns].</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id44">
-<caption><span class="caption-number">Table 56 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/average-phase</span></code></span><a class="headerlink" href="#id44" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id45">
+<caption><span class="caption-number">Table 57 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/average-phase</span></code></span><a class="headerlink" href="#id45" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3864,8 +3906,8 @@ unit of measure for this counter is nanosecond [ns].</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id45">
-<caption><span class="caption-number">Table 57 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/average-phase-overhead</span></code></span><a class="headerlink" href="#id45" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id46">
+<caption><span class="caption-number">Table 58 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/average-phase-overhead</span></code></span><a class="headerlink" href="#id46" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3910,8 +3952,8 @@ unit of measure for this counter is nanosecond [ns].</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id46">
-<caption><span class="caption-number">Table 58 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/overall</span></code></span><a class="headerlink" href="#id46" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id47">
+<caption><span class="caption-number">Table 59 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/overall</span></code></span><a class="headerlink" href="#id47" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3954,8 +3996,8 @@ nanosecond [ns].</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id47">
-<caption><span class="caption-number">Table 59 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/cumulative</span></code></span><a class="headerlink" href="#id47" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id48">
+<caption><span class="caption-number">Table 60 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/cumulative</span></code></span><a class="headerlink" href="#id48" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3998,8 +4040,8 @@ is available only if the configuration time constants
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id48">
-<caption><span class="caption-number">Table 60 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/cumulative-overheads</span></code></span><a class="headerlink" href="#id48" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id49">
+<caption><span class="caption-number">Table 61 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/cumulative-overheads</span></code></span><a class="headerlink" href="#id49" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4044,8 +4086,8 @@ The unit of measure for this counter is nanosecond [ns].</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id49">
-<caption><span class="caption-number">Table 61 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">threads/count/instantaneous/&lt;thread-state&gt;</span></code></span><a class="headerlink" href="#id49" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id50">
+<caption><span class="caption-number">Table 62 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">threads/count/instantaneous/&lt;thread-state&gt;</span></code></span><a class="headerlink" href="#id50" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4091,8 +4133,8 @@ name is <code class="docutils literal notranslate"><span class="pre">worker-thre
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id50">
-<caption><span class="caption-number">Table 62 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">threads/wait-time/&lt;thread-state&gt;</span></code></span><a class="headerlink" href="#id50" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id51">
+<caption><span class="caption-number">Table 63 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">threads/wait-time/&lt;thread-state&gt;</span></code></span><a class="headerlink" href="#id51" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4146,8 +4188,8 @@ nanosecond [ns].</p>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id51">
-<caption><span class="caption-number">Table 63 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/idle-rate</span></code></span><a class="headerlink" href="#id51" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id52">
+<caption><span class="caption-number">Table 64 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/idle-rate</span></code></span><a class="headerlink" href="#id52" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4186,8 +4228,8 @@ configuration time constant <code class="docutils literal notranslate"><span cla
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id52">
-<caption><span class="caption-number">Table 64 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/creation-idle-rate</span></code></span><a class="headerlink" href="#id52" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id53">
+<caption><span class="caption-number">Table 65 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/creation-idle-rate</span></code></span><a class="headerlink" href="#id53" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4227,8 +4269,8 @@ counter is available only if the configuration time constants
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id53">
-<caption><span class="caption-number">Table 65 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/cleanup-idle-rate</span></code></span><a class="headerlink" href="#id53" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id54">
+<caption><span class="caption-number">Table 66 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/cleanup-idle-rate</span></code></span><a class="headerlink" href="#id54" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4269,8 +4311,8 @@ configuration time constants <code class="docutils literal notranslate"><span cl
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id54">
-<caption><span class="caption-number">Table 66 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threadqueue/length</span></code></span><a class="headerlink" href="#id54" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id55">
+<caption><span class="caption-number">Table 67 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threadqueue/length</span></code></span><a class="headerlink" href="#id55" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4306,8 +4348,8 @@ on the given <a class="reference internal" href="../terminology.html#term-Locali
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id55">
-<caption><span class="caption-number">Table 67 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stack-unbinds</span></code></span><a class="headerlink" href="#id55" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id56">
+<caption><span class="caption-number">Table 68 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stack-unbinds</span></code></span><a class="headerlink" href="#id56" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4332,8 +4374,8 @@ not available on Windows based platforms.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id56">
-<caption><span class="caption-number">Table 68 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stack-recycles</span></code></span><a class="headerlink" href="#id56" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id57">
+<caption><span class="caption-number">Table 69 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stack-recycles</span></code></span><a class="headerlink" href="#id57" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4356,8 +4398,8 @@ based) number identifying the <a class="reference internal" href="../terminology
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id57">
-<caption><span class="caption-number">Table 69 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stolen-from-pending</span></code></span><a class="headerlink" href="#id57" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id58">
+<caption><span class="caption-number">Table 70 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stolen-from-pending</span></code></span><a class="headerlink" href="#id58" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4386,8 +4428,8 @@ on). This counter is available only if the configuration time constant
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id58">
-<caption><span class="caption-number">Table 70 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/pending-misses</span></code></span><a class="headerlink" href="#id58" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id59">
+<caption><span class="caption-number">Table 71 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/pending-misses</span></code></span><a class="headerlink" href="#id59" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4426,8 +4468,8 @@ time constant <code class="docutils literal notranslate"><span class="pre">HPX_W
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id59">
-<caption><span class="caption-number">Table 71 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/pending-accesses</span></code></span><a class="headerlink" href="#id59" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id60">
+<caption><span class="caption-number">Table 72 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/pending-accesses</span></code></span><a class="headerlink" href="#id60" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4466,8 +4508,8 @@ time constant <code class="docutils literal notranslate"><span class="pre">HPX_W
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id60">
-<caption><span class="caption-number">Table 72 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stolen-from-staged</span></code></span><a class="headerlink" href="#id60" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id61">
+<caption><span class="caption-number">Table 73 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stolen-from-staged</span></code></span><a class="headerlink" href="#id61" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4506,8 +4548,8 @@ counter is available only if the configuration time constant
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id61">
-<caption><span class="caption-number">Table 73 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stolen-to-pending</span></code></span><a class="headerlink" href="#id61" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id62">
+<caption><span class="caption-number">Table 74 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stolen-to-pending</span></code></span><a class="headerlink" href="#id62" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4546,8 +4588,8 @@ available only if the configuration time constant
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id62">
-<caption><span class="caption-number">Table 74 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stolen-to-staged</span></code></span><a class="headerlink" href="#id62" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id63">
+<caption><span class="caption-number">Table 75 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/stolen-to-staged</span></code></span><a class="headerlink" href="#id63" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4587,8 +4629,8 @@ counter is available only if the configuration time constant
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id63">
-<caption><span class="caption-number">Table 75 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/objects</span></code></span><a class="headerlink" href="#id63" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id64">
+<caption><span class="caption-number">Table 76 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/count/objects</span></code></span><a class="headerlink" href="#id64" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4621,8 +4663,8 @@ does not reflect the number of actually executed (retired) <em>HPX</em>-threads.
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id64">
-<caption><span class="caption-number">Table 76 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/scheduler/utilization/instantaneous</span></code></span><a class="headerlink" href="#id64" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id65">
+<caption><span class="caption-number">Table 77 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/scheduler/utilization/instantaneous</span></code></span><a class="headerlink" href="#id65" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4653,8 +4695,8 @@ id (given by <code class="docutils literal notranslate"><span class="pre">*</spa
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id65">
-<caption><span class="caption-number">Table 77 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/idle-loop-count/instantaneous</span></code></span><a class="headerlink" href="#id65" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id66">
+<caption><span class="caption-number">Table 78 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/idle-loop-count/instantaneous</span></code></span><a class="headerlink" href="#id66" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4689,8 +4731,8 @@ pool-name is specified the counter refers to the ‘default’ pool.</p>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id66">
-<caption><span class="caption-number">Table 78 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/busy-loop-count/instantaneous</span></code></span><a class="headerlink" href="#id66" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id67">
+<caption><span class="caption-number">Table 79 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/busy-loop-count/instantaneous</span></code></span><a class="headerlink" href="#id67" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4726,8 +4768,8 @@ worker thread or the accumulated value for all worker threads.</p></td>
 </table>
 </div>
 <hr class="docutils" />
-<div class="pst-scrollable-table-container"><table class="table" id="id67">
-<caption><span class="caption-number">Table 79 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/background-work-duration</span></code></span><a class="headerlink" href="#id67" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id68">
+<caption><span class="caption-number">Table 80 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/background-work-duration</span></code></span><a class="headerlink" href="#id68" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4766,8 +4808,8 @@ unit of measure for this counter is nanosecond [ns].</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id68">
-<caption><span class="caption-number">Table 80 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/background-overhead</span></code></span><a class="headerlink" href="#id68" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id69">
+<caption><span class="caption-number">Table 81 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/background-overhead</span></code></span><a class="headerlink" href="#id69" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4805,8 +4847,8 @@ unit of measure displayed for this counter is 0.1%.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id69">
-<caption><span class="caption-number">Table 81 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/background-send-duration</span></code></span><a class="headerlink" href="#id69" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id70">
+<caption><span class="caption-number">Table 82 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/background-send-duration</span></code></span><a class="headerlink" href="#id70" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4849,8 +4891,8 @@ parcelport only.</p>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id70">
-<caption><span class="caption-number">Table 82 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/background-send-overhead</span></code></span><a class="headerlink" href="#id70" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id71">
+<caption><span class="caption-number">Table 83 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/background-send-overhead</span></code></span><a class="headerlink" href="#id71" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4891,8 +4933,8 @@ parcelport only.</p>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id71">
-<caption><span class="caption-number">Table 83 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/background-receive-duration</span></code></span><a class="headerlink" href="#id71" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id72">
+<caption><span class="caption-number">Table 84 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/time/background-receive-duration</span></code></span><a class="headerlink" href="#id72" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4935,8 +4977,8 @@ parcelport only.</p>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id72">
-<caption><span class="caption-number">Table 84 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/background-receive-overhead</span></code></span><a class="headerlink" href="#id72" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id73">
+<caption><span class="caption-number">Table 85 </span><span class="caption-text">Thread manager performance counter <code class="docutils literal notranslate"><span class="pre">/threads/background-receive-overhead</span></code></span><a class="headerlink" href="#id73" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -4977,8 +5019,8 @@ parcelport only.</p>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id73">
-<caption><span class="caption-number">Table 85 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/count/component</span></code></span><a class="headerlink" href="#id73" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id74">
+<caption><span class="caption-number">Table 86 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/count/component</span></code></span><a class="headerlink" href="#id74" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5007,8 +5049,8 @@ second parameter to the macro <a class="reference internal" href="../libs/full/r
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id74">
-<caption><span class="caption-number">Table 86 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/count/action-invocation</span></code></span><a class="headerlink" href="#id74" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id75">
+<caption><span class="caption-number">Table 87 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/count/action-invocation</span></code></span><a class="headerlink" href="#id75" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5040,8 +5082,8 @@ to the macro <a class="reference internal" href="../libs/full/actions_base/api/b
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id75">
-<caption><span class="caption-number">Table 87 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/count/remote-action-invocation</span></code></span><a class="headerlink" href="#id75" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id76">
+<caption><span class="caption-number">Table 88 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/count/remote-action-invocation</span></code></span><a class="headerlink" href="#id76" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5071,8 +5113,8 @@ to the macro <a class="reference internal" href="../libs/full/actions_base/api/b
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id76">
-<caption><span class="caption-number">Table 88 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/uptime</span></code></span><a class="headerlink" href="#id76" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id77">
+<caption><span class="caption-number">Table 89 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/uptime</span></code></span><a class="headerlink" href="#id77" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5096,8 +5138,8 @@ number identifying the <a class="reference internal" href="../terminology.html#t
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id77">
-<caption><span class="caption-number">Table 89 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/memory/virtual</span></code></span><a class="headerlink" href="#id77" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id78">
+<caption><span class="caption-number">Table 90 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/memory/virtual</span></code></span><a class="headerlink" href="#id78" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5121,8 +5163,8 @@ referenced <a class="reference internal" href="../terminology.html#term-Locality
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id78">
-<caption><span class="caption-number">Table 90 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/memory/resident</span></code></span><a class="headerlink" href="#id78" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id79">
+<caption><span class="caption-number">Table 91 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/memory/resident</span></code></span><a class="headerlink" href="#id79" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5146,8 +5188,8 @@ referenced <a class="reference internal" href="../terminology.html#term-Locality
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id79">
-<caption><span class="caption-number">Table 91 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/memory/total</span></code></span><a class="headerlink" href="#id79" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id80">
+<caption><span class="caption-number">Table 92 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/memory/total</span></code></span><a class="headerlink" href="#id80" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5176,8 +5218,8 @@ Windows systems only.</p>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id80">
-<caption><span class="caption-number">Table 92 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/read_bytes_issued</span></code></span><a class="headerlink" href="#id80" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id81">
+<caption><span class="caption-number">Table 93 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/read_bytes_issued</span></code></span><a class="headerlink" href="#id81" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5203,8 +5245,8 @@ through the /proc file system.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id81">
-<caption><span class="caption-number">Table 93 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/write_bytes_issued</span></code></span><a class="headerlink" href="#id81" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id82">
+<caption><span class="caption-number">Table 94 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/write_bytes_issued</span></code></span><a class="headerlink" href="#id82" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5230,8 +5272,8 @@ through the /proc file system.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id82">
-<caption><span class="caption-number">Table 94 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/read_syscalls</span></code></span><a class="headerlink" href="#id82" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id83">
+<caption><span class="caption-number">Table 95 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/read_syscalls</span></code></span><a class="headerlink" href="#id83" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5256,8 +5298,8 @@ related data through the /proc file system.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id83">
-<caption><span class="caption-number">Table 95 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/write_syscalls</span></code></span><a class="headerlink" href="#id83" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id84">
+<caption><span class="caption-number">Table 96 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/write_syscalls</span></code></span><a class="headerlink" href="#id84" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5282,8 +5324,8 @@ related data through the /proc file system.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id84">
-<caption><span class="caption-number">Table 96 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/read_bytes_transferred</span></code></span><a class="headerlink" href="#id84" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id85">
+<caption><span class="caption-number">Table 97 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/read_bytes_transferred</span></code></span><a class="headerlink" href="#id85" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5308,8 +5350,8 @@ related data through the /proc file system.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id85">
-<caption><span class="caption-number">Table 97 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/write_bytes_transferred</span></code></span><a class="headerlink" href="#id85" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id86">
+<caption><span class="caption-number">Table 98 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/write_bytes_transferred</span></code></span><a class="headerlink" href="#id86" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5334,8 +5376,8 @@ related data through the /proc file system.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id86">
-<caption><span class="caption-number">Table 98 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/write_bytes_cancelled</span></code></span><a class="headerlink" href="#id86" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id87">
+<caption><span class="caption-number">Table 99 </span><span class="caption-text">General performance counter <code class="docutils literal notranslate"><span class="pre">/runtime/io/write_bytes_cancelled</span></code></span><a class="headerlink" href="#id87" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5361,8 +5403,8 @@ related data through the /proc file system.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id87">
-<caption><span class="caption-number">Table 99 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/papi/&lt;papi_event&gt;</span></code></span><a class="headerlink" href="#id87" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id88">
+<caption><span class="caption-number">Table 100 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/papi/&lt;papi_event&gt;</span></code></span><a class="headerlink" href="#id88" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5403,8 +5445,8 @@ constant <code class="docutils literal notranslate"><span class="pre">HPX_WITH_P
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id88">
-<caption><span class="caption-number">Table 100 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/average</span></code></span><a class="headerlink" href="#id88" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id89">
+<caption><span class="caption-number">Table 101 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/average</span></code></span><a class="headerlink" href="#id89" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5434,8 +5476,8 @@ The default value is <code class="docutils literal notranslate"><span class="pre
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id89">
-<caption><span class="caption-number">Table 101 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/rolling_average</span></code></span><a class="headerlink" href="#id89" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id90">
+<caption><span class="caption-number">Table 102 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/rolling_average</span></code></span><a class="headerlink" href="#id90" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5467,8 +5509,8 @@ be reset during evaluation <code class="docutils literal notranslate"><span clas
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id90">
-<caption><span class="caption-number">Table 102 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/stddev</span></code></span><a class="headerlink" href="#id90" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id91">
+<caption><span class="caption-number">Table 103 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/stddev</span></code></span><a class="headerlink" href="#id91" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5498,8 +5540,8 @@ The default value is <code class="docutils literal notranslate"><span class="pre
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id91">
-<caption><span class="caption-number">Table 103 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/rolling_stddev</span></code></span><a class="headerlink" href="#id91" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id92">
+<caption><span class="caption-number">Table 104 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/rolling_stddev</span></code></span><a class="headerlink" href="#id92" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5531,8 +5573,8 @@ during evaluation <code class="docutils literal notranslate"><span class="pre">1
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id92">
-<caption><span class="caption-number">Table 104 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/median</span></code></span><a class="headerlink" href="#id92" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id93">
+<caption><span class="caption-number">Table 105 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/median</span></code></span><a class="headerlink" href="#id93" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5562,8 +5604,8 @@ The default value is <code class="docutils literal notranslate"><span class="pre
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id93">
-<caption><span class="caption-number">Table 105 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/max</span></code></span><a class="headerlink" href="#id93" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id94">
+<caption><span class="caption-number">Table 106 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/max</span></code></span><a class="headerlink" href="#id94" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5592,8 +5634,8 @@ The default value is <code class="docutils literal notranslate"><span class="pre
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id94">
-<caption><span class="caption-number">Table 106 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/rolling_max</span></code></span><a class="headerlink" href="#id94" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id95">
+<caption><span class="caption-number">Table 107 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/rolling_max</span></code></span><a class="headerlink" href="#id95" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5625,8 +5667,8 @@ during evaluation <code class="docutils literal notranslate"><span class="pre">1
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id95">
-<caption><span class="caption-number">Table 107 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/min</span></code></span><a class="headerlink" href="#id95" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id96">
+<caption><span class="caption-number">Table 108 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/min</span></code></span><a class="headerlink" href="#id96" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5655,8 +5697,8 @@ The default value is <code class="docutils literal notranslate"><span class="pre
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id96">
-<caption><span class="caption-number">Table 108 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/rolling_min</span></code></span><a class="headerlink" href="#id96" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id97">
+<caption><span class="caption-number">Table 109 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/statistics/rolling_min</span></code></span><a class="headerlink" href="#id97" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5688,8 +5730,8 @@ during evaluation <code class="docutils literal notranslate"><span class="pre">1
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id97">
-<caption><span class="caption-number">Table 109 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/add</span></code></span><a class="headerlink" href="#id97" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id98">
+<caption><span class="caption-number">Table 110 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/add</span></code></span><a class="headerlink" href="#id98" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5710,8 +5752,8 @@ accessed. Any wildcards in the counter names will be expanded.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id98">
-<caption><span class="caption-number">Table 110 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/subtract</span></code></span><a class="headerlink" href="#id98" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id99">
+<caption><span class="caption-number">Table 111 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/subtract</span></code></span><a class="headerlink" href="#id99" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5732,8 +5774,8 @@ accessed. Any wildcards in the counter names will be expanded.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id99">
-<caption><span class="caption-number">Table 111 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/multiply</span></code></span><a class="headerlink" href="#id99" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id100">
+<caption><span class="caption-number">Table 112 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/multiply</span></code></span><a class="headerlink" href="#id100" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5754,8 +5796,8 @@ accessed. Any wildcards in the counter names will be expanded.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id100">
-<caption><span class="caption-number">Table 112 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/divide</span></code></span><a class="headerlink" href="#id100" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id101">
+<caption><span class="caption-number">Table 113 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/divide</span></code></span><a class="headerlink" href="#id101" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5776,8 +5818,8 @@ accessed. Any wildcards in the counter names will be expanded.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id101">
-<caption><span class="caption-number">Table 113 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/mean</span></code></span><a class="headerlink" href="#id101" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id102">
+<caption><span class="caption-number">Table 114 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/mean</span></code></span><a class="headerlink" href="#id102" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5798,8 +5840,8 @@ accessed. Any wildcards in the counter names will be expanded.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id102">
-<caption><span class="caption-number">Table 114 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/variance</span></code></span><a class="headerlink" href="#id102" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id103">
+<caption><span class="caption-number">Table 115 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/variance</span></code></span><a class="headerlink" href="#id103" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5820,8 +5862,8 @@ accessed. Any wildcards in the counter names will be expanded.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id103">
-<caption><span class="caption-number">Table 115 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/median</span></code></span><a class="headerlink" href="#id103" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id104">
+<caption><span class="caption-number">Table 116 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/median</span></code></span><a class="headerlink" href="#id104" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5842,8 +5884,8 @@ accessed. Any wildcards in the counter names will be expanded.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id104">
-<caption><span class="caption-number">Table 116 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/min</span></code></span><a class="headerlink" href="#id104" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id105">
+<caption><span class="caption-number">Table 117 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/min</span></code></span><a class="headerlink" href="#id105" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5864,8 +5906,8 @@ accessed. Any wildcards in the counter names will be expanded.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id105">
-<caption><span class="caption-number">Table 117 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/max</span></code></span><a class="headerlink" href="#id105" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id106">
+<caption><span class="caption-number">Table 118 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/max</span></code></span><a class="headerlink" href="#id106" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5886,8 +5928,8 @@ accessed. Any wildcards in the counter names will be expanded.</p></td>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id106">
-<caption><span class="caption-number">Table 118 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/count</span></code></span><a class="headerlink" href="#id106" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id107">
+<caption><span class="caption-number">Table 119 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/arithmetics/count</span></code></span><a class="headerlink" href="#id107" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5933,8 +5975,8 @@ equivalent to specifying both counters separately to <code class="docutils liter
 </pre></div>
 </div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id107">
-<caption><span class="caption-number">Table 119 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/coalescing/count/parcels</span></code></span><a class="headerlink" href="#id107" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id108">
+<caption><span class="caption-number">Table 120 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/coalescing/count/parcels</span></code></span><a class="headerlink" href="#id108" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5964,8 +6006,8 @@ to the macro <a class="reference internal" href="../libs/full/actions_base/api/b
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id108">
-<caption><span class="caption-number">Table 120 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/coalescing/count/messages</span></code></span><a class="headerlink" href="#id108" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id109">
+<caption><span class="caption-number">Table 121 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/coalescing/count/messages</span></code></span><a class="headerlink" href="#id109" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -5995,8 +6037,8 @@ to the macro <a class="reference internal" href="../libs/full/actions_base/api/b
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id109">
-<caption><span class="caption-number">Table 121 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/coalescing/count/average-parcels-per-message</span></code></span><a class="headerlink" href="#id109" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id110">
+<caption><span class="caption-number">Table 122 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/coalescing/count/average-parcels-per-message</span></code></span><a class="headerlink" href="#id110" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -6027,8 +6069,8 @@ to the macro <a class="reference internal" href="../libs/full/actions_base/api/b
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id110">
-<caption><span class="caption-number">Table 122 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/coalescing/time/average-parcel-arrival</span></code></span><a class="headerlink" href="#id110" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id111">
+<caption><span class="caption-number">Table 123 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/coalescing/time/average-parcel-arrival</span></code></span><a class="headerlink" href="#id111" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -6059,8 +6101,8 @@ to the macro <a class="reference internal" href="../libs/full/actions_base/api/b
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id111">
-<caption><span class="caption-number">Table 123 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/coalescing/time/parcel-arrival-histogram</span></code></span><a class="headerlink" href="#id111" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id112">
+<caption><span class="caption-number">Table 124 </span><span class="caption-text">Performance counter <code class="docutils literal notranslate"><span class="pre">/coalescing/time/parcel-arrival-histogram</span></code></span><a class="headerlink" href="#id112" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />

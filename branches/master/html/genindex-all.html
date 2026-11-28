@@ -2322,6 +2322,8 @@ document.write(`
 </li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_CXX_STANDARD-STRING">HPX_WITH_CXX_STANDARD:STRING</a>
 </li>
+        <li><a href="manual/building_hpx.html#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND">HPX_WITH_DATAPAR_BACKEND</a>
+</li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING">HPX_WITH_DATAPAR_BACKEND:STRING</a>
 </li>
         <li><a href="manual/building_hpx.html#cmdoption-arg-HPX_WITH_DEBUG_POSTFIX">HPX_WITH_DEBUG_POSTFIX</a>
@@ -2329,6 +2331,8 @@ document.write(`
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_DEPRECATION_WARNINGS-BOOL">HPX_WITH_DEPRECATION_WARNINGS:BOOL</a>
 </li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_DESTRUCTIVE_INTERFERENCE_SIZE-STRING">HPX_WITH_DESTRUCTIVE_INTERFERENCE_SIZE:STRING</a>
+</li>
+        <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_DEVICE_CONDUIT_NCCL-BOOL">HPX_WITH_DEVICE_CONDUIT_NCCL:BOOL</a>
 </li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_DEVICE_CONDUIT_UCX-BOOL">HPX_WITH_DEVICE_CONDUIT_UCX:BOOL</a>
 </li>
@@ -7137,14 +7141,14 @@ document.write(`
 </li>
       <li><a href="libs/full/runtime_distributed/api/runtime_distributed.html#_CPPv4NK3hpx19runtime_distributed26get_initial_num_localitiesEv">hpx::runtime_distributed::get_initial_num_localities (C++ function)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/full/runtime_distributed/api/runtime_distributed.html#_CPPv4NK3hpx19runtime_distributed15get_locality_idER10error_code">hpx::runtime_distributed::get_locality_id (C++ function)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/runtime_distributed.html#_CPPv4NK3hpx19runtime_distributed17get_locality_nameEv">hpx::runtime_distributed::get_locality_name (C++ function)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/runtime_distributed.html#_CPPv4N3hpx19runtime_distributed11get_next_idENSt6size_tE">hpx::runtime_distributed::get_next_id (C++ function)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/full/runtime_distributed/api/runtime_distributed.html#_CPPv4N3hpx19runtime_distributed23get_notification_policyEPKcN13runtime_local14os_thread_typeE">hpx::runtime_distributed::get_notification_policy (C++ function)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/runtime_distributed.html#_CPPv4NK3hpx19runtime_distributed18get_num_localitiesEN10components14component_typeE">hpx::runtime_distributed::get_num_localities (C++ function)</a>, <a href="libs/full/runtime_distributed/api/runtime_distributed.html#_CPPv4NK3hpx19runtime_distributed18get_num_localitiesEN3hpx6launch11sync_policyEN10components14component_typeER10error_code">[1]</a>, <a href="libs/full/runtime_distributed/api/runtime_distributed.html#_CPPv4NK3hpx19runtime_distributed18get_num_localitiesEN3hpx6launch11sync_policyER10error_code">[2]</a>, <a href="libs/full/runtime_distributed/api/runtime_distributed.html#_CPPv4NK3hpx19runtime_distributed18get_num_localitiesEv">[3]</a>
@@ -7335,7 +7339,7 @@ document.write(`
 </li>
       <li><a href="libs/core/serialization/api/input_archive.html#_CPPv4N3hpx13serialization13input_archive11load_binaryEN6detail17fundamental_typesEPvKNSt6size_tE">hpx::serialization::input_archive::load_binary (C++ function)</a>
 </li>
-      <li><a href="libs/core/serialization/api/input_archive.html#_CPPv4N3hpx13serialization13input_archive17load_binary_chunkEN6detail17fundamental_typesEPvKNSt6size_tEKbK12chunk_memory">hpx::serialization::input_archive::load_binary_chunk (C++ function)</a>
+      <li><a href="libs/core/serialization/api/input_archive.html#_CPPv4N3hpx13serialization13input_archive17load_binary_chunkEN6detail17fundamental_typesEPvKNSt6size_tEKbK12chunk_memoryKb">hpx::serialization::input_archive::load_binary_chunk (C++ function)</a>
 </li>
       <li><a href="libs/core/serialization/api/input_archive.html#_CPPv4N3hpx13serialization13input_archive26load_with_device_transportEPvKNSt6size_tEKb">hpx::serialization::input_archive::load_with_device_transport (C++ function)</a>
 </li>
@@ -7367,6 +7371,8 @@ document.write(`
 </li>
       <li><a href="libs/core/serialization/api/output_archive.html#_CPPv4NK3hpx13serialization14output_archive37get_zero_copy_serialization_thresholdEv">hpx::serialization::output_archive::get_zero_copy_serialization_threshold (C++ function)</a>
 </li>
+      <li><a href="libs/core/serialization/api/output_archive.html#_CPPv4N3hpx13serialization14output_archive20host_chunk_reported_E">hpx::serialization::output_archive::host_chunk_reported_ (C++ member)</a>
+</li>
       <li><a href="libs/core/serialization/api/output_archive.html#_CPPv4I0EN3hpx13serialization14output_archive6invokeEvRK1T">hpx::serialization::output_archive::invoke (C++ function)</a>
 </li>
       <li><a href="libs/core/serialization/api/output_archive.html#_CPPv4I0EN3hpx13serialization14output_archive11invoke_implEvRK1T">hpx::serialization::output_archive::invoke_impl (C++ function)</a>
@@ -7383,9 +7389,9 @@ document.write(`
 </li>
       <li><a href="libs/core/serialization/api/output_archive.html#_CPPv4N3hpx13serialization14output_archive11save_binaryEN6detail17fundamental_typesEPKvKNSt6size_tE">hpx::serialization::output_archive::save_binary (C++ function)</a>
 </li>
-      <li><a href="libs/core/serialization/api/output_archive.html#_CPPv4N3hpx13serialization14output_archive17save_binary_chunkEN6detail17fundamental_typesEPKvKNSt6size_tEK12chunk_memory">hpx::serialization::output_archive::save_binary_chunk (C++ function)</a>
+      <li><a href="libs/core/serialization/api/output_archive.html#_CPPv4N3hpx13serialization14output_archive17save_binary_chunkEN6detail17fundamental_typesEPKvKNSt6size_tEK12chunk_memoryKb">hpx::serialization::output_archive::save_binary_chunk (C++ function)</a>
 </li>
-      <li><a href="libs/core/serialization/api/output_archive.html#_CPPv4N3hpx13serialization14output_archive26save_with_device_transportEPKvKNSt6size_tEK12chunk_memory">hpx::serialization::output_archive::save_with_device_transport (C++ function)</a>
+      <li><a href="libs/core/serialization/api/output_archive.html#_CPPv4N3hpx13serialization14output_archive26save_with_device_transportEPKvKNSt6size_tEK12chunk_memoryKb">hpx::serialization::output_archive::save_with_device_transport (C++ function)</a>
 </li>
       <li><a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4N3hpx13serialization19serialization_chunkE">hpx::serialization::serialization_chunk (C++ struct)</a>
 </li>
@@ -11154,6 +11160,13 @@ document.write(`
 </li>
       </ul></li>
       <li>
+    HPX_WITH_DATAPAR_BACKEND
+
+      <ul>
+        <li><a href="manual/building_hpx.html#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND">command line option</a>
+</li>
+      </ul></li>
+      <li>
     HPX_WITH_DATAPAR_BACKEND:STRING
 
       <ul>
@@ -11179,6 +11192,13 @@ document.write(`
 
       <ul>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_DESTRUCTIVE_INTERFERENCE_SIZE-STRING">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    HPX_WITH_DEVICE_CONDUIT_NCCL:BOOL
+
+      <ul>
+        <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_DEVICE_CONDUIT_NCCL-BOOL">command line option</a>
 </li>
       </ul></li>
       <li>
