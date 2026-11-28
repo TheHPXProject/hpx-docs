@@ -2556,6 +2556,7 @@ sections, one for each component.</p>
 <span class="na">zero_copy_optimization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_ZERO_COPY_OPTIMIZATION:$[hpx.parcel.array_optimization]}</span>
 <span class="na">zero_copy_receive_optimization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_ZERO_COPY_RECEIVE_OPTIMIZATION:$[hpx.parcel.array_optimization]}</span>
 <span class="na">async_serialization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_ASYNC_SERIALIZATION:1}</span>
+<span class="na">fast_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_FAST_PATH:0}</span>
 <span class="na">message_handlers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_MESSAGE_HANDLERS:0}</span>
 <span class="na">device_conduit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_DEVICE_CONDUIT:auto}</span>
 <span class="na">conduit_host_chunks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_CONDUIT_HOST_CHUNKS:1}</span>
@@ -2679,11 +2680,28 @@ memory only (<code class="docutils literal notranslate"><span class="pre">nccl</
 device conduit moves if <code class="docutils literal notranslate"><span class="pre">hpx.parcel.conduit_host_chunks</span></code> is set; the
 same for all parcelports. The default is <code class="docutils literal notranslate"><span class="pre">1048576</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.message_handlers</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.fast_path</span></code></p></td>
+<td><p>This property defines whether a parcelport that sends parcels
+immediately (MPI, LCI or LCW with <code class="docutils literal notranslate"><span class="pre">sendimm=1</span></code> in its section)
+encodes a <a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">parcel</span></a> in one pass, without the preprocessing pass,
+if the destination can take the parcel now, no device conduit
+(<code class="docutils literal notranslate"><span class="pre">hpx.parcel.device_conduit</span></code>) is used for the destination, and the
+parcel has no serialization filter.
+A parcel with a value that needs the preprocessing pass (a managed
+<code class="docutils literal notranslate"><span class="pre">id_type</span></code>, a future or <code class="docutils literal notranslate"><span class="pre">task_group</span></code> that is not ready) stops that
+encode and takes the usual path; the work of the stopped encode is
+lost. A save function of a user type that relies on the
+preprocessing pass must call <code class="docutils literal notranslate"><span class="pre">ar.defer_to_preprocessing()</span></code> before
+any side effect and, if it returns <code class="docutils literal notranslate"><span class="pre">true</span></code>, return without saving
+anything.
+Device memory without a prepared host copy is copied synchronously.
+The default is <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.message_handlers</span></code></p></td>
 <td><p>This property defines whether message handlers are loaded. The default is
 <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.max_background_threads</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.max_background_threads</span></code></p></td>
 <td><p>This property defines how many cores should be used to perform background
 operations. The default is <code class="docutils literal notranslate"><span class="pre">-1</span></code> (all cores).</p></td>
 </tr>
