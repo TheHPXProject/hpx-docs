@@ -2665,7 +2665,10 @@ bytes, for objects that accept their data after their de-serialization
 bitwise serializable types), if the conduit moves host memory (<code class="docutils literal notranslate"><span class="pre">ucx</span></code>
 does). It is set per parcelport with
 <code class="docutils literal notranslate"><span class="pre">hpx.parcel.&lt;parcelport&gt;.conduit_host_chunks</span></code> (defaulting to this
-value) and published with the parcelport’s endpoint: a sender uses the
+value) and published with the parcelport’s endpoint (only where the
+parcelport also receives zero-copy chunks, see
+<code class="docutils literal notranslate"><span class="pre">hpx.parcel.zero_copy_receive_optimization</span></code>: the data then arrives
+after the de-serialization, as zero-copy chunks do): a sender uses the
 conduit for host chunks only to destinations whose endpoint for the same
 parcelport says they receive them that way, and once the conduit has
 found that it reaches the destination (until then, and if it doesn’t,
