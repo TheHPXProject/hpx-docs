@@ -52,7 +52,7 @@
     <link rel="prev" title="Starting the HPX runtime" href="starting_the_hpx_runtime.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Nov 28, 2026"/>
+    <meta name="docbuild:last-update" content="Nov 29, 2026"/>
   </head>
   
   
@@ -2672,16 +2672,25 @@ after the de-serialization, as zero-copy chunks do): a sender uses the
 conduit for host chunks only to destinations whose endpoint for the same
 parcelport says they receive them that way, and once the conduit has
 found that it reaches the destination (until then, and if it doesn’t,
-the parcelport moves them). Useful for the TCP parcelport
-on networks the conduit can use directly (RDMA). The default is <code class="docutils literal notranslate"><span class="pre">1</span></code>:
-with the default device conduit (<code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">ucx</span></code> unless <em>HPX</em> uses
-MPI), large host chunks go through UCX. Conduits that move device
-memory only (<code class="docutils literal notranslate"><span class="pre">nccl</span></code>) ignore it.</p></td>
+the parcelport moves them). For destinations on the same node and on
+other nodes the parcelport’s value can differ:
+<code class="docutils literal notranslate"><span class="pre">hpx.parcel.&lt;parcelport&gt;.same_node.conduit_host_chunks</span></code> and
+<code class="docutils literal notranslate"><span class="pre">hpx.parcel.&lt;parcelport&gt;.other_nodes.conduit_host_chunks</span></code> (both
+defaulting to <code class="docutils literal notranslate"><span class="pre">hpx.parcel.&lt;parcelport&gt;.conduit_host_chunks</span></code>); each
+<a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> publishes its node with its endpoints, and both sides
+use their value for the class the other one is in. Useful for the TCP
+parcelport on networks the conduit can use directly (RDMA). The
+default is <code class="docutils literal notranslate"><span class="pre">1</span></code>: with the default device conduit (<code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">ucx</span></code>
+unless <em>HPX</em> uses MPI), large host chunks go through UCX. Conduits
+that move device memory only (<code class="docutils literal notranslate"><span class="pre">nccl</span></code>) ignore it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.conduit_host_threshold</span></code></p></td>
 <td><p>This property defines the smallest chunk of host memory (in bytes) the
 device conduit moves if <code class="docutils literal notranslate"><span class="pre">hpx.parcel.conduit_host_chunks</span></code> is set; the
-same for all parcelports. The default is <code class="docutils literal notranslate"><span class="pre">1048576</span></code>.</p></td>
+same for all parcelports. <code class="docutils literal notranslate"><span class="pre">hpx.parcel.same_node.conduit_host_threshold</span></code>
+and <code class="docutils literal notranslate"><span class="pre">hpx.parcel.other_nodes.conduit_host_threshold</span></code> (both defaulting
+to this value) set it for destinations on the sender’s node and on
+other nodes. The default is <code class="docutils literal notranslate"><span class="pre">1048576</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.fast_path</span></code></p></td>
 <td><p>This property defines whether a parcelport that sends parcels
@@ -4564,7 +4573,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 28, 2026.
+  Last updated on Nov 29, 2026.
   <br/>
 </p>
   </div>

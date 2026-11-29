@@ -50,7 +50,7 @@
     <link rel="search" title="Search" href="../../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Nov 28, 2026"/>
+    <meta name="docbuild:last-update" content="Nov 29, 2026"/>
   </head>
   
   
@@ -1704,6 +1704,21 @@ transfers to or from it are in flight may hang the others, and closing the
 endpoints at shutdown waits for the peers. Use <code class="docutils literal notranslate"><span class="pre">none</span></code> only where no locality
 leaves before the others (no localities connecting and disconnecting
 dynamically).</p>
+<p>UCX does not use shared memory for endpoints with peer error handling, so
+with <code class="docutils literal notranslate"><span class="pre">peer</span></code> the transfers between localities on the same node would go
+through the network adapter’s loopback. The configuration entry
+<code class="docutils literal notranslate"><span class="pre">hpx.parcel.conduit.ucx.same_node_error_handling</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_CONDUIT_UCX_SAME_NODE_ERROR_HANDLING</span></code>) therefore sets the error
+handling of the endpoints to localities on the same node (as
+<code class="docutils literal notranslate"><span class="pre">hpx::parcelset::this_node_identity</span></code> tells) where <code class="docutils literal notranslate"><span class="pre">error_handling</span></code> is
+<code class="docutils literal notranslate"><span class="pre">peer</span></code>, the same on all localities. With <code class="docutils literal notranslate"><span class="pre">none</span></code> (the default), UCX uses
+shared memory for them, and the conduit itself fails the sends in flight to a
+locality on the same node that was removed: right away if it was
+disconnected (<code class="docutils literal notranslate"><span class="pre">hpx::force_disconnect</span></code>), after a second if it left on its own
+and they have not finished by then. UCX may still read the data of such a send
+afterwards. A locality on the same node that fails without being removed
+still hangs the sends to it, and closing its endpoint at shutdown waits for it
+for a second. With <code class="docutils literal notranslate"><span class="pre">peer</span></code>, these endpoints behave as all others.</p>
 <p>The conduit also moves host memory: with <code class="docutils literal notranslate"><span class="pre">hpx.parcel.conduit_host_chunks=1</span></code>
 (the default; per parcelport: <code class="docutils literal notranslate"><span class="pre">hpx.parcel.&lt;parcelport&gt;.conduit_host_chunks</span></code>,
 <code class="docutils literal notranslate"><span class="pre">0</span></code> turns it off) it moves the
@@ -1777,7 +1792,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 28, 2026.
+  Last updated on Nov 29, 2026.
   <br/>
 </p>
   </div>
