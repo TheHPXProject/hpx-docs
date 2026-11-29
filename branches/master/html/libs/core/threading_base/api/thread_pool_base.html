@@ -1658,12 +1658,6 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv43hpx"><code class="docutils literal notranslate"><span class="pre">hpx</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threadsE"><code class="docutils literal notranslate"><span class="pre">hpx::threads</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threadslsERNSt7ostreamERK16thread_pool_base"><code class="docutils literal notranslate"><span class="pre">operator&lt;&lt;()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads14fast_idle_runsE"><code class="docutils literal notranslate"><span class="pre">hpx::threads::fast_idle_runs</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads14fast_idle_runs5countE"><code class="docutils literal notranslate"><span class="pre">count</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads14fast_idle_runs6roundsE"><code class="docutils literal notranslate"><span class="pre">rounds</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads14fast_idle_runs7time_nsE"><code class="docutils literal notranslate"><span class="pre">time_ns</span></code></a></li>
-</ul>
-</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads27thread_pool_init_parametersE"><code class="docutils literal notranslate"><span class="pre">hpx::threads::thread_pool_init_parameters</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters27thread_pool_init_parametersERKNSt6stringENSt6size_tEN8policies14scheduler_modeENSt6size_tENSt6size_tERN3hpx7threads8policies17callback_notifierERKN3hpx7threads8policies6detail13affinity_dataERKN3hpx7threads6detail32network_background_callback_typeENSt6size_tENSt7int64_tENSt7int64_tENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">thread_pool_init_parameters()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters5name_E"><code class="docutils literal notranslate"><span class="pre">name_</span></code></a></li>
@@ -1722,32 +1716,6 @@ document.write(`
 <dd></dd></dl>
 
 </div>
-<dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads14fast_idle_runsE">
-<span id="_CPPv3N3hpx7threads14fast_idle_runsE"></span><span id="_CPPv2N3hpx7threads14fast_idle_runsE"></span><span id="hpx::threads::fast_idle_runs"></span><span class="target" id="structhpx_1_1threads_1_1fast__idle__runs"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fast_idle_runs</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads14fast_idle_runsE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="docutils container">
-<em>#include &lt;thread_pool_base.hpp&gt;</em></div>
-<p>The runs of fast idle rounds a worker thread measured: how many, their rounds and their total time in nanoseconds. A run is the rounds of the scheduling loop between two idle backoff steps without a thread run in between. They are measured in fast idle mode while hpx.fast_idle_cap_time is set only. rounds over time_ns is the worker’s rate of rounds, also where the cap cut the runs short; a cap larger than any run (for instance 1e9) measures the runs without cutting any. </p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads14fast_idle_runs5countE">
-<span id="_CPPv3N3hpx7threads14fast_idle_runs5countE"></span><span id="_CPPv2N3hpx7threads14fast_idle_runs5countE"></span><span id="hpx::threads::fast_idle_runs::count__std::int64_t"></span><span class="target" id="structhpx_1_1threads_1_1fast__idle__runs_1a274b728f8085f6501d6d8eb811273e5a"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">count</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads14fast_idle_runs5countE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads14fast_idle_runs6roundsE">
-<span id="_CPPv3N3hpx7threads14fast_idle_runs6roundsE"></span><span id="_CPPv2N3hpx7threads14fast_idle_runs6roundsE"></span><span id="hpx::threads::fast_idle_runs::rounds__std::int64_t"></span><span class="target" id="structhpx_1_1threads_1_1fast__idle__runs_1af931ad0b2a881d769f350194493edb8c"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rounds</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads14fast_idle_runs6roundsE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads14fast_idle_runs7time_nsE">
-<span id="_CPPv3N3hpx7threads14fast_idle_runs7time_nsE"></span><span id="_CPPv2N3hpx7threads14fast_idle_runs7time_nsE"></span><span id="hpx::threads::fast_idle_runs::time_ns__std::int64_t"></span><span class="target" id="structhpx_1_1threads_1_1fast__idle__runs_1a8445cbf73ca98d4f086157b7e0eb83d2"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">time_ns</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads14fast_idle_runs7time_nsE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-</div>
-</dd></dl>
-
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parametersE">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parametersE"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parametersE"></span><span id="hpx::threads::thread_pool_init_parameters"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_pool_init_parameters</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parametersE" title="Link to this definition">#</a><br /></dt>
@@ -1951,12 +1919,6 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv43hpx"><code class="docutils literal notranslate"><span class="pre">hpx</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threadsE"><code class="docutils literal notranslate"><span class="pre">hpx::threads</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threadslsERNSt7ostreamERK16thread_pool_base"><code class="docutils literal notranslate"><span class="pre">operator&lt;&lt;()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads14fast_idle_runsE"><code class="docutils literal notranslate"><span class="pre">hpx::threads::fast_idle_runs</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads14fast_idle_runs5countE"><code class="docutils literal notranslate"><span class="pre">count</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads14fast_idle_runs6roundsE"><code class="docutils literal notranslate"><span class="pre">rounds</span></code></a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads14fast_idle_runs7time_nsE"><code class="docutils literal notranslate"><span class="pre">time_ns</span></code></a></li>
-</ul>
-</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads27thread_pool_init_parametersE"><code class="docutils literal notranslate"><span class="pre">hpx::threads::thread_pool_init_parameters</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters27thread_pool_init_parametersERKNSt6stringENSt6size_tEN8policies14scheduler_modeENSt6size_tENSt6size_tERN3hpx7threads8policies17callback_notifierERKN3hpx7threads8policies6detail13affinity_dataERKN3hpx7threads6detail32network_background_callback_typeENSt6size_tENSt7int64_tENSt7int64_tENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">thread_pool_init_parameters()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters5name_E"><code class="docutils literal notranslate"><span class="pre">name_</span></code></a></li>
