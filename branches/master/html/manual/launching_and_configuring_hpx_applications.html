@@ -1862,6 +1862,7 @@ loaded from.</p></td>
 <span class="na">max_background_threads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_MAX_BACKGROUND_THREADS:$[hpx.os_threads]}</span>
 <span class="na">max_idle_loop_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_MAX_IDLE_LOOP_COUNT:&lt;hpx_idle_loop_count_max&gt;}</span>
 <span class="na">max_busy_loop_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_MAX_BUSY_LOOP_COUNT:&lt;hpx_busy_loop_count_max&gt;}</span>
+<span class="na">fast_idle_cap_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_FAST_IDLE_CAP_TIME:0}</span>
 <span class="na">max_idle_backoff_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_MAX_IDLE_BACKOFF_TIME:&lt;hpx_idle_backoff_time_max&gt;}</span>
 <span class="na">min_idle_backoff_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_MIN_IDLE_BACKOFF_TIME:&lt;hpx_idle_backoff_time_min&gt;}</span>
 <span class="na">idle_backoff_steal_check_interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_IDLE_BACKOFF_STEAL_CHECK_INTERVAL:&lt;hpx_idle_backoff_steal_check_interval&gt;}</span>
@@ -1994,7 +1995,28 @@ before it does background work in between, see
 <a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-background-work"><span class="std std-ref">Background work</span></a>. By default this is defined by
 the preprocessor constant <code class="docutils literal notranslate"><span class="pre">HPX_BUSY_LOOP_COUNT_MAX</span></code> (<code class="docutils literal notranslate"><span class="pre">2000</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.max_idle_backoff_time</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.fast_idle_cap_time</span></code></p></td>
+<td><p>This setting caps, in fast idle mode, the time (in microseconds) an
+idle worker thread keeps polling the queues before its next idle
+backoff step. Without it a worker polls for a fixed number of rounds
+(<code class="docutils literal notranslate"><span class="pre">hpx.max_idle_loop_count</span> <span class="pre">/</span> <span class="pre">1024</span></code> per empty round, about 1024
+rounds); a round gets slower when many worker threads are awake, so
+on some machines the workers can stay in a state where most of them
+keep polling. With the cap set, a worker measures its rate of rounds
+(one clock read before and one after each backoff step, none while
+polling) and sets the rounds before its next step from that rate so
+that they take about this time: fewer rounds if they are slow, the
+full count if they are fast, and at least eight. The time is a
+target, not a deadline: the rounds are counted, not timed, the
+first run after the start has no measured rate and runs the full
+count, and each later run takes its rate from the run before. A
+useful value lies above the time the rounds before a step take with
+few workers awake and below the time they take with most awake; it
+depends on the machine and the size of the pool. <code class="docutils literal notranslate"><span class="pre">0</span></code>, the default,
+disables the cap. See
+<a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-idle-backoff"><span class="std std-ref">Idle backoff</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.max_idle_backoff_time</span></code></p></td>
 <td><p>This setting defines the maximum time (in microseconds) for a worker
 thread to sleep after being idle for <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_loop_count</span></code>
 iterations, see <a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-idle-backoff"><span class="std std-ref">Idle backoff</span></a>. This setting is
@@ -2002,7 +2024,7 @@ applicable only if <code class="docutils literal notranslate"><span class="pre">
 during configuration in <a class="reference external" href="https://www.cmake.org">CMake</a>. By default this is defined by the
 preprocessor constant <code class="docutils literal notranslate"><span class="pre">HPX_IDLE_BACKOFF_TIME_MAX</span></code> (<code class="docutils literal notranslate"><span class="pre">1000</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code></p></td>
 <td><p>This setting defines the shortest idle backoff period (in
 microseconds) a worker thread sleeps for; shorter periods are spent
 spinning instead, since a timed wait lasts at least as long as the
@@ -2014,7 +2036,7 @@ sleep. This setting is applicable only if
 <a class="reference external" href="https://www.cmake.org">CMake</a>. By default this is defined by the preprocessor constant
 <code class="docutils literal notranslate"><span class="pre">HPX_IDLE_BACKOFF_TIME_MIN</span></code> (<code class="docutils literal notranslate"><span class="pre">50</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.idle_backoff_steal_check_interval</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.idle_backoff_steal_check_interval</span></code></p></td>
 <td><p>This setting defines how often (in microseconds) a spinning worker
 thread looks at the queues it may steal from; it looks at its own
 queues in every round of the spin, see
@@ -2023,26 +2045,26 @@ queues in every round of the spin, see
 <a class="reference external" href="https://www.cmake.org">CMake</a>. By default this is defined by the preprocessor constant
 <code class="docutils literal notranslate"><span class="pre">HPX_IDLE_BACKOFF_STEAL_CHECK_INTERVAL</span></code> (<code class="docutils literal notranslate"><span class="pre">8</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.idle_backoff_spin_round_pauses</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.idle_backoff_spin_round_pauses</span></code></p></td>
 <td><p>This setting defines the number of pause instructions of a round of the
 idle spin, also of the sentinel, of the <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code>
 scheduler (the other schedulers use <code class="docutils literal notranslate"><span class="pre">16</span></code>). The default is <code class="docutils literal notranslate"><span class="pre">16</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code></p></td>
 <td><p>This setting selects by name the tuner of the <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code>
 scheduler, which decides the values of the settings in
 <span class="xref std std-ref">ini_hpx_scheduler_policy</span> while the scheduler runs. The default,
 <code class="docutils literal notranslate"><span class="pre">static</span></code>, keeps the configured values. Other tuners can be registered
 with <code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::register_scheduler_tuner</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.default_scheduler_mode</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.default_scheduler_mode</span></code></p></td>
 <td><p>This setting defines the scheduler mode of the default thread pool as a
 number (the bitwise or of the values of
 <code class="xref cpp cpp-enum docutils literal notranslate"><span class="pre">hpx::threads::policies::scheduler_mode</span></code>), see
 <a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-modes"><span class="std std-ref">Scheduler modes</span></a>. If it is empty (the default),
 <code class="docutils literal notranslate"><span class="pre">scheduler_mode::default_</span></code> is used.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.exception_verbosity</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.exception_verbosity</span></code></p></td>
 <td><p>This setting defines the verbosity of exceptions. Valid values are
 integers. A setting of <code class="docutils literal notranslate"><span class="pre">2</span></code> or higher prints all available information.
 A setting of <code class="docutils literal notranslate"><span class="pre">1</span></code> leaves out the build configuration and environment
@@ -2051,19 +2073,19 @@ thrown exception and the file name, function, and line number where the
 exception was thrown. The default value is <code class="docutils literal notranslate"><span class="pre">2</span></code> or the value of the
 environment variable <code class="docutils literal notranslate"><span class="pre">HPX_EXCEPTION_VERBOSITY</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.trace_depth</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.trace_depth</span></code></p></td>
 <td><p>This setting defines the number of stack-levels printed in generated
 stack backtraces. This defaults to <code class="docutils literal notranslate"><span class="pre">20</span></code>, but can be changed using the
 cmake <code class="docutils literal notranslate"><span class="pre">HPX_WITH_THREAD_BACKTRACE_DEPTH</span></code> configuration setting.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.handle_signals</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.handle_signals</span></code></p></td>
 <td><p>This setting defines whether HPX will register signal handlers that will
 print the configuration information (stack backtrace, system information,
 etc.) whenever a signal is raised. The default is <code class="docutils literal notranslate"><span class="pre">1</span></code>. Setting this
 value to <code class="docutils literal notranslate"><span class="pre">0</span></code> can be useful in cases when generating a core-dump on
 segmentation faults or similar signals is desired.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.handle_failed_new</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.handle_failed_new</span></code></p></td>
 <td><p>This setting defines whether HPX will register a handler for failed
 allocationsthat will print the configuration information
 (stack backtrace, system information, etc.) whenever an allocation fails.
@@ -2071,7 +2093,7 @@ The default is <code class="docutils literal notranslate"><span class="pre">1</s
 when generating a core-dump on segmentation faults or similar signals
 is desired.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.use_itt_notify</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.use_itt_notify</span></code></p></td>
 <td><p>This setting defines whether <em>HPX</em> sends events to the Intel ITT API
 at runtime. The default is <code class="docutils literal notranslate"><span class="pre">0</span></code> (off), and can be changed with the
 environment variable <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_ITTNOTIFY</span></code>. Set it to <code class="docutils literal notranslate"><span class="pre">1</span></code>, for
@@ -2079,37 +2101,37 @@ example with <code class="docutils literal notranslate"><span class="pre">--hpx:
 Only present when <em>HPX</em> was built with
 <a class="reference internal" href="building_hpx.html#cmdoption-arg-HPX_WITH_ITTNOTIFY"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_ITTNOTIFY</span></code></a><code class="docutils literal notranslate"><span class="pre">=ON</span></code>. See <a class="reference internal" href="profiling_and_tracing.html#profiling-with-itt"><span class="std std-ref">Intel ITT API and VTune</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.small_size</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.small_size</span></code></p></td>
 <td><p>This is initialized to the small stack size to be used by <em>HPX</em> threads.
 Set by default to the value of the compile time preprocessor constant
 <code class="docutils literal notranslate"><span class="pre">HPX_SMALL_STACK_SIZE</span></code> (defaults to <code class="docutils literal notranslate"><span class="pre">0x8000</span></code>). This value is used for
 all <em>HPX</em> threads by default, except for the thread running <code class="docutils literal notranslate"><span class="pre">hpx_main</span></code>
 (which runs on a large stack).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.medium_size</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.medium_size</span></code></p></td>
 <td><p>This is initialized to the medium stack size to be used by <em>HPX</em> threads.
 Set by default to the value of the compile time preprocessor constant
 <code class="docutils literal notranslate"><span class="pre">HPX_MEDIUM_STACK_SIZE</span></code> (defaults to <code class="docutils literal notranslate"><span class="pre">0x20000</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.large_size</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.large_size</span></code></p></td>
 <td><p>This is initialized to the large stack size to be used by <em>HPX</em> threads.
 Set by default to the value of the compile time preprocessor constant
 <code class="docutils literal notranslate"><span class="pre">HPX_LARGE_STACK_SIZE</span></code> (defaults to <code class="docutils literal notranslate"><span class="pre">0x200000</span></code>). This setting is used
 by default for the thread running <code class="docutils literal notranslate"><span class="pre">hpx_main</span></code> only.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.huge_size</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.huge_size</span></code></p></td>
 <td><p>This is initialized to the huge stack size to be used by <em>HPX</em> threads.
 Set by default to the value of the compile time preprocessor constant
 <code class="docutils literal notranslate"><span class="pre">HPX_HUGE_STACK_SIZE</span></code> (defaults to <code class="docutils literal notranslate"><span class="pre">0x2000000</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.use_guard_pages</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.use_guard_pages</span></code></p></td>
 <td><p>This entry controls whether the coroutine library will generate stack
 guard pages or not. This entry is applicable on Linux only and only if
 the <code class="docutils literal notranslate"><span class="pre">HPX_USE_GENERIC_COROUTINE_CONTEXT</span></code> option is not enabled and the
 <code class="docutils literal notranslate"><span class="pre">HPX_WITH_THREAD_GUARD_PAGE</span></code> is set to 1 while configuring the build
 system. It is set by default to <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.unbind_on_reset</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.unbind_on_reset</span></code></p></td>
 <td><p>Controls how recycled mmap’d coroutine stacks are advised when an HPX
 thread terminates (Linux/FreeBSD with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_THREAD_STACK_MMAP=ON</span></code>;
 not used on Apple Silicon, which allocates stacks via <code class="docutils literal notranslate"><span class="pre">calloc</span></code>).
@@ -2276,8 +2298,9 @@ the early minima (see <a class="reference internal" href="thread_scheduler_confi
 scheduler, the scheduler’s tuner and the pool’s number of worker threads, for
 instance values measured for a machine. A pool takes the entries of
 <code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;.&lt;number</span> <span class="pre">of</span> <span class="pre">workers&gt;</span></code>, else those of
-<code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;</span></code>, else <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_backoff_time</span></code>
-and <code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code>. The scheduler is named as
+<code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;</span></code>, else <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_backoff_time</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code> and <code class="docutils literal notranslate"><span class="pre">hpx.fast_idle_cap_time</span></code>, setting by
+setting. The scheduler is named as
 <a class="reference internal" href="#cmdoption-hpx-queuing"><code class="xref std std-option docutils literal notranslate"><span class="pre">--hpx:queuing</span></code></a> names it; the tuner is <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code> for the
 <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code> scheduler and <code class="docutils literal notranslate"><span class="pre">none</span></code> for all others. The
 section is empty by default, so that every pool uses the plain settings. Values
@@ -2304,6 +2327,10 @@ pools it applies to.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;[.&lt;number</span> <span class="pre">of</span> <span class="pre">workers&gt;].min_idle_backoff_time</span></code></p></td>
 <td><p>The value of this property replaces <code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code> for the
+pools it applies to.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;[.&lt;number</span> <span class="pre">of</span> <span class="pre">workers&gt;].fast_idle_cap_time</span></code></p></td>
+<td><p>The value of this property replaces <code class="docutils literal notranslate"><span class="pre">hpx.fast_idle_cap_time</span></code> for the
 pools it applies to.</p></td>
 </tr>
 </tbody>
