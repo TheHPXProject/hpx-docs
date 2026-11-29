@@ -2298,8 +2298,9 @@ the early minima (see <a class="reference internal" href="thread_scheduler_confi
 scheduler, the scheduler’s tuner and the pool’s number of worker threads, for
 instance values measured for a machine. A pool takes the entries of
 <code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;.&lt;number</span> <span class="pre">of</span> <span class="pre">workers&gt;</span></code>, else those of
-<code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;</span></code>, else <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_backoff_time</span></code>
-and <code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code>. The scheduler is named as
+<code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;</span></code>, else <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_backoff_time</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code> and <code class="docutils literal notranslate"><span class="pre">hpx.fast_idle_cap_time</span></code>, setting by
+setting. The scheduler is named as
 <a class="reference internal" href="#cmdoption-hpx-queuing"><code class="xref std std-option docutils literal notranslate"><span class="pre">--hpx:queuing</span></code></a> names it; the tuner is <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code> for the
 <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code> scheduler and <code class="docutils literal notranslate"><span class="pre">none</span></code> for all others. The
 section is empty by default, so that every pool uses the plain settings. Values
@@ -2326,6 +2327,10 @@ pools it applies to.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;[.&lt;number</span> <span class="pre">of</span> <span class="pre">workers&gt;].min_idle_backoff_time</span></code></p></td>
 <td><p>The value of this property replaces <code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code> for the
+pools it applies to.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;[.&lt;number</span> <span class="pre">of</span> <span class="pre">workers&gt;].fast_idle_cap_time</span></code></p></td>
+<td><p>The value of this property replaces <code class="docutils literal notranslate"><span class="pre">hpx.fast_idle_cap_time</span></code> for the
 pools it applies to.</p></td>
 </tr>
 </tbody>
