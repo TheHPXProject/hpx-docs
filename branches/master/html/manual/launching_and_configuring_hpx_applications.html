@@ -200,6 +200,7 @@
 <li class="toctree-l2"><a class="reference internal" href="running_on_batch_systems.html">Running on batch systems</a></li>
 <li class="toctree-l2"><a class="reference internal" href="debugging_hpx_applications.html">Debugging <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="optimizing_hpx_applications.html">Optimizing <em>HPX</em> applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tuning_hpx_for_a_machine.html">Tuning <em>HPX</em> for a machine</a></li>
 <li class="toctree-l2"><a class="reference internal" href="profiling_and_tracing.html">Profiling and tracing <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="using_the_lci_parcelport.html">Using the LCI parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="using_the_lcw_parcelport.html">Using the LCW parcelport</a></li>
@@ -2314,7 +2315,8 @@ the early minima (see <a class="reference internal" href="thread_scheduler_confi
 <h4>The <code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning</span></code> configuration section<a class="headerlink" href="#the-hpx-idle-tuning-configuration-section" title="Link to this heading">#</a></h4>
 <p>The entries of this section give the idle settings of a thread pool by its
 scheduler, the scheduler’s tuner and the pool’s number of worker threads, for
-instance values measured for a machine. A pool takes the entries of
+instance values measured for a machine by <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> (see <a class="reference internal" href="tuning_hpx_for_a_machine.html#hpx-tune"><span class="std std-ref">Tuning HPX for a machine</span></a>).
+A pool takes the entries of
 <code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;.&lt;number</span> <span class="pre">of</span> <span class="pre">workers&gt;</span></code>, else those of
 <code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;</span></code>, else <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_backoff_time</span></code>,
 <code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code> and <code class="docutils literal notranslate"><span class="pre">hpx.fast_idle_cap_time</span></code>, setting by
@@ -2357,18 +2359,18 @@ pools it applies to.</p></td>
 </section>
 <section id="the-hpx-tuning-configuration-section">
 <h4>The <code class="docutils literal notranslate"><span class="pre">hpx.tuning</span></code> configuration section<a class="headerlink" href="#the-hpx-tuning-configuration-section" title="Link to this heading">#</a></h4>
-<p>A file of tuned settings written by <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> records what it was measured
-on in its section <code class="docutils literal notranslate"><span class="pre">[hpx.tuning.fingerprint]</span></code>: the processor, the numbers of
-sockets, NUMA domains, cores and processing units, the operating system, the
-version and build of <em>HPX</em>, the compiler, and the versions of the libraries
-<em>HPX</em> uses (Boost, hwloc, MPI, …). At startup locality 0 compares these
-entries with the host it runs on, once for the application, except the commit
-and build type of <em>HPX</em> and the compiler’s full version, which only
-<code class="docutils literal notranslate"><span class="pre">hpx_tune</span> <span class="pre">--check</span></code> compares (a rebuild of the same version of <em>HPX</em>, or with
-a patch release of the compiler, keeps the settings), and the host’s name,
-which is recorded for information only; a library is compared only where both
-the file and the host have it. If any of them
-differs, it prints a warning to the standard error stream that lists the
+<p>A file of tuned settings written by <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> (see <a class="reference internal" href="tuning_hpx_for_a_machine.html#hpx-tune"><span class="std std-ref">Tuning HPX for a machine</span></a>) records
+what it was measured on in its section <code class="docutils literal notranslate"><span class="pre">[hpx.tuning.fingerprint]</span></code>: the
+processor, the numbers of sockets, NUMA domains, cores and processing units,
+the operating system, the version and build of <em>HPX</em>, the compiler, and the
+versions of the libraries <em>HPX</em> uses (Boost, hwloc, MPI, …). At startup
+locality 0 compares these entries with the host it runs on, once for the
+application, except the commit and build type of <em>HPX</em> and the compiler’s full
+version, which only <code class="docutils literal notranslate"><span class="pre">hpx_tune</span> <span class="pre">--check</span></code> compares (a rebuild of the same
+version of <em>HPX</em>, or with a patch release of the compiler, keeps the
+settings), and the host’s name, which is recorded for information only; a
+library is compared only where both the file and the host have it. If any of
+them differs, it prints a warning to the standard error stream that lists the
 differences, and uses the settings anyway. The file also records the version
 of its format in <code class="docutils literal notranslate"><span class="pre">hpx.tuning.file_version</span></code>.</p>
 <div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.tuning]</span>

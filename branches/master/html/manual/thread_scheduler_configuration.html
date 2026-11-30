@@ -200,6 +200,7 @@
 <li class="toctree-l2"><a class="reference internal" href="running_on_batch_systems.html">Running on batch systems</a></li>
 <li class="toctree-l2"><a class="reference internal" href="debugging_hpx_applications.html">Debugging <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="optimizing_hpx_applications.html">Optimizing <em>HPX</em> applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tuning_hpx_for_a_machine.html">Tuning <em>HPX</em> for a machine</a></li>
 <li class="toctree-l2"><a class="reference internal" href="profiling_and_tracing.html">Profiling and tracing <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="using_the_lci_parcelport.html">Using the LCI parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="using_the_lcw_parcelport.html">Using the LCW parcelport</a></li>
@@ -1916,7 +1917,8 @@ of them (one clock read before and one after each sleep, none in between) and
 runs fewer iterations if they are slow, at least 8. A useful value lies above
 the time the iterations before a sleep take with few worker threads awake and
 below the time they take with most of them awake; it depends on the machine
-and the size of the pool.</p>
+and the size of the pool. <code class="docutils literal notranslate"><span class="pre">hpx_tune</span> <span class="pre">--idle</span></code> measures it, and the longest
+step and the spin, for a machine (see <a class="reference internal" href="tuning_hpx_for_a_machine.html#hpx-tune"><span class="std std-ref">Tuning HPX for a machine</span></a>).</p>
 <p>Periods shorter than <code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code> (50 microseconds) are spent
 spinning instead of sleeping: a timed wait lasts at least as long as the
 operating system takes to wake the thread up again (a millisecond or more on

@@ -200,6 +200,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/running_on_batch_systems.html">Running on batch systems</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/debugging_hpx_applications.html">Debugging <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/optimizing_hpx_applications.html">Optimizing <em>HPX</em> applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../manual/tuning_hpx_for_a_machine.html">Tuning <em>HPX</em> for a machine</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/profiling_and_tracing.html">Profiling and tracing <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/using_the_lci_parcelport.html">Using the LCI parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/using_the_lcw_parcelport.html">Using the LCW parcelport</a></li>
@@ -1700,8 +1701,9 @@ how fast a core runs the scheduler’s spin rounds, and how the cores are
 grouped into NUMA domains and sockets.</p>
 <p>The measurements and the rules are plain functions that return plain
 structures. They neither write files nor start processes, so a tool can call
-them and write the settings to an ini file, and the runtime can call them
-itself, for instance during startup. All declarations are in the namespace
+them and write the settings to an ini file (<code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code>, see
+<a class="reference internal" href="../../../../manual/tuning_hpx_for_a_machine.html#hpx-tune"><span class="std std-ref">Tuning HPX for a machine</span></a>), and the runtime can call them itself, for instance during
+startup. All declarations are in the namespace
 <code class="docutils literal notranslate"><span class="pre">hpx::tuning</span></code> and are available through
 <code class="docutils literal notranslate"><span class="pre">#include</span> <span class="pre">&lt;hpx/modules/tuning.hpp&gt;</span></code>; the module is also exposed as a
 C++ module when <em>HPX</em> is built with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_CXX_MODULES=ON</span></code>.</p>
@@ -1939,10 +1941,11 @@ areas; <code class="docutils literal notranslate"><span class="pre">to_ini</span
 <p>A pool takes the row of its scheduler, tuner and number of workers, else the
 row of its scheduler and tuner for any pool size, else keeps the default
 settings. <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> writes the settings that don’t depend on the pool size
-in the rows for any pool size, and the cap of the fast idle rounds in a row
-per pool size. <em>HPX</em> reads such a file as any other configuration file: when
-it is passed with <code class="docutils literal notranslate"><span class="pre">--hpx:config</span></code>, or from the places <em>HPX</em> reads its
-configuration files from (for instance <code class="docutils literal notranslate"><span class="pre">HPX_INI</span></code>).</p>
+in the rows for any pool size, and the cap of the fast idle rounds there too
+where the pool sizes it measured agree on it, otherwise in a row per pool size
+that holds only the cap. <em>HPX</em> reads such a file as any other configuration
+file: when it is passed with <code class="docutils literal notranslate"><span class="pre">--hpx:config</span></code>, or from the places <em>HPX</em> reads
+its configuration files from (for instance <code class="docutils literal notranslate"><span class="pre">HPX_INI</span></code>).</p>
 </section>
 <section id="settings-as-an-ini-file">
 <span id="modules-tuning-ini"></span><h2>Settings as an ini file<a class="headerlink" href="#settings-as-an-ini-file" title="Link to this heading">#</a></h2>
