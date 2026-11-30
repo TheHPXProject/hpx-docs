@@ -1027,8 +1027,8 @@
 <li class="toctree-l4"><a class="reference internal" href="libs/core/execution/api/collect_chunking_parameters_hpx_execution_experimental_collect_chunking_parameters.html">hpx::execution::experimental::collect_chunking_parameters</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/core/execution/api/auto_chunk_size_hpx_execution_experimental_auto_chunk_size.html">hpx::execution::experimental::auto_chunk_size</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/core/execution/api/create_rebound_policy.html">hpx/execution/executors/create_rebound_policy.hpp</a></li>
-<li class="toctree-l4"><a class="reference internal" href="libs/core/execution/api/get_min_chunk_time_hpx_execution_experimental_get_min_chunk_time.html">hpx::execution::experimental::get_min_chunk_time</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/core/execution/api/execution.html">hpx/execution/executors/execution.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="libs/core/execution/api/get_chunking_costs_hpx_execution_experimental_get_chunking_costs.html">hpx::execution::experimental::get_chunking_costs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/core/execution/api/task_size_chunk_size_hpx_execution_experimental_task_size_chunk_size.html">hpx::execution::experimental::task_size_chunk_size</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/core/execution/api/execution_parameters_fwd.html">hpx/execution/executors/execution_parameters_fwd.hpp</a></li>
 </ul>
@@ -3888,7 +3888,7 @@ document.write(`
 </li>
       <li><a href="libs/core/execution/api/execution_parameters_fwd.html#_CPPv4I00ENK3hpx9execution12experimental16get_chunk_size_tclEDcRR10ParametersRR8ExecutorNSt6size_tENSt6size_tE">hpx::execution::experimental::get_chunk_size_t::operator() (C++ function)</a>, <a href="libs/core/execution/api/execution_parameters_fwd.html#_CPPv4I00ENK3hpx9execution12experimental16get_chunk_size_tclEDcRR10ParametersRR8ExecutorRKN3hpx6chrono15steady_durationENSt6size_tENSt6size_tE">[1]</a>
 </li>
-      <li><a href="libs/core/execution/api/get_min_chunk_time_hpx_execution_experimental_get_min_chunk_time.html#_CPPv4N3hpx9execution12experimental18get_min_chunk_timeE">hpx::execution::experimental::get_min_chunk_time (C++ member)</a>
+      <li><a href="libs/core/execution/api/get_chunking_costs_hpx_execution_experimental_get_chunking_costs.html#_CPPv4N3hpx9execution12experimental18get_chunking_costsE">hpx::execution::experimental::get_chunking_costs (C++ member)</a>
 </li>
       <li><a href="libs/core/executors/api/parallel_scheduler_hpx_execution_experimental_get_parallel_scheduler.html#_CPPv4N3hpx9execution12experimental22get_parallel_schedulerERN3hpx7threads16thread_pool_baseE">hpx::execution::experimental::get_parallel_scheduler (C++ function)</a>, <a href="libs/core/executors/api/parallel_scheduler_hpx_execution_experimental_get_parallel_scheduler.html#_CPPv4N3hpx9execution12experimental22get_parallel_schedulerEv">[1]</a>
 </li>
@@ -4298,7 +4298,7 @@ document.write(`
 </li>
       <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0DpENK3hpx9execution24parallel_policy_executor4postEvRR1FDpRR2Ts">hpx::execution::parallel_policy_executor::post (C++ function)</a>
 </li>
-      <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I00ENK3hpx9execution24parallel_policy_executor5queryEDa3TagRR8Property">hpx::execution::parallel_policy_executor::query (C++ function)</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0ENK3hpx9execution24parallel_policy_executor5queryEDa3Tag">[1]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0ENK3hpx9execution24parallel_policy_executor5queryENSt6size_tEN12experimental24processing_units_count_tERR10ParametersRKN3hpx6chrono15steady_durationENSt6size_tE">[2]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0_bENK3hpx9execution24parallel_policy_executor5queryEN3hpx9execution12experimental18executor_schedulerI24parallel_policy_executorI6Policy20HierarchicalSpawningEEEN3hpx9execution12experimental15get_scheduler_tE">[3]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental16get_cores_mask_tE">[4]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental16get_first_core_tE">[5]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental17with_first_core_tENSt6size_tE">[6]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental20get_min_chunk_time_tE">[7]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental27get_processing_units_mask_tE">[8]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental29with_processing_units_count_tENSt6size_tE">[9]</a>
+      <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I00ENK3hpx9execution24parallel_policy_executor5queryEDa3TagRR8Property">hpx::execution::parallel_policy_executor::query (C++ function)</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0ENK3hpx9execution24parallel_policy_executor5queryEDa3Tag">[1]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0ENK3hpx9execution24parallel_policy_executor5queryENSt6size_tEN12experimental24processing_units_count_tERR10ParametersRKN3hpx6chrono15steady_durationENSt6size_tE">[2]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0_bENK3hpx9execution24parallel_policy_executor5queryEN3hpx9execution12experimental18executor_schedulerI24parallel_policy_executorI6Policy20HierarchicalSpawningEEEN3hpx9execution12experimental15get_scheduler_tE">[3]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental16get_cores_mask_tE">[4]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental16get_first_core_tE">[5]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental17with_first_core_tENSt6size_tE">[6]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental20get_chunking_costs_tE">[7]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental27get_processing_units_mask_tE">[8]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executor5queryEN12experimental29with_processing_units_count_tENSt6size_tE">[9]</a>
 </li>
       <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0DpENK3hpx9execution24parallel_policy_executor12sync_executeEDcRR1FDpRR2Ts">hpx::execution::parallel_policy_executor::sync_execute (C++ function)</a>
 </li>
@@ -4324,7 +4324,7 @@ document.write(`
 </li>
       <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0DpENK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE4postEvRR1FDpRR2Ts">hpx::execution::parallel_policy_executor&lt;Policy, true&gt;::post (C++ function)</a>
 </li>
-      <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I00ENK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEDa3TagRR8Property">hpx::execution::parallel_policy_executor&lt;Policy, true&gt;::query (C++ function)</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0ENK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEDa3Tag">[1]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0ENK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryENSt6size_tEN12experimental24processing_units_count_tERR10ParametersRKN3hpx6chrono15steady_durationENSt6size_tE">[2]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental16get_cores_mask_tE">[3]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental16get_first_core_tE">[4]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental17with_first_core_tENSt6size_tE">[5]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental20get_min_chunk_time_tE">[6]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental27get_processing_units_mask_tE">[7]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental29with_processing_units_count_tENSt6size_tE">[8]</a>
+      <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I00ENK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEDa3TagRR8Property">hpx::execution::parallel_policy_executor&lt;Policy, true&gt;::query (C++ function)</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0ENK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEDa3Tag">[1]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0ENK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryENSt6size_tEN12experimental24processing_units_count_tERR10ParametersRKN3hpx6chrono15steady_durationENSt6size_tE">[2]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental16get_cores_mask_tE">[3]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental16get_first_core_tE">[4]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental17with_first_core_tENSt6size_tE">[5]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental20get_chunking_costs_tE">[6]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental27get_processing_units_mask_tE">[7]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4NK3hpx9execution24parallel_policy_executorI6PolicyXL1EEE5queryEN12experimental29with_processing_units_count_tENSt6size_tE">[8]</a>
 </li>
       <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4N3hpx9execution24parallel_policy_executorI6PolicyXL1EEE26set_hierarchical_thresholdEKNSt6size_tE">hpx::execution::parallel_policy_executor&lt;Policy, true&gt;::set_hierarchical_threshold (C++ function)</a>
 </li>
@@ -5926,14 +5926,14 @@ document.write(`
 </li>
       <li><a href="libs/core/runtime_local/api/runtime_local.html#_CPPv4N3hpx7runtime17get_system_uptimeEv">hpx::runtime::get_system_uptime (C++ function)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/core/runtime_local/api/runtime_local.html#_CPPv4N3hpx7runtime18get_thread_managerEv">hpx::runtime::get_thread_manager (C++ function)</a>
 </li>
       <li><a href="libs/core/runtime_local/api/runtime_local.html#_CPPv4NK3hpx7runtime17get_thread_mapperEv">hpx::runtime::get_thread_mapper (C++ function)</a>
 </li>
       <li><a href="libs/core/runtime_local/api/runtime_local.html#_CPPv4N3hpx7runtime15get_thread_poolEPKc">hpx::runtime::get_thread_pool (C++ function)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/core/runtime_local/api/runtime_local.html#_CPPv4NK3hpx7runtime12get_topologyEv">hpx::runtime::get_topology (C++ function)</a>
 </li>
       <li><a href="libs/core/runtime_local/api/runtime_local.html#_CPPv4NK3hpx7runtime4hereEv">hpx::runtime::here (C++ function)</a>
@@ -7458,6 +7458,10 @@ document.write(`
 </li>
       <li><a href="libs/core/thread_support/api/task_size.html#_CPPv4N3hpx7threads18task_size_and_timeE">hpx::threads::task_size_and_time (C++ struct)</a>
 </li>
+      <li><a href="libs/core/thread_support/api/task_size.html#_CPPv4N3hpx7threads18task_size_and_time5bytesE">hpx::threads::task_size_and_time::bytes (C++ member)</a>
+</li>
+      <li><a href="libs/core/thread_support/api/task_size.html#_CPPv4N3hpx7threads18task_size_and_time6factorE">hpx::threads::task_size_and_time::factor (C++ member)</a>
+</li>
       <li><a href="libs/core/thread_support/api/task_size.html#_CPPv4NK3hpx7threads18task_size_and_timecv9task_sizeEv">hpx::threads::task_size_and_time::operator task_size (C++ function)</a>
 </li>
       <li><a href="libs/core/thread_support/api/task_size.html#_CPPv4N3hpx7threads18task_size_and_time4sizeE">hpx::threads::task_size_and_time::size (C++ member)</a>
@@ -8505,6 +8509,14 @@ document.write(`
       <li><a href="libs/core/thread_support/api/stack_size.html#_CPPv4N3hpx6traits14get_stack_size5valueE">hpx::traits::get_stack_size::value (C++ member)</a>
 </li>
       <li><a href="libs/core/thread_support/api/stack_size.html#_CPPv4I0_N7threads16thread_stacksizeEEN3hpx6traits16get_stack_size_vE">hpx::traits::get_stack_size_v (C++ member)</a>
+</li>
+      <li><a href="libs/core/thread_support/api/task_size.html#_CPPv4I00EN3hpx6traits14get_task_bytesE">hpx::traits::get_task_bytes (C++ struct)</a>, <a href="libs/core/thread_support/api/task_size.html#_CPPv4I0EN3hpx6traits14get_task_bytesE">[1]</a>
+</li>
+      <li><a href="libs/core/thread_support/api/task_size.html#_CPPv4N3hpx6traits14get_task_bytes4callERK1F">hpx::traits::get_task_bytes::call (C++ function)</a>
+</li>
+      <li><a href="libs/core/thread_support/api/task_size.html#_CPPv4I00EN3hpx6traits21get_task_bytes_factorE">hpx::traits::get_task_bytes_factor (C++ struct)</a>, <a href="libs/core/thread_support/api/task_size.html#_CPPv4I0EN3hpx6traits21get_task_bytes_factorE">[1]</a>
+</li>
+      <li><a href="libs/core/thread_support/api/task_size.html#_CPPv4N3hpx6traits21get_task_bytes_factor4callERK1F">hpx::traits::get_task_bytes_factor::call (C++ function)</a>
 </li>
       <li><a href="libs/core/thread_support/api/task_size.html#_CPPv4I0_N7threads9task_sizeE0EN3hpx6traits13get_task_sizeE">hpx::traits::get_task_size (C++ struct)</a>, <a href="libs/core/thread_support/api/task_size.html#_CPPv4I0_N7threads9task_sizeEEN3hpx6traits13get_task_sizeE">[1]</a>
 </li>

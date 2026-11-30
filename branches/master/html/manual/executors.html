@@ -1027,8 +1027,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/execution/api/collect_chunking_parameters_hpx_execution_experimental_collect_chunking_parameters.html">hpx::execution::experimental::collect_chunking_parameters</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/execution/api/auto_chunk_size_hpx_execution_experimental_auto_chunk_size.html">hpx::execution::experimental::auto_chunk_size</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/execution/api/create_rebound_policy.html">hpx/execution/executors/create_rebound_policy.hpp</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../libs/core/execution/api/get_min_chunk_time_hpx_execution_experimental_get_min_chunk_time.html">hpx::execution::experimental::get_min_chunk_time</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/execution/api/execution.html">hpx/execution/executors/execution.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/execution/api/get_chunking_costs_hpx_execution_experimental_get_chunking_costs.html">hpx::execution::experimental::get_chunking_costs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/execution/api/task_size_chunk_size_hpx_execution_experimental_task_size_chunk_size.html">hpx::execution::experimental::task_size_chunk_size</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/execution/api/execution_parameters_fwd.html">hpx/execution/executors/execution_parameters_fwd.hpp</a></li>
 </ul>
@@ -2471,6 +2471,15 @@ than its bytes multiplies them by a factor measured on one core: 1.5 for
 <code class="docutils literal notranslate"><span class="pre">unique</span></code>, 6 for <code class="docutils literal notranslate"><span class="pre">merge</span></code> and 8 for <code class="docutils literal notranslate"><span class="pre">minmax_element</span></code> (whose comparisons
 decide what to do with an element, a branch that mispredicts on unordered
 data). Consecutive loops over the same data are then sized alike. Logical operations, <code class="docutils literal notranslate"><span class="pre">std::divides</span></code> and <code class="docutils literal notranslate"><span class="pre">std::modulus</span></code> stay nano.</p>
+<p>How fast a core moves data depends on where the data is. With the entries
+<code class="docutils literal notranslate"><span class="pre">copy_bytes_per_ns_l1</span></code> to <code class="docutils literal notranslate"><span class="pre">copy_bytes_per_ns_memory</span></code> of
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size</span></code> (see <span class="xref std std-ref">ini_hpx_task_size_chunk_size</span>),
+<code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code> takes the rate from the loop’s footprint: the rate of
+the last cache (<code class="docutils literal notranslate"><span class="pre">hpx::threads::topology::get_cache_info</span></code>) if the whole
+loop’s data fits it, else that of memory, whatever cores the loop runs on. The
+caches a core has to itself hold its share of the data only if the same core
+touched it last, so their rates are not used. A time given with
+<code class="docutils literal notranslate"><span class="pre">hpx::timed_task</span></code> is used as it is.</p>
 <p>By default, <code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code> makes chunks of at least 2.5
 microseconds and gives each core 8 of them. Values given to its
 constructor replace these defaults for one loop, the configuration entries
@@ -2483,16 +2492,19 @@ the form of these configuration entries.</p>
 <p>The default minimal run time suits <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code>, which starts a task
 and a future for each chunk. An executor that starts chunks with less
 overhead can ask for a minimal run time of its own
-(<code class="docutils literal notranslate"><span class="pre">hpx::execution::experimental::get_min_chunk_time</span></code>), which replaces the
+(<code class="docutils literal notranslate"><span class="pre">hpx::execution::experimental::get_chunking_costs</span></code>, which also gives what
+running a loop on more cores costs on the executor), which replaces the
 default for its loops (a value given to the constructor still wins). The
 executors of <em>HPX</em> ask for the value configured with
 <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.min_chunk_time_us</span></code>, or for one number
 of worker threads with
 <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;.min_chunk_time_us</span></code>, where
 <code class="docutils literal notranslate"><span class="pre">&lt;executor&gt;</span></code> is <code class="docutils literal notranslate"><span class="pre">parallel</span></code> for <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code>, <code class="docutils literal notranslate"><span class="pre">fork_join</span></code> for
-<code class="docutils literal notranslate"><span class="pre">fork_join_executor</span></code>, <code class="docutils literal notranslate"><span class="pre">suspending_fork_join</span></code> for
-<code class="docutils literal notranslate"><span class="pre">suspending_fork_join_executor</span></code> and <code class="docutils literal notranslate"><span class="pre">shared_suspending_fork_join</span></code> for
-<code class="docutils literal notranslate"><span class="pre">shared_suspending_fork_join_executor</span></code>:</p>
+<code class="docutils literal notranslate"><span class="pre">fork_join_executor</span></code> and <code class="docutils literal notranslate"><span class="pre">suspending_fork_join</span></code> for
+<code class="docutils literal notranslate"><span class="pre">suspending_fork_join_executor</span></code> and
+<code class="docutils literal notranslate"><span class="pre">shared_suspending_fork_join_executor</span></code> (which asks the
+<code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code> it runs a loop through while its shared instance runs
+another one):</p>
 <div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.task_size_chunk_size.fork_join]</span>
 <span class="na">min_chunk_time_us</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0.5</span>
 
