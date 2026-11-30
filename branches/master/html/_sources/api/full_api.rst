@@ -98,6 +98,7 @@ refer to the full documentation below.
    /libs/core/topology/api/full_api.rst
    /libs/core/tracing/api/full_api.rst
    /libs/core/tracy/api/full_api.rst
+   /libs/core/tuning/api/full_api.rst
    /libs/core/type_support/api/full_api.rst
    /libs/core/util/api/full_api.rst
    /components/component_storage/api/full_api.rst

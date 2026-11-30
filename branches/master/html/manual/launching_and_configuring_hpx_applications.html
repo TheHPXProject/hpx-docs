@@ -296,6 +296,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/topology/docs/index.html">topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/tracing/docs/index.html">tracing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/tracy/docs/index.html">tracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/core/tuning/docs/index.html">tuning</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/type_support/docs/index.html">type_support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/util/docs/index.html">util</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/version/docs/index.html">version</a></li>
@@ -1358,6 +1359,18 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tracy/api/tracy.html">hpx/tracy/tracy.hpp</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/tuning/api/full_api.html">tuning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/microbenchmarks.html">hpx/tuning/microbenchmarks.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/json.html">hpx/tuning/json.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/host_fingerprint.html">hpx/tuning/host_fingerprint.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/ini_file.html">hpx/tuning/ini_file.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/tuning_table.html">hpx/tuning/tuning_table.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/idle_settings.html">hpx/tuning/idle_settings.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/tuned_setting.html">hpx/tuning/tuned_setting.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/machine_description.html">hpx/tuning/machine_description.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/statistics.html">hpx/tuning/statistics.hpp</a></li>
+</ul>
+</details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/type_support/api/full_api.html">type_support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/type_support/api/identity_hpx_identity.html">hpx::identity</a></li>
 </ul>
@@ -1669,6 +1682,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-threadpools-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.threadpools</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-scheduler-policy-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-idle-tuning-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-tuning-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.tuning</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-thread-queue-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.thread_queue</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-task-size-chunk-size-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-components-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.components</span></code> configuration section</a></li>
@@ -2336,6 +2350,50 @@ pools it applies to.</p></td>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;[.&lt;number</span> <span class="pre">of</span> <span class="pre">workers&gt;].fast_idle_cap_time</span></code></p></td>
 <td><p>The value of this property replaces <code class="docutils literal notranslate"><span class="pre">hpx.fast_idle_cap_time</span></code> for the
 pools it applies to.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-hpx-tuning-configuration-section">
+<h4>The <code class="docutils literal notranslate"><span class="pre">hpx.tuning</span></code> configuration section<a class="headerlink" href="#the-hpx-tuning-configuration-section" title="Link to this heading">#</a></h4>
+<p>A file of tuned settings written by <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> records what it was measured
+on in its section <code class="docutils literal notranslate"><span class="pre">[hpx.tuning.fingerprint]</span></code>: the processor, the numbers of
+sockets, NUMA domains, cores and processing units, the operating system, the
+version and build of <em>HPX</em>, the compiler, and the versions of the libraries
+<em>HPX</em> uses (Boost, hwloc, MPI, …). At startup locality 0 compares these
+entries with the host it runs on, once for the application, except the commit
+and build type of <em>HPX</em> and the compiler’s full version, which only
+<code class="docutils literal notranslate"><span class="pre">hpx_tune</span> <span class="pre">--check</span></code> compares (a rebuild of the same version of <em>HPX</em>, or with
+a patch release of the compiler, keeps the settings), and the host’s name,
+which is recorded for information only; a library is compared only where both
+the file and the host have it. If any of them
+differs, it prints a warning to the standard error stream that lists the
+differences, and uses the settings anyway. The file also records the version
+of its format in <code class="docutils literal notranslate"><span class="pre">hpx.tuning.file_version</span></code>.</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.tuning]</span>
+<span class="na">check_fingerprint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="ini-hpx-tuning">
+<tbody>
+<tr class="row-odd"><td><p>Property</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.tuning.check_fingerprint</span></code></p></td>
+<td><p>If <code class="docutils literal notranslate"><span class="pre">0</span></code>, the runtime doesn’t compare a configuration’s
+<code class="docutils literal notranslate"><span class="pre">[hpx.tuning.fingerprint]</span></code> with the host. The default is <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.tuning.file_version</span></code></p></td>
+<td><p>The version of the format of a file of tuned settings, written by
+<code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code>. If it is newer than this version of <em>HPX</em> knows, the
+runtime prints a warning at startup (on locality 0) and ignores what it
+doesn’t know of the file. A file of tuned settings sets it; it has no
+default.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.tuning.fingerprint.&lt;entry&gt;</span></code></p></td>
+<td><p>What the tuned settings were measured on, written by <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code>, one
+entry each (<code class="docutils literal notranslate"><span class="pre">cpu_model</span></code>, <code class="docutils literal notranslate"><span class="pre">cores</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx_version</span></code> and others).</p></td>
 </tr>
 </tbody>
 </table>
@@ -4604,6 +4662,7 @@ activated.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-threadpools-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.threadpools</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-scheduler-policy-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-idle-tuning-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-tuning-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.tuning</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-thread-queue-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.thread_queue</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-task-size-chunk-size-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-components-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.components</span></code> configuration section</a></li>
