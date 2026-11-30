@@ -48,6 +48,7 @@ refer to the full documentation below.
    /libs/full/segmented_algorithms/api/full_api.rst
    /libs/full/supervision/api/full_api.rst
    /libs/core/algorithms/api/full_api.rst
+   /libs/core/allocator_support/api/full_api.rst
    /libs/core/asio/api/full_api.rst
    /libs/core/assertion/api/full_api.rst
    /libs/core/async_base/api/full_api.rst
