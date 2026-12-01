@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 Hartmut Kaiser
+
+  SPDX-License-Identifier: BSL-1.0
+  Distributed under the Boost Software License, Version 1.0. (See accompanying
+  file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
+
+  The page GitHub Pages shows for an address that doesn't exist here. The
+  documentation of old HPX versions moved to a repository of its own each
+  (TheHPXProject/hpx-docs-<version>, published at
+  https://thehpxproject.github.io/hpx-docs-<version>/); an address of an old
+  version, /tags/<version>/... or /branches/<branch>/..., is forwarded to the
+  same page there. Release candidates and release branches are forwarded to
+  their release.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>HPX documentation: page not found</title>
+    <script>
+      (function () {
+        // where the documentation of a version or branch is now
+        var moved = {
+          "tags/forward-test": "hpx-docs-v1.11.1"
+        };
+        var m = /^\/(tags|branches)\/([^\/]+)(\/.*)?$/.exec(location.pathname);
+        var target = m && moved[m[1] + "/" + m[2]];
+        if (target) {
+          location.replace("https://thehpxproject.github.io/" + target +
+            (m[3] || "/") + location.search + location.hash);
+        }
+      })();
+    </script>
+    <style>
+      body { font-family: sans-serif; max-width: 40em; margin: 4em auto; padding: 0 1em; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+    <p>There is no page at this address. The current HPX documentation is at
+      <a href="https://docs.hpx.dev/latest/html/index.html">docs.hpx.dev</a>.</p>
+  </body>
+</html>
