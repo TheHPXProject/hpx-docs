@@ -324,6 +324,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/lcos_distributed/docs/index.html">lcos_distributed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/naming/docs/index.html">naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/naming_base/docs/index.html">naming_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/full/parcel_tuning/docs/index.html">parcel_tuning</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_lci/docs/index.html">parcelport_lci</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_mpi/docs/index.html">parcelport_mpi</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_tcp/docs/index.html">parcelport_tcp</a></li>
@@ -531,6 +532,12 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/naming_base/api/gid_type_hpx_naming_gid_type.html">hpx::naming::gid_type</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/naming_base/api/unmanaged.html">hpx/naming_base/unmanaged.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/naming_base/api/address_hpx_naming_address.html">hpx::naming::address</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../libs/full/parcel_tuning/api/full_api.html">parcel_tuning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/parcel_tuning/api/parcel_settings.html">hpx/parcel_tuning/parcel_settings.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/parcel_tuning/api/transfers.html">hpx/parcel_tuning/transfers.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/parcel_tuning/api/peer_nodes.html">hpx/parcel_tuning/peer_nodes.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/full/parcelset/api/full_api.html">parcelset</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -2002,14 +2009,14 @@ CMake target <code class="docutils literal notranslate"><span class="pre">HPX::w
 executables if you are using the macros described below
 (<a class="reference internal" href="#using-hpx-cmake-macros"><span class="std std-ref">Using macros to create new targets</span></a>). See <a class="reference internal" href="starting_the_hpx_runtime.html#minimal"><span class="std std-ref">Re-use the main() function as the main HPX entry point</span></a> for more information on
 implicitly using <code class="docutils literal notranslate"><span class="pre">main()</span></code> as the entry point. If you want the same wrapping
-behavior without including <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/49349b224904b5f4eedabacc487f04ec3de20de6/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>, link to
+behavior without including <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/24aac49bfe97cb1e6bc7e2055af9443699f643cf/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>, link to
 the <code class="docutils literal notranslate"><span class="pre">HPX::auto_wrap_main</span></code> target instead. This enables the runtime
 initialization around <code class="docutils literal notranslate"><span class="pre">main()</span></code> unconditionally and is useful for codebases
 where adding the header to <code class="docutils literal notranslate"><span class="pre">main.cpp</span></code> is impractical</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When using the native Windows MSVC toolchain, <code class="docutils literal notranslate"><span class="pre">HPX::auto_wrap_main</span></code>
-force-includes <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/49349b224904b5f4eedabacc487f04ec3de20de6/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a> into all C++
+force-includes <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/24aac49bfe97cb1e6bc7e2055af9443699f643cf/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a> into all C++
 source files of the executable (using <code class="docutils literal notranslate"><span class="pre">/FI</span></code>), as MSVC does not support
 the weak symbols the wrapping relies on elsewhere.</p>
 </div>
@@ -2166,7 +2173,7 @@ Please also consult the CMake documentation <a class="reference external" href="
 <section id="using-hpx-with-makefile">
 <span id="makefile"></span><h2>Using <em>HPX</em> with Makefile<a class="headerlink" href="#using-hpx-with-makefile" title="Link to this heading">#</a></h2>
 <p>A basic project building with <em>HPX</em> is through creating makefiles. On Linux and
-macOS, applications that include <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/49349b224904b5f4eedabacc487f04ec3de20de6/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>
+macOS, applications that include <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/24aac49bfe97cb1e6bc7e2055af9443699f643cf/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>
 have to link <code class="docutils literal notranslate"><span class="pre">libhpx_wrap.a</span></code> and redirect the program’s entry point when
 linking.</p>
 <section id="how-to-build-hpx-applications-with-makefile">

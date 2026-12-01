@@ -39,6 +39,7 @@ refer to the full documentation below.
    /libs/full/executors_distributed/api/full_api.rst
    /libs/full/init_runtime/api/full_api.rst
    /libs/full/naming_base/api/full_api.rst
+   /libs/full/parcel_tuning/api/full_api.rst
    /libs/full/parcelset/api/full_api.rst
    /libs/full/parcelset_base/api/full_api.rst
    /libs/full/plugin_factories/api/full_api.rst

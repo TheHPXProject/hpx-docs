@@ -324,6 +324,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/lcos_distributed/docs/index.html">lcos_distributed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/naming/docs/index.html">naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/naming_base/docs/index.html">naming_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/full/parcel_tuning/docs/index.html">parcel_tuning</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_lci/docs/index.html">parcelport_lci</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_mpi/docs/index.html">parcelport_mpi</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_tcp/docs/index.html">parcelport_tcp</a></li>
@@ -531,6 +532,12 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/naming_base/api/gid_type_hpx_naming_gid_type.html">hpx::naming::gid_type</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/naming_base/api/unmanaged.html">hpx/naming_base/unmanaged.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/naming_base/api/address_hpx_naming_address.html">hpx::naming::address</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../libs/full/parcel_tuning/api/full_api.html">parcel_tuning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/parcel_tuning/api/parcel_settings.html">hpx/parcel_tuning/parcel_settings.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/parcel_tuning/api/transfers.html">hpx/parcel_tuning/transfers.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/parcel_tuning/api/peer_nodes.html">hpx/parcel_tuning/peer_nodes.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/full/parcelset/api/full_api.html">parcelset</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1682,6 +1689,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-idle-area-idle">The idle area (<code class="docutils literal notranslate"><span class="pre">--idle</span></code>)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-chunk-area-chunk">The chunk area (<code class="docutils literal notranslate"><span class="pre">--chunk</span></code>)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-memory-area-memory">The memory area (<code class="docutils literal notranslate"><span class="pre">--memory</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-parcel-area-parcel">The parcel area (<code class="docutils literal notranslate"><span class="pre">--parcel</span></code>)</a></li>
 </ul>
 </li>
 </ul>
@@ -1707,7 +1715,8 @@ file. An application started with that file (<a class="reference internal" href=
 the settings measured for the machine instead of <em>HPX</em>’s defaults.</p>
 <p>The settings come in <em>areas</em>, each of which tunes one part of <em>HPX</em> and is
 selected with an option of its own (<code class="docutils literal notranslate"><span class="pre">--idle</span></code>, <a class="reference internal" href="#hpx-tune-idle"><span class="std std-ref">The idle area (--idle)</span></a>;
-<code class="docutils literal notranslate"><span class="pre">--chunk</span></code>, <a class="reference internal" href="#hpx-tune-chunk"><span class="std std-ref">The chunk area (--chunk)</span></a>; <code class="docutils literal notranslate"><span class="pre">--memory</span></code>, <a class="reference internal" href="#hpx-tune-memory"><span class="std std-ref">The memory area (--memory)</span></a>). The
+<code class="docutils literal notranslate"><span class="pre">--chunk</span></code>, <a class="reference internal" href="#hpx-tune-chunk"><span class="std std-ref">The chunk area (--chunk)</span></a>; <code class="docutils literal notranslate"><span class="pre">--memory</span></code>, <a class="reference internal" href="#hpx-tune-memory"><span class="std std-ref">The memory area (--memory)</span></a>;
+<code class="docutils literal notranslate"><span class="pre">--parcel</span></code>, <a class="reference internal" href="#hpx-tune-parcel"><span class="std std-ref">The parcel area (--parcel)</span></a>). The
 measurements and the rules are those of the <code class="docutils literal notranslate"><span class="pre">tuning</span></code> module
 (<a class="reference internal" href="../libs/core/tuning/docs/index.html#modules-tuning"><span class="std std-ref">tuning</span></a>); every setting comes from a rule over measurements,
 and where a rule has nothing to go by, the file keeps <em>HPX</em>’s default and
@@ -2057,6 +2066,145 @@ to be the one of the file: the shared level’s for a footprint that fits it,
 otherwise that of memory, each else <code class="docutils literal notranslate"><span class="pre">copy_bytes_per_ns</span></code>. The file’s rates of
 the other cache levels are reported as not used.</p>
 </section>
+<section id="the-parcel-area-parcel">
+<span id="hpx-tune-parcel"></span><h3>The parcel area (<code class="docutils literal notranslate"><span class="pre">--parcel</span></code>)<a class="headerlink" href="#the-parcel-area-parcel" title="Link to this heading">#</a></h3>
+<p>The parcel area tunes whether the device conduit
+(<code class="docutils literal notranslate"><span class="pre">hpx.parcel.device_conduit</span></code>, see <span class="xref std std-ref">ini_hpx_parcel</span>) moves the large
+chunks of host memory of the TCP and MPI parcelports, and from which size on.
+It exists where <em>HPX</em> is built with networking. For each parcelport compiled
+in, it measures round trips of host data between two localities, through the
+parcelport alone and with the conduit moving the host chunks, each in a child
+of two localities started with <code class="docutils literal notranslate"><span class="pre">hpxrun.py</span></code>:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">hpx.parcel.&lt;parcelport&gt;.conduit_host_chunks</span></code></dt><dd><p>Whether the conduit moves the parcelport’s host chunks: <code class="docutils literal notranslate"><span class="pre">1</span></code> if the
+conduit is faster from some size on, up to the largest size measured,
+<code class="docutils literal notranslate"><span class="pre">0</span></code> if it isn’t faster at the largest size.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hpx.parcel.conduit_host_threshold</span></code></dt><dd><p>The smallest host chunk the conduit moves: the largest of the sizes from
+which it is faster for the parcelports that get <code class="docutils literal notranslate"><span class="pre">1</span></code>, at least the
+zero-copy threshold.</p>
+</dd>
+</dl>
+<p>How the settings follow from the measurements is described in
+<a class="reference internal" href="../libs/full/parcel_tuning/docs/index.html#modules-parcel-tuning-rules"><span class="std std-ref">The rules</span></a>. A rule whose measurements are missing,
+wrong, or didn’t go through the conduit writes nothing, and <em>HPX</em>’s default
+stays. The fastest configuration at each size is reported in the comments of
+the file only: choosing the parcelport is left to the user.</p>
+<p>The settings are measured for destinations on the same node and on other
+nodes (<code class="docutils literal notranslate"><span class="pre">--placement</span></code>), which <em>HPX</em> looks up in
+<code class="docutils literal notranslate"><span class="pre">hpx.parcel.&lt;parcelport&gt;.same_node</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx.parcel.&lt;parcelport&gt;.other_nodes</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hpx.parcel.same_node</span></code> and <code class="docutils literal notranslate"><span class="pre">hpx.parcel.other_nodes</span></code> before the plain
+settings. Where a setting has a value for both, the value for other nodes goes
+into the plain setting, and the value for the same node into the section for
+the same node only if it differs. Where only one destination class has a value
+(the other wasn’t measured, or its rule wrote nothing), the value goes into
+the section of that class, and only if it differs from <em>HPX</em>’s default: the
+other class keeps the default. For instance, a file of the parcel area in which
+the conduit is faster for TCP between nodes only (shortened):</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.parcel.other_nodes]</span>
+<span class="c1"># the size from which the conduit is faster, tcp 524288</span>
+<span class="na">conduit_host_threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">524288</span>
+
+<span class="k">[hpx.parcel.tcp]</span>
+<span class="c1"># the conduit is faster from 512 KiB on, up to 64 MiB</span>
+<span class="na">conduit_host_chunks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+
+<span class="k">[hpx.parcel.tcp.same_node]</span>
+<span class="c1"># the conduit isn&#39;t faster at the largest size</span>
+<span class="na">conduit_host_chunks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
+
+<span class="k">[hpx.parcel.mpi]</span>
+<span class="c1"># the conduit isn&#39;t faster at the largest size</span>
+<span class="na">conduit_host_chunks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
+</pre></div>
+</div>
+<p>The area adds to the fingerprint the parcelports and device conduits of the
+build (<code class="docutils literal notranslate"><span class="pre">parcel_parcelports</span></code>, <code class="docutils literal notranslate"><span class="pre">parcel_conduits</span></code>), the network adapters of
+the node (<code class="docutils literal notranslate"><span class="pre">parcel_network</span></code>), and for the two-node placement the entries of
+the other node that differ from this host’s (<code class="docutils literal notranslate"><span class="pre">parcel_peer_&lt;key&gt;</span></code>); they are
+compared by <code class="docutils literal notranslate"><span class="pre">hpx_tune</span> <span class="pre">--check</span></code> only. <code class="docutils literal notranslate"><span class="pre">parcel_measured</span></code>, what was measured
+by placement and parcelport, is for information.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id6">
+<caption><span class="caption-number">Table 129 </span><span class="caption-text">The options of the parcel area</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--parcel-configurations</span></code></p></td>
+<td><p>A parcelport to measure, <code class="docutils literal notranslate"><span class="pre">tcp</span></code> or <code class="docutils literal notranslate"><span class="pre">mpi</span></code>; may be given more than
+once. The default is the parcelports compiled in.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--placement</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">same-node</span></code>, <code class="docutils literal notranslate"><span class="pre">same-domain</span></code>, <code class="docutils literal notranslate"><span class="pre">cross-domain</span></code> or <code class="docutils literal notranslate"><span class="pre">two-nodes</span></code>; may
+be given more than once. <code class="docutils literal notranslate"><span class="pre">same-node</span></code> measures every layout of the
+two localities on this node that the topology allows (both in the
+first NUMA domain, or one in each of the first two); the layouts
+place the localities on cores of the whole node, so inside a Slurm
+allocation the job and the step of the tool need all of the node’s
+processing units. <code class="docutils literal notranslate"><span class="pre">two-nodes</span></code> needs a Slurm allocation of two
+nodes, a run wrapper that places the localities on two nodes
+(<code class="docutils literal notranslate"><span class="pre">--runwrapper</span></code>) or <code class="docutils literal notranslate"><span class="pre">--launcher</span></code>; a child whose localities ran on
+the same node is rejected. The default is <code class="docutils literal notranslate"><span class="pre">same-node</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">two-nodes</span></code> too inside a Slurm allocation of at least two nodes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--sizes</span></code></p></td>
+<td><p>The transfer sizes as <code class="docutils literal notranslate"><span class="pre">&lt;from&gt;:&lt;to&gt;</span></code>, in bytes or with the suffixes
+<code class="docutils literal notranslate"><span class="pre">K</span></code> and <code class="docutils literal notranslate"><span class="pre">M</span></code>: the powers of 2 between them (<code class="docutils literal notranslate"><span class="pre">1K:64M</span></code> by default).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--rounds</span></code></p></td>
+<td><p>The measured round trips per size and direction (<code class="docutils literal notranslate"><span class="pre">50</span></code> by default).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--passes</span></code></p></td>
+<td><p>How many times every configuration is measured, in a new random order
+each time (<code class="docutils literal notranslate"><span class="pre">3</span></code> by default). At each size the rules use the median
+of the passes that agree within 10%, if they are a majority, and leave
+the size out otherwise.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--seed</span></code></p></td>
+<td><p>The seed of the random order of the children (random by default; it is
+written into the comments of the file).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--child-threads</span></code></p></td>
+<td><p>The worker threads per locality of a child (<code class="docutils literal notranslate"><span class="pre">4</span></code> by default).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--child-timeout</span></code></p></td>
+<td><p>The seconds after which a child is stopped (<code class="docutils literal notranslate"><span class="pre">600</span></code> by default, <code class="docutils literal notranslate"><span class="pre">0</span></code>
+for never), with the <code class="docutils literal notranslate"><span class="pre">timeout</span></code> command. Where it doesn’t exist (and
+on Windows) the children run without a time limit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--hpxrun</span></code></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">hpxrun.py</span></code> that starts the localities of a child. The default
+is the one of the build tree or of the installation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--runwrapper</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hpxrun.py</span></code>’s run wrapper: <code class="docutils literal notranslate"><span class="pre">none</span></code> (the processes on this node),
+<code class="docutils literal notranslate"><span class="pre">srun</span></code> or <code class="docutils literal notranslate"><span class="pre">mpi</span></code>. The default is <code class="docutils literal notranslate"><span class="pre">none</span></code> for TCP on one node and
+<code class="docutils literal notranslate"><span class="pre">srun</span></code> otherwise inside a Slurm allocation, and <code class="docutils literal notranslate"><span class="pre">none</span></code> for TCP and
+<code class="docutils literal notranslate"><span class="pre">mpi</span></code> for MPI outside one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--wrapper-args-same-node</span></code>, <code class="docutils literal notranslate"><span class="pre">--wrapper-args-two-nodes</span></code></p></td>
+<td><p>The arguments of <code class="docutils literal notranslate"><span class="pre">srun</span></code> for a child on one node and on two nodes;
+<code class="docutils literal notranslate"><span class="pre">{threads}</span></code> stands for <code class="docutils literal notranslate"><span class="pre">--child-threads</span></code>, <code class="docutils literal notranslate"><span class="pre">{cpus}</span></code> for the
+larger of <code class="docutils literal notranslate"><span class="pre">--child-threads</span></code> and half the processing units of the
+node.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--launcher</span></code></p></td>
+<td><p>Instead of <code class="docutils literal notranslate"><span class="pre">hpxrun.py</span></code>: how to start a child of two localities,
+<code class="docutils literal notranslate"><span class="pre">{}</span></code> standing for its command line, <code class="docutils literal notranslate"><span class="pre">{nodes}</span></code> for the number of
+nodes, <code class="docutils literal notranslate"><span class="pre">{threads}</span></code> and <code class="docutils literal notranslate"><span class="pre">{cpus}</span></code> as above.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--progress</span></code></p></td>
+<td><p>Print a line for every size a child has measured, while it runs.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The check of the parcel area starts, for each parcelport and placement, a
+child of two localities with the file. It reports the settings its runtime
+took and moves data of sizes below, at and above the threshold of the
+placement’s destination class (at most 64 MiB); the file holds if the data
+goes through the device conduit where the settings say so and nowhere else, in
+each direction. A check that can’t move data on both sides of the threshold
+fails. A file that turns host chunks through the conduit on, where this
+build of <em>HPX</em> can’t move them, fails the check.</p>
+</section>
 </section>
 </section>
 
@@ -2113,6 +2261,7 @@ the other cache levels are reported as not used.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-idle-area-idle">The idle area (<code class="docutils literal notranslate"><span class="pre">--idle</span></code>)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-chunk-area-chunk">The chunk area (<code class="docutils literal notranslate"><span class="pre">--chunk</span></code>)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-memory-area-memory">The memory area (<code class="docutils literal notranslate"><span class="pre">--memory</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-parcel-area-parcel">The parcel area (<code class="docutils literal notranslate"><span class="pre">--parcel</span></code>)</a></li>
 </ul>
 </li>
 </ul>

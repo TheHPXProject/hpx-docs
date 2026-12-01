@@ -324,6 +324,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/lcos_distributed/docs/index.html">lcos_distributed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/naming/docs/index.html">naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/naming_base/docs/index.html">naming_base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/full/parcel_tuning/docs/index.html">parcel_tuning</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_lci/docs/index.html">parcelport_lci</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_mpi/docs/index.html">parcelport_mpi</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_tcp/docs/index.html">parcelport_tcp</a></li>
@@ -531,6 +532,12 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/naming_base/api/gid_type_hpx_naming_gid_type.html">hpx::naming::gid_type</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/naming_base/api/unmanaged.html">hpx/naming_base/unmanaged.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/naming_base/api/address_hpx_naming_address.html">hpx::naming::address</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../libs/full/parcel_tuning/api/full_api.html">parcel_tuning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/parcel_tuning/api/parcel_settings.html">hpx/parcel_tuning/parcel_settings.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/parcel_tuning/api/transfers.html">hpx/parcel_tuning/transfers.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/parcel_tuning/api/peer_nodes.html">hpx/parcel_tuning/peer_nodes.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/full/parcelset/api/full_api.html">parcelset</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1725,13 +1732,13 @@ list of header files, classes and functions for various distributed computing fe
 provided by <em>HPX</em>.</p>
 <section id="hpx-barrier-hpp">
 <span id="public-distr-api-header-barrier"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code><a class="headerlink" href="#hpx-barrier-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/49349b224904b5f4eedabacc487f04ec3de20de6/libs/full/include/include/hpx/barrier.hpp">hpx/barrier.hpp</a> includes
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/24aac49bfe97cb1e6bc7e2055af9443699f643cf/libs/full/include/include/hpx/barrier.hpp">hpx/barrier.hpp</a> includes
 a distributed barrier implementation. For information regarding the C++ standard
 library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/barrier">barrier</a>, see <a class="reference internal" href="public_api.html#public-api"><span class="std std-ref">Public API</span></a>.</p>
 <section id="classes">
 <h3>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id11">
-<caption><span class="caption-number">Table 184 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code></span><a class="headerlink" href="#id11" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 185 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code></span><a class="headerlink" href="#id11" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -1746,7 +1753,7 @@ library header <a class="reference external" href="http://en.cppreference.com/w/
 <section id="functions">
 <h3>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id12">
-<caption><span class="caption-number">Table 185 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code></span><a class="headerlink" href="#id12" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 186 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code></span><a class="headerlink" href="#id12" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 </tr>
@@ -1763,12 +1770,12 @@ library header <a class="reference external" href="http://en.cppreference.com/w/
 </section>
 <section id="hpx-collectives-hpp">
 <span id="public-distr-api-header-collectives"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/collectives.hpp</span></code><a class="headerlink" href="#hpx-collectives-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/49349b224904b5f4eedabacc487f04ec3de20de6/libs/full/include/include/hpx/collectives.hpp">hpx/collectives.hpp</a>
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/24aac49bfe97cb1e6bc7e2055af9443699f643cf/libs/full/include/include/hpx/collectives.hpp">hpx/collectives.hpp</a>
 contains definitions and implementations related to the collectives operations.</p>
 <section id="id3">
 <h3>Classes<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id13">
-<caption><span class="caption-number">Table 186 </span><span class="caption-text"><cite>hpx</cite> classes of header <code class="docutils literal notranslate"><span class="pre">hpx/collectives.hpp</span></code></span><a class="headerlink" href="#id13" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 187 </span><span class="caption-text"><cite>hpx</cite> classes of header <code class="docutils literal notranslate"><span class="pre">hpx/collectives.hpp</span></code></span><a class="headerlink" href="#id13" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -1803,7 +1810,7 @@ contains definitions and implementations related to the collectives operations.<
 <section id="id4">
 <h3>Functions<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id14">
-<caption><span class="caption-number">Table 187 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/collectives.hpp</span></code></span><a class="headerlink" href="#id14" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 188 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/collectives.hpp</span></code></span><a class="headerlink" href="#id14" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 </tr>
@@ -1860,13 +1867,13 @@ contains definitions and implementations related to the collectives operations.<
 </section>
 <section id="hpx-latch-hpp">
 <span id="public-distr-api-header-latch"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code><a class="headerlink" href="#hpx-latch-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/49349b224904b5f4eedabacc487f04ec3de20de6/libs/full/include/include/hpx/latch.hpp">hpx/latch.hpp</a> includes
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/24aac49bfe97cb1e6bc7e2055af9443699f643cf/libs/full/include/include/hpx/latch.hpp">hpx/latch.hpp</a> includes
 a distributed latch implementation. For information regarding the C++ standard
 library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/latch">latch</a>, see <a class="reference internal" href="public_api.html#public-api"><span class="std std-ref">Public API</span></a>.</p>
 <section id="id5">
 <h3>Classes<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id15">
-<caption><span class="caption-number">Table 188 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code></span><a class="headerlink" href="#id15" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 189 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code></span><a class="headerlink" href="#id15" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -1880,7 +1887,7 @@ library header <a class="reference external" href="http://en.cppreference.com/w/
 <section id="member-functions">
 <h4>Member functions<a class="headerlink" href="#member-functions" title="Link to this heading">#</a></h4>
 <div class="pst-scrollable-table-container"><table class="table" id="id16">
-<caption><span class="caption-number">Table 189 </span><span class="caption-text"><cite>hpx</cite> functions of class <a class="reference internal" href="../libs/full/collectives/api/latch_hpx_distributed_latch.html#modules-latch-hpx-distributed-latch-api"><span class="std std-ref">hpx::distributed::latch</span></a> from header <code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code></span><a class="headerlink" href="#id16" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 190 </span><span class="caption-text"><cite>hpx</cite> functions of class <a class="reference internal" href="../libs/full/collectives/api/latch_hpx_distributed_latch.html#modules-latch-hpx-distributed-latch-api"><span class="std std-ref">hpx::distributed::latch</span></a> from header <code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code></span><a class="headerlink" href="#id16" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 </tr>
@@ -1906,7 +1913,7 @@ library header <a class="reference external" href="http://en.cppreference.com/w/
 </section>
 <section id="hpx-async-hpp">
 <span id="public-distr-api-header-async"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/async.hpp</span></code><a class="headerlink" href="#hpx-async-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/49349b224904b5f4eedabacc487f04ec3de20de6/libs/full/async_distributed/include/hpx/async.hpp">hpx/async.hpp</a>
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/24aac49bfe97cb1e6bc7e2055af9443699f643cf/libs/full/async_distributed/include/hpx/async.hpp">hpx/async.hpp</a>
 includes distributed implementations of
 <a class="reference internal" href="../libs/full/async_distributed/api/async_hpx_async_distributed.html#modules-async-hpx-async-distributed-api"><span class="std std-ref">hpx::async</span></a>,
 <a class="reference internal" href="../libs/full/async_distributed/api/post_hpx_post_distributed.html#modules-post-hpx-post-distributed-api"><span class="std std-ref">hpx::post</span></a>,
@@ -1916,7 +1923,7 @@ For information regarding the C++ standard library header, see <a class="referen
 <section id="id6">
 <h3>Functions<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id17">
-<caption><span class="caption-number">Table 190 </span><span class="caption-text">Distributed implementation of functions of header <code class="docutils literal notranslate"><span class="pre">hpx/async.hpp</span></code></span><a class="headerlink" href="#id17" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 191 </span><span class="caption-text">Distributed implementation of functions of header <code class="docutils literal notranslate"><span class="pre">hpx/async.hpp</span></code></span><a class="headerlink" href="#id17" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Functions</p></th>
 </tr>
@@ -1937,7 +1944,7 @@ For information regarding the C++ standard library header, see <a class="referen
 </section>
 <section id="hpx-components-hpp">
 <span id="public-distr-api-header-components"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/components.hpp</span></code><a class="headerlink" href="#hpx-components-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/49349b224904b5f4eedabacc487f04ec3de20de6/libs/full/include/include/hpx/include/components.hpp">hpx/include/components.hpp</a>
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/24aac49bfe97cb1e6bc7e2055af9443699f643cf/libs/full/include/include/hpx/include/components.hpp">hpx/include/components.hpp</a>
 includes the components implementation. A component in <cite>hpx</cite> is a C++ class
 which can be created remotely and for which its member functions can be invoked
 remotely as well. More information about how components can be defined,
@@ -1947,7 +1954,7 @@ accumulator.</p>
 <section id="macros">
 <h3>Macros<a class="headerlink" href="#macros" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id18">
-<caption><span class="caption-number">Table 191 </span><span class="caption-text"><cite>hpx</cite> macros of header <code class="docutils literal notranslate"><span class="pre">hpx/components.hpp</span></code></span><a class="headerlink" href="#id18" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 192 </span><span class="caption-text"><cite>hpx</cite> macros of header <code class="docutils literal notranslate"><span class="pre">hpx/components.hpp</span></code></span><a class="headerlink" href="#id18" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Macro</p></th>
 </tr>
@@ -1974,7 +1981,7 @@ accumulator.</p>
 <section id="id7">
 <h3>Classes<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id19">
-<caption><span class="caption-number">Table 192 </span><span class="caption-text"><cite>hpx</cite> classes of header <code class="docutils literal notranslate"><span class="pre">hpx/components.hpp</span></code></span><a class="headerlink" href="#id19" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 193 </span><span class="caption-text"><cite>hpx</cite> classes of header <code class="docutils literal notranslate"><span class="pre">hpx/components.hpp</span></code></span><a class="headerlink" href="#id19" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -1997,7 +2004,7 @@ accumulator.</p>
 <section id="id8">
 <h3>Functions<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id20">
-<caption><span class="caption-number">Table 193 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/components.hpp</span></code></span><a class="headerlink" href="#id20" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 194 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/components.hpp</span></code></span><a class="headerlink" href="#id20" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 </tr>
@@ -2012,7 +2019,7 @@ accumulator.</p>
 </section>
 <section id="hpx-supervision-dispatch-hpp">
 <span id="public-distr-api-header-supervision-dispatch"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/supervision_dispatch.hpp</span></code><a class="headerlink" href="#hpx-supervision-dispatch-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/49349b224904b5f4eedabacc487f04ec3de20de6/components/supervision_dispatch/include/hpx/supervision_dispatch.hpp">hpx/supervision_dispatch.hpp</a>
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/24aac49bfe97cb1e6bc7e2055af9443699f643cf/components/supervision_dispatch/include/hpx/supervision_dispatch.hpp">hpx/supervision_dispatch.hpp</a>
 provides peer discovery, cooperative lifecycle management, failure detection,
 and fenced action dispatch across localities. See
 <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#modules-supervision-dispatch"><span class="std std-ref">Supervision dispatch module</span></a> for the full API reference and
@@ -2020,7 +2027,7 @@ and fenced action dispatch across localities. See
 <section id="id9">
 <h3>Classes<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id21">
-<caption><span class="caption-number">Table 194 </span><span class="caption-text"><cite>hpx</cite> classes of header <code class="docutils literal notranslate"><span class="pre">hpx/supervision_dispatch.hpp</span></code></span><a class="headerlink" href="#id21" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 195 </span><span class="caption-text"><cite>hpx</cite> classes of header <code class="docutils literal notranslate"><span class="pre">hpx/supervision_dispatch.hpp</span></code></span><a class="headerlink" href="#id21" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -2035,7 +2042,7 @@ and fenced action dispatch across localities. See
 <section id="id10">
 <h3>Functions<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id22">
-<caption><span class="caption-number">Table 195 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/supervision_dispatch.hpp</span></code></span><a class="headerlink" href="#id22" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 196 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/supervision_dispatch.hpp</span></code></span><a class="headerlink" href="#id22" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 </tr>
