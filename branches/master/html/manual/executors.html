@@ -52,7 +52,7 @@
     <link rel="prev" title="Configuring and tuning the thread schedulers" href="thread_scheduler_configuration.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Nov 30, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 01, 2026"/>
   </head>
   
   
@@ -1365,6 +1365,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/json.html">hpx/tuning/json.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/host_fingerprint.html">hpx/tuning/host_fingerprint.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/ini_file.html">hpx/tuning/ini_file.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/chunk_costs.html">hpx/tuning/chunk_costs.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/tuning_table.html">hpx/tuning/tuning_table.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/idle_settings.html">hpx/tuning/idle_settings.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/tuned_setting.html">hpx/tuning/tuned_setting.hpp</a></li>
@@ -2493,7 +2494,8 @@ the last cache (<code class="docutils literal notranslate"><span class="pre">hpx
 loop’s data fits it, else that of memory, whatever cores the loop runs on. The
 caches a core has to itself hold its share of the data only if the same core
 touched it last, so their rates are not used. A time given with
-<code class="docutils literal notranslate"><span class="pre">hpx::timed_task</span></code> is used as it is.</p>
+<code class="docutils literal notranslate"><span class="pre">hpx::timed_task</span></code> is used as it is. <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> measures these rates for a
+machine (see <a class="reference internal" href="tuning_hpx_for_a_machine.html#hpx-tune-memory"><span class="std std-ref">The memory area (--memory)</span></a>).</p>
 <p>By default, <code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code> makes chunks of at least 2.5
 microseconds and gives each core 8 of them. Values given to its
 constructor replace these defaults for one loop, the configuration entries
@@ -2526,8 +2528,10 @@ another one):</p>
 <span class="na">min_chunk_time_us</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0.8</span>
 </pre></div>
 </div>
-<p>Without such an entry, the executor’s loops use the default. These entries
-are not predefined, so on the command line (<code class="docutils literal notranslate"><span class="pre">--hpx:ini</span></code>) they need a <code class="docutils literal notranslate"><span class="pre">!</span></code>
+<p>Without such an entry, the executor’s loops use the default. <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code>
+measures these values, and the costs of a core and of starting the cores, for
+each executor and pool size of a machine (see <a class="reference internal" href="tuning_hpx_for_a_machine.html#hpx-tune-chunk"><span class="std std-ref">The chunk area (--chunk)</span></a>). These
+entries are not predefined, so on the command line (<code class="docutils literal notranslate"><span class="pre">--hpx:ini</span></code>) they need a <code class="docutils literal notranslate"><span class="pre">!</span></code>
 after the key, for instance
 <code class="docutils literal notranslate"><span class="pre">--hpx:ini=hpx.task_size_chunk_size.fork_join.min_chunk_time_us!=0.5</span></code>.</p>
 <p>If <em>HPX</em> is configured with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_TASK_SIZE_DEFAULT_PARAMETERS=ON</span></code>, the
@@ -2866,7 +2870,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 30, 2026.
+  Last updated on Dec 01, 2026.
   <br/>
 </p>
   </div>

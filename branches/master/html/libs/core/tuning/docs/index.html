@@ -52,7 +52,7 @@
     <link rel="prev" title="tracy" href="../../tracy/docs/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Nov 30, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 01, 2026"/>
   </head>
   
   
@@ -1365,6 +1365,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../api/json.html">hpx/tuning/json.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/host_fingerprint.html">hpx/tuning/host_fingerprint.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/ini_file.html">hpx/tuning/ini_file.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/chunk_costs.html">hpx/tuning/chunk_costs.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/tuning_table.html">hpx/tuning/tuning_table.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/idle_settings.html">hpx/tuning/idle_settings.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/tuned_setting.html">hpx/tuning/tuned_setting.hpp</a></li>
@@ -1677,6 +1678,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-machine">The machine</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measurements-without-a-runtime">Measurements without a runtime</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-and-the-table-of-settings">Rules and the table of settings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-costs-of-a-parallel-region">The costs of a parallel region</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#settings-as-an-ini-file">Settings as an ini file</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-host-fingerprint">The host fingerprint</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tests">Tests</a></li>
@@ -1694,8 +1696,9 @@ document.write(`
   <section id="tuning">
 <span id="modules-tuning"></span><h1>tuning<a class="headerlink" href="#tuning" title="Link to this heading">#</a></h1>
 <p>This module measures the properties of the machine that the scheduler’s idle
-settings depend on and derives the settings from them. The right idle settings
-depend on the machine more than on the application: how long the shortest
+settings and the chunking of the executors’ loops depend on, and derives the
+settings from them. The right idle settings depend on the machine more than on
+the application: how long the shortest
 sleep of the operating system lasts, what it costs to wake a sleeping thread,
 how fast a core runs the scheduler’s spin rounds, and how the cores are
 grouped into NUMA domains and sockets.</p>
@@ -1707,7 +1710,7 @@ startup. All declarations are in the namespace
 <code class="docutils literal notranslate"><span class="pre">hpx::tuning</span></code> and are available through
 <code class="docutils literal notranslate"><span class="pre">#include</span> <span class="pre">&lt;hpx/modules/tuning.hpp&gt;</span></code>; the module is also exposed as a
 C++ module when <em>HPX</em> is built with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_CXX_MODULES=ON</span></code>.</p>
-<p>The module has six parts:</p>
+<p>The module has seven parts:</p>
 <ol class="arabic simple">
 <li><p><a class="reference internal" href="#modules-tuning-statistics"><span class="std std-ref">Summaries of repeated measurements</span></a>: the summary of repeated
 measurements.</p></li>
@@ -1717,6 +1720,8 @@ settings depend on.</p></li>
 <em>HPX</em> runtime.</p></li>
 <li><p><a class="reference internal" href="#modules-tuning-rules"><span class="std std-ref">Rules and the table of settings</span></a>: the rules that turn the measurements
 into settings, and the table of settings by scheduler, tuner and pool size.</p></li>
+<li><p><a class="reference internal" href="#modules-tuning-chunk"><span class="std std-ref">The costs of a parallel region</span></a>: the costs of the executors’ parallel
+regions, and the chunking settings that follow from them.</p></li>
 <li><p><a class="reference internal" href="#modules-tuning-ini"><span class="std std-ref">Settings as an ini file</span></a>: the settings of one or more areas as an ini
 file.</p></li>
 <li><p><a class="reference internal" href="#modules-tuning-fingerprint"><span class="std std-ref">The host fingerprint</span></a>: what the settings were measured on.</p></li>
@@ -1740,10 +1745,17 @@ measurement and, for the times of the workers of a pool, the p90.</p>
 </section>
 <section id="the-machine">
 <span id="modules-tuning-machine"></span><h2>The machine<a class="headerlink" href="#the-machine" title="Link to this heading">#</a></h2>
-<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">machine_description</span>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">cache_level</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">level</span><span class="p">;</span><span class="w">               </span><span class="c1">// 1 for L1</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">line_size</span><span class="p">,</span><span class="w"> </span><span class="n">cores</span><span class="p">,</span><span class="w"> </span><span class="n">pus</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">machine_description</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">sockets</span><span class="p">,</span><span class="w"> </span><span class="n">numa_domains</span><span class="p">,</span><span class="w"> </span><span class="n">cores</span><span class="p">,</span><span class="w"> </span><span class="n">pus</span><span class="p">;</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">pool_sizes</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">cache_level</span><span class="o">&gt;</span><span class="w"> </span><span class="n">caches</span><span class="p">;</span>
 <span class="p">};</span>
 
 <span class="n">machine_description</span><span class="w"> </span><span class="nf">describe_machine</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">threads</span><span class="o">::</span><span class="n">topology</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">topo</span><span class="p">);</span>
@@ -1756,7 +1768,10 @@ core, that is the cores of one NUMA domain, of one socket and of the whole
 machine, in ascending order and without repetitions (for example 20 and 40 on
 a machine with two sockets of 20 cores, 16, 64 and 128 on one with two sockets
 of 64 cores in eight NUMA domains). A pool of another size uses the default
-settings (see below).</p>
+settings (see below). <code class="docutils literal notranslate"><span class="pre">caches</span></code> lists the cache levels above the first
+processing unit, from L1 up, with the size of one cache of the level, of its
+lines, and the numbers of cores and processing units that share one
+(<code class="docutils literal notranslate"><span class="pre">hpx::threads::topology::get_cache_info</span></code>).</p>
 </section>
 <section id="measurements-without-a-runtime">
 <span id="modules-tuning-measurements"></span><h2>Measurements without a runtime<a class="headerlink" href="#measurements-without-a-runtime" title="Link to this heading">#</a></h2>
@@ -1946,6 +1961,108 @@ where the pool sizes it measured agree on it, otherwise in a row per pool size
 that holds only the cap. <em>HPX</em> reads such a file as any other configuration
 file: when it is passed with <code class="docutils literal notranslate"><span class="pre">--hpx:config</span></code>, or from the places <em>HPX</em> reads
 its configuration files from (for instance <code class="docutils literal notranslate"><span class="pre">HPX_INI</span></code>).</p>
+</section>
+<section id="the-costs-of-a-parallel-region">
+<span id="modules-tuning-chunk"></span><h2>The costs of a parallel region<a class="headerlink" href="#the-costs-of-a-parallel-region" title="Link to this heading">#</a></h2>
+<p>The minimal run time of a chunk that <code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code> uses for the
+loops of an executor, and what running a loop on more cores costs it
+(<code class="docutils literal notranslate"><span class="pre">hpx::execution::experimental::get_chunking_costs</span></code>, see
+<a class="reference internal" href="../../../../manual/executors.html#task-sizes"><span class="std std-ref">Task sizes</span></a>), follow from the costs of the executor’s parallel regions.
+These measurements need a running <em>HPX</em> runtime:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">region_time</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">executor</span><span class="p">;</span><span class="w">      </span><span class="c1">// &quot;parallel&quot;, &quot;fork_join&quot;, ...</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">pool_size</span><span class="p">;</span><span class="w">     </span><span class="c1">// the workers of the pool</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">cores</span><span class="p">;</span><span class="w">         </span><span class="c1">// the workers the loop runs on</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">indices</span><span class="p">;</span>
+<span class="w">    </span><span class="n">summary</span><span class="w"> </span><span class="n">time_us</span><span class="p">;</span><span class="w">           </span><span class="c1">// per loop</span>
+<span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">chunk_cost_options</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">regions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2000</span><span class="p">;</span><span class="w">   </span><span class="c1">// loops timed together for one sample</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">repeats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">21</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">multiples</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">};</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">narrow_cores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">};</span>
+<span class="p">};</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">chunk_executors</span><span class="p">();</span>
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">region_time</span><span class="o">&gt;</span><span class="w"> </span><span class="n">measure_region_times</span><span class="p">(</span>
+<span class="w">    </span><span class="n">chunk_cost_options</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{});</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">chunk_executors</span></code> names the executors measured, as
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size</span></code> names them: <code class="docutils literal notranslate"><span class="pre">parallel</span></code>, <code class="docutils literal notranslate"><span class="pre">fork_join</span></code> and
+<code class="docutils literal notranslate"><span class="pre">suspending_fork_join</span></code> (<code class="docutils literal notranslate"><span class="pre">shared_suspending_fork_join_executor</span></code> uses the
+entries of the last one, so it isn’t measured). <code class="docutils literal notranslate"><span class="pre">measure_region_times</span></code> times
+a parallel loop with a trivial body and one chunk per index (<code class="docutils literal notranslate"><span class="pre">for_loop</span></code>) on
+each of them, loops back to back, on all worker threads of the default pool
+and on <code class="docutils literal notranslate"><span class="pre">narrow_cores</span></code> of them, for <code class="docutils literal notranslate"><span class="pre">multiples</span></code> times as many indices as
+the loop’s worker threads. It must be called on an <em>HPX</em> thread. <code class="docutils literal notranslate"><span class="pre">to_line</span></code>
+and <code class="docutils literal notranslate"><span class="pre">from_line</span></code> pass a <code class="docutils literal notranslate"><span class="pre">region_time</span></code> from a child process to its parent
+as a line of text, and <code class="docutils literal notranslate"><span class="pre">median_of_runs</span></code> keeps, of the times of several
+child processes, the one whose median is the median of theirs.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">chunk_cost</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">executor</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">pool_size</span><span class="p">,</span><span class="w"> </span><span class="n">cores</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">region_us</span><span class="p">,</span><span class="w"> </span><span class="n">chunk_us</span><span class="p">,</span><span class="w"> </span><span class="n">residual_us</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">time_at_pool_size_us</span><span class="p">,</span><span class="w"> </span><span class="n">spread</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">chunk_cost</span><span class="o">&gt;</span><span class="w"> </span><span class="n">fit_chunk_costs</span><span class="p">(</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">region_time</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">times</span><span class="p">);</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">chunk_rule</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fitted</span><span class="p">,</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">ini_section</span><span class="o">&gt;</span><span class="w"> </span><span class="n">chunk_sections</span><span class="p">(</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">chunk_cost</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">costs</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">default_min_chunk_time_us</span><span class="p">,</span><span class="w"> </span><span class="n">chunk_rule</span><span class="w"> </span><span class="n">rule</span><span class="p">,</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">chunks_per_core</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">add_chunking_cost_settings</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">ini_section</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">sections</span><span class="p">,</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">chunk_cost</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">costs</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">chunks_per_core</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">fit_chunk_costs</span></code> fits the times of each executor, pool size and number of
+worker threads by least squares: a region of <code class="docutils literal notranslate"><span class="pre">c</span></code> chunks on <code class="docutils literal notranslate"><span class="pre">cores</span></code>
+workers takes about <code class="docutils literal notranslate"><span class="pre">region_us</span> <span class="pre">+</span> <span class="pre">(c</span> <span class="pre">/</span> <span class="pre">cores)</span> <span class="pre">*</span> <span class="pre">chunk_us</span></code> beyond its work.
+<code class="docutils literal notranslate"><span class="pre">residual_us</span></code> is the largest distance of a time from the fit, and
+<code class="docutils literal notranslate"><span class="pre">time_at_pool_size_us</span></code> the time for as many indices as workers.</p>
+<p><code class="docutils literal notranslate"><span class="pre">chunk_sections</span></code> gives each executor and pool size its minimal run time of a
+chunk, <code class="docutils literal notranslate"><span class="pre">min_chunk_time_us</span></code>. It matters only for loops too small to give
+every core <code class="docutils literal notranslate"><span class="pre">chunks_per_core</span></code> chunks of that time; such a loop costs a worker
+<code class="docutils literal notranslate"><span class="pre">region_us</span> <span class="pre">+</span> <span class="pre">chunks_per_core</span> <span class="pre">*</span> <span class="pre">chunk_us</span></code> besides its chunks, that is
+<code class="docutils literal notranslate"><span class="pre">chunk_us</span> <span class="pre">+</span> <span class="pre">region_us</span> <span class="pre">/</span> <span class="pre">chunks_per_core</span></code> per chunk. With the rule
+<code class="docutils literal notranslate"><span class="pre">fitted</span></code>, the minimal run time is a factor times this cost, the factor such
+that <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code> keeps the default: an executor’s chunks may be as
+much shorter as its cost per chunk is smaller, for the same share of the time.
+With the rule <code class="docutils literal notranslate"><span class="pre">ratio</span></code>, it is the default times the executor’s
+<code class="docutils literal notranslate"><span class="pre">time_at_pool_size_us</span></code> over that of <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code>, without the fit.
+Both have a floor: a loop that moves from the calling thread to two workers
+runs half of its work on each and pays a region on two workers and its
+chunks, so the minimal run time is never below <code class="docutils literal notranslate"><span class="pre">chunk_us</span> <span class="pre">+</span> <span class="pre">region_us</span> <span class="pre">/</span>
+<span class="pre">chunks_per_core</span></code> of the region on two workers. The settings go into
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;</span></code>, and the values of the
+largest pool size into <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;</span></code>, for the pool
+sizes that weren’t measured; those of <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code> are marked as the
+default.</p>
+<p><code class="docutils literal notranslate"><span class="pre">add_chunking_cost_settings</span></code> adds what running a loop on more cores costs.
+A region of <code class="docutils literal notranslate"><span class="pre">chunks_per_core</span></code> chunks per worker on <code class="docutils literal notranslate"><span class="pre">c</span></code> workers costs
+<code class="docutils literal notranslate"><span class="pre">R(c)</span> <span class="pre">=</span> <span class="pre">region_us</span> <span class="pre">+</span> <span class="pre">chunks_per_core</span> <span class="pre">*</span> <span class="pre">chunk_us</span></code> beyond its work, so a loop
+of work <code class="docutils literal notranslate"><span class="pre">W</span></code> runs in <code class="docutils literal notranslate"><span class="pre">W</span> <span class="pre">/</span> <span class="pre">c</span> <span class="pre">+</span> <span class="pre">R(c)</span></code>:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">start_cost_ns</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">R(2)</span></code>: a loop shorter than that runs faster on the calling thread
+than on two workers.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">core_cost_ns</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">(R(pool</span> <span class="pre">size)</span> <span class="pre">-</span> <span class="pre">R(2))</span> <span class="pre">/</span> <span class="pre">(pool</span> <span class="pre">size</span> <span class="pre">-</span> <span class="pre">2)</span></code>, what each further worker adds
+to a region. With it, <code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code> runs a loop on the square
+root of <code class="docutils literal notranslate"><span class="pre">W</span></code> over it workers, which makes <code class="docutils literal notranslate"><span class="pre">W</span> <span class="pre">/</span> <span class="pre">c</span> <span class="pre">+</span> <span class="pre">c</span> <span class="pre">*</span> <span class="pre">core_cost</span></code>
+shortest. It is left out if it is not above zero.</p>
+</dd>
+</dl>
+<p>An executor and pool size without the times on two workers get neither. The
+costs are measured with the loops back to back, so a suspending executor
+whose workers suspended before a loop pays more.</p>
 </section>
 <section id="settings-as-an-ini-file">
 <span id="modules-tuning-ini"></span><h2>Settings as an ini file<a class="headerlink" href="#settings-as-an-ini-file" title="Link to this heading">#</a></h2>
@@ -2145,6 +2262,7 @@ more details.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-machine">The machine</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measurements-without-a-runtime">Measurements without a runtime</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-and-the-table-of-settings">Rules and the table of settings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-costs-of-a-parallel-region">The costs of a parallel region</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#settings-as-an-ini-file">Settings as an ini file</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-host-fingerprint">The host fingerprint</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tests">Tests</a></li>
@@ -2181,7 +2299,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 30, 2026.
+  Last updated on Dec 01, 2026.
   <br/>
 </p>
   </div>

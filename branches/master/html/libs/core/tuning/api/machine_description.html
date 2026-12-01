@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/tuning/tuned_setting.hpp" href="tuned_setting.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Nov 30, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 01, 2026"/>
   </head>
   
   
@@ -1365,6 +1365,7 @@
 <li class="toctree-l4"><a class="reference internal" href="json.html">hpx/tuning/json.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="host_fingerprint.html">hpx/tuning/host_fingerprint.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ini_file.html">hpx/tuning/ini_file.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="chunk_costs.html">hpx/tuning/chunk_costs.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tuning_table.html">hpx/tuning/tuning_table.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="idle_settings.html">hpx/tuning/idle_settings.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tuned_setting.html">hpx/tuning/tuned_setting.hpp</a></li>
@@ -1676,12 +1677,21 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv43hpx"><code class="docutils literal notranslate"><span class="pre">hpx</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuningE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning16describe_machineERKN7threads8topologyE"><code class="docutils literal notranslate"><span class="pre">describe_machine()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_levelE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::cache_level</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_level5levelE"><code class="docutils literal notranslate"><span class="pre">level</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_level4sizeE"><code class="docutils literal notranslate"><span class="pre">size</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_level9line_sizeE"><code class="docutils literal notranslate"><span class="pre">line_size</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_level5coresE"><code class="docutils literal notranslate"><span class="pre">cores</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_level3pusE"><code class="docutils literal notranslate"><span class="pre">pus</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_descriptionE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::machine_description</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description7socketsE"><code class="docutils literal notranslate"><span class="pre">sockets</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description12numa_domainsE"><code class="docutils literal notranslate"><span class="pre">numa_domains</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description5coresE"><code class="docutils literal notranslate"><span class="pre">cores</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description3pusE"><code class="docutils literal notranslate"><span class="pre">pus</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description10pool_sizesE"><code class="docutils literal notranslate"><span class="pre">pool_sizes</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description6cachesE"><code class="docutils literal notranslate"><span class="pre">caches</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1721,6 +1731,47 @@ document.write(`
 
 </div>
 <dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning11cache_levelE">
+<span id="_CPPv3N3hpx6tuning11cache_levelE"></span><span id="_CPPv2N3hpx6tuning11cache_levelE"></span><span id="hpx::tuning::cache_level"></span><span class="target" id="structhpx_1_1tuning_1_1cache__level"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cache_level</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning11cache_levelE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;machine_description.hpp&gt;</em></div>
+<p>A level of the machine’s caches, as its first processing unit sees it (see topology::get_cache_info; level 1 is the data or unified L1). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning11cache_level5levelE">
+<span id="_CPPv3N3hpx6tuning11cache_level5levelE"></span><span id="_CPPv2N3hpx6tuning11cache_level5levelE"></span><span id="hpx::tuning::cache_level::level__i"></span><span class="target" id="structhpx_1_1tuning_1_1cache__level_1ad29972fd4ef50c4e42f7827b3f2d7e5b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">level</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning11cache_level5levelE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The level, 1 for L1. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning11cache_level4sizeE">
+<span id="_CPPv3N3hpx6tuning11cache_level4sizeE"></span><span id="_CPPv2N3hpx6tuning11cache_level4sizeE"></span><span id="hpx::tuning::cache_level::size__std::s"></span><span class="target" id="structhpx_1_1tuning_1_1cache__level_1a82ea15c66afe343f6c3d820263a6e310"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning11cache_level4sizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The size of one cache of the level in bytes. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning11cache_level9line_sizeE">
+<span id="_CPPv3N3hpx6tuning11cache_level9line_sizeE"></span><span id="_CPPv2N3hpx6tuning11cache_level9line_sizeE"></span><span id="hpx::tuning::cache_level::line_size__std::s"></span><span class="target" id="structhpx_1_1tuning_1_1cache__level_1a066c35567a5ac669976f226a033e5d0a"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">line_size</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning11cache_level9line_sizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The size of a cache line in bytes. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning11cache_level5coresE">
+<span id="_CPPv3N3hpx6tuning11cache_level5coresE"></span><span id="_CPPv2N3hpx6tuning11cache_level5coresE"></span><span id="hpx::tuning::cache_level::cores__std::s"></span><span class="target" id="structhpx_1_1tuning_1_1cache__level_1a5a0281581e998a42ccc4015cb44144df"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cores</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning11cache_level5coresE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The number of cores that share one cache of the level. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning11cache_level3pusE">
+<span id="_CPPv3N3hpx6tuning11cache_level3pusE"></span><span id="_CPPv2N3hpx6tuning11cache_level3pusE"></span><span id="hpx::tuning::cache_level::pus__std::s"></span><span class="target" id="structhpx_1_1tuning_1_1cache__level_1af7e7c57a87851c169d26c907dee9bfaa"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pus</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning11cache_level3pusE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The number of processing units that share one. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning19machine_descriptionE">
 <span id="_CPPv3N3hpx6tuning19machine_descriptionE"></span><span id="_CPPv2N3hpx6tuning19machine_descriptionE"></span><span id="hpx::tuning::machine_description"></span><span class="target" id="structhpx_1_1tuning_1_1machine__description"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">machine_description</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning19machine_descriptionE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
@@ -1753,6 +1804,12 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning19machine_description10pool_sizesE">
 <span id="_CPPv3N3hpx6tuning19machine_description10pool_sizesE"></span><span id="_CPPv2N3hpx6tuning19machine_description10pool_sizesE"></span><span id="hpx::tuning::machine_description::pool_sizes__std::vector:std::s:"></span><span class="target" id="structhpx_1_1tuning_1_1machine__description_1adebd19451da78afef628073f524329fe"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pool_sizes</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning19machine_description10pool_sizesE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The pool sizes the settings are measured for, in workers, one per core: the whole domains of the machine (the cores of a NUMA domain, of a socket and of the machine), ascending, without repetitions. A pool of another size uses the default settings. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning19machine_description6cachesE">
+<span id="_CPPv3N3hpx6tuning19machine_description6cachesE"></span><span id="_CPPv2N3hpx6tuning19machine_description6cachesE"></span><span id="hpx::tuning::machine_description::caches__std::vector:cache_level:"></span><span class="target" id="structhpx_1_1tuning_1_1machine__description_1ac18a10aefe4c158ae82d39c505d4d9ec"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hpx6tuning11cache_levelE" title="hpx::tuning::cache_level"><span class="n"><span class="pre">cache_level</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">caches</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning19machine_description6cachesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The levels of the caches above the first processing unit, from L1 up; empty if the topology shows none. </p>
 </dd></dl>
 
 </div>
@@ -1812,12 +1869,21 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv43hpx"><code class="docutils literal notranslate"><span class="pre">hpx</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuningE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning16describe_machineERKN7threads8topologyE"><code class="docutils literal notranslate"><span class="pre">describe_machine()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_levelE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::cache_level</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_level5levelE"><code class="docutils literal notranslate"><span class="pre">level</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_level4sizeE"><code class="docutils literal notranslate"><span class="pre">size</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_level9line_sizeE"><code class="docutils literal notranslate"><span class="pre">line_size</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_level5coresE"><code class="docutils literal notranslate"><span class="pre">cores</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning11cache_level3pusE"><code class="docutils literal notranslate"><span class="pre">pus</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_descriptionE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::machine_description</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description7socketsE"><code class="docutils literal notranslate"><span class="pre">sockets</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description12numa_domainsE"><code class="docutils literal notranslate"><span class="pre">numa_domains</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description5coresE"><code class="docutils literal notranslate"><span class="pre">cores</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description3pusE"><code class="docutils literal notranslate"><span class="pre">pus</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description10pool_sizesE"><code class="docutils literal notranslate"><span class="pre">pool_sizes</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19machine_description6cachesE"><code class="docutils literal notranslate"><span class="pre">caches</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1857,7 +1923,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 30, 2026.
+  Last updated on Dec 01, 2026.
   <br/>
 </p>
   </div>
