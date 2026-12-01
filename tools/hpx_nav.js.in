@@ -1,0 +1,65 @@
+// Copyright (c) 2026 Hartmut Kaiser
+//
+// SPDX-License-Identifier: BSL-1.0
+// Distributed under the Boost Software License, Version 1.0. (See accompanying
+// file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
+
+// The table of contents of the sidebar, shared by all pages: each page loads
+// this file where its sidebar's table of contents was. The links are relative
+// to the root of the documentation; the entry of the current page and those
+// of its ancestors are marked current (and expanded), as Sphinx marked them.
+(function () {
+    var nav = @NAV@;
+    var script = document.currentScript;
+    var root = new URL("..", script.src);
+    script.insertAdjacentHTML("beforebegin", nav);
+    var container = script.parentNode;
+    script.remove();
+
+    function page(url) {
+        var u = new URL(url);
+        u.hash = "";
+        u.search = "";
+        if (u.pathname.endsWith("/")) {
+            u.pathname += "index.html";
+        }
+        return u.href;
+    }
+
+    var here = page(location.href);
+    var current = null;
+    var links = container.querySelectorAll("a[href]");
+    for (var k = 0; k < links.length; ++k) {
+        var a = links[k];
+        var href = a.getAttribute("href");
+        if (!/^([a-zA-Z][a-zA-Z0-9+.-]*:|\/)/.test(href)) {
+            a.href = new URL(href, root).href;
+        }
+        if (current === null && href.indexOf("#") < 0 &&
+            page(a.href) === here) {
+            current = a;
+        }
+    }
+    if (current === null) {
+        return;
+    }
+    current.setAttribute("href", "#");
+    if (current.closest(".bd-sidenav__home-link")) {
+        // the home page: only the entry of the home link is marked
+        current.parentElement.classList.add("current", "active");
+        return;
+    }
+    current.classList.add("current");
+    for (var e = current.parentElement; e && e !== container;
+         e = e.parentElement) {
+        if (e.tagName === "LI") {
+            e.classList.add("current", "active");
+            var box = e.querySelector(":scope > input.toctree-checkbox");
+            if (box) {
+                box.checked = true;
+            }
+        } else if (e.tagName === "UL") {
+            e.classList.add("current");
+        }
+    }
+})();
