@@ -4,22 +4,24 @@ Guidance for agents working in `TheHPXProject/hpx-docs`, the repository GitHub P
 
 ## Where the files come from
 
-Almost everything here is written by HPX's CI: CircleCI's `docs_push` job runs the CMake target `git_docs` (`cmake/HPX_UpdateGitDocs.cmake` in the HPX repository) for builds of `master`, of `release*` branches, and of tags. It writes:
+Almost everything here is written by HPX's CI on GitHub Actions. "Documentation Build" (`.github/workflows/documentation-build.yml`) builds the documentation, and "Documentation Deploy" (`.github/workflows/documentation-push.yml`, also called `docs_push`) runs `cmake/HPX_UpdateGitDocs.cmake` (in the HPX repository) with the build's files. It writes:
 
 | path | written for |
 |---|---|
-| `branches/<branch>/` | every build of a branch: `master`, and `release-X.Y.X` while a release is prepared |
-| `tags/<tag>/` | every tag: release candidates (`vX.Y.Z-rcN`) and releases (`vX.Y.Z`) |
+| `branches/<branch>/` | builds of `master`, and of `release-X.Y.X` while a release is prepared |
+| `tags/<tag>/` | tags: release candidates (`vX.Y.Z-rcN`) and releases (`vX.Y.Z`) |
 | `latest/` | final release tags only (`vX.Y.Z`): a second copy of the newest release |
 
-Each holds `html/`, `singlehtml/`, `pdf/` and `report/` (the module dependency report). The job pulls with rebase, commits, and then pushes with `--force`. A commit of yours that lands between its pull and its push is lost, so check that your commit is still there after the next docs push.
+Each holds `html/`, `singlehtml/`, `pdf/` and `report/` (the module dependency report, from the "Depreport" workflow).
+
+Until [#8329](https://github.com/TheHPXProject/hpx/pull/8329), the deployment always wrote `branches/master`. A release branch's build replaced the master documentation, and tags were never built, so `tags/<tag>` and `latest` were not written (`latest` was copied by hand). It also pushed with `--force`, so a commit pushed here between its clone and its push was lost. #8329 deploys each build where it belongs, and rebases and retries instead of forcing. Until it is merged, check after the next docs push that your commit is still there.
 
 Kept by hand, and not touched by the CI:
 
 - `404.html`: forwards the addresses of moved versions (see below).
 - `tools/`: the scripts named below.
 - `AGENTS.md`: this file.
-- `README.rst`, `index.html` (the redirect to `latest/html/`), `CNAME`, `.nojekyll`, `LICENSE_1_0.TXT`, and `.circleci/` (keeps CircleCI from building this repository).
+- `README.rst`, `index.html` (the redirect to `latest/html/`), `CNAME`, `.nojekyll`, `LICENSE_1_0.TXT`, and `.circleci/` (from the time CircleCI deployed the documentation: keeps it from building this repository).
 
 ## Size limits
 
@@ -61,7 +63,7 @@ An address that isn't in the map shows "page not found". The map only matters fo
 
 ## After a release
 
-When `vX.Y.Z` has been released, the CI has written `tags/vX.Y.Z/` and `latest/`. Then move the previous release:
+When `vX.Y.Z` has been released, the CI has written `tags/vX.Y.Z/` and `latest/` (with #8329; before it, copy them by hand). Then move the previous release:
 
 1. `tools/site_sizes.py`: note the size.
 2. `tools/move_versions.sh <previous tag>`, from a clone of this repository. It creates, fills and checks `hpx-docs-v<previous>`, turns on Pages, checks that the site is served, and archives the repository. It removes nothing.
