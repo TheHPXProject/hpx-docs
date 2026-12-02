@@ -52,7 +52,7 @@
     <link rel="prev" title="Optimizing HPX applications" href="optimizing_hpx_applications.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 01, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 02, 2026"/>
   </head>
   
   
@@ -2141,7 +2141,8 @@ allocation the job and the step of the tool need all of the node’s
 processing units. <code class="docutils literal notranslate"><span class="pre">two-nodes</span></code> needs a Slurm allocation of two
 nodes, a run wrapper that places the localities on two nodes
 (<code class="docutils literal notranslate"><span class="pre">--runwrapper</span></code>) or <code class="docutils literal notranslate"><span class="pre">--launcher</span></code>; a child whose localities ran on
-the same node is rejected. The default is <code class="docutils literal notranslate"><span class="pre">same-node</span></code>, and
+the same node is rejected, and so is one with a locality that reports
+no host name (it can’t be told apart). The default is <code class="docutils literal notranslate"><span class="pre">same-node</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">two-nodes</span></code> too inside a Slurm allocation of at least two nodes.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--sizes</span></code></p></td>
@@ -2297,7 +2298,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 01, 2026.
+  Last updated on Dec 02, 2026.
   <br/>
 </p>
   </div>

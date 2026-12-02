@@ -52,7 +52,7 @@
     <link rel="prev" title="naming_base" href="../../naming_base/docs/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 01, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 02, 2026"/>
   </head>
   
   
@@ -1775,10 +1775,11 @@ went through the conduit, 0 where none did; <code class="docutils literal notran
 <code class="docutils literal notranslate"><span class="pre">conduit_chunks_per_set</span></code> are the same for each direction on its own, which a
 check of the routing needs (half the chunks per round can be one direction
 through the conduit and the other not). Before the first size,
-<code class="docutils literal notranslate"><span class="pre">measure_transfers</span></code> sends vectors until the device conduit moves host
-chunks to <code class="docutils literal notranslate"><span class="pre">remote</span></code>, if it does at all, for at most a few seconds: the
-conduit checks that it reaches a destination first, and the parcelport moves
-the chunks until then. <code class="docutils literal notranslate"><span class="pre">default_transfer_sizes</span></code> returns the powers of 2
+<code class="docutils literal notranslate"><span class="pre">measure_transfers</span></code> sends vectors to <code class="docutils literal notranslate"><span class="pre">remote</span></code> and has <code class="docutils literal notranslate"><span class="pre">remote</span></code> return
+them until the device conduit moves host chunks in both directions, if it does
+at all, for at most a few seconds: the conduit checks that it reaches a
+destination first, on each side, and the parcelport moves the chunks until
+then. <code class="docutils literal notranslate"><span class="pre">default_transfer_sizes</span></code> returns the powers of 2
 from 1 KiB to 64 MiB.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">combined_curve</span>
 <span class="p">{</span>
@@ -2040,7 +2041,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 01, 2026.
+  Last updated on Dec 02, 2026.
   <br/>
 </p>
   </div>
