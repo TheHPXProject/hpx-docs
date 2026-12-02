@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>hpx/topology/topology.hpp &#8212; HPX 2.1.0-trunk documentation</title>
+    <title>hpx/topology/topology.hpp &#8212; HPX master documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../../../../_static/documentation_options.js?v=0df519e6"></script>
+    <script src="../../../../_static/documentation_options.js?v=3dcb4b32"></script>
     <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -142,8 +142,8 @@
       
     
     
-    <img src="../../../../_static/HPX_STELLAR_blue.png" class="logo__image only-light" alt="HPX 2.1.0-trunk documentation - Home"/>
-    <script>document.write(`<img src="../../../../_static/HPX_STELLAR_blue.png" class="logo__image only-dark" alt="HPX 2.1.0-trunk documentation - Home"/>`);</script>
+    <img src="../../../../_static/HPX_STELLAR_blue.png" class="logo__image only-light" alt="HPX master documentation - Home"/>
+    <script>document.write(`<img src="../../../../_static/HPX_STELLAR_blue.png" class="logo__image only-dark" alt="HPX master documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -1321,6 +1321,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/thread_num_tss_hpx_get_thread_pool_num.html">hpx::get_thread_pool_num</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1717,6 +1718,13 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads10cache_info3pusE"><code class="docutils literal notranslate"><span class="pre">pus</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kindE"><code class="docutils literal notranslate"><span class="pre">hpx::threads::core_kind</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kind5indexE"><code class="docutils literal notranslate"><span class="pre">index</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kind10efficiencyE"><code class="docutils literal notranslate"><span class="pre">efficiency</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kind3pusE"><code class="docutils literal notranslate"><span class="pre">pus</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kind5infosE"><code class="docutils literal notranslate"><span class="pre">infos</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topologyE"><code class="docutils literal notranslate"><span class="pre">hpx::threads::topology</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology8topologyEv"><code class="docutils literal notranslate"><span class="pre">topology()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology8topologyERK8topology"><code class="docutils literal notranslate"><span class="pre">topology()</span></code></a></li>
@@ -1756,6 +1764,9 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology13get_pu_numberENSt6size_tENSt6size_tER10error_code"><code class="docutils literal notranslate"><span class="pre">get_pu_number()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology14get_cache_sizeE14mask_cref_typei"><code class="docutils literal notranslate"><span class="pre">get_cache_size()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology14get_cache_infoENSt6size_tEi"><code class="docutils literal notranslate"><span class="pre">get_cache_info()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology24get_number_of_core_kindsEv"><code class="docutils literal notranslate"><span class="pre">get_number_of_core_kinds()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology13get_core_kindENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">get_core_kind()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology18get_core_kind_infoENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">get_core_kind_info()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology16get_cpubind_maskER10error_code"><code class="docutils literal notranslate"><span class="pre">get_cpubind_mask()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology16get_cpubind_maskERNSt6threadER10error_code"><code class="docutils literal notranslate"><span class="pre">get_cpubind_mask()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology17cpuset_to_nodesetE14mask_cref_type"><code class="docutils literal notranslate"><span class="pre">cpuset_to_nodeset()</span></code></a></li>
@@ -2004,6 +2015,41 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads10cache_info3pusE">
 <span id="_CPPv3N3hpx7threads10cache_info3pusE"></span><span id="_CPPv2N3hpx7threads10cache_info3pusE"></span><span id="hpx::threads::cache_info::pus__std::s"></span><span class="target" id="structhpx_1_1threads_1_1cache__info_1a3e137bccab546d929f587ee51e7d0d3e"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pus</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads10cache_info3pusE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The number of processing units that share the cache. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9core_kindE">
+<span id="_CPPv3N3hpx7threads9core_kindE"></span><span id="_CPPv2N3hpx7threads9core_kindE"></span><span id="hpx::threads::core_kind"></span><span class="target" id="structhpx_1_1threads_1_1core__kind"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">core_kind</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9core_kindE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;topology.hpp&gt;</em></div>
+<p>A kind of core, for processors with cores of more than one kind (for instance performance and efficiency cores; see <a class="reference internal" href="#structhpx_1_1threads_1_1topology_1a177820803fcf6701590e399210e7fd7b"><span class="std std-ref">topology::get_core_kind_info</span></a>). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9core_kind5indexE">
+<span id="_CPPv3N3hpx7threads9core_kind5indexE"></span><span id="_CPPv2N3hpx7threads9core_kind5indexE"></span><span id="hpx::threads::core_kind::index__std::s"></span><span class="target" id="structhpx_1_1threads_1_1core__kind_1acd6bb3fefac7c81102ff49d78b7c4721"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">index</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9core_kind5indexE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The index of the kind, from 0 to the number of kinds - 1. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9core_kind10efficiencyE">
+<span id="_CPPv3N3hpx7threads9core_kind10efficiencyE"></span><span id="_CPPv2N3hpx7threads9core_kind10efficiencyE"></span><span id="hpx::threads::core_kind::efficiency__i"></span><span class="target" id="structhpx_1_1threads_1_1core__kind_1aaa52ac16c38b0c8fcc040e2550be5e9c"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">efficiency</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9core_kind10efficiencyE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The rank of the kind by its efficiency, from 0 to the number of kinds - 1: a higher rank means greater performance (and possibly less energy efficiency). -1 if it is unknown. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9core_kind3pusE">
+<span id="_CPPv3N3hpx7threads9core_kind3pusE"></span><span id="_CPPv2N3hpx7threads9core_kind3pusE"></span><span id="hpx::threads::core_kind::pus__std::s"></span><span class="target" id="structhpx_1_1threads_1_1core__kind_1a44daf23ea5bff913b3103d06d2c235c4"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pus</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9core_kind3pusE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The number of processing units of this kind, 0 if the kind doesn’t exist. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9core_kind5infosE">
+<span id="_CPPv3N3hpx7threads9core_kind5infosE"></span><span id="_CPPv2N3hpx7threads9core_kind5infosE"></span><span id="hpx::threads::core_kind::infos__std::vector:std::pair:ss.ss::"></span><span class="target" id="structhpx_1_1threads_1_1core__kind_1a39bae8f90e1f497e719d160a62bb9aff"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">pair</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">infos</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9core_kind5infosE" title="Link to this definition">#</a><br /></dt>
+<dd><p>What hwloc knows about the kind, as pairs of a name and a value (for instance “CoreType” or “FrequencyMaxMHz”); may be empty. </p>
 </dd></dl>
 
 </div>
@@ -2334,6 +2380,34 @@ document.write(`
 <li><p><strong>num_pu</strong> – [in] The number of the processing unit (as for get_pu_number). </p></li>
 <li><p><strong>level</strong> – [in] The level of the cache, 1 to 5. </p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hpx7threads8topology24get_number_of_core_kindsEv">
+<span id="_CPPv3NK3hpx7threads8topology24get_number_of_core_kindsEv"></span><span id="_CPPv2NK3hpx7threads8topology24get_number_of_core_kindsEv"></span><span id="hpx::threads::topology::get_number_of_core_kindsC"></span><span class="target" id="structhpx_1_1threads_1_1topology_1a62af8abb00b25402c053e2be0014e90b"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_number_of_core_kinds</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hpx7threads8topology24get_number_of_core_kindsEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Return the number of kinds of cores of the machine, at least 1. The kinds come from hwloc (version 2.4 and later); all cores are of one kind if hwloc doesn’t know their kinds. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hpx7threads8topology13get_core_kindENSt6size_tE">
+<span id="_CPPv3NK3hpx7threads8topology13get_core_kindENSt6size_tE"></span><span id="_CPPv2NK3hpx7threads8topology13get_core_kindENSt6size_tE"></span><span id="hpx::threads::topology::get_core_kind__std::sC"></span><span class="target" id="structhpx_1_1threads_1_1topology_1a9d8f1d6ead6ddc56015026eb5f8edbe4"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_core_kind</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">num_pu</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hpx7threads8topology13get_core_kindENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Return the kind of core of the given processing unit, from 0 to <a class="reference internal" href="#structhpx_1_1threads_1_1topology_1a62af8abb00b25402c053e2be0014e90b"><span class="std std-ref">get_number_of_core_kinds()</span></a> - 1 (see get_core_kind_info); 0 if the processing unit doesn’t exist or its kind is unknown.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>num_pu</strong> – [in] The number of the processing unit (as for get_pu_number). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hpx7threads8topology18get_core_kind_infoENSt6size_tE">
+<span id="_CPPv3NK3hpx7threads8topology18get_core_kind_infoENSt6size_tE"></span><span id="_CPPv2NK3hpx7threads8topology18get_core_kind_infoENSt6size_tE"></span><span id="hpx::threads::topology::get_core_kind_info__std::sC"></span><span class="target" id="structhpx_1_1threads_1_1topology_1a177820803fcf6701590e399210e7fd7b"></span><a class="reference internal" href="#_CPPv4N3hpx7threads9core_kindE" title="hpx::threads::core_kind"><span class="n"><span class="pre">core_kind</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_core_kind_info</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">kind</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hpx7threads8topology18get_core_kind_infoENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Return the kind of core of the given index: its rank by efficiency, its number of processing units and what hwloc knows about it. Its number of processing units is 0 if the kind doesn’t exist.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>kind</strong> – [in] The index of the kind, from 0 to <a class="reference internal" href="#structhpx_1_1threads_1_1topology_1a62af8abb00b25402c053e2be0014e90b"><span class="std std-ref">get_number_of_core_kinds()</span></a> - 1. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -2720,6 +2794,13 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads10cache_info3pusE"><code class="docutils literal notranslate"><span class="pre">pus</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kindE"><code class="docutils literal notranslate"><span class="pre">hpx::threads::core_kind</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kind5indexE"><code class="docutils literal notranslate"><span class="pre">index</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kind10efficiencyE"><code class="docutils literal notranslate"><span class="pre">efficiency</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kind3pusE"><code class="docutils literal notranslate"><span class="pre">pus</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kind5infosE"><code class="docutils literal notranslate"><span class="pre">infos</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topologyE"><code class="docutils literal notranslate"><span class="pre">hpx::threads::topology</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology8topologyEv"><code class="docutils literal notranslate"><span class="pre">topology()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology8topologyERK8topology"><code class="docutils literal notranslate"><span class="pre">topology()</span></code></a></li>
@@ -2759,6 +2840,9 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology13get_pu_numberENSt6size_tENSt6size_tER10error_code"><code class="docutils literal notranslate"><span class="pre">get_pu_number()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology14get_cache_sizeE14mask_cref_typei"><code class="docutils literal notranslate"><span class="pre">get_cache_size()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology14get_cache_infoENSt6size_tEi"><code class="docutils literal notranslate"><span class="pre">get_cache_info()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology24get_number_of_core_kindsEv"><code class="docutils literal notranslate"><span class="pre">get_number_of_core_kinds()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology13get_core_kindENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">get_core_kind()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology18get_core_kind_infoENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">get_core_kind_info()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology16get_cpubind_maskER10error_code"><code class="docutils literal notranslate"><span class="pre">get_cpubind_mask()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology16get_cpubind_maskERNSt6threadER10error_code"><code class="docutils literal notranslate"><span class="pre">get_cpubind_mask()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology17cpuset_to_nodesetE14mask_cref_type"><code class="docutils literal notranslate"><span class="pre">cpuset_to_nodeset()</span></code></a></li>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>hpx/threading_base/thread_data.hpp &#8212; HPX 2.1.0-trunk documentation</title>
+    <title>hpx/threading_base/thread_data.hpp &#8212; HPX master documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../../../../_static/documentation_options.js?v=0df519e6"></script>
+    <script src="../../../../_static/documentation_options.js?v=3dcb4b32"></script>
     <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -142,8 +142,8 @@
       
     
     
-    <img src="../../../../_static/HPX_STELLAR_blue.png" class="logo__image only-light" alt="HPX 2.1.0-trunk documentation - Home"/>
-    <script>document.write(`<img src="../../../../_static/HPX_STELLAR_blue.png" class="logo__image only-dark" alt="HPX 2.1.0-trunk documentation - Home"/>`);</script>
+    <img src="../../../../_static/HPX_STELLAR_blue.png" class="logo__image only-light" alt="HPX master documentation - Home"/>
+    <script>document.write(`<img src="../../../../_static/HPX_STELLAR_blue.png" class="logo__image only-dark" alt="HPX master documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -1321,6 +1321,7 @@
 <li class="toctree-l4"><a class="reference internal" href="thread_num_tss_hpx_get_thread_pool_num.html">hpx::get_thread_pool_num</a></li>
 <li class="toctree-l4"><a class="reference internal" href="thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1701,6 +1702,7 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads11thread_data14get_fiber_nameEv"><code class="docutils literal notranslate"><span class="pre">get_fiber_name()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads11thread_data12get_priorityEv"><code class="docutils literal notranslate"><span class="pre">get_priority()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data12set_priorityEK15thread_priority"><code class="docutils literal notranslate"><span class="pre">set_priority()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads11thread_data13get_task_sizeEv"><code class="docutils literal notranslate"><span class="pre">get_task_size()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads11thread_data13is_backgroundEv"><code class="docutils literal notranslate"><span class="pre">is_background()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data17set_is_backgroundEv"><code class="docutils literal notranslate"><span class="pre">set_is_background()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads11thread_data21should_emit_lifecycleEv"><code class="docutils literal notranslate"><span class="pre">should_emit_lifecycle()</span></code></a></li>
@@ -1756,6 +1758,7 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data10stacksize_E"><code class="docutils literal notranslate"><span class="pre">stacksize_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data23last_worker_thread_num_E"><code class="docutils literal notranslate"><span class="pre">last_worker_thread_num_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data9priority_E"><code class="docutils literal notranslate"><span class="pre">priority_</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data10task_size_E"><code class="docutils literal notranslate"><span class="pre">task_size_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data14current_state_E"><code class="docutils literal notranslate"><span class="pre">current_state_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data11exit_funcs_E"><code class="docutils literal notranslate"><span class="pre">exit_funcs_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data15scheduler_base_E"><code class="docutils literal notranslate"><span class="pre">scheduler_base_</span></code></a></li>
@@ -1936,6 +1939,11 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads11thread_data12set_priorityEK15thread_priority">
 <span id="_CPPv3N3hpx7threads11thread_data12set_priorityEK15thread_priority"></span><span id="_CPPv2N3hpx7threads11thread_data12set_priorityEK15thread_priority"></span><span id="hpx::threads::thread_data::set_priority__thread_priorityC"></span><span class="target" id="classhpx_1_1threads_1_1thread__data_1ae0c64b46660b388ffaa19db9bcf8a102"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_priority</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../thread_support/api/thread_enums.html#_CPPv4N3hpx7threads15thread_priorityE" title="hpx::threads::thread_priority"><span class="n"><span class="pre">thread_priority</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">priority</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads11thread_data12set_priorityEK15thread_priority" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hpx7threads11thread_data13get_task_sizeEv">
+<span id="_CPPv3NK3hpx7threads11thread_data13get_task_sizeEv"></span><span id="_CPPv2NK3hpx7threads11thread_data13get_task_sizeEv"></span><span id="hpx::threads::thread_data::get_task_sizeCCE"></span><span class="target" id="classhpx_1_1threads_1_1thread__data_1a152112926ce52878a9688de51021bb52"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../thread_support/api/task_size.html#_CPPv4N3hpx7threads9task_sizeE" title="hpx::threads::task_size"><span class="n"><span class="pre">task_size</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_task_size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx7threads11thread_data13get_task_sizeEv" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
@@ -2263,6 +2271,11 @@ document.write(`
 <dd></dd></dl>
 
 <dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads11thread_data10task_size_E">
+<span id="_CPPv3N3hpx7threads11thread_data10task_size_E"></span><span id="_CPPv2N3hpx7threads11thread_data10task_size_E"></span><span id="hpx::threads::thread_data::task_size___threads::task_size"></span><span class="target" id="classhpx_1_1threads_1_1thread__data_1aaff6be5c0a7ba48d5e3e6f5885fcf032"></span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../thread_support/api/task_size.html#_CPPv4N3hpx7threads9task_sizeE" title="hpx::threads::task_size"><span class="n"><span class="pre">task_size</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">task_size_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads11thread_data10task_size_E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
 <dt class="sig sig-object cpp">
 <span class="target" id="classhpx_1_1threads_1_1thread__data_1acccf5dcb870b6f395f5dfb8dda917b19"></span><span class="sig-name descname"><span class="pre">HPX_NO_UNIQUE_ADDRESS</span> <span class="pre">hpx::tracing::task_timer_data</span> <span class="pre">timer_data_</span></span></dt>
 <dd></dd></dl>
@@ -2361,6 +2374,7 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads11thread_data14get_fiber_nameEv"><code class="docutils literal notranslate"><span class="pre">get_fiber_name()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads11thread_data12get_priorityEv"><code class="docutils literal notranslate"><span class="pre">get_priority()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data12set_priorityEK15thread_priority"><code class="docutils literal notranslate"><span class="pre">set_priority()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads11thread_data13get_task_sizeEv"><code class="docutils literal notranslate"><span class="pre">get_task_size()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads11thread_data13is_backgroundEv"><code class="docutils literal notranslate"><span class="pre">is_background()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data17set_is_backgroundEv"><code class="docutils literal notranslate"><span class="pre">set_is_background()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads11thread_data21should_emit_lifecycleEv"><code class="docutils literal notranslate"><span class="pre">should_emit_lifecycle()</span></code></a></li>
@@ -2416,6 +2430,7 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data10stacksize_E"><code class="docutils literal notranslate"><span class="pre">stacksize_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data23last_worker_thread_num_E"><code class="docutils literal notranslate"><span class="pre">last_worker_thread_num_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data9priority_E"><code class="docutils literal notranslate"><span class="pre">priority_</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data10task_size_E"><code class="docutils literal notranslate"><span class="pre">task_size_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data14current_state_E"><code class="docutils literal notranslate"><span class="pre">current_state_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data11exit_funcs_E"><code class="docutils literal notranslate"><span class="pre">exit_funcs_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads11thread_data15scheduler_base_E"><code class="docutils literal notranslate"><span class="pre">scheduler_base_</span></code></a></li>

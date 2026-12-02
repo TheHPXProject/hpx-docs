@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>HPX runtime and resources &#8212; HPX 2.1.0-trunk documentation</title>
+    <title>HPX runtime and resources &#8212; HPX master documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=0df519e6"></script>
+    <script src="../_static/documentation_options.js?v=3dcb4b32"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -142,8 +142,8 @@
       
     
     
-    <img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-light" alt="HPX 2.1.0-trunk documentation - Home"/>
-    <script>document.write(`<img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-dark" alt="HPX 2.1.0-trunk documentation - Home"/>`);</script>
+    <img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-light" alt="HPX master documentation - Home"/>
+    <script>document.write(`<img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-dark" alt="HPX master documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -1321,6 +1321,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/thread_num_tss_hpx_get_thread_pool_num.html">hpx::get_thread_pool_num</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1760,6 +1761,173 @@ sizes as <code class="docutils literal notranslate"><span class="pre">std::uint3
 <code class="docutils literal notranslate"><span class="pre">float</span></code>. Applications can register their own tuners
 with <code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::register_scheduler_tuner</span></code> before the runtime
 is started.</p>
+<p>The scheduler counts what it does where it makes its decisions: the threads it
+creates, runs and steals by their size, whom it wakes up for new threads, and
+how the idle periods of its worker threads end. A tuner with an update period
+(<code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::scheduler_tuner::update_period</span></code>) reads these
+counters every period, run by a worker of the scheduler’s pool in its scheduling
+loop (the tuner has no thread of its own), and may change
+the settings in response. The <code class="docutils literal notranslate"><span class="pre">recording</span></code> tuner keeps the configured values
+and writes the counters to a CSV file, to collect what a tuner would see from
+real workloads (see <span class="xref std std-ref">ini_hpx_scheduler_tuner</span>). With
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.record</span></code> any tuner writes the same rows after each of
+its updates, so that what it decided can be checked against what it saw.
+Recording is a mixin, <code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::recorded&lt;Base&gt;</span></code>, that adds
+to the tuner <code class="docutils literal notranslate"><span class="pre">Base</span></code> and calls it statically, so that the scheduler’s call
+into the tuner stays its only virtual call; an application can stack such
+mixins on its own tuner. Its factory supports <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.record</span></code>
+if it creates the tuner with <code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::make_scheduler_tuner</span></code>,
+which adds the recording when it is asked for.</p>
+<p>A tuner derives from <code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::scheduler_tuner</span></code>. The example
+below lowers the idle spin time (<code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code>, a <code class="docutils literal notranslate"><span class="pre">float</span></code>
+in microseconds) of worker threads whose spins mostly run out without finding
+work, and raises it while their spins mostly find work. It finds the setting
+by name in <code class="docutils literal notranslate"><span class="pre">attach</span></code>, compares the counters with its last reading in every
+<code class="docutils literal notranslate"><span class="pre">update</span></code> (they are <code class="docutils literal notranslate"><span class="pre">std::uint32_t</span></code> and wrap around, so it subtracts as
+<code class="docutils literal notranslate"><span class="pre">std::uint32_t</span></code>), reads its period from an entry of its own
+(<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.spin_period</span></code>), and is registered under the name
+<code class="docutils literal notranslate"><span class="pre">spin</span></code> before the runtime is started:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hpx/algorithm.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hpx/execution.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hpx/init.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hpx/modules/threading_base.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hpx/thread.hpp&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;chrono&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstddef&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdint&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">policies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">hpx</span><span class="o">::</span><span class="nn">threads</span><span class="o">::</span><span class="nn">policies</span><span class="p">;</span>
+
+<span class="c1">// Halves the idle spin time of a worker thread whose spins mostly run out</span>
+<span class="c1">// without finding work, and doubles it while its spins mostly find work.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">spin_tuner</span><span class="w"> </span><span class="k">final</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">policies</span><span class="o">::</span><span class="n">scheduler_tuner</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">spin_tuner</span><span class="p">(</span><span class="n">policies</span><span class="o">::</span><span class="n">scheduler_tuner_context</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span>
+<span class="w">      </span><span class="c1">// the tuner&#39;s own entry: hpx.scheduler_tuner.spin_period</span>
+<span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="n">period_</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">stoi</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="n">get_entry</span><span class="p">(</span><span class="s">&quot;spin_period&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;100&quot;</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// called once, before the worker threads start</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">attach</span><span class="p">(</span><span class="n">policies</span><span class="o">::</span><span class="n">scheduler_tuning_parameters</span><span class="o">&amp;</span><span class="w"> </span><span class="n">parameters</span><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">spin_time_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parameters</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="s">&quot;hpx.min_idle_backoff_time&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">found_</span><span class="p">.</span><span class="n">assign</span><span class="p">(</span><span class="n">parameters</span><span class="p">.</span><span class="n">num_workers</span><span class="p">(),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">ran_out_</span><span class="p">.</span><span class="n">assign</span><span class="p">(</span><span class="n">parameters</span><span class="p">.</span><span class="n">num_workers</span><span class="p">(),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// start with at least one spin step (see update), also if the spin</span>
+<span class="w">        </span><span class="c1">// time was configured shorter</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">spin_time_</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">policies</span><span class="o">::</span><span class="n">scheduler_tuning_parameters</span><span class="o">::</span><span class="n">npos</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">parameters</span><span class="p">.</span><span class="n">num_workers</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">w</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">parameters</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">spin_time_</span><span class="p">,</span>
+<span class="w">                    </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">parameters</span><span class="p">.</span><span class="n">get</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">spin_time_</span><span class="p">),</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">));</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// how often update is called</span>
+<span class="w">    </span><span class="p">[[</span><span class="n">nodiscard</span><span class="p">]]</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">milliseconds</span><span class="w"> </span><span class="n">update_period</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">period_</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// called every period by a worker of the scheduler&#39;s pool, in its</span>
+<span class="w">    </span><span class="c1">// scheduling loop: short, no blocking, no suspending</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">update</span><span class="p">(</span><span class="n">policies</span><span class="o">::</span><span class="n">scheduler_tuning_counters</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">counters</span><span class="p">,</span>
+<span class="w">        </span><span class="n">policies</span><span class="o">::</span><span class="n">scheduler_tuning_parameters</span><span class="o">&amp;</span><span class="w"> </span><span class="n">parameters</span><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// the setting exists only with HPX_WITH_THREAD_MANAGER_IDLE_BACKOFF</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">spin_time_</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">policies</span><span class="o">::</span><span class="n">scheduler_tuning_parameters</span><span class="o">::</span><span class="n">npos</span><span class="p">)</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">using</span><span class="w"> </span><span class="n">counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">policies</span><span class="o">::</span><span class="n">scheduler_counter</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">counters</span><span class="p">.</span><span class="n">num_workers</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">w</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// the counters wrap around, compare with the last reading</span>
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="o">=</span>
+<span class="w">                </span><span class="n">counters</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">counter</span><span class="o">::</span><span class="n">idle_spin_own_work</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                </span><span class="n">counters</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">counter</span><span class="o">::</span><span class="n">idle_spin_work_to_steal</span><span class="p">);</span>
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">ran_out</span><span class="w"> </span><span class="o">=</span>
+<span class="w">                </span><span class="n">counters</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">counter</span><span class="o">::</span><span class="n">idle_spin_ran_out</span><span class="p">);</span>
+
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">new_found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">found_</span><span class="p">[</span><span class="n">w</span><span class="p">];</span>
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">new_ran_out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ran_out</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ran_out_</span><span class="p">[</span><span class="n">w</span><span class="p">];</span>
+<span class="w">            </span><span class="n">found_</span><span class="p">[</span><span class="n">w</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">found</span><span class="p">;</span>
+<span class="w">            </span><span class="n">ran_out_</span><span class="p">[</span><span class="n">w</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ran_out</span><span class="p">;</span>
+
+<span class="w">            </span><span class="c1">// The spin time is a float (in microseconds); set clamps the</span>
+<span class="w">            </span><span class="c1">// value to the range of the setting. It stays at least 2 us, so</span>
+<span class="w">            </span><span class="c1">// that the first backoff step (1 us) is still spun: without any</span>
+<span class="w">            </span><span class="c1">// spin there are no spins to count, and the tuner could never</span>
+<span class="w">            </span><span class="c1">// raise the spin time again.</span>
+<span class="w">            </span><span class="kt">float</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">spin_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parameters</span><span class="p">.</span><span class="n">get</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">spin_time_</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">new_ran_out</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">new_found</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">parameters</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">spin_time_</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">spin_time</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">));</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">new_found</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">new_ran_out</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">parameters</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">spin_time_</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">spin_time</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">));</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">milliseconds</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">period_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">spin_time_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">policies</span><span class="o">::</span><span class="n">scheduler_tuning_parameters</span><span class="o">::</span><span class="n">npos</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">found_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ran_out_</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">hpx_main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// bursts of work with idle periods in between, for the tuner to see</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">data</span><span class="p">(</span><span class="mi">100000</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hpx</span><span class="o">::</span><span class="n">for_each</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">execution</span><span class="o">::</span><span class="n">par</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span>
+<span class="w">            </span><span class="p">[](</span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="mf">1.01</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
+<span class="w">        </span><span class="n">hpx</span><span class="o">::</span><span class="n">this_thread</span><span class="o">::</span><span class="n">sleep_for</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">milliseconds</span><span class="p">(</span><span class="mi">20</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;data[0] = &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">local</span><span class="o">::</span><span class="n">finalize</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// make the tuner available as &quot;spin&quot; before the runtime is started</span>
+<span class="w">    </span><span class="n">policies</span><span class="o">::</span><span class="n">register_scheduler_tuner</span><span class="p">(</span>
+<span class="w">        </span><span class="s">&quot;spin&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">[](</span><span class="n">policies</span><span class="o">::</span><span class="n">scheduler_tuner_context</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">spin_tuner</span><span class="o">&gt;</span><span class="p">(</span><span class="n">context</span><span class="p">);</span>
+<span class="w">        </span><span class="p">});</span>
+
+<span class="w">    </span><span class="c1">// use the tuned scheduler with this tuner; the tuner&#39;s own entry needs</span>
+<span class="w">    </span><span class="c1">// a &#39;!&#39; as it has no default</span>
+<span class="w">    </span><span class="n">hpx</span><span class="o">::</span><span class="n">local</span><span class="o">::</span><span class="n">init_params</span><span class="w"> </span><span class="n">init_args</span><span class="p">;</span>
+<span class="w">    </span><span class="n">init_args</span><span class="p">.</span><span class="n">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;hpx.scheduler=local-priority-tuned-fifo&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s">&quot;hpx.scheduler_tuner=spin&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hpx.scheduler_tuner.spin_period!=50&quot;</span><span class="p">};</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">local</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">hpx_main</span><span class="p">,</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">,</span><span class="w"> </span><span class="n">init_args</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>A tuner is created with the scheduler of each thread pool that uses it, before
+the worker threads start, and only one <code class="docutils literal notranslate"><span class="pre">update</span></code> runs at a time, so a tuner
+needs no locks of its own. <code class="docutils literal notranslate"><span class="pre">update</span></code> isn’t run on an <em>HPX</em> thread: a worker
+thread of the pool it tunes calls it directly, on its OS thread, in a round of
+its scheduling loop. It has to return quickly and must not block or suspend
+(no locks that wait, no waiting on futures, no <em>HPX</em> functions that suspend
+the calling thread); anything that blocks, such as writing to a file, belongs
+on an I/O thread.</p>
 </section>
 <section id="static-priority-scheduling-policy">
 <h3>Static priority scheduling policy<a class="headerlink" href="#static-priority-scheduling-policy" title="Link to this heading">#</a></h3>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Launching and configuring HPX applications &#8212; HPX 2.1.0-trunk documentation</title>
+    <title>Launching and configuring HPX applications &#8212; HPX master documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=0df519e6"></script>
+    <script src="../_static/documentation_options.js?v=3dcb4b32"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -142,8 +142,8 @@
       
     
     
-    <img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-light" alt="HPX 2.1.0-trunk documentation - Home"/>
-    <script>document.write(`<img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-dark" alt="HPX 2.1.0-trunk documentation - Home"/>`);</script>
+    <img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-light" alt="HPX master documentation - Home"/>
+    <script>document.write(`<img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-dark" alt="HPX master documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -1321,6 +1321,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/thread_num_tss_hpx_get_thread_pool_num.html">hpx::get_thread_pool_num</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1690,6 +1691,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-hip-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.hip</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-threadpools-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.threadpools</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-scheduler-policy-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-scheduler-tuner-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-idle-tuning-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-tuning-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.tuning</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-thread-queue-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.thread_queue</span></code> configuration section</a></li>
@@ -2081,8 +2083,13 @@ scheduler (the other schedulers use <code class="docutils literal notranslate"><
 <td><p>This setting selects by name the tuner of the <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code>
 scheduler, which decides the values of the settings in
 <span class="xref std std-ref">ini_hpx_scheduler_policy</span> while the scheduler runs. The default,
-<code class="docutils literal notranslate"><span class="pre">static</span></code>, keeps the configured values. Other tuners can be registered
-with <code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::register_scheduler_tuner</span></code>.</p></td>
+<code class="docutils literal notranslate"><span class="pre">static</span></code>, keeps the configured values; <code class="docutils literal notranslate"><span class="pre">recording</span></code> keeps them as
+well and writes what the scheduler counted to a file; <code class="docutils literal notranslate"><span class="pre">null</span></code>
+keeps them too and runs an update every
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.period</span></code> milliseconds that does nothing, which
+shows what the updates alone cost, see <span class="xref std std-ref">ini_hpx_scheduler_tuner</span>.
+Other tuners can be registered with
+<code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::register_scheduler_tuner</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.default_scheduler_mode</span></code></p></td>
 <td><p>This setting defines the scheduler mode of the default thread pool as a
@@ -2277,7 +2284,8 @@ the internal timer thread pool.</p></td>
 <code class="docutils literal notranslate"><span class="pre">hpx.idle_backoff_spin_round_pauses</span></code> they are the tunable settings of its
 rules, which its tuner (<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code>) may change while it runs. At
 their defaults the scheduler decides like the local priority scheduler (see
-<a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-wake-up"><span class="std std-ref">Waking up worker threads</span></a>).</p>
+<a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-wake-up"><span class="std std-ref">Waking up worker threads</span></a>). Their current values are performance counters
+(see <a class="reference internal" href="optimizing_hpx_applications.html#scheduler-tuning-setting-performance-counters"><span class="std std-ref">Thread manager performance counters /scheduler/tuning/setting/&lt;name&gt;</span></a>).</p>
 <div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.scheduler_policy]</span>
 <span class="na">wake_one_max_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_POLICY_WAKE_ONE_MAX_SIZE:small}</span>
 <span class="na">wake_target_only</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_POLICY_WAKE_TARGET_ONLY:1}</span>
@@ -2314,6 +2322,113 @@ creating worker thread wakes up a sleeping worker thread.</p></td>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.free_pass_after_wake</span></code></p></td>
 <td><p>If <code class="docutils literal notranslate"><span class="pre">1</span></code>, a worker thread woken up by new work may steal once without
 the early minima (see <a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-pending-steal"><span class="std std-ref">Stealing pending threads</span></a>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-hpx-scheduler-tuner-configuration-section">
+<h4>The <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code> configuration section<a class="headerlink" href="#the-hpx-scheduler-tuner-configuration-section" title="Link to this heading">#</a></h4>
+<p>These settings are read by the <code class="docutils literal notranslate"><span class="pre">recording</span></code> tuner of the
+<code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code> scheduler (<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner=recording</span></code>)
+when the scheduler of a thread pool is created. A tuner registered by an
+application reads its own entries from this section as well; as they have no
+defaults here, they are set with a <code class="docutils literal notranslate"><span class="pre">!</span></code> after the key, for instance
+<code class="docutils literal notranslate"><span class="pre">--hpx:ini=hpx.scheduler_tuner.my_setting!=1</span></code>.</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.scheduler_tuner]</span>
+<span class="na">period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_TUNER_PERIOD:100}</span>
+<span class="na">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_TUNER_FILE}</span>
+<span class="na">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_TUNER_COLUMNS:deltas}</span>
+<span class="na">record</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_TUNER_RECORD}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="ini-hpx-scheduler-tuner">
+<tbody>
+<tr class="row-odd"><td><p>Property</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.period</span></code></p></td>
+<td><p>The time between two rows of the file in milliseconds (greater than
+<code class="docutils literal notranslate"><span class="pre">0</span></code>). The default is <code class="docutils literal notranslate"><span class="pre">100</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.file</span></code></p></td>
+<td><p>The CSV file the tuner writes, created anew when the scheduler is
+created. If empty (the default), <code class="docutils literal notranslate"><span class="pre">scheduler-tuning-&lt;pool&gt;.csv</span></code> in the
+current directory, named after the thread pool.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.columns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deltas</span></code> (the default) writes the counts since the previous row,
+<code class="docutils literal notranslate"><span class="pre">totals</span></code> the counts since the start.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.record</span></code></p></td>
+<td><p>If set, the rows the <code class="docutils literal notranslate"><span class="pre">recording</span></code> tuner writes are written for the
+tuner selected with <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code> to <code class="docutils literal notranslate"><span class="pre">&lt;record&gt;-&lt;pool&gt;.csv</span></code>:
+after each of its updates (every <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.period</span></code>
+milliseconds for a tuner without an update period), with the values
+of the settings as the tuner decided them. Every tuner of <em>HPX</em>
+supports it; a tuner registered by an application does if its factory
+creates it with <code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::make_scheduler_tuner</span></code>,
+otherwise creating it fails. Empty by default.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every period the tuner writes one row for each worker thread of the pool and
+one for the threads from outside the pool (<code class="docutils literal notranslate"><span class="pre">external</span></code>). A row has the time in
+milliseconds since the tuner was created (<code class="docutils literal notranslate"><span class="pre">ms</span></code>), the pool (<code class="docutils literal notranslate"><span class="pre">pool</span></code>), the
+worker thread (<code class="docutils literal notranslate"><span class="pre">worker</span></code>), the counters, and the values of the tunable
+settings the worker thread decided with (named after their configuration
+entries; empty for <code class="docutils literal notranslate"><span class="pre">external</span></code>). The counters are written while they are
+counted, so a row is approximate. The scheduler keeps them as 32-bit numbers
+that wrap around; the tuner writes the differences between its readings, and
+adds them up for <code class="docutils literal notranslate"><span class="pre">totals</span></code>, so neither wraps, as long as no counter advances by
+<code class="docutils literal notranslate"><span class="pre">2^32</span></code> or more between two readings (a period too long for a busy pool loses
+counts). The update only formats the rows, as it runs on a worker thread: they
+reach the file at most once a second, written by a thread of the I/O pool, and
+the last ones when the scheduler is destroyed. They are (and are available as
+performance counters too, see <a class="reference internal" href="optimizing_hpx_applications.html#scheduler-tuning-performance-counters"><span class="std std-ref">Thread manager performance counters /scheduler/tuning/&lt;name&gt;</span></a>):</p>
+<div class="pst-scrollable-table-container"><table class="table" id="scheduler-tuning-counters">
+<tbody>
+<tr class="row-odd"><td><p>Counters</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">created_&lt;size&gt;</span></code></p></td>
+<td><p>Threads created, by task size (<code class="docutils literal notranslate"><span class="pre">unknown</span></code>, <code class="docutils literal notranslate"><span class="pre">nano</span></code>, <code class="docutils literal notranslate"><span class="pre">small</span></code>,
+<code class="docutils literal notranslate"><span class="pre">medium</span></code>, <code class="docutils literal notranslate"><span class="pre">large</span></code>, see <a class="reference internal" href="executors.html#task-sizes"><span class="std std-ref">Task sizes</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">run_&lt;size&gt;</span></code></p></td>
+<td><p>Threads handed to a worker thread to run, by task size.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wake_none</span></code>, <code class="docutils literal notranslate"><span class="pre">wake_target_if_sleeping</span></code>, <code class="docutils literal notranslate"><span class="pre">wake_one</span></code>, <code class="docutils literal notranslate"><span class="pre">wake_all</span></code></p></td>
+<td><p>What the scheduler decided to wake up for a new thread up to
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_max_size</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wake_by_creator</span></code></p></td>
+<td><p>New threads above that size or without a size, for which the creator
+wakes up sleeping worker threads as before.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">woke_sleeper</span></code></p></td>
+<td><p>Decisions to wake up a worker thread that found one asleep.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sleeper_woken_while_spinning</span></code>, <code class="docutils literal notranslate"><span class="pre">sleeper_woken_with_sentinel</span></code></p></td>
+<td><p>New threads that woke up the sleeping worker thread they were queued
+for while another idle worker thread spun, or while the sentinel spun.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">idle_spin_own_work</span></code>, <code class="docutils literal notranslate"><span class="pre">idle_spin_work_to_steal</span></code>,
+<code class="docutils literal notranslate"><span class="pre">idle_spin_ran_out</span></code>, <code class="docutils literal notranslate"><span class="pre">idle_sentinel</span></code>, <code class="docutils literal notranslate"><span class="pre">idle_work_before_wait</span></code>,
+<code class="docutils literal notranslate"><span class="pre">idle_wait_notified</span></code>, <code class="docutils literal notranslate"><span class="pre">idle_wait_timed_out</span></code></p></td>
+<td><p>How the idle periods of the worker threads ended: while spinning, work
+was found in its own queues or work to steal, or the spin ran out; it
+spun as the sentinel; work was found before it waited; its wait was
+ended by a notification or ran out (see
+<a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-idle-backoff"><span class="std std-ref">Idle backoff</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stolen_&lt;size&gt;</span></code></p></td>
+<td><p>Threads stolen from the pending queues of other worker threads, by
+task size.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">steal_staged</span></code></p></td>
+<td><p>Steals from the staged queues of other worker threads that got tasks.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2649,6 +2764,25 @@ default.</p></td>
 <td><p>The values of these properties define the same costs for one executor
 that runs on <code class="docutils literal notranslate"><span class="pre">&lt;pool</span> <span class="pre">size&gt;</span></code> worker threads, in place of the entries
 above. Not set by default.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;composition&gt;.min_chunk_time_us</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;composition&gt;.core_cost_ns</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;composition&gt;.start_cost_ns</span></code></p></td>
+<td><p>The values of these properties define the same values for one
+executor whose worker threads run on cores of the given kinds, for
+processors with cores of more than one kind (for instance
+performance and efficiency cores). <code class="docutils literal notranslate"><span class="pre">&lt;composition&gt;</span></code> lists the number
+of worker threads on cores of each kind as <code class="docutils literal notranslate"><span class="pre">&lt;number&gt;k&lt;kind&gt;</span></code>,
+joined by <code class="docutils literal notranslate"><span class="pre">_</span></code>: <code class="docutils literal notranslate"><span class="pre">5k0_5k1</span></code> for 5 worker threads on cores of kind 0
+and 5 on cores of kind 1, <code class="docutils literal notranslate"><span class="pre">10k1</span></code> for 10 on cores of kind 1. The
+kinds are those of the topology, from 0 for the most energy
+efficient where it can rank them. An executor whose pool has the
+given composition uses these values in place of those for its number
+of worker threads, whatever the pool is called: the values describe
+the cores, not the application’s pools. On a machine whose cores
+are all of one kind, no <code class="docutils literal notranslate"><span class="pre">&lt;composition&gt;</span></code> is written: such values
+are given as the entries for <code class="docutils literal notranslate"><span class="pre">&lt;pool</span> <span class="pre">size&gt;</span></code>, and entries for a
+<code class="docutils literal notranslate"><span class="pre">&lt;composition&gt;</span></code> are ignored there. Not set by default.</p></td>
 </tr>
 </tbody>
 </table>
@@ -4677,6 +4811,7 @@ activated.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-hip-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.hip</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-threadpools-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.threadpools</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-scheduler-policy-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-scheduler-tuner-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-idle-tuning-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-tuning-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.tuning</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-thread-queue-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.thread_queue</span></code> configuration section</a></li>

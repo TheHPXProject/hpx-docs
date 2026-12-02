@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tuning HPX for a machine &#8212; HPX 2.1.0-trunk documentation</title>
+    <title>Tuning HPX for a machine &#8212; HPX master documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=0df519e6"></script>
+    <script src="../_static/documentation_options.js?v=3dcb4b32"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -142,8 +142,8 @@
       
     
     
-    <img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-light" alt="HPX 2.1.0-trunk documentation - Home"/>
-    <script>document.write(`<img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-dark" alt="HPX 2.1.0-trunk documentation - Home"/>`);</script>
+    <img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-light" alt="HPX master documentation - Home"/>
+    <script>document.write(`<img src="../_static/HPX_STELLAR_blue.png" class="logo__image only-dark" alt="HPX master documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -1321,6 +1321,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/thread_num_tss_hpx_get_thread_pool_num.html">hpx::get_thread_pool_num</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1757,7 +1758,7 @@ the files <em>HPX</em> loads at startup (see <a class="reference internal" href=
 <code class="docutils literal notranslate"><span class="pre">.hpx.ini</span></code> in the directory the applications are started in, to make its
 settings their defaults.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id2">
-<caption><span class="caption-number">Table 125 </span><span class="caption-text">The general options of <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code></span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 127 </span><span class="caption-text">The general options of <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code></span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--&lt;area&gt;</span></code></p></td>
 <td><p>Tune this area (for instance <code class="docutils literal notranslate"><span class="pre">--idle</span></code>); may be given for more than
@@ -1906,7 +1907,7 @@ system timer during the measurements to the fingerprint
 (<code class="docutils literal notranslate"><span class="pre">idle_timer_resolution_us</span></code>, for information; it changes with the other
 processes on Windows).</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id3">
-<caption><span class="caption-number">Table 126 </span><span class="caption-text">The options of the idle area</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 128 </span><span class="caption-text">The options of the idle area</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--configuration</span></code>, <code class="docutils literal notranslate"><span class="pre">-c</span></code></p></td>
 <td><p>A scheduler and its tuner as <code class="docutils literal notranslate"><span class="pre">&lt;scheduler&gt;[:&lt;tuner&gt;]</span></code>, named as
@@ -1986,7 +1987,7 @@ and whose body has a task size (see <a class="reference internal" href="executor
 pass <code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code> explicitly; the file’s comments say which of
 the two the build of <em>HPX</em> does.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id4">
-<caption><span class="caption-number">Table 127 </span><span class="caption-text">The options of the chunk area</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 129 </span><span class="caption-text">The options of the chunk area</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--chunk-pool-size</span></code></p></td>
 <td><p>A pool size in worker threads, one per core, to time the regions for;
@@ -2049,7 +2050,7 @@ adds the size of each cache level up to L3 (<code class="docutils literal notran
 the size of a cache line (<code class="docutils literal notranslate"><span class="pre">memory_line_size</span></code>) to the fingerprint, compared
 by <code class="docutils literal notranslate"><span class="pre">hpx_tune</span> <span class="pre">--check</span></code> only.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id5">
-<caption><span class="caption-number">Table 128 </span><span class="caption-text">The options of the memory area</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 130 </span><span class="caption-text">The options of the memory area</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--memory-runs</span></code></p></td>
 <td><p>The child processes that time the copies, one after the other (<code class="docutils literal notranslate"><span class="pre">3</span></code>
@@ -2125,7 +2126,7 @@ the other node that differ from this host’s (<code class="docutils literal not
 compared by <code class="docutils literal notranslate"><span class="pre">hpx_tune</span> <span class="pre">--check</span></code> only. <code class="docutils literal notranslate"><span class="pre">parcel_measured</span></code>, what was measured
 by placement and parcelport, is for information.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id6">
-<caption><span class="caption-number">Table 129 </span><span class="caption-text">The options of the parcel area</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 131 </span><span class="caption-text">The options of the parcel area</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--parcel-configurations</span></code></p></td>
 <td><p>A parcelport to measure, <code class="docutils literal notranslate"><span class="pre">tcp</span></code> or <code class="docutils literal notranslate"><span class="pre">mpi</span></code>; may be given more than
