@@ -1702,6 +1702,7 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-a-debugger-with-hpx-applications">Using a debugger with <em>HPX</em> applications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-hpx-threads-with-gdb">Inspecting <em>HPX</em> threads with <code class="docutils literal notranslate"><span class="pre">gdb</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-sanitizers-with-hpx-applications">Using sanitizers with <em>HPX</em> applications</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debugging-applications-using-core-files">Debugging applications using core files</a></li>
 </ul>
@@ -1729,7 +1730,8 @@ optimizations but keeps debugging symbols. This can often compress call stacks
 significantly. On the other hand, stepping through the code can also be more
 difficult because of statements being reordered and variables being optimized
 away. Also, note that because <em>HPX</em> implements user-space threads and context
-switching, call stacks may not always be complete in a debugger.</p>
+switching, a debugger only shows the call stacks of the threads that run at
+the moment; see <a class="reference internal" href="#debugging-hpx-threads"><span class="std std-ref">Inspecting HPX threads with gdb</span></a> for the others.</p>
 <p><em>HPX</em> launches not only worker threads but also a few helper threads. The first
 thread is the main thread, which typically does no work in an <em>HPX</em> application,
 except at startup and shutdown. If using the default settings, <em>HPX</em> will spawn
@@ -1744,6 +1746,96 @@ set non-stop on
 </div>
 <p>Non-stop mode allows users to have a single thread stop on a breakpoint without
 stopping all other threads as well.</p>
+</section>
+<section id="inspecting-hpx-threads-with-gdb">
+<span id="debugging-hpx-threads"></span><h2>Inspecting <em>HPX</em> threads with <code class="docutils literal notranslate"><span class="pre">gdb</span></code><a class="headerlink" href="#inspecting-hpx-threads-with-gdb" title="Link to this heading">#</a></h2>
+<p>A debugger only knows the operating system threads of a process. The <em>HPX</em>
+threads that are suspended at the moment (waiting for a future, a lock or a
+condition variable) or that wait in the queues of the schedulers are not among
+them, and <code class="docutils literal notranslate"><span class="pre">thread</span> <span class="pre">apply</span> <span class="pre">all</span> <span class="pre">bt</span></code> doesn’t show their call stacks. In a hung
+<em>HPX</em> application all operating system threads often just sit in the
+scheduling loops of their thread pools, while the threads that matter are
+suspended <em>HPX</em> threads.</p>
+<p>The file <code class="docutils literal notranslate"><span class="pre">tools/gdb/hpx.py</span></code> in the <em>HPX</em> source tree adds <code class="docutils literal notranslate"><span class="pre">gdb</span></code> commands
+for the <em>HPX</em> threads of an application. Load it at the <code class="docutils literal notranslate"><span class="pre">gdb</span></code> prompt, or add
+the line to <code class="docutils literal notranslate"><span class="pre">~/.gdbinit</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source &lt;hpx source directory&gt;/tools/gdb/hpx.py
+</pre></div>
+</div>
+<p>The commands are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">hpx</span> <span class="pre">list</span> <span class="pre">threads</span> <span class="pre">[text]</span></code></dt><dd><p>One line per <em>HPX</em> thread: its id, thread pool, state, restart state,
+priority, parent thread, description (what it runs) and what it waits for.
+With <code class="docutils literal notranslate"><span class="pre">text</span></code>, only the lines that contain it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hpx</span> <span class="pre">thread</span> <span class="pre">info</span> <span class="pre">&lt;id&gt;</span></code></dt><dd><p>All data of one <em>HPX</em> thread.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hpx</span> <span class="pre">bt</span> <span class="pre">&lt;id&gt;</span> <span class="pre">[n]</span></code></dt><dd><p>The call stack (<code class="docutils literal notranslate"><span class="pre">n</span></code> frames, 40 by default) of the <em>HPX</em> thread <code class="docutils literal notranslate"><span class="pre">&lt;id&gt;</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hpx</span> <span class="pre">bt</span> <span class="pre">all</span> <span class="pre">[state]</span> <span class="pre">[n]</span></code></dt><dd><p>The call stacks of all <em>HPX</em> threads that have one, or only of those in
+<code class="docutils literal notranslate"><span class="pre">state</span></code> (for instance <code class="docutils literal notranslate"><span class="pre">suspended</span></code> or <code class="docutils literal notranslate"><span class="pre">pending</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hpx</span> <span class="pre">thread</span> <span class="pre">&lt;id&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx</span> <span class="pre">thread</span> <span class="pre">restore</span></code></dt><dd><p>Show the call stack of the <em>HPX</em> thread <code class="docutils literal notranslate"><span class="pre">&lt;id&gt;</span></code> in the selected operating
+system thread, from frame <code class="docutils literal notranslate"><span class="pre">#1</span></code> on (frame <code class="docutils literal notranslate"><span class="pre">#0</span></code> stays the operating system
+thread’s own frame), so that <code class="docutils literal notranslate"><span class="pre">frame</span></code>, <code class="docutils literal notranslate"><span class="pre">up</span></code>, <code class="docutils literal notranslate"><span class="pre">down</span></code> and
+<code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">locals</span></code> work on it. <code class="docutils literal notranslate"><span class="pre">hpx</span> <span class="pre">thread</span> <span class="pre">restore</span></code> shows the operating
+system thread’s own call stack again, continuing the application does that
+as well.</p>
+</dd>
+</dl>
+<p>The id of an <em>HPX</em> thread is the address of its thread data (what
+<code class="docutils literal notranslate"><span class="pre">hpx::threads::get_self_id_data()</span></code> returns in the thread). An <code class="docutils literal notranslate"><span class="pre">&lt;id&gt;</span></code> is a
+number or a variable that holds it: a variable of the program, a member of one
+(<code class="docutils literal notranslate"><span class="pre">a.b</span></code>, <code class="docutils literal notranslate"><span class="pre">p-&gt;b</span></code>) or a convenience variable (<code class="docutils literal notranslate"><span class="pre">$t</span></code>). Other expressions are
+refused, so that no code of the program runs.</p>
+<p>The commands don’t call any function of the application and don’t change its
+registers. They work on running applications, on applications that hang while
+holding locks, and on core files (see <a class="reference internal" href="#debugging-core"><span class="std std-ref">Debugging applications using core files</span></a>). They need the
+debugging information of <em>HPX</em> (a <code class="docutils literal notranslate"><span class="pre">Debug</span></code> or <code class="docutils literal notranslate"><span class="pre">RelWithDebInfo</span></code> build). The
+call stacks of suspended threads are supported with <em>HPX</em>’s own context
+switching on x86-64 Linux and with Boost.Context
+(<a class="reference internal" href="cmake_variables.html#cmdoption-arg-HPX_WITH_GENERIC_CONTEXT_COROUTINES-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_GENERIC_CONTEXT_COROUTINES:BOOL</span></code></a>, used on AArch64 for
+instance).</p>
+<p>On a running application, all its threads have to be stopped while the
+<code class="docutils literal notranslate"><span class="pre">hpx</span></code> commands run, as in <code class="docutils literal notranslate"><span class="pre">gdb</span></code>’s default all-stop mode. In non-stop mode
+(see above), stop them with <code class="docutils literal notranslate"><span class="pre">interrupt</span> <span class="pre">-a</span></code> first: otherwise an <em>HPX</em> thread
+can resume while a command reads its state and its call stack, and the command
+shows a stale or inconsistent call stack. <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">non-stop</span> <span class="pre">off</span></code> has to be given
+before the application is started or attached to.</p>
+<p>For example, an application that hangs in the destructor of an executor
+(output shortened):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(gdb) hpx list threads
+thread             pool       state       restart   priority parent             description / waits on
+0x7f9fd001fc00     default    pending     signaled  normal   0x0                hpx_main / suspending_fork_join_executor::stop_workers
+0x7f9fd8020b60     default    pending     signaled  low      0x7f9fd001fc00     suspending_fork_join_executor: thread (0) / &lt;unknown&gt;
+2 HPX threads
+(gdb) hpx bt all 6
+== HPX thread 0x7f9fd001fc00 (default, pending), hpx_main / suspending_fork_join_executor::stop_workers
+#1  ... in hpx::threads::coroutines::detail::lx::swap_context (from=..., to=...) at .../context_linux_x86.hpp:614
+#2  ... in hpx::threads::coroutines::detail::context_base&lt;...&gt;::do_yield (this=...) at .../context_base.hpp:394
+...
+#6  ... in hpx::threads::execution_agent::do_yield (this=..., desc=... &quot;suspending_fork_join_executor::stop_workers&quot;, ...)
+== HPX thread 0x7f9fd8020b60 (default, pending), suspending_fork_join_executor: thread (0) / &lt;unknown&gt;
+HPX thread 0x7f9fd8020b60 has not run yet: it has no stack to show
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">hpx_main</span></code> waits in a loop that yields (it is pending again and again) for
+the executor’s worker thread, which has a lower priority and has never run.</p>
+<p>Some things to keep in mind:</p>
+<ul class="simple">
+<li><p>An <em>HPX</em> thread in the state <code class="docutils literal notranslate"><span class="pre">active</span></code> runs on an operating system thread
+at the moment. Its saved registers are out of date, its call stack is that of
+an operating system thread (<code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">threads</span></code>, <code class="docutils literal notranslate"><span class="pre">thread</span> <span class="pre">apply</span> <span class="pre">all</span> <span class="pre">bt</span></code>). A
+thread that waits in a loop that yields is active or pending most of the
+time.</p></li>
+<li><p>A thread that has not run yet has no call stack. The data of a terminated
+thread may already belong to a new thread.</p></li>
+<li><p>To attach to an application that runs in a container, use the <code class="docutils literal notranslate"><span class="pre">gdb</span></code> of the
+host and <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">sysroot</span> <span class="pre">/proc/&lt;pid&gt;/root</span></code> before <code class="docutils literal notranslate"><span class="pre">attach</span> <span class="pre">&lt;pid&gt;</span></code>.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">tools/gdb/README.md</span></code> describes how the commands find the threads and their
+call stacks, and has more notes on debugging hangs, for instance on adding
+diagnostics that don’t make a hang that depends on timing go away.</p>
 </section>
 <section id="using-sanitizers-with-hpx-applications">
 <h2>Using sanitizers with <em>HPX</em> applications<a class="headerlink" href="#using-sanitizers-with-hpx-applications" title="Link to this heading">#</a></h2>
@@ -1787,7 +1879,10 @@ write them. On most Unix systems this can be done by calling:</p>
 </pre></div>
 </div>
 <p>The debugger should now display the last state of the application. The default
-file name for core files is <code class="docutils literal notranslate"><span class="pre">core</span></code>.</p>
+file name for core files is <code class="docutils literal notranslate"><span class="pre">core</span></code>.
+The commands for <em>HPX</em> threads (see <a class="reference internal" href="#debugging-hpx-threads"><span class="std std-ref">Inspecting HPX threads with gdb</span></a>) work on
+core files as well. A core file of a hung application can be written with
+<code class="docutils literal notranslate"><span class="pre">gcore</span> <span class="pre">&lt;pid&gt;</span></code> (or <code class="docutils literal notranslate"><span class="pre">gcore</span></code> in <code class="docutils literal notranslate"><span class="pre">gdb</span></code> after attaching to it).</p>
 </section>
 </section>
 
@@ -1837,6 +1932,7 @@ file name for core files is <code class="docutils literal notranslate"><span cla
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-a-debugger-with-hpx-applications">Using a debugger with <em>HPX</em> applications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-hpx-threads-with-gdb">Inspecting <em>HPX</em> threads with <code class="docutils literal notranslate"><span class="pre">gdb</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-sanitizers-with-hpx-applications">Using sanitizers with <em>HPX</em> applications</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debugging-applications-using-core-files">Debugging applications using core files</a></li>
 </ul>
