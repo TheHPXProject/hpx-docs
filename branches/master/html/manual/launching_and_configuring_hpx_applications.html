@@ -923,6 +923,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/async_cuda/api/full_api.html">async_cuda</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/async_cuda/api/cublas_executor.html">hpx/async_cuda/cublas_executor.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/async_cuda/api/cuda_executor.html">hpx/async_cuda/cuda_executor.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/async_cuda/api/cuda_polling_helper.html">hpx/async_cuda/cuda_polling_helper.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/async_local/api/full_api.html">async_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -933,9 +934,11 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/async_mpi/api/full_api.html">async_mpi</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/async_mpi/api/mpi_executor.html">hpx/async_mpi/mpi_executor.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/async_mpi/api/transform_mpi.html">hpx/async_mpi/transform_mpi.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/async_mpi/api/mpi_future.html">hpx/async_mpi/mpi_future.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/async_sycl/api/full_api.html">async_sycl</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/async_sycl/api/sycl_polling_helper.html">hpx/async_sycl/sycl_polling_helper.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/async_sycl/api/sycl_executor.html">hpx/async_sycl/sycl_executor.hpp</a></li>
 </ul>
 </details></li>
@@ -1707,7 +1710,10 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-system-configuration-section">The <code class="docutils literal notranslate"><span class="pre">system</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-configuration-section">The <em>HPX</em> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-tracing-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.tracing</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-cuda-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.cuda</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-hip-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.hip</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-mpi-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.mpi</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-sycl-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.sycl</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-threadpools-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.threadpools</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-scheduler-policy-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-scheduler-tuner-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code> configuration section</a></li>
@@ -2237,6 +2243,30 @@ the next task creation. Only present on Tracy builds
 </table>
 </div>
 </section>
+<section id="the-hpx-cuda-configuration-section">
+<h4>The <code class="docutils literal notranslate"><span class="pre">hpx.cuda</span></code> configuration section<a class="headerlink" href="#the-hpx-cuda-configuration-section" title="Link to this heading">#</a></h4>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.cuda]</span>
+<span class="na">polling_pool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_CUDA_POLLING_POOL:}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="ini-hpx-cuda">
+<tbody>
+<tr class="row-odd"><td><p>Property</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.cuda.polling_pool</span></code></p></td>
+<td><p>The thread pool that polls for the completion of the work <em>HPX</em>
+waits for on a GPU (for instance through
+<code class="docutils literal notranslate"><span class="pre">hpx::cuda::experimental::get_future_with_event</span></code>), empty (the
+default) for the first pool. The polling is enabled on this pool the
+first time it is needed and stays enabled until the runtime stops;
+<code class="docutils literal notranslate"><span class="pre">hpx::cuda::experimental::set_polling_pool</span></code> moves it to another
+pool. Only present when <em>HPX</em> was built with CUDA or HIP.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="the-hpx-hip-configuration-section">
 <h4>The <code class="docutils literal notranslate"><span class="pre">hpx.hip</span></code> configuration section<a class="headerlink" href="#the-hpx-hip-configuration-section" title="Link to this heading">#</a></h4>
 <div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.hip]</span>
@@ -2261,6 +2291,55 @@ warm-up runs as a pre-startup function on the thread that later runs
 <code class="docutils literal notranslate"><span class="pre">hpx_main</span></code>, which has a large stack (<code class="docutils literal notranslate"><span class="pre">hpx.stacks.large_size</span></code>), and
 takes about two seconds per device. Only present when <em>HPX</em> was built
 with HIP.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-hpx-mpi-configuration-section">
+<h4>The <code class="docutils literal notranslate"><span class="pre">hpx.mpi</span></code> configuration section<a class="headerlink" href="#the-hpx-mpi-configuration-section" title="Link to this heading">#</a></h4>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.mpi]</span>
+<span class="na">polling_pool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_MPI_POLLING_POOL:}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="ini-hpx-mpi">
+<tbody>
+<tr class="row-odd"><td><p>Property</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.mpi.polling_pool</span></code></p></td>
+<td><p>The thread pool that polls for the completion of MPI requests (for
+instance those waited for through
+<code class="docutils literal notranslate"><span class="pre">hpx::mpi::experimental::get_future</span></code>), empty (the default) for the
+first pool. The polling is enabled on this pool the first time it is
+needed and stays enabled until the runtime stops;
+<code class="docutils literal notranslate"><span class="pre">hpx::mpi::experimental::set_polling_pool</span></code> moves it to another pool.
+Only present when <em>HPX</em> was built with asynchronous MPI support
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_ASYNC_MPI=ON</span></code>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-hpx-sycl-configuration-section">
+<h4>The <code class="docutils literal notranslate"><span class="pre">hpx.sycl</span></code> configuration section<a class="headerlink" href="#the-hpx-sycl-configuration-section" title="Link to this heading">#</a></h4>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.sycl]</span>
+<span class="na">polling_pool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SYCL_POLLING_POOL:}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="ini-hpx-sycl">
+<tbody>
+<tr class="row-odd"><td><p>Property</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.sycl.polling_pool</span></code></p></td>
+<td><p>The thread pool that polls for the completion of SYCL events (for
+instance those waited for through
+<code class="docutils literal notranslate"><span class="pre">hpx::sycl::experimental::get_future</span></code>), empty (the default) for the
+first pool. The polling is enabled on this pool the first time it is
+needed and stays enabled until the runtime stops;
+<code class="docutils literal notranslate"><span class="pre">hpx::sycl::experimental::set_polling_pool</span></code> moves it to another pool.
+Only present when <em>HPX</em> was built with SYCL.</p></td>
 </tr>
 </tbody>
 </table>
@@ -4827,7 +4906,10 @@ activated.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-system-configuration-section">The <code class="docutils literal notranslate"><span class="pre">system</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-configuration-section">The <em>HPX</em> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-tracing-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.tracing</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-cuda-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.cuda</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-hip-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.hip</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-mpi-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.mpi</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-sycl-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.sycl</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-threadpools-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.threadpools</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-scheduler-policy-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-scheduler-tuner-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code> configuration section</a></li>
