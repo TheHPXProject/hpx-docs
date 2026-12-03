@@ -923,7 +923,6 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/async_cuda/api/full_api.html">async_cuda</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/async_cuda/api/cublas_executor.html">hpx/async_cuda/cublas_executor.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/async_cuda/api/cuda_executor.html">hpx/async_cuda/cuda_executor.hpp</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../libs/core/async_cuda/api/cuda_polling_helper.html">hpx/async_cuda/cuda_polling_helper.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/async_local/api/full_api.html">async_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -934,11 +933,9 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/async_mpi/api/full_api.html">async_mpi</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/async_mpi/api/mpi_executor.html">hpx/async_mpi/mpi_executor.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/async_mpi/api/transform_mpi.html">hpx/async_mpi/transform_mpi.hpp</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../libs/core/async_mpi/api/mpi_future.html">hpx/async_mpi/mpi_future.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/async_sycl/api/full_api.html">async_sycl</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../libs/core/async_sycl/api/sycl_polling_helper.html">hpx/async_sycl/sycl_polling_helper.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/async_sycl/api/sycl_executor.html">hpx/async_sycl/sycl_executor.hpp</a></li>
 </ul>
 </details></li>
@@ -1725,19 +1722,16 @@ temperature of the current segment in the next timestep as shown by
 <p><span class="caption-number">Fig. 2 </span><span class="caption-text">Heat diffusion example program flow.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>We parallelize this code over the following eight examples. Examples 4 and 8
-also have versions that run on GPUs:</p>
+<p>We parallelize this code over the following eight examples:</p>
 <ul class="simple">
 <li><p><a class="reference download internal" download="" href="../_downloads/15487131c52c6487f27ab78c60499d37/1d_stencil_1.cpp"><code class="xref download docutils literal notranslate"><span class="pre">Example</span> <span class="pre">1</span></code></a></p></li>
 <li><p><a class="reference download internal" download="" href="../_downloads/ff51c184f6f27ffe1ac8fbc0f28ea47b/1d_stencil_2.cpp"><code class="xref download docutils literal notranslate"><span class="pre">Example</span> <span class="pre">2</span></code></a></p></li>
 <li><p><a class="reference download internal" download="" href="../_downloads/4cb45820e6f6f8a05757084e21d17736/1d_stencil_3.cpp"><code class="xref download docutils literal notranslate"><span class="pre">Example</span> <span class="pre">3</span></code></a></p></li>
 <li><p><a class="reference download internal" download="" href="../_downloads/3415f7f3f33e09003b63c9bd3b24a11b/1d_stencil_4.cpp"><code class="xref download docutils literal notranslate"><span class="pre">Example</span> <span class="pre">4</span></code></a></p></li>
-<li><p><a class="reference download internal" download="" href="../_downloads/b53cfe1b2b384bb366ee6dbdc0cec077/1d_stencil_4_gpu.cu"><code class="xref download docutils literal notranslate"><span class="pre">Example</span> <span class="pre">4</span> <span class="pre">on</span> <span class="pre">GPUs</span></code></a></p></li>
 <li><p><a class="reference download internal" download="" href="../_downloads/6fcd0e6fdb6ce242855e5c4b4773129f/1d_stencil_5.cpp"><code class="xref download docutils literal notranslate"><span class="pre">Example</span> <span class="pre">5</span></code></a></p></li>
 <li><p><a class="reference download internal" download="" href="../_downloads/48f28094bcf0ac3599ad30d740006767/1d_stencil_6.cpp"><code class="xref download docutils literal notranslate"><span class="pre">Example</span> <span class="pre">6</span></code></a></p></li>
 <li><p><a class="reference download internal" download="" href="../_downloads/8718f91881bfac20e1674d008f5651e3/1d_stencil_7.cpp"><code class="xref download docutils literal notranslate"><span class="pre">Example</span> <span class="pre">7</span></code></a></p></li>
 <li><p><a class="reference download internal" download="" href="../_downloads/cfe09f790b10e426a4df9aa7a05d509e/1d_stencil_8.cpp"><code class="xref download docutils literal notranslate"><span class="pre">Example</span> <span class="pre">8</span></code></a></p></li>
-<li><p><a class="reference download internal" download="" href="../_downloads/db1f1b19f756015bf16a2f26571ba063/1d_stencil_8_gpu.cu"><code class="xref download docutils literal notranslate"><span class="pre">Example</span> <span class="pre">8</span> <span class="pre">on</span> <span class="pre">GPUs</span></code></a></p></li>
 </ul>
 <p>The first example is straight serial code. In this code we instantiate a vector
 <code class="docutils literal notranslate"><span class="pre">U</span></code> that contains two vectors of doubles as seen in the structure
@@ -1903,101 +1897,6 @@ many data points are represented by one future, a user can control the
 grainsize of the simulation. The rest of the code is then futurized in the same
 manner as example 2. It should be noted how strikingly similar
 example 4 is to example 2.</p>
-<p>Example 4 also changes how the data of a partition is stored and computed. The
-data is a <code class="docutils literal notranslate"><span class="pre">std::vector&lt;double&gt;</span></code>. Each time step needs a new vector for every
-partition, and creating a vector initializes all of its elements, so
-<code class="docutils literal notranslate"><span class="pre">partition_data</span></code> takes its vector from a small store which keeps the vectors
-of finished time steps, and gives it back once the partition is gone. The heat
-operator becomes two function objects: <code class="docutils literal notranslate"><span class="pre">heat_interior</span></code> for the interior
-elements of a partition, which need nothing but the partition itself, and
-<code class="docutils literal notranslate"><span class="pre">heat_boundary</span></code> for the two elements at its ends, which take their outer
-neighbor from the neighboring partitions. The <em>HPX</em> parallel algorithm
-<code class="docutils literal notranslate"><span class="pre">hpx::for_each_n</span></code> runs them for each element. They are passed to it wrapped
-by <code class="docutils literal notranslate"><span class="pre">hpx::nano_task</span></code>, which tells the algorithm that one of their calls runs
-for about a nanosecond, a hint on how to divide the elements among the cores.
-The algorithms run with the execution policy defined at the top of the
-example:</p>
-<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">vector_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">;</span>
-<span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">execution</span><span class="o">::</span><span class="n">seq</span><span class="p">;</span>
-</pre></div>
-</div>
-<p>As a partition already is computed by one <em>HPX</em> thread, <code class="docutils literal notranslate"><span class="pre">hpx::execution::seq</span></code>
-computes its elements on that thread. <code class="docutils literal notranslate"><span class="pre">1d_stencil_4_parallel</span></code> is the same
-example with <code class="docutils literal notranslate"><span class="pre">hpx::execution::par</span></code>, which computes the elements of each
-partition in parallel as well.</p>
-<p><code class="docutils literal notranslate"><span class="pre">1d_stencil_4_gpu</span></code> runs example 4 on GPUs. It is built only if <em>HPX</em> was
-configured with CUDA or HIP (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_CUDA</span></code> or <code class="docutils literal notranslate"><span class="pre">HPX_WITH_HIP</span></code>) and with
-Thrust support (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_THRUST</span></code>). It is written such that it differs from
-example 4 mainly in two places: the type of the vector holding a partition’s
-data and the execution policy the <em>HPX</em> parallel algorithms run with. Both are
-defined at the top of each example:</p>
-<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// 1d_stencil_4</span>
-<span class="k">using</span><span class="w"> </span><span class="n">vector_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">;</span>
-<span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">execution</span><span class="o">::</span><span class="n">seq</span><span class="p">;</span>
-
-<span class="c1">// 1d_stencil_4_gpu</span>
-<span class="k">using</span><span class="w"> </span><span class="n">vector_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">thrust</span><span class="o">::</span><span class="n">device_vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">;</span>
-<span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">thrust</span><span class="o">::</span><span class="n">thrust_device</span><span class="p">;</span>
-</pre></div>
-</div>
-<p>The only other difference is how <code class="docutils literal notranslate"><span class="pre">1d_stencil_4_gpu</span></code> waits for the
-algorithms, see below. Comparing the two examples side by side shows what
-moving the work onto a GPU actually takes.</p>
-<p>In <code class="docutils literal notranslate"><span class="pre">1d_stencil_4_gpu</span></code>, the data of a partition lives in GPU memory, in an
-<code class="docutils literal notranslate"><span class="pre">hpx::thrust::device_vector&lt;double&gt;</span></code>. This is a <code class="docutils literal notranslate"><span class="pre">thrust::device_vector</span></code>
-whose memory comes from <em>HPX</em>’s pools of device memory, so that allocating it
-is cheap. Creating a <code class="docutils literal notranslate"><span class="pre">device_vector</span></code> of a given size initializes its elements
-with a kernel and waits for it, so the store of example 4, which hands out the
-vectors of finished time steps again, matters even more here. The heat
-operators <code class="docutils literal notranslate"><span class="pre">heat_interior</span></code> and <code class="docutils literal notranslate"><span class="pre">heat_boundary</span></code> now run on the GPU, for each
-element of a partition, as do the initial values. <code class="docutils literal notranslate"><span class="pre">heat_part</span></code> launches them
-as shown below.</p>
-<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="c1">// The partitioned operator, it invokes the heat operators above on all</span>
-<span class="w">    </span><span class="c1">// elements of a partition.</span>
-<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">partition_data</span><span class="w"> </span><span class="nf">heat_part</span><span class="p">(</span><span class="n">partition_data</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">left</span><span class="p">,</span>
-<span class="w">        </span><span class="n">partition_data</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">middle</span><span class="p">,</span><span class="w"> </span><span class="n">partition_data</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">right</span><span class="p">)</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">middle</span><span class="p">.</span><span class="n">size</span><span class="p">();</span>
-<span class="w">        </span><span class="n">partition_data</span><span class="w"> </span><span class="n">next</span><span class="p">(</span><span class="n">size</span><span class="p">);</span>
-
-<span class="w">        </span><span class="c1">// With the synchronous policy, the core running this HPX thread would</span>
-<span class="w">        </span><span class="c1">// wait until the GPU has run the kernels. The task policy makes the</span>
-<span class="w">        </span><span class="c1">// algorithms return futures instead: both kernels are launched before</span>
-<span class="w">        </span><span class="c1">// waiting for them, and waiting suspends only this HPX thread, so that</span>
-<span class="w">        </span><span class="c1">// the core computes other partitions meanwhile.</span>
-<span class="w">        </span><span class="n">hpx</span><span class="o">::</span><span class="n">future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">interior</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">for_each_n</span><span class="p">(</span>
-<span class="w">            </span><span class="n">policy</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">execution</span><span class="o">::</span><span class="n">task</span><span class="p">),</span>
-<span class="w">            </span><span class="n">hpx</span><span class="o">::</span><span class="n">util</span><span class="o">::</span><span class="n">counting_iterator</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">            </span><span class="n">hpx</span><span class="o">::</span><span class="n">nano_task</span><span class="p">(</span>
-<span class="w">                </span><span class="n">heat_interior</span><span class="p">{</span><span class="n">middle</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">next</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">dx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span><span class="p">)}));</span>
-<span class="w">        </span><span class="n">hpx</span><span class="o">::</span><span class="n">for_each_n</span><span class="p">(</span><span class="n">policy</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">execution</span><span class="o">::</span><span class="n">task</span><span class="p">),</span>
-<span class="w">            </span><span class="n">hpx</span><span class="o">::</span><span class="n">util</span><span class="o">::</span><span class="n">counting_iterator</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">            </span><span class="n">hpx</span><span class="o">::</span><span class="n">nano_task</span><span class="p">(</span>
-<span class="w">                </span><span class="n">heat_boundary</span><span class="p">{</span><span class="n">left</span><span class="p">.</span><span class="n">data</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">middle</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span>
-<span class="w">                    </span><span class="n">right</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">next</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">dx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span><span class="p">)}))</span>
-<span class="w">            </span><span class="p">.</span><span class="n">get</span><span class="p">();</span>
-<span class="w">        </span><span class="n">interior</span><span class="p">.</span><span class="n">get</span><span class="p">();</span>
-
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">next</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-</pre></div>
-</div>
-<p>The calls go through the <em>HPX</em> parallel algorithm <code class="docutils literal notranslate"><span class="pre">hpx::for_each_n</span></code>. Given a
-Thrust execution policy, <em>HPX</em> hands the call to the corresponding Thrust
-algorithm. <code class="docutils literal notranslate"><span class="pre">hpx::thrust::thrust_device</span></code> runs the algorithm on the GPU and
-waits for it, as <code class="docutils literal notranslate"><span class="pre">hpx::execution::seq</span></code> does on the CPU, and example 4 calls
-its algorithms just like that. On the GPU, however, waiting this way would keep
-the core that runs <code class="docutils literal notranslate"><span class="pre">heat_part</span></code> busy until the GPU has run the kernel.
-<code class="docutils literal notranslate"><span class="pre">1d_stencil_4_gpu</span></code> therefore uses
-<code class="docutils literal notranslate"><span class="pre">hpx::thrust::thrust_device(hpx::execution::task)</span></code>, which makes the
-algorithms return futures instead. <code class="docutils literal notranslate"><span class="pre">heat_part</span></code> launches both
-kernels before it waits for them, and waiting with <code class="docutils literal notranslate"><span class="pre">.get()</span></code> suspends only the
-<em>HPX</em> thread running <code class="docutils literal notranslate"><span class="pre">heat_part</span></code>: the core computes other partitions
-meanwhile. <em>HPX</em> learns that a kernel has finished by polling the GPU’s events,
-which it enables automatically.</p>
-<p>This way, <code class="docutils literal notranslate"><span class="pre">heat_part</span></code> keeps the form it has in example 4: it takes the
-partitions’ data and returns the new partition, and the dataflow graph stays
-exactly as it was.</p>
 <p>Example 4 finally shows good results. This code scales equivalently to the
 OpenMP version. While these results are promising, there are more opportunities
 to improve the application’s scalability. Currently, this code only runs on one
@@ -2127,96 +2026,9 @@ the GIDs of neighboring partitions visible to each other, we created two buffers
 to store the GIDs of the remote neighboring partitions on the left and right
 respectively. These buffers are filled by sending the GID of newly created
 edge partitions to the right and left buffers of the neighboring localities.</p>
-<p>Example 8 stores and computes the data of a partition the way example 4 does:
-in a <code class="docutils literal notranslate"><span class="pre">std::vector&lt;double&gt;</span></code>, with the heat operators as function objects run by
-<code class="docutils literal notranslate"><span class="pre">hpx::for_each_n</span></code>. As a partition’s data is copied wherever it is passed
-around, <code class="docutils literal notranslate"><span class="pre">partition_data</span></code> holds its vector through a <code class="docutils literal notranslate"><span class="pre">std::shared_ptr</span></code>, and
-the copies share it. The vectors come from a <code class="docutils literal notranslate"><span class="pre">partition_allocator</span></code>, which
-keeps the vectors no partition refers to any more and hands them out again.
-The <code class="docutils literal notranslate"><span class="pre">partition_data</span></code> that <code class="docutils literal notranslate"><span class="pre">get_data()</span></code> returns for the left or right
-boundary is a proxy that refers to the neighbor’s vector without copying it.
-Only when a <code class="docutils literal notranslate"><span class="pre">partition_data</span></code> is sent to another <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> does its
-serialization copy the elements it refers to: all of them for a whole
-partition, only one element for a proxy.</p>
 <p>In order to finish the simulation, the solution vectors named <code class="docutils literal notranslate"><span class="pre">result</span></code> are then
 gathered together on <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> 0 and added into a vector of spaces
 <code class="docutils literal notranslate"><span class="pre">overall_result</span></code> using the <em>HPX</em> functions <code class="docutils literal notranslate"><span class="pre">gather_id</span></code> and <code class="docutils literal notranslate"><span class="pre">gather_here</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">1d_stencil_8_gpu</span></code> does the same for example 8. It needs the distributed
-runtime in addition to what <code class="docutils literal notranslate"><span class="pre">1d_stencil_4_gpu</span></code> needs. The components, the
-client classes, the time step loop, the gathering of the results at the end
-and <code class="docutils literal notranslate"><span class="pre">partition_data</span></code> with its allocator and proxies are those of example 8;
-only the vector a <code class="docutils literal notranslate"><span class="pre">partition_data</span></code> shares is now an
-<code class="docutils literal notranslate"><span class="pre">hpx::thrust::device_vector&lt;double&gt;</span></code>. <em>HPX</em> serializes a
-<code class="docutils literal notranslate"><span class="pre">thrust::device_vector</span></code> as device data, so the boundary elements and the
-partitions gathered at the end travel between the GPUs of the localities.</p>
-<p><code class="docutils literal notranslate"><span class="pre">heat_part</span></code> keeps the structure of example 8, as shown below.</p>
-<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// The partitioned operator, it invokes the heat operators above on all elements</span>
-<span class="c1">// of a partition.</span>
-<span class="n">partition</span><span class="w"> </span><span class="nf">stepper_server::heat_part</span><span class="p">(</span>
-<span class="w">    </span><span class="n">partition</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">partition</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">middle</span><span class="p">,</span><span class="w"> </span><span class="n">partition</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">right</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">hpx</span><span class="o">::</span><span class="n">shared_future</span><span class="o">&lt;</span><span class="n">partition_data</span><span class="o">&gt;</span><span class="w"> </span><span class="n">middle_data</span><span class="w"> </span><span class="o">=</span>
-<span class="w">        </span><span class="n">middle</span><span class="p">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">partition_server</span><span class="o">::</span><span class="n">middle_partition</span><span class="p">);</span>
-
-<span class="w">    </span><span class="c1">// (waiting for the algorithm below suspends the continuation, which</span>
-<span class="w">    </span><span class="c1">// needs an HPX thread of its own: launch::async)</span>
-<span class="w">    </span><span class="n">hpx</span><span class="o">::</span><span class="n">future</span><span class="o">&lt;</span><span class="n">partition_data</span><span class="o">&gt;</span><span class="w"> </span><span class="n">next_middle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">middle_data</span><span class="p">.</span><span class="n">then</span><span class="p">(</span>
-<span class="w">        </span><span class="n">hpx</span><span class="o">::</span><span class="n">launch</span><span class="o">::</span><span class="n">async</span><span class="p">,</span>
-<span class="w">        </span><span class="n">hpx</span><span class="o">::</span><span class="n">unwrapping</span><span class="p">([</span><span class="n">middle</span><span class="p">](</span><span class="n">partition_data</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">partition_data</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">HPX_UNUSED</span><span class="p">(</span><span class="n">middle</span><span class="p">);</span>
-
-<span class="w">            </span><span class="c1">// All local operations are performed once the middle data of</span>
-<span class="w">            </span><span class="c1">// the previous time step becomes available.</span>
-<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">size</span><span class="p">();</span>
-<span class="w">            </span><span class="n">partition_data</span><span class="w"> </span><span class="n">next</span><span class="p">(</span><span class="n">size</span><span class="p">);</span>
-
-<span class="w">            </span><span class="c1">// With the synchronous policy, the core running this HPX thread</span>
-<span class="w">            </span><span class="c1">// would wait until the GPU has run the kernel. The task policy</span>
-<span class="w">            </span><span class="c1">// makes the algorithm return a future instead, and waiting for it</span>
-<span class="w">            </span><span class="c1">// suspends only this HPX thread, so that the core computes other</span>
-<span class="w">            </span><span class="c1">// partitions meanwhile (likewise for the boundary elements below).</span>
-<span class="w">            </span><span class="n">hpx</span><span class="o">::</span><span class="n">for_each_n</span><span class="p">(</span><span class="n">policy</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">execution</span><span class="o">::</span><span class="n">task</span><span class="p">),</span>
-<span class="w">                </span><span class="n">hpx</span><span class="o">::</span><span class="n">util</span><span class="o">::</span><span class="n">counting_iterator</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">                </span><span class="n">hpx</span><span class="o">::</span><span class="n">nano_task</span><span class="p">(</span>
-<span class="w">                    </span><span class="n">heat_interior</span><span class="p">{</span><span class="n">m</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">next</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">dx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span><span class="p">)}))</span>
-<span class="w">                </span><span class="p">.</span><span class="n">get</span><span class="p">();</span>
-<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">next</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}));</span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">dataflow</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">launch</span><span class="o">::</span><span class="n">async</span><span class="p">,</span>
-<span class="w">        </span><span class="n">hpx</span><span class="o">::</span><span class="n">unwrapping</span><span class="p">(</span>
-<span class="w">            </span><span class="p">[</span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">middle</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="p">](</span><span class="n">partition_data</span><span class="w"> </span><span class="n">next</span><span class="p">,</span><span class="w"> </span><span class="n">partition_data</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">l</span><span class="p">,</span>
-<span class="w">                </span><span class="n">partition_data</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">partition_data</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">partition</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">HPX_UNUSED</span><span class="p">(</span><span class="n">left</span><span class="p">);</span>
-<span class="w">                </span><span class="n">HPX_UNUSED</span><span class="p">(</span><span class="n">right</span><span class="p">);</span>
-
-<span class="w">                </span><span class="c1">// Calculate the missing boundary elements once the</span>
-<span class="w">                </span><span class="c1">// corresponding data has become available.</span>
-<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">size</span><span class="p">();</span>
-<span class="w">                </span><span class="n">hpx</span><span class="o">::</span><span class="n">for_each_n</span><span class="p">(</span><span class="n">policy</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">execution</span><span class="o">::</span><span class="n">task</span><span class="p">),</span>
-<span class="w">                    </span><span class="n">hpx</span><span class="o">::</span><span class="n">util</span><span class="o">::</span><span class="n">counting_iterator</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">                    </span><span class="n">hpx</span><span class="o">::</span><span class="n">nano_task</span><span class="p">(</span><span class="n">heat_boundary</span><span class="p">{</span><span class="n">l</span><span class="p">.</span><span class="n">data</span><span class="p">(</span><span class="n">size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span>
-<span class="w">                        </span><span class="n">r</span><span class="p">.</span><span class="n">data</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">next</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">dx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span><span class="p">)}))</span>
-<span class="w">                    </span><span class="p">.</span><span class="n">get</span><span class="p">();</span>
-
-<span class="w">                </span><span class="c1">// The new partition_data will be allocated on the same locality</span>
-<span class="w">                </span><span class="c1">// as &#39;middle&#39;.</span>
-<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">partition</span><span class="p">(</span><span class="n">middle</span><span class="p">.</span><span class="n">get_id</span><span class="p">(),</span><span class="w"> </span><span class="n">next</span><span class="p">);</span>
-<span class="w">            </span><span class="p">}),</span>
-<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">next_middle</span><span class="p">),</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">partition_server</span><span class="o">::</span><span class="n">left_partition</span><span class="p">),</span>
-<span class="w">        </span><span class="n">middle_data</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="p">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">partition_server</span><span class="o">::</span><span class="n">right_partition</span><span class="p">));</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>The interior elements of a partition are computed as soon as the partition’s
-data is there, by <code class="docutils literal notranslate"><span class="pre">heat_interior</span></code>. As in <code class="docutils literal notranslate"><span class="pre">1d_stencil_4_gpu</span></code>, the
-algorithm is waited for through its future, which suspends the continuation;
-the continuation
-therefore runs on an <em>HPX</em> thread of its own (<code class="docutils literal notranslate"><span class="pre">hpx::launch::async</span></code>). The two
-elements at the ends of the partition, computed by <code class="docutils literal notranslate"><span class="pre">heat_boundary</span></code>, need the
-neighbors’ boundary elements as well, which may come from another
-<a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a>. The lambda waits for them with <code class="docutils literal notranslate"><span class="pre">.get()</span></code> as well and then
-creates the new partition component exactly as example 8 does.</p>
 <p>Example 8 completes this example series, which takes the serial code of example 1
 and incrementally morphs it into a fully distributed parallel code. This
 evolution was guided by the simple principles of futurization, the knowledge of
