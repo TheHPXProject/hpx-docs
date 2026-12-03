@@ -923,6 +923,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../async_cuda/api/full_api.html">async_cuda</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../async_cuda/api/cublas_executor.html">hpx/async_cuda/cublas_executor.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../async_cuda/api/cuda_executor.html">hpx/async_cuda/cuda_executor.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../async_cuda/api/cuda_polling_helper.html">hpx/async_cuda/cuda_polling_helper.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../async_local/api/full_api.html">async_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -933,9 +934,11 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../async_mpi/api/full_api.html">async_mpi</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../async_mpi/api/mpi_executor.html">hpx/async_mpi/mpi_executor.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../async_mpi/api/transform_mpi.html">hpx/async_mpi/transform_mpi.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../async_mpi/api/mpi_future.html">hpx/async_mpi/mpi_future.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/full_api.html">async_sycl</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/sycl_polling_helper.html">hpx/async_sycl/sycl_polling_helper.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/sycl_executor.html">hpx/async_sycl/sycl_executor.hpp</a></li>
 </ul>
 </details></li>
@@ -1713,6 +1716,10 @@ obtain the HPX futures associated with them.</p>
 integration uses. Each registered event gets an associated callback and gets inserted into a callback vector to
 be polled by the scheduler in between tasks. Once the polling reveals the event is complete, the callback will be
 called, which in turn sets the future to ready (see sycl_event_callback.cpp).
+The polling is enabled automatically the first time an event is registered and stays enabled until the runtime stops.
+It runs on the thread pool named by the configuration entry <code class="docutils literal notranslate"><span class="pre">hpx.sycl.polling_pool</span></code>, or on the first pool if that
+entry is not given; <code class="docutils literal notranslate"><span class="pre">hpx::sycl::experimental::set_polling_pool</span></code> moves it to another pool.
+<code class="docutils literal notranslate"><span class="pre">hpx::sycl::experimental::enable_user_polling</span></code> is not needed any more.
 There are multiple adaptions for HipSYCL for this: To keep the runtime alive (avoiding the repeated on-the-fly creation of
 the runtime during the polling), we keep a default queue. Furthermore, we flush the internal SYCL DAG to ensure
 that the launched SYCL function is actually being executed.</p>
