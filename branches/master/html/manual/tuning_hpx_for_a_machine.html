@@ -52,7 +52,7 @@
     <link rel="prev" title="Optimizing HPX applications" href="optimizing_hpx_applications.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 02, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 03, 2026"/>
   </head>
   
   
@@ -2033,8 +2033,11 @@ its own in the file (else for the default pool sizes), a child process with a
 pool of that size. Each executor’s minimal run time
 (<code class="docutils literal notranslate"><span class="pre">hpx::execution::experimental::get_chunking_costs</span></code>) has to be the one of
 the section the runtime takes for it, <code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code> has to chunk a
-loop by it, and the executor’s costs of a core and of starting the cores have
-to be those of the file.</p>
+loop by it and run it on the cores the executor’s costs give it (one core for a
+loop shorter than the cost of starting the cores, the square root of the loop’s
+time over the cost of a core with such a cost, else the cores that get chunks of
+the minimal run time), and the executor’s costs of a core and of starting the
+cores have to be those of the file.</p>
 </section>
 <section id="the-memory-area-memory">
 <span id="hpx-tune-memory"></span><h3>The memory area (<code class="docutils literal notranslate"><span class="pre">--memory</span></code>)<a class="headerlink" href="#the-memory-area-memory" title="Link to this heading">#</a></h3>
@@ -2317,7 +2320,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 02, 2026.
+  Last updated on Dec 03, 2026.
   <br/>
 </p>
   </div>
