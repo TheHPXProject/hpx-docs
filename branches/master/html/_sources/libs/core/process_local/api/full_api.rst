@@ -1,0 +1,35 @@
+
+..
+    Copyright (C) 2019 Thomas Heller
+    Copyright (C) 2019-2026 The STE||AR Group
+
+    SPDX-License-Identifier: BSL-1.0
+    Distributed under the Boost Software License, Version 1.0. (See accompanying
+    file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
+
+.. _modules_process_local_api:
+
+-------------
+process_local
+-------------
+
+See :ref:`public_api` for a list of names and headers that are part of the public
+|hpx| API.
+
+
+.. toctree::
+   :maxdepth: 1
+
+   /libs/core/process_local/api/execute_hpx_process_execute.rst
+   /libs/core/process_local/api/terminate_hpx_process_terminate.rst
+   /libs/core/process_local/api/shell_path_hpx_process_shell_path.rst
+   /libs/core/process_local/api/initializers_hpx_process_run_exe.rst
+   /libs/core/process_local/api/initializers_hpx_process_set_args.rst
+   /libs/core/process_local/api/initializers_hpx_process_set_env.rst
+   /libs/core/process_local/api/child_hpx_process_child.rst
+   /libs/core/process_local/api/search_path_hpx_process_search_path.rst
+   /libs/core/process_local/api/pipe_hpx_process_pipe.rst
+   /libs/core/process_local/api/pipe_hpx_process_make_pipe.rst
+   /libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit.rst
+   /libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit_for.rst
+   /libs/core/process_local/api/create_pipe_hpx_process_create_pipe.rst

@@ -80,6 +80,7 @@ refer to the full documentation below.
    /libs/core/logging/api/full_api.rst
    /libs/core/pack_traversal/api/full_api.rst
    /libs/core/preprocessor/api/full_api.rst
+   /libs/core/process_local/api/full_api.rst
    /libs/core/resiliency/api/full_api.rst
    /libs/core/runtime_configuration/api/full_api.rst
    /libs/core/runtime_local/api/full_api.rst

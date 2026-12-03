@@ -49,7 +49,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="supervision_dispatch" href="../../supervision_dispatch/api/full_api.html" />
-    <link rel="prev" title="process" href="full_api.html" />
+    <link rel="prev" title="hpx/components/process/redirect_streams.hpp" href="redirect_streams.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
     <meta name="docbuild:last-update" content="Dec 02, 2026"/>
@@ -272,6 +272,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../libs/core/plugin/docs/index.html">plugin</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../libs/core/prefix/docs/index.html">prefix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../libs/core/preprocessor/docs/index.html">preprocessor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../libs/core/process_local/docs/index.html">process_local</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../libs/core/program_options/docs/index.html">program_options</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../libs/core/properties/docs/index.html">properties</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../libs/core/resiliency/docs/index.html">resiliency</a></li>
@@ -1174,6 +1175,22 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/preprocessor/api/stringize.html">hpx/preprocessor/stringize.hpp</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../libs/core/process_local/api/full_api.html">process_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/execute_hpx_process_execute.html">hpx::process::execute</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/terminate_hpx_process_terminate.html">hpx::process::terminate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/shell_path_hpx_process_shell_path.html">hpx::process::shell_path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/initializers_hpx_process_run_exe.html">hpx::process::run_exe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/initializers_hpx_process_set_args.html">hpx::process::set_args</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/initializers_hpx_process_set_env.html">hpx::process::set_env</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/child_hpx_process_child.html">hpx::process::child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/search_path_hpx_process_search_path.html">hpx::process::search_path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/pipe_hpx_process_pipe.html">hpx::process::pipe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/pipe_hpx_process_make_pipe.html">hpx::process::make_pipe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit.html">hpx::process::wait_for_exit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit_for.html">hpx::process::wait_for_exit_for</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/create_pipe_hpx_process_create_pipe.html">hpx::process::create_pipe</a></li>
+</ul>
+</details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../libs/core/resiliency/api/full_api.html">resiliency</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/resiliency/api/async_replay.html">hpx/resiliency/async_replay.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/resiliency/api/async_replay_executor.html">hpx/resiliency/async_replay_executor.hpp</a></li>
@@ -1396,6 +1413,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 current active has-children"><a class="reference internal" href="full_api.html">process</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="redirect_streams.html">hpx/components/process/redirect_streams.hpp</a></li>
 <li class="toctree-l4 current active"><a class="current reference internal" href="#">hpx/components/process/process.hpp</a></li>
 </ul>
 </details></li>
@@ -1686,12 +1704,14 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10componentsE"><code class="docutils literal notranslate"><span class="pre">hpx::components</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components7processE"><code class="docutils literal notranslate"><span class="pre">hpx::components::process</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4IDpEN3hpx10components7process7executeE5childRKN3hpx7id_typeEDpRR2Ts"><code class="docutils literal notranslate"><span class="pre">execute()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0DpEN3hpx10components7process26launch_connecting_localityE5childRKNSt6stringERKNSt6vectorINSt6stringEEERKNSt6vectorINSt6stringEEENSt8optionalINSt8uint64_tEEERR11InitializerDpRR12Initializers"><code class="docutils literal notranslate"><span class="pre">launch_connecting_locality()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7process12initializersE"><code class="docutils literal notranslate"><span class="pre">hpx::process::initializers</span></code></a></li>
 </ul>
             </nav>
         </div>
@@ -1757,12 +1777,39 @@ document.write(`
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0DpEN3hpx10components7process26launch_connecting_localityE5childRKNSt6stringERKNSt6vectorINSt6stringEEERKNSt6vectorINSt6stringEEENSt8optionalINSt8uint64_tEEERR11InitializerDpRR12Initializers">
+<span id="_CPPv3I0DpEN3hpx10components7process26launch_connecting_localityERKNSt6stringERKNSt6vectorINSt6stringEEERKNSt6vectorINSt6stringEEENSt8optionalINSt8uint64_tEEERR11InitializerDpRR12Initializers"></span><span id="_CPPv2I0DpEN3hpx10components7process26launch_connecting_localityERKNSt6stringERKNSt6vectorINSt6stringEEERKNSt6vectorINSt6stringEEENSt8optionalINSt8uint64_tEEERR11InitializerDpRR12Initializers"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Initializer</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="sig-name descname"><span class="n"><span class="pre">Initializers</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="process_8hpp_1ae1448a7a64cf2b7a56ccf337d8c7d2f5"></span><span class="n"><span class="pre">child</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">launch_connecting_locality</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">to_launch</span></span>, <a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">outer_args</span></span>, <a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">outer_env</span></span>, <a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">spawn_id</span></span>, <a class="reference internal" href="#_CPPv4I0DpEN3hpx10components7process26launch_connecting_localityE5childRKNSt6stringERKNSt6vectorINSt6stringEEERKNSt6vectorINSt6stringEEENSt8optionalINSt8uint64_tEEERR11InitializerDpRR12Initializers" title="hpx::components::process::launch_connecting_locality::Initializer"><span class="n"><span class="pre">Initializer</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">initializer</span></span>, <a class="reference internal" href="#_CPPv4I0DpEN3hpx10components7process26launch_connecting_localityE5childRKNSt6stringERKNSt6vectorINSt6stringEEERKNSt6vectorINSt6stringEEENSt8optionalINSt8uint64_tEEERR11InitializerDpRR12Initializers" title="hpx::components::process::launch_connecting_locality::Initializers"><span class="n"><span class="pre">Initializers</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">...</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">initializers</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0DpEN3hpx10components7process26launch_connecting_localityE5childRKNSt6stringERKNSt6vectorINSt6stringEEERKNSt6vectorINSt6stringEEENSt8optionalINSt8uint64_tEEERR11InitializerDpRR12Initializers" title="Link to this definition">#</a><br /></dt>
+<dd><p>Launch an executable as a new HPX locality that connects to the currently running (bootstrap) locality via TCP, with further initializers of the child process. </p>
+<p>The same as the overload above, with the given initializers added to those of the child process, for instance <em>redirect_stdout</em>, <em>redirect_stderr</em> or <em>redirect_stdin</em> to connect the new locality’s standard streams to those of the calling locality.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>to_launch</strong> – Path to the executable to launch. </p></li>
+<li><p><strong>outer_args</strong> – Additional command-line arguments (see above). </p></li>
+<li><p><strong>outer_env</strong> – Additional environment entries (see above). </p></li>
+<li><p><strong>spawn_id</strong> – Optional identifier of the startup latch (see above). </p></li>
+<li><p><strong>initializer</strong> – The first of the further initializers. </p></li>
+<li><p><strong>initializers</strong> – The others.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A <code class="docutils literal notranslate"><span class="pre">child</span></code> object representing the launched connecting-locality process, once it has signaled startup completion. </p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 </dd></dl>
 
 </dd></dl>
 
 </dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7process12initializersE">
+<span id="_CPPv3N3hpx7process12initializersE"></span><span id="_CPPv2N3hpx7process12initializersE"></span><span id="hpx::process::initializers"></span><span class="target" id="namespacehpx_1_1process_1_1initializers"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">initializers</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7process12initializersE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
 
 </section>
 
@@ -1778,12 +1825,12 @@ document.write(`
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="full_api.html"
+       href="redirect_streams.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">process</p>
+        <p class="prev-next-title">hpx/components/process/redirect_streams.hpp</p>
       </div>
     </a>
     <a class="right-next"
@@ -1815,12 +1862,14 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10componentsE"><code class="docutils literal notranslate"><span class="pre">hpx::components</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components7processE"><code class="docutils literal notranslate"><span class="pre">hpx::components::process</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4IDpEN3hpx10components7process7executeE5childRKN3hpx7id_typeEDpRR2Ts"><code class="docutils literal notranslate"><span class="pre">execute()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0DpEN3hpx10components7process26launch_connecting_localityE5childRKNSt6stringERKNSt6vectorINSt6stringEEERKNSt6vectorINSt6stringEEENSt8optionalINSt8uint64_tEEERR11InitializerDpRR12Initializers"><code class="docutils literal notranslate"><span class="pre">launch_connecting_locality()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7process12initializersE"><code class="docutils literal notranslate"><span class="pre">hpx::process::initializers</span></code></a></li>
 </ul>
   </nav></div>
 
