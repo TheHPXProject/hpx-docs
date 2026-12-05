@@ -52,7 +52,7 @@
     <link rel="prev" title="preprocessor" href="../../preprocessor/docs/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 04, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 05, 2026"/>
   </head>
   
   
@@ -1180,6 +1180,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/full_api.html">process_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/time_limit_hpx_process_time_limit.html">hpx::process::time_limit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/execute_hpx_process_execute.html">hpx::process::execute</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/terminate_hpx_process_terminate.html">hpx::process::terminate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/shell_path_hpx_process_shell_path.html">hpx::process::shell_path</a></li>
@@ -1187,11 +1188,14 @@
 <li class="toctree-l4"><a class="reference internal" href="../api/initializers_hpx_process_set_args.html">hpx::process::set_args</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/initializers_hpx_process_set_env.html">hpx::process::set_env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/child_hpx_process_child.html">hpx::process::child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/process_group_hpx_process_process_group.html">hpx::process::process_group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/process_group_hpx_process_start_in_group.html">hpx::process::start_in_group</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/search_path_hpx_process_search_path.html">hpx::process::search_path</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/pipe_hpx_process_pipe.html">hpx::process::pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/pipe_hpx_process_make_pipe.html">hpx::process::make_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/wait_for_exit_hpx_process_wait_for_exit.html">hpx::process::wait_for_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/wait_for_exit_hpx_process_wait_for_exit_for.html">hpx::process::wait_for_exit_for</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/read_pipe_hpx_process_read_pipe.html">hpx::process::read_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/create_pipe_hpx_process_create_pipe.html">hpx::process::create_pipe</a></li>
 </ul>
 </details></li>
@@ -1718,10 +1722,23 @@ command line), <code class="docutils literal notranslate"><span class="pre">hpx:
 <code class="docutils literal notranslate"><span class="pre">hpx::process::start_in_dir</span></code> (its working directory) and
 <code class="docutils literal notranslate"><span class="pre">hpx::process::throw_on_error</span></code> (throw if it can’t be started). A pipe
 (<code class="docutils literal notranslate"><span class="pre">hpx::process::create_pipe</span></code>) can be connected to the standard streams of
-the child. <code class="docutils literal notranslate"><span class="pre">hpx::process::wait_for_exit</span></code> waits for a child to exit and returns
-its exit code, <code class="docutils literal notranslate"><span class="pre">hpx::process::terminate</span></code> ends it. <code class="docutils literal notranslate"><span class="pre">hpx::process::search_path</span></code>
-finds a program in the <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx::process::shell_path</span></code> returns the path
+the child, and <code class="docutils literal notranslate"><span class="pre">hpx::process::read_pipe</span></code> reads from it, waiting at most a
+given time for something to come. <code class="docutils literal notranslate"><span class="pre">hpx::process::wait_for_exit</span></code> waits for a
+child to exit and returns its exit code, <code class="docutils literal notranslate"><span class="pre">hpx::process::terminate</span></code> ends it.
+<code class="docutils literal notranslate"><span class="pre">hpx::process::search_path</span></code> finds a program in the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> as <code class="docutils literal notranslate"><span class="pre">execvp</span></code>
+does, and <code class="docutils literal notranslate"><span class="pre">hpx::process::run_exe_from_path</span></code> runs a program found as the
+system finds one given by name. <code class="docutils literal notranslate"><span class="pre">hpx::process::shell_path</span></code> returns the path
 of the shell.</p>
+<p>A child started with <code class="docutils literal notranslate"><span class="pre">hpx::process::start_in_group</span></code> runs in a
+<code class="docutils literal notranslate"><span class="pre">hpx::process::process_group</span></code> (a process group of its own on POSIX systems,
+a job object on Windows), together with everything it starts, so that all of
+it can be stopped at once. <code class="docutils literal notranslate"><span class="pre">hpx::process::time_limit</span></code> stops such a group
+once it has run longer than its limit, as the <code class="docutils literal notranslate"><span class="pre">timeout</span></code> command does. On
+POSIX systems the group gets <code class="docutils literal notranslate"><span class="pre">SIGTERM</span></code> at the limit and <code class="docutils literal notranslate"><span class="pre">SIGKILL</span></code> after a
+grace period; on Windows the job object is terminated at the limit, which ends
+all of it at once. <code class="docutils literal notranslate"><span class="pre">hpx::process::wait_until_exited</span></code> waits for a child
+without collecting it, so that its group can still be stopped safely until
+<code class="docutils literal notranslate"><span class="pre">hpx::process::wait_for_exit</span></code> collects it.</p>
 <p>The process component (<code class="docutils literal notranslate"><span class="pre">hpx::components::process</span></code>) uses this module to start
 child processes on any locality, with the same initializers.</p>
 <p>See the <a class="reference internal" href="../api/full_api.html#modules-process-local-api"><span class="std std-ref">API reference</span></a> of this module for more
@@ -1792,7 +1809,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 04, 2026.
+  Last updated on Dec 05, 2026.
   <br/>
 </p>
   </div>

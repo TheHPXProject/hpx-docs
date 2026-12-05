@@ -52,7 +52,7 @@
     <link rel="prev" title="Optimizing HPX applications" href="optimizing_hpx_applications.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 04, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 05, 2026"/>
   </head>
   
   
@@ -1180,6 +1180,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/process_local/api/full_api.html">process_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/time_limit_hpx_process_time_limit.html">hpx::process::time_limit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/execute_hpx_process_execute.html">hpx::process::execute</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/terminate_hpx_process_terminate.html">hpx::process::terminate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/shell_path_hpx_process_shell_path.html">hpx::process::shell_path</a></li>
@@ -1187,11 +1188,14 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/initializers_hpx_process_set_args.html">hpx::process::set_args</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/initializers_hpx_process_set_env.html">hpx::process::set_env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/child_hpx_process_child.html">hpx::process::child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_group_hpx_process_process_group.html">hpx::process::process_group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_group_hpx_process_start_in_group.html">hpx::process::start_in_group</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/search_path_hpx_process_search_path.html">hpx::process::search_path</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_pipe.html">hpx::process::pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_make_pipe.html">hpx::process::make_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit.html">hpx::process::wait_for_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit_for.html">hpx::process::wait_for_exit_for</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/read_pipe_hpx_process_read_pipe.html">hpx::process::read_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/create_pipe_hpx_process_create_pipe.html">hpx::process::create_pipe</a></li>
 </ul>
 </details></li>
@@ -2192,9 +2196,25 @@ written into the comments of the file).</p></td>
 <td><p>The worker threads per locality of a child (<code class="docutils literal notranslate"><span class="pre">4</span></code> by default).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--child-timeout</span></code></p></td>
-<td><p>The seconds after which a child is stopped (<code class="docutils literal notranslate"><span class="pre">600</span></code> by default, <code class="docutils literal notranslate"><span class="pre">0</span></code>
-for never), with the <code class="docutils literal notranslate"><span class="pre">timeout</span></code> command. Where it doesn’t exist (and
-on Windows) the children run without a time limit.</p></td>
+<td><p>The seconds after which a child and everything it started is stopped
+(<code class="docutils literal notranslate"><span class="pre">600</span></code> by default, <code class="docutils literal notranslate"><span class="pre">0</span></code> for never). On POSIX systems the child’s
+process group gets <code class="docutils literal notranslate"><span class="pre">SIGTERM</span></code>, and <code class="docutils literal notranslate"><span class="pre">SIGKILL</span></code> if anything of it
+still runs 10 seconds later, or as soon as the child’s output has
+ended and the child has exited; the child’s output is then taken as
+it is, even if a process that left the group still holds it open or
+writes to it. The group is in the background of the tool’s terminal:
+a child reads <code class="docutils literal notranslate"><span class="pre">/dev/null</span></code> instead of the terminal and ignores
+<code class="docutils literal notranslate"><span class="pre">SIGTTOU</span></code>, so that reading or writing the terminal doesn’t stop it
+(<code class="docutils literal notranslate"><span class="pre">--child-timeout</span> <span class="pre">0</span></code> keeps the child in the tool’s group, with the
+tool’s standard input). On Windows the job object the child runs in
+is terminated, which ends everything the child started at once (a
+child that can’t be put into a job object, for instance because the
+tool runs in a job that forbids it, fails); the tool then takes what
+is in the pipe with a few more reads and the child’s output as it is,
+also if a process outside the job still holds the pipe open and more
+output is still coming. What a child leaves running in its group or
+job when it exits is stopped as well, so that it doesn’t overlap the
+next child.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--hpxrun</span></code></p></td>
 <td><p>The <code class="docutils literal notranslate"><span class="pre">hpxrun.py</span></code> that starts the localities of a child. The default
@@ -2324,7 +2344,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 04, 2026.
+  Last updated on Dec 05, 2026.
   <br/>
 </p>
   </div>

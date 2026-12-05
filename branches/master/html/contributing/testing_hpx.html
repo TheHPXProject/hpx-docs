@@ -52,7 +52,7 @@
     <link rel="prev" title="Release procedure for HPX" href="release_procedure.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 04, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 05, 2026"/>
   </head>
   
   
@@ -1180,6 +1180,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/process_local/api/full_api.html">process_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/time_limit_hpx_process_time_limit.html">hpx::process::time_limit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/execute_hpx_process_execute.html">hpx::process::execute</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/terminate_hpx_process_terminate.html">hpx::process::terminate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/shell_path_hpx_process_shell_path.html">hpx::process::shell_path</a></li>
@@ -1187,11 +1188,14 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/initializers_hpx_process_set_args.html">hpx::process::set_args</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/initializers_hpx_process_set_env.html">hpx::process::set_env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/child_hpx_process_child.html">hpx::process::child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_group_hpx_process_process_group.html">hpx::process::process_group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_group_hpx_process_start_in_group.html">hpx::process::start_in_group</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/search_path_hpx_process_search_path.html">hpx::process::search_path</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_pipe.html">hpx::process::pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_make_pipe.html">hpx::process::make_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit.html">hpx::process::wait_for_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit_for.html">hpx::process::wait_for_exit_for</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/read_pipe_hpx_process_read_pipe.html">hpx::process::read_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/create_pipe_hpx_process_create_pipe.html">hpx::process::create_pipe</a></li>
 </ul>
 </details></li>
@@ -1785,11 +1789,13 @@ The CI comments on a pull request only about measurements that got more than
 run that reports all measurements.
 Every CI run also keeps all of its results packed as references of its node
 (<code class="docutils literal notranslate"><span class="pre">perftests-reports/references/&lt;node&gt;.tar.gz</span></code> in the Jenkins artifacts).</p>
-<p>The performance tests also run for the commits of the master branch, always
-on the same node (<code class="docutils literal notranslate"><span class="pre">configuration_slurm_history_node</span></code> in
+<p>The performance tests also run for the commits of the master branch that
+change more than the documentation (the files under <code class="docutils literal notranslate"><span class="pre">docs/</span></code> and the Markdown
+and reStructuredText files), always on the same node
+(<code class="docutils literal notranslate"><span class="pre">configuration_slurm_history_node</span></code> in
 <code class="docutils literal notranslate"><span class="pre">.jenkins/lsu-perftests/slurm-constraint-perftests.sh</span></code>, a node the build
-matrix doesn’t use) and always reporting all measurements. Each of these runs is
-added to the performance history in
+matrix doesn’t use) and always reporting all measurements. Each of these runs
+is added to the performance history in
 <a class="reference external" href="https://github.com/TheHPXProject/hpx-performance">hpx-performance</a>
 (<code class="docutils literal notranslate"><span class="pre">.jenkins/lsu-perftests/upload_history.sh</span></code>): a directory
 <code class="docutils literal notranslate"><span class="pre">&lt;year&gt;/&lt;node&gt;/&lt;commit</span> <span class="pre">date&gt;-&lt;commit&gt;-b&lt;build&gt;</span></code> with all results, their
@@ -1797,12 +1803,20 @@ medians, the comparison with the references (without the plots, which
 <code class="docutils literal notranslate"><span class="pre">perftests_plot.py</span></code> can draw again from the results), and the commit (hash,
 dates, pull request), when the benchmarks ran, the Jenkins build and the
 configuration in <code class="docutils literal notranslate"><span class="pre">metadata.json</span></code>. <code class="docutils literal notranslate"><span class="pre">runs.tsv</span></code> lists all runs, and
-<code class="docutils literal notranslate"><span class="pre">timeline.csv</span></code> the medians of all measurements of all runs, which the
-README of the repository shows as a graph per benchmark over time (drawn by
+<code class="docutils literal notranslate"><span class="pre">timeline-csv/</span></code> the medians of all measurements of all runs, a file
+<code class="docutils literal notranslate"><span class="pre">&lt;year&gt;-&lt;month&gt;.csv</span></code> per month of the commit dates, which the README of the
+repository shows as a graph per benchmark over time (drawn by
 <code class="docutils literal notranslate"><span class="pre">tools/perftests_ci/perftests_timeline.py</span></code> with every new run).
-<code class="docutils literal notranslate"><span class="pre">tools/perftests_ci/perftests_history.py</span></code> rebuilds <code class="docutils literal notranslate"><span class="pre">timeline.csv</span></code> from the
+<code class="docutils literal notranslate"><span class="pre">tools/perftests_ci/perftests_history.py</span></code> rebuilds them from the
 run directories of a clone of the repository, optionally for one node, one
-benchmark or a range of dates.</p>
+benchmark or a range of dates. <code class="docutils literal notranslate"><span class="pre">arguments.csv</span></code> lists the arguments the
+benchmarks ran with (threads, executions, and the values of their options),
+one row per benchmark and change, read by
+<code class="docutils literal notranslate"><span class="pre">tools/perftests_ci/perftests_arguments.py</span></code> from the HPX tree at the commit
+of each run; the graphs show them as their titles and on the page of each
+benchmark. A
+<a class="reference external" href="https://thehpxproject.github.io/hpx-performance/">heatmap</a> shows all
+measurements over all commits on one page.</p>
 </section>
 <section id="issue-tracker">
 <h2>Issue tracker<a class="headerlink" href="#issue-tracker" title="Link to this heading">#</a></h2>
@@ -1902,7 +1916,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 04, 2026.
+  Last updated on Dec 05, 2026.
   <br/>
 </p>
   </div>

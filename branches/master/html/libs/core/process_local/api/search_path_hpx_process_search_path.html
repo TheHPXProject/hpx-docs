@@ -49,10 +49,10 @@
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
     <link rel="next" title="hpx::process::pipe" href="pipe_hpx_process_pipe.html" />
-    <link rel="prev" title="hpx::process::child" href="child_hpx_process_child.html" />
+    <link rel="prev" title="hpx::process::start_in_group" href="process_group_hpx_process_start_in_group.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 04, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 05, 2026"/>
   </head>
   
   
@@ -1180,6 +1180,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 current active has-children"><a class="reference internal" href="full_api.html">process_local</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="time_limit_hpx_process_time_limit.html">hpx::process::time_limit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="execute_hpx_process_execute.html">hpx::process::execute</a></li>
 <li class="toctree-l4"><a class="reference internal" href="terminate_hpx_process_terminate.html">hpx::process::terminate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="shell_path_hpx_process_shell_path.html">hpx::process::shell_path</a></li>
@@ -1187,11 +1188,14 @@
 <li class="toctree-l4"><a class="reference internal" href="initializers_hpx_process_set_args.html">hpx::process::set_args</a></li>
 <li class="toctree-l4"><a class="reference internal" href="initializers_hpx_process_set_env.html">hpx::process::set_env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="child_hpx_process_child.html">hpx::process::child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="process_group_hpx_process_process_group.html">hpx::process::process_group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="process_group_hpx_process_start_in_group.html">hpx::process::start_in_group</a></li>
 <li class="toctree-l4 current active"><a class="current reference internal" href="#">hpx::process::search_path</a></li>
 <li class="toctree-l4"><a class="reference internal" href="pipe_hpx_process_pipe.html">hpx::process::pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="pipe_hpx_process_make_pipe.html">hpx::process::make_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="wait_for_exit_hpx_process_wait_for_exit.html">hpx::process::wait_for_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="wait_for_exit_hpx_process_wait_for_exit_for.html">hpx::process::wait_for_exit_for</a></li>
+<li class="toctree-l4"><a class="reference internal" href="read_pipe_hpx_process_read_pipe.html">hpx::process::read_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="create_pipe_hpx_process_create_pipe.html">hpx::process::create_pipe</a></li>
 </ul>
 </details></li>
@@ -1725,6 +1729,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7process11search_pathERKNSt6stringENSt6stringE">
 <span id="_CPPv3N3hpx7process11search_pathERKNSt6stringENSt6stringE"></span><span id="_CPPv2N3hpx7process11search_pathERKNSt6stringENSt6stringE"></span><span id="hpx::process::search_path__ssCR.ss"></span><span class="target" id="search__path_8hpp_1a2bb7accda401765f643df6f3c9f17201"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">process</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">search_path</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">filename</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">path</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;&quot;</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx7process11search_pathERKNSt6stringENSt6stringE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Finds a program in the directories of a search path.</p>
+<p>On POSIX systems the program is looked for as execvp(3) does: a name with a slash is returned as it is; otherwise the entries of the search path are tried in their order, an empty entry being the working directory (returned as ./filename), and the first executable regular file is taken. Without <em>path</em> the PATH environment variable is used, or the system’s default search path if PATH is not set (an empty PATH is one empty entry).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1733,7 +1738,7 @@ document.write(`
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The full path of the program, or an empty string if it wasn’t found. </p>
+<dd class="field-even"><p>The path of the program, or an empty string if it wasn’t found. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1752,12 +1757,12 @@ document.write(`
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="child_hpx_process_child.html"
+       href="process_group_hpx_process_start_in_group.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">hpx::process::child</p>
+        <p class="prev-next-title">hpx::process::start_in_group</p>
       </div>
     </a>
     <a class="right-next"
@@ -1819,7 +1824,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 04, 2026.
+  Last updated on Dec 05, 2026.
   <br/>
 </p>
   </div>
