@@ -1850,7 +1850,7 @@ call, whatever the operation, as described in the next section:</p>
 </pre></div>
 </div>
 <p>The complete program is
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/45bdd14dd34a17f72c836783f31e18b9881bbfff/libs/full/collectives/examples/hierarchical_collectives.cpp">hierarchical_collectives.cpp</a>. It
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/75ac16baa581d0fb687b48b61044496103c8347a/libs/full/collectives/examples/hierarchical_collectives.cpp">hierarchical_collectives.cpp</a>. It
 runs <code class="docutils literal notranslate"><span class="pre">hpx_main</span></code> on all localities, so start it on several localities, for
 example with <code class="docutils literal notranslate"><span class="pre">hpxrun.py</span> <span class="pre">-l</span> <span class="pre">4</span> <span class="pre">-t</span> <span class="pre">1</span> <span class="pre">bin/hierarchical_collectives</span> <span class="pre">--</span> <span class="pre">--arity=2</span></code>.</p>
 <p>A few rules apply to all hierarchical collectives:</p>
@@ -1872,9 +1872,12 @@ The operations that take a <code class="docutils literal notranslate"><span clas
 the result (<code class="docutils literal notranslate"><span class="pre">all_gather</span></code>, <code class="docutils literal notranslate"><span class="pre">all_reduce</span></code>, the scans, and <code class="docutils literal notranslate"><span class="pre">barrier</span></code>)
 accept only 0 (the default) or the root of the communicator, and report
 <code class="docutils literal notranslate"><span class="pre">bad_parameter</span></code> for any other site.</p></li>
-<li><p>The futures returned by the asynchronous hierarchical operations are not
-fully non-blocking: walking the tree of communicators can wait internally
-before the returned future is ready.</p></li>
+<li><p>The futures returned by the asynchronous hierarchical operations chain tree
+levels and internal phases without blocking the calling thread. Keeping
+multiple hierarchical operations in flight on the same communicator requires
+explicit generation numbers: because calls no longer block, back-to-back
+operations using the default generation can reach lower-level
+sub-communicators in either order.</p></li>
 </ul>
 </section>
 <section id="generation-model">

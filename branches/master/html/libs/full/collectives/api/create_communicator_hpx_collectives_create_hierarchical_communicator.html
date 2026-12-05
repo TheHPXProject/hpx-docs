@@ -1748,7 +1748,7 @@ document.write(`
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Hierarchical collective overloads that return <a class="reference internal" href="../../../core/futures/api/future_hpx_future.html#classhpx_1_1future"><span class="std std-ref">hpx::future</span></a> may still perform internal waits while walking the communicator tree. They should not be treated as fully non-blocking: validation failures are reported through the returned exceptional future, but internal phase hand-offs can throw or block before that future is delivered.</p>
+<p>Hierarchical collective overloads that return <a class="reference internal" href="../../../core/futures/api/future_hpx_future.html#classhpx_1_1future"><span class="std std-ref">hpx::future</span></a> chain tree levels and internal phases asynchronously without blocking the calling thread. Validation failures and internal phase exceptions are reported through the returned exceptional future. Keeping multiple hierarchical operations in flight on the same communicator requires explicit generation numbers: because calls no longer block, back-to-back operations using the default generation can reach lower-level sub-communicators in either order.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
