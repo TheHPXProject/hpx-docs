@@ -2405,9 +2405,11 @@ their defaults the scheduler decides like the local priority scheduler (see
 <td><p>New threads up to this size (<code class="docutils literal notranslate"><span class="pre">nano</span></code>, <code class="docutils literal notranslate"><span class="pre">small</span></code>, <code class="docutils literal notranslate"><span class="pre">medium</span></code> or
 <code class="docutils literal notranslate"><span class="pre">large</span></code>, see <a class="reference internal" href="executors.html#task-sizes"><span class="std std-ref">Task sizes</span></a>) wake up at most one sleeping worker
 thread; larger and unsized threads wake up the sleeping worker threads
-as before. <code class="docutils literal notranslate"><span class="pre">unknown</span></code> turns this off. Read once when the scheduler is
-created. A tuner sees the sizes as numbers in their order, from <code class="docutils literal notranslate"><span class="pre">0</span></code>
-(<code class="docutils literal notranslate"><span class="pre">unknown</span></code>) to <code class="docutils literal notranslate"><span class="pre">4</span></code> (<code class="docutils literal notranslate"><span class="pre">large</span></code>).</p></td>
+as before. <code class="docutils literal notranslate"><span class="pre">unknown</span></code> turns this off. The tuner may change it (in its
+<code class="docutils literal notranslate"><span class="pre">attach</span></code> or <code class="docutils literal notranslate"><span class="pre">update</span></code>) while the scheduler runs; a thread created at
+the same time may still be handled with the previous value. A tuner
+sees the sizes as numbers in their order, from <code class="docutils literal notranslate"><span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">unknown</span></code>) to
+<code class="docutils literal notranslate"><span class="pre">4</span></code> (<code class="docutils literal notranslate"><span class="pre">large</span></code>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_target_only</span></code></p></td>
 <td><p>If <code class="docutils literal notranslate"><span class="pre">1</span></code>, such a thread placed on another worker thread wakes up only
