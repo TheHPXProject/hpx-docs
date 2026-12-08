@@ -52,7 +52,7 @@
     <link rel="prev" title="Getting HPX" href="getting_hpx.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 07, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 08, 2026"/>
   </head>
   
   
@@ -1949,13 +1949,47 @@ The default and minimum value is <code class="docutils literal notranslate"><spa
 <span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_BACKEND</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND" title="Link to this definition">#</a></dt>
 <dd><p>Select the library the data-parallel (vectorized) algorithms use, that is, the algorithms
 called with the execution policies <code class="docutils literal notranslate"><span class="pre">simd</span></code>, <code class="docutils literal notranslate"><span class="pre">par_simd</span></code>, <code class="docutils literal notranslate"><span class="pre">fixed_size_simd&lt;N&gt;</span></code> and
-<code class="docutils literal notranslate"><span class="pre">par_fixed_size_simd&lt;N&gt;</span></code>. Possible values are <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;experimental/simd&gt;</span></code>
-from libstdc++), <code class="docutils literal notranslate"><span class="pre">EVE</span></code>, <code class="docutils literal notranslate"><span class="pre">VC</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE</span></code>, <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> and <code class="docutils literal notranslate"><span class="pre">NONE</span></code> (the default, no
+<code class="docutils literal notranslate"><span class="pre">par_fixed_size_simd&lt;N&gt;</span></code>. Some algorithms use them with the other policies as well (<code class="docutils literal notranslate"><span class="pre">seq</span></code>,
+<code class="docutils literal notranslate"><span class="pre">par</span></code> and their unsequenced variants) when the vectorized code applies to the call, for
+instance <code class="docutils literal notranslate"><span class="pre">hpx::equal</span></code> and <code class="docutils literal notranslate"><span class="pre">hpx::mismatch</span></code> on contiguous ranges of arithmetic values (not
+with <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code>, see below).
+Possible values are <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;experimental/simd&gt;</span></code>
+from libstdc++), <code class="docutils literal notranslate"><span class="pre">EVE</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE</span></code>, <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> and <code class="docutils literal notranslate"><span class="pre">NONE</span></code> (the default, no
 data-parallel support).</p>
 <p><code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> uses <em>HPX</em>’s own emulation of <code class="docutils literal notranslate"><span class="pre">std::experimental::simd</span></code> and is meant for platforms
 without a vectorization library, for instance MSVC, mainly to build and test the data-parallel
 algorithms. It runs each operation on a pack as a loop over the lanes, so the data-parallel
 algorithms are usually slower with it than with the <code class="docutils literal notranslate"><span class="pre">seq</span></code> and <code class="docutils literal notranslate"><span class="pre">par</span></code> policies.</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_ARCH">
+<span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_ARCH</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH" title="Link to this definition">#</a></dt>
+<dd><p>Select the instruction set <em>HPX</em> and the code using it are compiled for, and with it the width
+of the native vector packs (<code class="docutils literal notranslate"><span class="pre">simd</span></code> and <code class="docutils literal notranslate"><span class="pre">par_simd</span></code>) of the data-parallel backends, except
+<code class="docutils literal notranslate"><span class="pre">EMULATE</span></code>, whose native packs are always 32 bytes wide. Empty (the default) leaves the
+compiler’s default. The values depend on the target:</p>
+<ul class="simple">
+<li><p>x86 (64 and 32 bit): <code class="docutils literal notranslate"><span class="pre">SSE2</span></code>, <code class="docutils literal notranslate"><span class="pre">SSE4.2</span></code>, <code class="docutils literal notranslate"><span class="pre">AVX</span></code>, <code class="docutils literal notranslate"><span class="pre">AVX2</span></code>, <code class="docutils literal notranslate"><span class="pre">AVX512</span></code> and <code class="docutils literal notranslate"><span class="pre">AUTO</span></code>. On
+32-bit x86, GCC and Clang also get <code class="docutils literal notranslate"><span class="pre">-mfpmath=sse</span></code>, so that the scalar floating-point math
+doesn’t use the x87 unit.</p></li>
+<li><p>AArch64: <code class="docutils literal notranslate"><span class="pre">NEON</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE128</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE256</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE512</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE1024</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE2048</span></code> and <code class="docutils literal notranslate"><span class="pre">AUTO</span></code>
+(MSVC: <code class="docutils literal notranslate"><span class="pre">NEON</span></code> and <code class="docutils literal notranslate"><span class="pre">AUTO</span></code>). <code class="docutils literal notranslate"><span class="pre">NEON</span></code> adds no flags, since every AArch64 CPU has it. The
+vector length of SVE is chosen by the hardware, but the data-parallel backends need it at
+compile time, so the <code class="docutils literal notranslate"><span class="pre">SVE</span></code> values name it in bits (<code class="docutils literal notranslate"><span class="pre">-msve-vector-bits</span></code>); binaries compiled
+for one length don’t run correctly on a machine with another.</p></li>
+<li><p>Every target, GCC and Clang only: <code class="docutils literal notranslate"><span class="pre">native</span></code> (<code class="docutils literal notranslate"><span class="pre">-march=native</span></code>).</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">AUTO</span></code> runs a test program while configuring and picks the widest of the values for the
+target that the CPU and the operating system of the configuring machine support (on AArch64,
+SVE with the vector length of the machine on Linux, <code class="docutils literal notranslate"><span class="pre">NEON</span></code> otherwise); the binaries then need
+a machine with at least that instruction set (with SVE: the same vector length). It can’t be
+used when cross-compiling or with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_BUILD_BINARY_PACKAGE</span></code>. Unlike <code class="docutils literal notranslate"><span class="pre">native</span></code>, it sets
+only the vector instruction set, not the tuning for the CPU.</p>
+<p>The flags (<code class="docutils literal notranslate"><span class="pre">/arch:...</span></code> with MSVC, <code class="docutils literal notranslate"><span class="pre">-m...</span></code> with GCC and Clang) are public: targets linking to
+<em>HPX</em> are compiled with them as well, since the pack widths have to agree between <em>HPX</em> and its
+users. <code class="docutils literal notranslate"><span class="pre">fixed_size_simd&lt;N&gt;</span></code> isn’t limited by the instruction set: its packs may be wider than
+a register.</p>
 </dd></dl>
 
 <dl class="std option">
@@ -2383,7 +2417,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 07, 2026.
+  Last updated on Dec 08, 2026.
   <br/>
 </p>
   </div>

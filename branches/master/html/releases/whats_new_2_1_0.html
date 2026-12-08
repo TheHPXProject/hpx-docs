@@ -52,7 +52,7 @@
     <link rel="prev" title="Releases" href="../releases.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 07, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 08, 2026"/>
   </head>
   
   
@@ -1808,6 +1808,11 @@ unversioned name: remove an earlier installation before installing this
 release into the same location, and rebuild the binaries built against it.
 Defining <code class="docutils literal notranslate"><span class="pre">HPX_NO_VERSION_CHECK</span></code> before including any <em>HPX</em> header leaves
 out the reference to the symbol.</p></li>
+<li><p>The deprecated Vc backend of the data-parallel algorithms has been removed
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=VC</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_VC_NO_LIBRARY</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_HAVE_DATAPAR_VC</span></code>). Use <code class="docutils literal notranslate"><span class="pre">EVE</span></code>, which supports MSVC now, or
+<code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> instead. <code class="docutils literal notranslate"><span class="pre">hpx/serialization/datapar.hpp</span></code> is
+still there, but empty: Vc’s packs were the only ones it could serialize.</p></li>
 </ul>
 </section>
 <section id="supervision-module">
@@ -1907,7 +1912,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 07, 2026.
+  Last updated on Dec 08, 2026.
   <br/>
 </p>
   </div>

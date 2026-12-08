@@ -52,7 +52,7 @@
     <link rel="prev" title="Building HPX" href="building_hpx.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 07, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 08, 2026"/>
   </head>
   
   
@@ -1877,7 +1877,7 @@ includes the comprehensive list.</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING">
 <span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_BACKEND:STRING</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING" title="Link to this definition">#</a></dt>
-<dd><p>Define which vectorization library should be used. Options are: VC, EVE, STD_EXPERIMENTAL_SIMD, SVE, EMULATE, NONE</p>
+<dd><p>Define which vectorization library should be used. Options are: EVE, STD_EXPERIMENTAL_SIMD, SVE, EMULATE, NONE</p>
 </dd></dl>
 
 <dl class="std option">
@@ -2066,6 +2066,7 @@ includes the comprehensive list.</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_ASIO_TAG-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_ASIO_TAG:STRING</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_COMPILE_ONLY_TESTS-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_COMPILE_ONLY_TESTS:BOOL</span></code></a></p></li>
+<li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH:STRING</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DISTRIBUTED_RUNTIME-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DISTRIBUTED_RUNTIME:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DOCUMENTATION-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DOCUMENTATION:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DOCUMENTATION_OUTPUT_FORMATS-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DOCUMENTATION_OUTPUT_FORMATS:STRING</span></code></a></p></li>
@@ -2111,6 +2112,12 @@ includes the comprehensive list.</p>
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_COMPILE_ONLY_TESTS-BOOL">
 <span class="sig-name descname"><span class="pre">HPX_WITH_COMPILE_ONLY_TESTS:BOOL</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_COMPILE_ONLY_TESTS-BOOL" title="Link to this definition">#</a></dt>
 <dd><p>Create build system support for compile time only HPX tests (default ON)</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_ARCH-STRING">
+<span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_ARCH:STRING</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH-STRING" title="Link to this definition">#</a></dt>
+<dd><p>Instruction set to compile HPX and its dependents for, which sets the native vector width: SSE2, SSE4.2, AVX, AVX2, AVX512, AUTO (the widest of these that the CPU and the operating system of the configuring machine support), native (-march=native); empty uses the compiler’s default (default: “”)</p>
 </dd></dl>
 
 <dl class="std option">
@@ -3087,7 +3094,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 07, 2026.
+  Last updated on Dec 08, 2026.
   <br/>
 </p>
   </div>
