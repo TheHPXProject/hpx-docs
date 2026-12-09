@@ -2392,6 +2392,7 @@ their defaults the scheduler decides like the local priority scheduler (see
 (see <a class="reference internal" href="optimizing_hpx_applications.html#scheduler-tuning-setting-performance-counters"><span class="std std-ref">Thread manager performance counters /scheduler/tuning/setting/&lt;name&gt;</span></a>).</p>
 <div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.scheduler_policy]</span>
 <span class="na">wake_one_max_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_POLICY_WAKE_ONE_MAX_SIZE:small}</span>
+<span class="na">wake_one_unsized</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_POLICY_WAKE_ONE_UNSIZED:1}</span>
 <span class="na">wake_target_only</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_POLICY_WAKE_TARGET_ONLY:1}</span>
 <span class="na">wake_if_nobody_spins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_POLICY_WAKE_IF_NOBODY_SPINS:1}</span>
 <span class="na">wake_one_unless_placed_by_caller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_POLICY_WAKE_ONE_UNLESS_PLACED_BY_CALLER:1}</span>
@@ -2406,26 +2407,34 @@ their defaults the scheduler decides like the local priority scheduler (see
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_max_size</span></code></p></td>
 <td><p>New threads up to this size (<code class="docutils literal notranslate"><span class="pre">nano</span></code>, <code class="docutils literal notranslate"><span class="pre">small</span></code>, <code class="docutils literal notranslate"><span class="pre">medium</span></code> or
 <code class="docutils literal notranslate"><span class="pre">large</span></code>, see <a class="reference internal" href="executors.html#task-sizes"><span class="std std-ref">Task sizes</span></a>) wake up at most one sleeping worker
-thread; larger and unsized threads wake up the sleeping worker threads
-as before. <code class="docutils literal notranslate"><span class="pre">unknown</span></code> turns this off. The tuner may change it (in its
-<code class="docutils literal notranslate"><span class="pre">attach</span></code> or <code class="docutils literal notranslate"><span class="pre">update</span></code>) while the scheduler runs; a thread created at
-the same time may still be handled with the previous value. A tuner
-sees the sizes as numbers in their order, from <code class="docutils literal notranslate"><span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">unknown</span></code>) to
-<code class="docutils literal notranslate"><span class="pre">4</span></code> (<code class="docutils literal notranslate"><span class="pre">large</span></code>).</p></td>
+thread; larger threads wake up the sleeping worker threads as before.
+<code class="docutils literal notranslate"><span class="pre">unknown</span></code> turns this off, also for unsized threads. The tuner may
+change it (in its <code class="docutils literal notranslate"><span class="pre">attach</span></code> or <code class="docutils literal notranslate"><span class="pre">update</span></code>) while the scheduler runs; a
+thread created at the same time may still be handled with the previous
+value. A tuner sees the sizes as numbers in their order, from <code class="docutils literal notranslate"><span class="pre">0</span></code>
+(<code class="docutils literal notranslate"><span class="pre">unknown</span></code>) to <code class="docutils literal notranslate"><span class="pre">4</span></code> (<code class="docutils literal notranslate"><span class="pre">large</span></code>). Threads made pending again (for
+instance after waiting for a future) are handled as new threads of
+their size.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_target_only</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_unsized</span></code></p></td>
+<td><p>If <code class="docutils literal notranslate"><span class="pre">1</span></code> (the default), unsized threads are handled as those up to
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_max_size</span></code>; if <code class="docutils literal notranslate"><span class="pre">0</span></code>, they wake up the
+sleeping worker threads as before. Read when the scheduler is created;
+a tuner can’t change it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_target_only</span></code></p></td>
 <td><p>If <code class="docutils literal notranslate"><span class="pre">1</span></code>, such a thread placed on another worker thread wakes up only
 that worker thread, and only if it sleeps.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_if_nobody_spins</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_if_nobody_spins</span></code></p></td>
 <td><p>If <code class="docutils literal notranslate"><span class="pre">1</span></code>, a worker thread that places such a thread on itself wakes up
 a sleeping worker thread when no idle worker thread spins.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_unless_placed_by_caller</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_unless_placed_by_caller</span></code></p></td>
 <td><p>If <code class="docutils literal notranslate"><span class="pre">1</span></code>, such a thread that round-robin or NUMA placement put on the
 creating worker thread wakes up a sleeping worker thread.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.free_pass_after_wake</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.free_pass_after_wake</span></code></p></td>
 <td><p>If <code class="docutils literal notranslate"><span class="pre">1</span></code>, a worker thread woken up by new work may steal once without
 the early minima (see <a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-pending-steal"><span class="std std-ref">Stealing pending threads</span></a>).</p></td>
 </tr>
@@ -2507,11 +2516,14 @@ performance counters too, see <a class="reference internal" href="optimizing_hpx
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wake_none</span></code>, <code class="docutils literal notranslate"><span class="pre">wake_target_if_sleeping</span></code>, <code class="docutils literal notranslate"><span class="pre">wake_one</span></code>, <code class="docutils literal notranslate"><span class="pre">wake_all</span></code></p></td>
 <td><p>What the scheduler decided to wake up for a new thread up to
-<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_max_size</span></code>.</p></td>
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_max_size</span></code> (or without a size, see
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_unsized</span></code>), or for such a thread made
+pending again.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wake_by_creator</span></code></p></td>
-<td><p>New threads above that size or without a size, for which the creator
-wakes up sleeping worker threads as before.</p></td>
+<td><p>New threads above that size (or without a size if
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_unsized</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code>), for which the
+creator wakes up sleeping worker threads as before.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">woke_sleeper</span></code></p></td>
 <td><p>Decisions to wake up a worker thread that found one asleep.</p></td>
