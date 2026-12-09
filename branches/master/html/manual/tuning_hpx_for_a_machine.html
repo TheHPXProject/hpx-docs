@@ -2053,8 +2053,10 @@ cores have to be those of the file.</p>
 <span id="hpx-tune-memory"></span><h3>The memory area (<code class="docutils literal notranslate"><span class="pre">--memory</span></code>)<a class="headerlink" href="#the-memory-area-memory" title="Link to this heading">#</a></h3>
 <p>The memory area tunes the rates from which <code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code> derives
 the run time of an iteration that moves data (see <a class="reference internal" href="executors.html#task-sizes"><span class="std std-ref">Task sizes</span></a>). It
-times a copy of half of a footprint to the other half on one core of an
-otherwise idle machine, for a footprint in each level of the caches (half of
+times a copy of half of a footprint to the other half, and a change of the
+whole footprint in place (each element read, incremented and written back),
+on one core of an otherwise idle machine, for a footprint in each level of
+the caches (half of
 the level, at most four times the level below) and one in memory (four times
 the largest cache), in child processes with one worker thread on the first
 processing unit, whose caches <em>HPX</em> takes. It writes:</p>
@@ -2073,6 +2075,12 @@ shared level.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.copy_bytes_per_ns</span></code></dt><dd><p>The rate of memory as well, the rate of all data where the two entries
 above are missing.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.in_place_bytes_per_ns_l&lt;level&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">_memory</span></code></dt><dd><p>The rates at which a core changes data in place, in the shared last level
+and in memory, counted as for a copy (half of the bytes read and
+written), for loops that write the elements they read. Such a loop skips
+the read for ownership of a separate output, so in a shared cache and in
+memory it is faster than a copy of the same footprint.</p>
+</dd>
 </dl>
 <p>A rate is the median of the child processes’ rates, in whole bytes per
 nanosecond, from 1 up to 4096. The settings are written into
@@ -2084,7 +2092,8 @@ by <code class="docutils literal notranslate"><span class="pre">hpx_tune</span> 
 <caption><span class="caption-number">Table 130 </span><span class="caption-text">The options of the memory area</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--memory-runs</span></code></p></td>
-<td><p>The child processes that time the copies, one after the other (<code class="docutils literal notranslate"><span class="pre">3</span></code>
+<td><p>The child processes that time the copies and the changes in place,
+one after the other (<code class="docutils literal notranslate"><span class="pre">3</span></code>
 by default); the median of their rates is used.</p></td>
 </tr>
 </tbody>

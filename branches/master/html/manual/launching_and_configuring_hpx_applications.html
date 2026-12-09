@@ -2767,6 +2767,10 @@ defaults compiled into <em>HPX</em>.</p>
 <span class="na">copy_bytes_per_ns_l2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_COPY_BYTES_PER_NS_L2}</span>
 <span class="na">copy_bytes_per_ns_l3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_COPY_BYTES_PER_NS_L3}</span>
 <span class="na">copy_bytes_per_ns_memory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_COPY_BYTES_PER_NS_MEMORY}</span>
+<span class="na">in_place_bytes_per_ns_l1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_IN_PLACE_BYTES_PER_NS_L1}</span>
+<span class="na">in_place_bytes_per_ns_l2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_IN_PLACE_BYTES_PER_NS_L2}</span>
+<span class="na">in_place_bytes_per_ns_l3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_IN_PLACE_BYTES_PER_NS_L3}</span>
+<span class="na">in_place_bytes_per_ns_memory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_IN_PLACE_BYTES_PER_NS_MEMORY}</span>
 <span class="na">min_iteration_time_ps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_MIN_ITERATION_TIME_PS}</span>
 <span class="na">core_cost_ns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_CORE_COST_NS}</span>
 <span class="na">start_cost_ns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_START_COST_NS}</span>
@@ -2816,7 +2820,25 @@ doesn’t fit the last cache. Empty by default: such data is copied at
 <code class="docutils literal notranslate"><span class="pre">copy_bytes_per_ns</span></code>. Without this entry and the one of the last
 level, <code class="docutils literal notranslate"><span class="pre">copy_bytes_per_ns</span></code> is the rate for all data.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.min_iteration_time_ps</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.in_place_bytes_per_ns_l1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.in_place_bytes_per_ns_l2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.in_place_bytes_per_ns_l3</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.in_place_bytes_per_ns_memory</span></code></p></td>
+<td><p>The value of each of these properties defines the number of bytes a
+core changes in place in a nanosecond, from <code class="docutils literal notranslate"><span class="pre">1</span></code> up to <code class="docutils literal notranslate"><span class="pre">4096</span></code>, each
+byte read and written back (counted as for a copy, so that the rates
+compare), if the data is in the cache of that level or, for
+<code class="docutils literal notranslate"><span class="pre">_memory</span></code>, doesn’t fit the last cache. The run time of a loop that
+writes the elements it reads (<code class="docutils literal notranslate"><span class="pre">replace</span></code>, <code class="docutils literal notranslate"><span class="pre">reverse</span></code>,
+<code class="docutils literal notranslate"><span class="pre">swap_ranges</span></code>, <code class="docutils literal notranslate"><span class="pre">transform</span></code> into its input) takes this rate instead
+of the copy rate: such a loop skips the read for ownership of a
+separate output and runs faster than a copy where the data is in a
+shared cache or in memory. The level is picked as for the copy rates,
+by the bytes the loop touches, and only the rates of the last level
+and of memory are used. Empty by default: such data is changed at the
+copy rate of the same level.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.min_iteration_time_ps</span></code></p></td>
 <td><p>The value of this property defines the minimal run time, in
 picoseconds, up to <code class="docutils literal notranslate"><span class="pre">1000000</span></code>, of an iteration that calls a builtin
 arithmetic function object or comparison on the elements it reads and
@@ -2824,7 +2846,7 @@ writes, whatever the time of its bytes (a loop over chars is not
 faster than one cycle per element). Empty by default: an iteration has
 the run time of its bytes.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.core_cost_ns</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.core_cost_ns</span></code></p></td>
 <td><p>The value of this property defines what each core a loop runs on
 costs it, in nanoseconds, up to <code class="docutils literal notranslate"><span class="pre">1000000</span></code>. If it is set, a loop runs
 on as many cores as the square root of its run time on one core over
@@ -2832,13 +2854,13 @@ this cost (up to all of them); the minimal run time of a chunk then
 only limits the size of the chunks. Empty by default: a loop gets a
 core for each <code class="docutils literal notranslate"><span class="pre">chunks_per_core</span></code> chunks of the minimal run time.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.start_cost_ns</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.start_cost_ns</span></code></p></td>
 <td><p>The value of this property defines what starting the cores of a loop
 costs it (waking the workers, starting the parallel region), in
 nanoseconds, up to <code class="docutils literal notranslate"><span class="pre">1000000</span></code>. A loop whose run time on one core is
 shorter runs on the calling thread. Empty by default: no such limit.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.min_chunk_time_us</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.min_chunk_time_us</span></code></p></td>
 <td><p>The value of this property defines the minimal run time of a chunk, in
 microseconds, for the loops of one executor, in place of
 <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.min_chunk_time_us</span></code>. <code class="docutils literal notranslate"><span class="pre">&lt;executor&gt;</span></code> is
@@ -2849,12 +2871,12 @@ microseconds, for the loops of one executor, in place of
 <code class="docutils literal notranslate"><span class="pre">parallel</span></code> for the loops it runs through a <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code>,
 while its shared instance runs another loop). Not set by default.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;.min_chunk_time_us</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;.min_chunk_time_us</span></code></p></td>
 <td><p>The value of this property defines the minimal run time of a chunk, in
 microseconds, for the loops of one executor that runs on <code class="docutils literal notranslate"><span class="pre">&lt;pool</span> <span class="pre">size&gt;</span></code>
 worker threads, in place of the entry above. Not set by default.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.core_cost_ns</span></code>,
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.core_cost_ns</span></code>,
 <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.start_cost_ns</span></code></p></td>
 <td><p>The values of these properties define the cost of a core and the cost
 of starting the cores, in nanoseconds, for the loops of one executor
@@ -2865,13 +2887,13 @@ executor, the number of its worker threads and the operating system;
 <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> measures them (see <a class="reference internal" href="tuning_hpx_for_a_machine.html#hpx-tune-chunk"><span class="std std-ref">The chunk area (--chunk)</span></a>). Not set by
 default.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;.core_cost_ns</span></code>,
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;.core_cost_ns</span></code>,
 <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;.start_cost_ns</span></code></p></td>
 <td><p>The values of these properties define the same costs for one executor
 that runs on <code class="docutils literal notranslate"><span class="pre">&lt;pool</span> <span class="pre">size&gt;</span></code> worker threads, in place of the entries
 above. Not set by default.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;composition&gt;.min_chunk_time_us</span></code>,
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;composition&gt;.min_chunk_time_us</span></code>,
 <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;composition&gt;.core_cost_ns</span></code>,
 <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;composition&gt;.start_cost_ns</span></code></p></td>
 <td><p>The values of these properties define the same values for one
