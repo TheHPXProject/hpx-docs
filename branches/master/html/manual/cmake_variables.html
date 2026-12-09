@@ -52,7 +52,7 @@
     <link rel="prev" title="Building HPX" href="building_hpx.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 08, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
   </head>
   
   
@@ -1112,6 +1112,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/bind_back_hpx_bind_back.html">hpx::bind_back</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/move_only_function_hpx_move_only_function.html">hpx::move_only_function</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/is_bind_expression_hpx_is_bind_expression.html">hpx::is_bind_expression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/comparator_order.html">hpx/functional/traits/comparator_order.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/is_placeholder_hpx_is_placeholder.html">hpx::is_placeholder</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/scope_exit_hpx_experimental_scope_exit.html">hpx::experimental::scope_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/scope_success_hpx_experimental_scope_success.html">hpx::experimental::scope_success</a></li>
@@ -1309,6 +1310,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/thread_support/api/full_api.html">thread_support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/thread_support/api/wrapped_function_traits.html">hpx/thread_support/wrapped_function_traits.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/thread_support/api/thread_enums.html">hpx/thread_support/thread_enums.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/thread_support/api/task_size.html">hpx/thread_support/task_size.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/thread_support/api/stack_size.html">hpx/thread_support/stack_size.hpp</a></li>
@@ -1877,7 +1879,7 @@ includes the comprehensive list.</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING">
 <span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_BACKEND:STRING</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING" title="Link to this definition">#</a></dt>
-<dd><p>Define which vectorization library should be used. Options are: EVE, STD_EXPERIMENTAL_SIMD, SVE, EMULATE, NONE</p>
+<dd><p>Define which vectorization library should be used. Options are: EVE, STD_SIMD (C++26 std::simd), STD_EXPERIMENTAL_SIMD, SVE, EMULATE, NONE (default: STD_SIMD if the standard library has &lt;simd&gt; with C++26, NONE otherwise)</p>
 </dd></dl>
 
 <dl class="std option">
@@ -2066,7 +2068,6 @@ includes the comprehensive list.</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_ASIO_TAG-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_ASIO_TAG:STRING</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_COMPILE_ONLY_TESTS-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_COMPILE_ONLY_TESTS:BOOL</span></code></a></p></li>
-<li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH:STRING</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DISTRIBUTED_RUNTIME-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DISTRIBUTED_RUNTIME:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DOCUMENTATION-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DOCUMENTATION:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DOCUMENTATION_OUTPUT_FORMATS-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DOCUMENTATION_OUTPUT_FORMATS:STRING</span></code></a></p></li>
@@ -2112,12 +2113,6 @@ includes the comprehensive list.</p>
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_COMPILE_ONLY_TESTS-BOOL">
 <span class="sig-name descname"><span class="pre">HPX_WITH_COMPILE_ONLY_TESTS:BOOL</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_COMPILE_ONLY_TESTS-BOOL" title="Link to this definition">#</a></dt>
 <dd><p>Create build system support for compile time only HPX tests (default ON)</p>
-</dd></dl>
-
-<dl class="std option">
-<dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_ARCH-STRING">
-<span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_ARCH:STRING</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH-STRING" title="Link to this definition">#</a></dt>
-<dd><p>Instruction set to compile HPX and its dependents for, which sets the native vector width: SSE2, SSE4.2, AVX, AVX2, AVX512, AUTO (the widest of these that the CPU and the operating system of the configuring machine support), native (-march=native); empty uses the compiler’s default (default: “”)</p>
 </dd></dl>
 
 <dl class="std option">
@@ -3094,7 +3089,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 08, 2026.
+  Last updated on Dec 09, 2026.
   <br/>
 </p>
   </div>

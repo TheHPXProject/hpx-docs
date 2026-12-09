@@ -52,7 +52,7 @@
     <link rel="prev" title="Getting HPX" href="getting_hpx.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 08, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
   </head>
   
   
@@ -1112,6 +1112,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/bind_back_hpx_bind_back.html">hpx::bind_back</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/move_only_function_hpx_move_only_function.html">hpx::move_only_function</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/is_bind_expression_hpx_is_bind_expression.html">hpx::is_bind_expression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/comparator_order.html">hpx/functional/traits/comparator_order.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/is_placeholder_hpx_is_placeholder.html">hpx::is_placeholder</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/scope_exit_hpx_experimental_scope_exit.html">hpx::experimental::scope_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/scope_success_hpx_experimental_scope_success.html">hpx::experimental::scope_success</a></li>
@@ -1309,6 +1310,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/thread_support/api/full_api.html">thread_support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/thread_support/api/wrapped_function_traits.html">hpx/thread_support/wrapped_function_traits.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/thread_support/api/thread_enums.html">hpx/thread_support/thread_enums.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/thread_support/api/task_size.html">hpx/thread_support/task_size.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/thread_support/api/stack_size.html">hpx/thread_support/stack_size.hpp</a></li>
@@ -1953,9 +1955,11 @@ called with the execution policies <code class="docutils literal notranslate"><s
 <code class="docutils literal notranslate"><span class="pre">par</span></code> and their unsequenced variants) when the vectorized code applies to the call, for
 instance <code class="docutils literal notranslate"><span class="pre">hpx::equal</span></code> and <code class="docutils literal notranslate"><span class="pre">hpx::mismatch</span></code> on contiguous ranges of arithmetic values (not
 with <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code>, see below).
-Possible values are <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;experimental/simd&gt;</span></code>
-from libstdc++), <code class="docutils literal notranslate"><span class="pre">EVE</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE</span></code>, <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> and <code class="docutils literal notranslate"><span class="pre">NONE</span></code> (the default, no
-data-parallel support).</p>
+Possible values are <code class="docutils literal notranslate"><span class="pre">STD_SIMD</span></code> (the C++26 <code class="docutils literal notranslate"><span class="pre">std::simd</span></code> of <code class="docutils literal notranslate"><span class="pre">&lt;simd&gt;</span></code>, so far only in
+libstdc++ 16 and later, on x86), <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;experimental/simd&gt;</span></code> from
+libstdc++), <code class="docutils literal notranslate"><span class="pre">EVE</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE</span></code>, <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> and <code class="docutils literal notranslate"><span class="pre">NONE</span></code> (no data-parallel support). The default
+is <code class="docutils literal notranslate"><span class="pre">STD_SIMD</span></code> if <a class="reference internal" href="#cmdoption-arg-HPX_WITH_CXX_STANDARD"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_CXX_STANDARD</span></code></a> is 26 or later and the standard library has
+<code class="docutils literal notranslate"><span class="pre">&lt;simd&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">NONE</span></code> otherwise.</p>
 <p><code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> uses <em>HPX</em>’s own emulation of <code class="docutils literal notranslate"><span class="pre">std::experimental::simd</span></code> and is meant for platforms
 without a vectorization library, for instance MSVC, mainly to build and test the data-parallel
 algorithms. It runs each operation on a pack as a loop over the lanes, so the data-parallel
@@ -1966,9 +1970,10 @@ algorithms are usually slower with it than with the <code class="docutils litera
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_ARCH">
 <span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_ARCH</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH" title="Link to this definition">#</a></dt>
 <dd><p>Select the instruction set <em>HPX</em> and the code using it are compiled for, and with it the width
-of the native vector packs (<code class="docutils literal notranslate"><span class="pre">simd</span></code> and <code class="docutils literal notranslate"><span class="pre">par_simd</span></code>) of the data-parallel backends, except
-<code class="docutils literal notranslate"><span class="pre">EMULATE</span></code>, whose native packs are always 32 bytes wide. Empty (the default) leaves the
-compiler’s default. The values depend on the target:</p>
+of the native vector packs (<code class="docutils literal notranslate"><span class="pre">simd</span></code> and <code class="docutils literal notranslate"><span class="pre">par_simd</span></code>) of the data-parallel backends <code class="docutils literal notranslate"><span class="pre">EVE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> and <code class="docutils literal notranslate"><span class="pre">SVE</span></code>. It isn’t offered with <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code>, whose native packs
+are always 32 bytes wide, nor without a backend (<code class="docutils literal notranslate"><span class="pre">NONE</span></code>); a value given there is ignored.
+Empty (the default) leaves the compiler’s default. The values depend on the target:</p>
 <ul class="simple">
 <li><p>x86 (64 and 32 bit): <code class="docutils literal notranslate"><span class="pre">SSE2</span></code>, <code class="docutils literal notranslate"><span class="pre">SSE4.2</span></code>, <code class="docutils literal notranslate"><span class="pre">AVX</span></code>, <code class="docutils literal notranslate"><span class="pre">AVX2</span></code>, <code class="docutils literal notranslate"><span class="pre">AVX512</span></code> and <code class="docutils literal notranslate"><span class="pre">AUTO</span></code>. On
 32-bit x86, GCC and Clang also get <code class="docutils literal notranslate"><span class="pre">-mfpmath=sse</span></code>, so that the scalar floating-point math
@@ -2417,7 +2422,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 08, 2026.
+  Last updated on Dec 09, 2026.
   <br/>
 </p>
   </div>

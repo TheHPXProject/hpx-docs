@@ -20,6 +20,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 .. toctree::
    :maxdepth: 1
 
+   /libs/core/thread_support/api/wrapped_function_traits.rst
    /libs/core/thread_support/api/thread_enums.rst
    /libs/core/thread_support/api/task_size.rst
    /libs/core/thread_support/api/stack_size.rst
