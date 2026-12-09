@@ -1349,6 +1349,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/adaptive_spin_tuner.html">hpx/threading_base/tuners/adaptive_spin_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -4834,7 +4835,10 @@ worker thread or the accumulated value for all worker threads.</p></td>
 tuner keeps for it, with <code class="docutils literal notranslate"><span class="pre">-</span></code> in place of <code class="docutils literal notranslate"><span class="pre">_</span></code> in its name (see
 <span class="xref std std-ref">scheduler_tuning_counters</span>), for instance
 <code class="docutils literal notranslate"><span class="pre">/scheduler/tuning/run-small</span></code> or
-<code class="docutils literal notranslate"><span class="pre">/scheduler/tuning/idle-wait-timed-out</span></code></p></td>
+<code class="docutils literal notranslate"><span class="pre">/scheduler/tuning/idle-wait-timed-out</span></code>; the counters by the step of
+the idle backoff are one counter type each, whose value is an array
+with one element per step, for instance
+<code class="docutils literal notranslate"><span class="pre">/scheduler/tuning/spin-found-work</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">locality#*/total</span></code> or</p>
@@ -4856,7 +4860,8 @@ specified the counter refers to the ‘default’ pool.</p>
 </td>
 </tr>
 <tr class="row-odd"><td><p>Description</p></td>
-<td><p>Returns the current value of the counter. The scheduler keeps it for its
+<td><p>Returns the current value of the counter (an array of values for the
+counters by step). The scheduler keeps it for its
 tuner as a 32-bit number per worker thread that wraps around, so the
 value of a worker thread wraps around as well. The value of a pool, or
 of <code class="docutils literal notranslate"><span class="pre">total</span></code>, is the sum of these 32-bit numbers (as a 64-bit number):

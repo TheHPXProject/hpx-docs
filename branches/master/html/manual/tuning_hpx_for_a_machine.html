@@ -1349,6 +1349,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/adaptive_spin_tuner.html">hpx/threading_base/tuners/adaptive_spin_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1924,6 +1925,28 @@ child processes that run a pool of that size in fast idle mode, and
 written only where a pool has a slower state, in which most worker threads
 stay awake and poll slowly; otherwise the default (no cap) is kept.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.wake_cost</span></code></dt><dd><p>For the <code class="docutils literal notranslate"><span class="pre">adaptive-spin</span></code> tuner of the <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code>
+scheduler only: the measured cost of a wake up, the price of a wake up in
+the tuner’s cost model (see <span class="xref std std-ref">ini_hpx_scheduler_tuner</span>). The tuner
+decides by the ratio of this price to <code class="docutils literal notranslate"><span class="pre">spin_weight</span></code> alone, the longest
+spin that pays against one wake up, so the price written is kept so that
+the ratio lies between 200 and 400 microseconds: with a shorter one a
+worker that has stopped spinning keeps sleeping through idle periods a
+spin would have ended, with a longer one idle worker threads keep
+spinning where sleeping would save the time. The reason in the file
+gives the measured cost. It goes into the section of that scheduler and
+tuner, where it takes precedence over <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.wake_cost</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.spin_weight</span></code></dt><dd><p>For the <code class="docutils literal notranslate"><span class="pre">adaptive-spin</span></code> tuner only, as <code class="docutils literal notranslate"><span class="pre">wake_cost</span></code>: the price of a
+microsecond of spinning against one of a wake up. The area times a fixed
+compute kernel on the first core with nothing else running, and with
+threads spinning as idle worker threads spin on one neighbouring core and
+on all other cores (where <em>HPX</em> places its worker threads, one per core);
+the weight is the larger slowdown that a one-sided rank test tells from
+the kernel’s own variation (p below 0.05), at least <code class="docutils literal notranslate"><span class="pre">0.1</span></code>. The kernel’s
+SMT sibling is measured too and reported, not counted. Measured only when
+a configuration names <code class="docutils literal notranslate"><span class="pre">adaptive-spin</span></code> (a few seconds).</p>
+</dd>
 </dl>
 <p>How the settings follow from the measurements is described in
 <a class="reference internal" href="../libs/core/tuning/docs/index.html#modules-tuning-rules"><span class="std std-ref">Rules and the table of settings</span></a>. The settings are written into
@@ -1940,7 +1963,11 @@ processes on Windows).</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--configuration</span></code>, <code class="docutils literal notranslate"><span class="pre">-c</span></code></p></td>
 <td><p>A scheduler and its tuner as <code class="docutils literal notranslate"><span class="pre">&lt;scheduler&gt;[:&lt;tuner&gt;]</span></code>, named as
 <a class="reference internal" href="launching_and_configuring_hpx_applications.html#cmdoption-hpx-queuing"><code class="xref std std-option docutils literal notranslate"><span class="pre">--hpx:queuing</span></code></a> and <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner</span></code> name them; may be
-given more than once. The default is <code class="docutils literal notranslate"><span class="pre">local-priority-fifo</span></code>.</p></td>
+given more than once. The default is <code class="docutils literal notranslate"><span class="pre">local-priority-fifo</span></code>. Only
+<code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code> has a tuner; without one it gets the
+tuner the runtime gives it (<code class="docutils literal notranslate"><span class="pre">HPX_SCHEDULER_TUNER</span></code>, else
+<code class="docutils literal notranslate"><span class="pre">static</span></code>), so that its section is the one its pools read. A tuner
+for another scheduler is an error.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--pool-size</span></code>, <code class="docutils literal notranslate"><span class="pre">-p</span></code></p></td>
 <td><p>A pool size in worker threads to measure the cap for; may be given

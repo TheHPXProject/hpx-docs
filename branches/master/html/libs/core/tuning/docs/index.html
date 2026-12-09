@@ -1349,6 +1349,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/adaptive_spin_tuner.html">hpx/threading_base/tuners/adaptive_spin_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1905,6 +1906,39 @@ records the wake cost.</p>
 reason. Two helpers give the inputs of the rules: <code class="docutils literal notranslate"><span class="pre">shortest_sleep_us</span></code>, the
 median actual length of the shortest timed wait, and <code class="docutils literal notranslate"><span class="pre">wake_cost_us</span></code>, the
 difference of the medians of <code class="docutils literal notranslate"><span class="pre">wake_cost</span></code>, at least 0.</p>
+<p>The settings of a tuner of the <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code> scheduler come
+from the same measurements:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">tuned_setting</span><span class="o">&gt;</span><span class="w"> </span><span class="n">derive_tuner_settings</span><span class="p">(</span>
+<span class="w">    </span><span class="n">idle_measurements</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">measured</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">tuner</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>For <code class="docutils literal notranslate"><span class="pre">adaptive-spin</span></code> it returns <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.wake_cost</span></code>, the cost
+of a wake up (<code class="docutils literal notranslate"><span class="pre">wake_cost_us</span></code>) in microseconds with one decimal, the price
+of a wake up in the tuner’s cost model; without it the tuner takes each
+worker’s configured spin time as that price. It is left out where the wake up
+wasn’t measured (a cost of 0). The tuner decides by the ratio of the two
+prices alone, <code class="docutils literal notranslate"><span class="pre">wake_cost</span> <span class="pre">/</span> <span class="pre">spin_weight</span></code>: the longest spin that pays against
+one wake up. Below about 200 us a worker that has stopped spinning finds no
+spin worth it again and sleeps through idle periods a spin would have ended;
+above about 400 us idle workers keep spinning where sleeping would save the
+time. So the cost written is kept so that the ratio lies between
+<code class="docutils literal notranslate"><span class="pre">tuner_rule_options::min_break_even_us</span></code> (200) and
+<code class="docutils literal notranslate"><span class="pre">tuner_rule_options::max_break_even_us</span></code> (400), with the spin weight below,
+or the tuner’s default where that isn’t measured; its reason gives the
+measured cost. It also returns
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.spin_weight</span></code>, the price of a microsecond of spinning
+against one of a wake up, from <code class="docutils literal notranslate"><span class="pre">measure_spin_cost</span></code>: the time of a fixed
+compute kernel on the first processing unit of core 0 alone and with threads
+spinning as idle workers spin on one neighbouring core and on all other cores
+(and on the kernel’s SMT sibling, reported only). A slowdown counts where the
+one-sided rank test <code class="docutils literal notranslate"><span class="pre">rank_test_larger_p</span></code> (<code class="docutils literal notranslate"><span class="pre">statistics.hpp</span></code>) gives a p below
+<code class="docutils literal notranslate"><span class="pre">tuner_rule_options::significance</span></code> (0.05); the weight is the larger one, at
+least <code class="docutils literal notranslate"><span class="pre">tuner_rule_options::min_spin_weight</span></code> (0.1), since on a machine where
+spinning takes nothing from busy cores the tuner would otherwise spin through
+every step. For the other tuners it returns nothing. The
+table of settings writes a tuner’s setting into the row of its scheduler and
+tuner (<code class="docutils literal notranslate"><span class="pre">hpx.idle_tuning.&lt;scheduler&gt;.&lt;tuner&gt;.wake_cost</span></code>), where the runtime
+gives it to the tuner in place of <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.wake_cost</span></code>.</p>
 <p>The cap of the fast idle rounds, <code class="docutils literal notranslate"><span class="pre">hpx.fast_idle_cap_time</span></code>, is measured per
 pool size, in child processes the size of the pool that run bursts of short
 tasks in fast idle mode:</p>
@@ -2193,7 +2227,9 @@ used on another machine can be recognized:</p>
 <p><code class="docutils literal notranslate"><span class="pre">describe_host</span></code> gives the core entries: <code class="docutils literal notranslate"><span class="pre">host_name</span></code> (not compared, as a
 profile is for the hosts of a partition), <code class="docutils literal notranslate"><span class="pre">cpu_model</span></code>, <code class="docutils literal notranslate"><span class="pre">architecture</span></code>,
 <code class="docutils literal notranslate"><span class="pre">sockets</span></code>, <code class="docutils literal notranslate"><span class="pre">numa_domains</span></code>, <code class="docutils literal notranslate"><span class="pre">cores</span></code>, <code class="docutils literal notranslate"><span class="pre">pus</span></code>, <code class="docutils literal notranslate"><span class="pre">os_name</span></code>,
-<code class="docutils literal notranslate"><span class="pre">os_release</span></code>, <code class="docutils literal notranslate"><span class="pre">os_version</span></code> (from the topology, that is from hwloc),
+<code class="docutils literal notranslate"><span class="pre">os_release</span></code>, <code class="docutils literal notranslate"><span class="pre">os_version</span></code> (from the topology, that is from hwloc; on
+Windows <code class="docutils literal notranslate"><span class="pre">os_release</span></code> is <code class="docutils literal notranslate"><span class="pre">11</span></code> from build 22000 on, where hwloc gives the
+kernel’s <code class="docutils literal notranslate"><span class="pre">10</span></code> for Windows 10 and 11 alike),
 <code class="docutils literal notranslate"><span class="pre">hpx_version</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx_commit</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx_build_type</span></code>, <code class="docutils literal notranslate"><span class="pre">compiler</span></code> (its name and
 major and minor version, for instance <code class="docutils literal notranslate"><span class="pre">GNU</span> <span class="pre">C++</span> <span class="pre">14.2</span></code>), <code class="docutils literal notranslate"><span class="pre">compiler_full</span></code> (its
 full version, for MSVC with the build number), <code class="docutils literal notranslate"><span class="pre">stdlib</span></code> (from <em>HPX</em>’s

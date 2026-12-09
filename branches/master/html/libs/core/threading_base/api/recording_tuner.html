@@ -48,7 +48,7 @@
     <link rel="icon" href="../../../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="threadmanager" href="../../threadmanager/api/full_api.html" />
+    <link rel="next" title="hpx/threading_base/tuners/adaptive_spin_tuner.hpp" href="adaptive_spin_tuner.html" />
     <link rel="prev" title="hpx/threading_base/scheduler_base.hpp" href="scheduler_base.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -1349,6 +1349,7 @@
 <li class="toctree-l4"><a class="reference internal" href="thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
 <li class="toctree-l4 current active"><a class="current reference internal" href="#">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="adaptive_spin_tuner.html">hpx/threading_base/tuners/adaptive_spin_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1833,7 +1834,7 @@ document.write(`
 <span id="_CPPv3N3hpx7threads8policies14tuner_recorderE"></span><span id="_CPPv2N3hpx7threads8policies14tuner_recorderE"></span><span id="hpx::threads::policies::tuner_recorder"></span><span class="target" id="classhpx_1_1threads_1_1policies_1_1tuner__recorder"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tuner_recorder</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads8policies14tuner_recorderE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
 <em>#include &lt;recording_tuner.hpp&gt;</em></div>
-<p>Writes what a scheduler counted, and the values of its settings, to a stream: CSV rows with the time in ms since the recorder was created, the pool, the worker (a number, or external for the threads from outside the pool), the counters (see scheduler_counter), and the values of the settings the worker decided with. The stream belongs to the caller and has to outlive the recorder.</p>
+<p>Writes what a scheduler counted, and the values of its settings, to a stream: CSV rows with the time in ms since the recorder was created, the pool, the worker (a number, or external for the threads from outside the pool), the counters (see scheduler_counter), the step counters (see scheduler_step_counter, as &lt;name&gt;_&lt;step&gt;), and the values of the settings the worker decided with. The stream belongs to the caller and has to outlive the recorder.</p>
 <p>A record runs in a tuner’s update, on a worker of the pool (see <a class="reference internal" href="scheduler_tuning.html#classhpx_1_1threads_1_1policies_1_1scheduler__tuner_1a1da03e0daaf5a6a0046d3d829e2026cc"><span class="std std-ref">scheduler_tuner::update</span></a>), so it only formats the rows. They are written to the stream at most once a second, or once they are hand_off_size bytes, by a task on the runtime’s I/O pool (see detail::get_default_io_service), or in place if there is none; the rest when the recorder is destroyed. One write runs at a time, in the order of the records. Recorders that share a stream have to be kept from writing at the same time by the caller: their writes can’t be ordered, and even a synchronized stream such as std::cout would interleave their rows. The “recording” tuner writes to a file of its own. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -2113,11 +2114,11 @@ document.write(`
       </div>
     </a>
     <a class="right-next"
-       href="../../threadmanager/api/full_api.html"
+       href="adaptive_spin_tuner.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">threadmanager</p>
+        <p class="prev-next-title">hpx/threading_base/tuners/adaptive_spin_tuner.hpp</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

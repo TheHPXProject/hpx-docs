@@ -1349,6 +1349,7 @@
 <li class="toctree-l4 current active"><a class="current reference internal" href="#">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="adaptive_spin_tuner.html">hpx/threading_base/tuners/adaptive_spin_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1782,7 +1783,7 @@ document.write(`
 <span id="_CPPv3N3hpx7threads14fast_idle_runsE"></span><span id="_CPPv2N3hpx7threads14fast_idle_runsE"></span><span id="hpx::threads::fast_idle_runs"></span><span class="target" id="structhpx_1_1threads_1_1fast__idle__runs"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fast_idle_runs</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads14fast_idle_runsE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
 <em>#include &lt;thread_pool_base.hpp&gt;</em></div>
-<p>The runs of fast idle rounds a worker thread measured: how many, their rounds and their total time in nanoseconds. A run is the rounds of the scheduling loop between two idle backoff steps without a thread run in between. They are measured in fast idle mode while hpx.fast_idle_cap_time is set only. rounds over time_ns is the worker’s rate of rounds, also where the cap cut the runs short; a cap larger than any run (for instance 1e9) measures the runs without cutting any. </p>
+<p>The runs of fast idle rounds a worker thread measured: how many, their rounds and their total time in nanoseconds. A run is the rounds of the scheduling loop between two idle backoff steps without a thread run in between. They are measured in fast idle mode, where a run lasts about as long as the step after it, at most hpx.fast_idle_cap_time (see scheduler_base::idle_round_limit). rounds over time_ns is the worker’s rate of rounds, also where the cap cut the runs short. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">

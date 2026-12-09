@@ -1349,6 +1349,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/adaptive_spin_tuner.html">hpx/threading_base/tuners/adaptive_spin_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1715,17 +1716,26 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17shortest_sleep_usERKNSt6vectorI10timed_waitEE"><code class="docutils literal notranslate"><span class="pre">shortest_sleep_us()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning12wake_cost_usERK9wake_cost"><code class="docutils literal notranslate"><span class="pre">wake_cost_us()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning20derive_idle_settingsERK17idle_measurementsRK17idle_rule_options"><code class="docutils literal notranslate"><span class="pre">derive_idle_settings()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning21derive_tuner_settingsERK17idle_measurementsRKNSt6stringERK18tuner_rule_options"><code class="docutils literal notranslate"><span class="pre">derive_tuner_settings()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning15derive_idle_capERKNSt6vectorINSt6vectorIdEEEERK16idle_cap_options"><code class="docutils literal notranslate"><span class="pre">derive_idle_cap()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning15derive_idle_capERKNSt6vectorINSt6vectorIdEEEERKNSt6vectorINSt6vectorIdEEEERK16idle_cap_options"><code class="docutils literal notranslate"><span class="pre">derive_idle_cap()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_measurementsE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::idle_measurements</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_measurements11timed_waitsE"><code class="docutils literal notranslate"><span class="pre">timed_waits</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_measurements4wakeE"><code class="docutils literal notranslate"><span class="pre">wake</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_measurements4spinE"><code class="docutils literal notranslate"><span class="pre">spin</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_measurements19timer_resolution_usE"><code class="docutils literal notranslate"><span class="pre">timer_resolution_us</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_rule_optionsE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::idle_rule_options</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_rule_options15default_spin_usE"><code class="docutils literal notranslate"><span class="pre">default_spin_us</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_rule_options22default_max_backoff_usE"><code class="docutils literal notranslate"><span class="pre">default_max_backoff_us</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning18tuner_rule_optionsE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::tuner_rule_options</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning18tuner_rule_options15min_spin_weightE"><code class="docutils literal notranslate"><span class="pre">min_spin_weight</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning18tuner_rule_options12significanceE"><code class="docutils literal notranslate"><span class="pre">significance</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning18tuner_rule_options17min_break_even_usE"><code class="docutils literal notranslate"><span class="pre">min_break_even_us</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning18tuner_rule_options17max_break_even_usE"><code class="docutils literal notranslate"><span class="pre">max_break_even_us</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning16idle_cap_optionsE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::idle_cap_options</span></code></a><ul class="nav section-nav flex-column">
@@ -1781,7 +1791,7 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning12wake_cost_usERK9wake_cost">
 <span id="_CPPv3N3hpx6tuning12wake_cost_usERK9wake_cost"></span><span id="_CPPv2N3hpx6tuning12wake_cost_usERK9wake_cost"></span><span id="hpx::tuning::wake_cost_us__wake_costCR"></span><span class="target" id="idle__settings_8hpp_1ac4c4eb15b635faeec7a4fd0c6922ec07"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wake_cost_us</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="microbenchmarks.html#_CPPv4N3hpx6tuning9wake_costE" title="hpx::tuning::wake_cost"><span class="n"><span class="pre">wake_cost</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">wake</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning12wake_cost_usERK9wake_cost" title="Link to this definition">#</a><br /></dt>
-<dd><p>The cost of a wake up in microseconds: the median time from a notification to a sleeping thread running, less that to a spinning thread seeing a flag; at least 0. </p>
+<dd><p>The cost of a wake up in microseconds: the median time from a notification to a sleeping thread running, less than to a spinning thread seeing a flag; at least 0. </p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1796,6 +1806,11 @@ document.write(`
 <p>The reason of hpx.max_idle_backoff_time names the timer resolution the waits were measured under, if it is known.</p>
 <p>Without measurements a setting keeps its default and says so. </p>
 </dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning21derive_tuner_settingsERK17idle_measurementsRKNSt6stringERK18tuner_rule_options">
+<span id="_CPPv3N3hpx6tuning21derive_tuner_settingsERK17idle_measurementsRKNSt6stringERK18tuner_rule_options"></span><span id="_CPPv2N3hpx6tuning21derive_tuner_settingsERK17idle_measurementsRKNSt6stringERK18tuner_rule_options"></span><span id="hpx::tuning::derive_tuner_settings__idle_measurementsCR.ssCR.tuner_rule_optionsCR"></span><span class="target" id="idle__settings_8hpp_1a2b11bfe2d037547a31810d14132f66a4"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="tuned_setting.html#_CPPv4N3hpx6tuning13tuned_settingE" title="hpx::tuning::tuned_setting"><span class="n"><span class="pre">tuned_setting</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">derive_tuner_settings</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx6tuning17idle_measurementsE" title="hpx::tuning::idle_measurements"><span class="n"><span class="pre">idle_measurements</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">measured</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">tuner</span></span>, <a class="reference internal" href="#_CPPv4N3hpx6tuning18tuner_rule_optionsE" title="hpx::tuning::tuner_rule_options"><span class="n"><span class="pre">tuner_rule_options</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">options</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx6tuning21derive_tuner_settingsERK17idle_measurementsRKNSt6stringERK18tuner_rule_options" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning15derive_idle_capERKNSt6vectorINSt6vectorIdEEEERK16idle_cap_options">
@@ -1831,6 +1846,12 @@ document.write(`
 <dd></dd></dl>
 
 <dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning17idle_measurements4spinE">
+<span id="_CPPv3N3hpx6tuning17idle_measurements4spinE"></span><span id="_CPPv2N3hpx6tuning17idle_measurements4spinE"></span><span id="hpx::tuning::idle_measurements::spin__spin_cost"></span><span class="target" id="structhpx_1_1tuning_1_1idle__measurements_1a9f064be9bf35be7c9abe5363fc5db41e"></span><a class="reference internal" href="microbenchmarks.html#_CPPv4N3hpx6tuning9spin_costE" title="hpx::tuning::spin_cost"><span class="n"><span class="pre">spin_cost</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spin</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning17idle_measurements4spinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>what spinning idle workers take from a busy one (the tuner’s spin_weight); not measured by default </p>
+</dd></dl>
+
+<dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning17idle_measurements19timer_resolution_usE">
 <span id="_CPPv3N3hpx6tuning17idle_measurements19timer_resolution_usE"></span><span id="_CPPv2N3hpx6tuning17idle_measurements19timer_resolution_usE"></span><span id="hpx::tuning::idle_measurements::timer_resolution_us__double"></span><span class="target" id="structhpx_1_1tuning_1_1idle__measurements_1a004ddc89b3653de3c5c4a7a7fc2f537d"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer_resolution_us</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning17idle_measurements19timer_resolution_usE" title="Link to this definition">#</a><br /></dt>
 <dd><p><a class="reference internal" href="#structhpx_1_1tuning_1_1idle__measurements_1a004ddc89b3653de3c5c4a7a7fc2f537d"><span class="std std-ref">timer_resolution_us()</span></a> when the timed waits were measured, 0 if not known; only named in the reasons, as it explains the shortest sleep </p>
@@ -1858,6 +1879,46 @@ document.write(`
 <span id="_CPPv3N3hpx6tuning17idle_rule_options22default_max_backoff_usE"></span><span id="_CPPv2N3hpx6tuning17idle_rule_options22default_max_backoff_usE"></span><span id="hpx::tuning::idle_rule_options::default_max_backoff_us__double"></span><span class="target" id="structhpx_1_1tuning_1_1idle__rule__options_1af04b34a9864d4892c7d7f941175b72fa"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">default_max_backoff_us</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1000.0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning17idle_rule_options22default_max_backoff_usE" title="Link to this definition">#</a><br /></dt>
 <dd><p>hpx.max_idle_backoff_time: the longest backoff step, in microseconds </p>
 </dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning18tuner_rule_optionsE">
+<span id="_CPPv3N3hpx6tuning18tuner_rule_optionsE"></span><span id="_CPPv2N3hpx6tuning18tuner_rule_optionsE"></span><span id="hpx::tuning::tuner_rule_options"></span><span class="target" id="structhpx_1_1tuning_1_1tuner__rule__options"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tuner_rule_options</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning18tuner_rule_optionsE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;idle_settings.hpp&gt;</em></div>
+<p>The settings of the given tuner of the local-priority-tuned-fifo scheduler for the given measurements, under the keys the tuner reads (hpx.scheduler_tuner.&lt;key&gt;); the runtime takes them from the idle tuning table’s row of the scheduler and the tuner. For “adaptive-spin”:</p>
+<p><ul class="simple">
+<li><p>hpx.scheduler_tuner.wake_cost: the cost of a wake up (wake_cost_us), in microseconds with one decimal; without it the tuner takes each worker’s configured spin time as the cost. Written only where the wake up was measured (a cost above 0). The tuner decides by <a class="reference internal" href="microbenchmarks.html#structhpx_1_1tuning_1_1wake__cost"><span class="std std-ref">wake_cost</span></a> / spin_weight alone, the longest spin that pays against one wake up; the cost written is kept so that this lies between min_break_even_us and max_break_even_us, with the spin_weight below, or the tuner’s default where that isn’t measured.</p></li>
+<li><p>hpx.scheduler_tuner.spin_weight: the price of a microsecond of spinning against one of a wake up. A spinning worker costs the busy ones the slowdown it causes them (<a class="reference internal" href="microbenchmarks.html#structhpx_1_1tuning_1_1spin__cost"><span class="std std-ref">spin_cost</span></a>), with HPX’s placement of one worker per core: the larger of one neighbouring core and all other cores spinning, counting each only where its rank test says the kernel is slower (p below significance; 0 otherwise), at least min_spin_weight (on a machine where spinning takes nothing from the busy cores the tuner would otherwise spin through every step), with two decimals, and never below 0.01, so that <a class="reference internal" href="microbenchmarks.html#structhpx_1_1tuning_1_1wake__cost"><span class="std std-ref">wake_cost</span></a> / spin_weight is defined. Written only where the slowdown was measured.</p></li>
+</ul>
+</p>
+<p>None for the other tuners. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning18tuner_rule_options15min_spin_weightE">
+<span id="_CPPv3N3hpx6tuning18tuner_rule_options15min_spin_weightE"></span><span id="_CPPv2N3hpx6tuning18tuner_rule_options15min_spin_weightE"></span><span id="hpx::tuning::tuner_rule_options::min_spin_weight__double"></span><span class="target" id="structhpx_1_1tuning_1_1tuner__rule__options_1a88dcb1152b5cad75162f93ec4be29dde"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">min_spin_weight</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.1</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning18tuner_rule_options15min_spin_weightE" title="Link to this definition">#</a><br /></dt>
+<dd><p>the smallest spin_weight written (0.01 if this is less) </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning18tuner_rule_options12significanceE">
+<span id="_CPPv3N3hpx6tuning18tuner_rule_options12significanceE"></span><span id="_CPPv2N3hpx6tuning18tuner_rule_options12significanceE"></span><span id="hpx::tuning::tuner_rule_options::significance__double"></span><span class="target" id="structhpx_1_1tuning_1_1tuner__rule__options_1a8966b86851f4d29c14afa4d34283802d"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">significance</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.05</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning18tuner_rule_options12significanceE" title="Link to this definition">#</a><br /></dt>
+<dd><p>the p below which a slowdown counts </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning18tuner_rule_options17min_break_even_usE">
+<span id="_CPPv3N3hpx6tuning18tuner_rule_options17min_break_even_usE"></span><span id="_CPPv2N3hpx6tuning18tuner_rule_options17min_break_even_usE"></span><span id="hpx::tuning::tuner_rule_options::min_break_even_us__double"></span><span class="target" id="structhpx_1_1tuning_1_1tuner__rule__options_1a8e42031cd172bbc2e38ad03a964071d7"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">min_break_even_us</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">200.0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning18tuner_rule_options17min_break_even_usE" title="Link to this definition">#</a><br /></dt>
+<dd><p>the range of <a class="reference internal" href="microbenchmarks.html#structhpx_1_1tuning_1_1wake__cost"><span class="std std-ref">wake_cost</span></a> / spin_weight, in microseconds: below it a worker that stopped spinning finds no spin worth it again, so idle periods that a spin would end are slept through; above it idle workers keep spinning where sleeping would save the time </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning18tuner_rule_options17max_break_even_usE">
+<span id="_CPPv3N3hpx6tuning18tuner_rule_options17max_break_even_usE"></span><span id="_CPPv2N3hpx6tuning18tuner_rule_options17max_break_even_usE"></span><span id="hpx::tuning::tuner_rule_options::max_break_even_us__double"></span><span class="target" id="structhpx_1_1tuning_1_1tuner__rule__options_1ae11ca276ecf8faf3b53a1c3088beaad4"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_break_even_us</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">400.0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning18tuner_rule_options17max_break_even_usE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
 
 </div>
 </dd></dl>
@@ -1994,17 +2055,26 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17shortest_sleep_usERKNSt6vectorI10timed_waitEE"><code class="docutils literal notranslate"><span class="pre">shortest_sleep_us()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning12wake_cost_usERK9wake_cost"><code class="docutils literal notranslate"><span class="pre">wake_cost_us()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning20derive_idle_settingsERK17idle_measurementsRK17idle_rule_options"><code class="docutils literal notranslate"><span class="pre">derive_idle_settings()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning21derive_tuner_settingsERK17idle_measurementsRKNSt6stringERK18tuner_rule_options"><code class="docutils literal notranslate"><span class="pre">derive_tuner_settings()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning15derive_idle_capERKNSt6vectorINSt6vectorIdEEEERK16idle_cap_options"><code class="docutils literal notranslate"><span class="pre">derive_idle_cap()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning15derive_idle_capERKNSt6vectorINSt6vectorIdEEEERKNSt6vectorINSt6vectorIdEEEERK16idle_cap_options"><code class="docutils literal notranslate"><span class="pre">derive_idle_cap()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_measurementsE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::idle_measurements</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_measurements11timed_waitsE"><code class="docutils literal notranslate"><span class="pre">timed_waits</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_measurements4wakeE"><code class="docutils literal notranslate"><span class="pre">wake</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_measurements4spinE"><code class="docutils literal notranslate"><span class="pre">spin</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_measurements19timer_resolution_usE"><code class="docutils literal notranslate"><span class="pre">timer_resolution_us</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_rule_optionsE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::idle_rule_options</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_rule_options15default_spin_usE"><code class="docutils literal notranslate"><span class="pre">default_spin_us</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17idle_rule_options22default_max_backoff_usE"><code class="docutils literal notranslate"><span class="pre">default_max_backoff_us</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning18tuner_rule_optionsE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::tuner_rule_options</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning18tuner_rule_options15min_spin_weightE"><code class="docutils literal notranslate"><span class="pre">min_spin_weight</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning18tuner_rule_options12significanceE"><code class="docutils literal notranslate"><span class="pre">significance</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning18tuner_rule_options17min_break_even_usE"><code class="docutils literal notranslate"><span class="pre">min_break_even_us</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning18tuner_rule_options17max_break_even_usE"><code class="docutils literal notranslate"><span class="pre">max_break_even_us</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning16idle_cap_optionsE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::idle_cap_options</span></code></a><ul class="nav section-nav flex-column">

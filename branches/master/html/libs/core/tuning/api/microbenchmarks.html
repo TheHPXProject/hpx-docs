@@ -1349,6 +1349,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/adaptive_spin_tuner.html">hpx/threading_base/tuners/adaptive_spin_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1716,6 +1717,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17measure_spin_rateERK22microbenchmark_options"><code class="docutils literal notranslate"><span class="pre">measure_spin_rate()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19measure_timed_waitsEdRK22microbenchmark_options"><code class="docutils literal notranslate"><span class="pre">measure_timed_waits()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17measure_wake_costERK22microbenchmark_options"><code class="docutils literal notranslate"><span class="pre">measure_wake_cost()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17measure_spin_costERKN7threads8topologyERK22microbenchmark_options"><code class="docutils literal notranslate"><span class="pre">measure_spin_cost()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19timer_resolution_usEv"><code class="docutils literal notranslate"><span class="pre">timer_resolution_us()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning22microbenchmark_optionsE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::microbenchmark_options</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning22microbenchmark_options7repeatsE"><code class="docutils literal notranslate"><span class="pre">repeats</span></code></a></li>
@@ -1729,6 +1731,20 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9wake_costE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::wake_cost</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9wake_cost9asleep_usE"><code class="docutils literal notranslate"><span class="pre">asleep_us</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9wake_cost11spinning_usE"><code class="docutils literal notranslate"><span class="pre">spinning_us</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_costE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::spin_cost</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost8alone_msE"><code class="docutils literal notranslate"><span class="pre">alone_ms</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost12neighbour_msE"><code class="docutils literal notranslate"><span class="pre">neighbour_ms</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost13all_others_msE"><code class="docutils literal notranslate"><span class="pre">all_others_ms</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost10sibling_msE"><code class="docutils literal notranslate"><span class="pre">sibling_ms</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost9neighbourE"><code class="docutils literal notranslate"><span class="pre">neighbour</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost10all_othersE"><code class="docutils literal notranslate"><span class="pre">all_others</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost7siblingE"><code class="docutils literal notranslate"><span class="pre">sibling</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost11neighbour_pE"><code class="docutils literal notranslate"><span class="pre">neighbour_p</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost12all_others_pE"><code class="docutils literal notranslate"><span class="pre">all_others_p</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost9sibling_pE"><code class="docutils literal notranslate"><span class="pre">sibling_p</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost14spinning_coresE"><code class="docutils literal notranslate"><span class="pre">spinning_cores</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1782,6 +1798,12 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning17measure_wake_costERK22microbenchmark_options">
 <span id="_CPPv3N3hpx6tuning17measure_wake_costERK22microbenchmark_options"></span><span id="_CPPv2N3hpx6tuning17measure_wake_costERK22microbenchmark_options"></span><span id="hpx::tuning::measure_wake_cost__microbenchmark_optionsCR"></span><span class="target" id="microbenchmarks_8hpp_1a5af3e050764eff171854785f36048bda"></span><a class="reference internal" href="#_CPPv4N3hpx6tuning9wake_costE" title="hpx::tuning::wake_cost"><span class="n"><span class="pre">wake_cost</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">measure_wake_cost</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx6tuning22microbenchmark_optionsE" title="hpx::tuning::microbenchmark_options"><span class="n"><span class="pre">microbenchmark_options</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">options</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx6tuning17measure_wake_costERK22microbenchmark_options" title="Link to this definition">#</a><br /></dt>
 <dd><p>Measure <a class="reference internal" href="#structhpx_1_1tuning_1_1wake__cost"><span class="std std-ref">wake_cost</span></a> with two threads of the operating system. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning17measure_spin_costERKN7threads8topologyERK22microbenchmark_options">
+<span id="_CPPv3N3hpx6tuning17measure_spin_costERKN7threads8topologyERK22microbenchmark_options"></span><span id="_CPPv2N3hpx6tuning17measure_spin_costERKN7threads8topologyERK22microbenchmark_options"></span><span id="hpx::tuning::measure_spin_cost__threads::topologyCR.microbenchmark_optionsCR"></span><span class="target" id="microbenchmarks_8hpp_1a66ab8abf0f96469decec0c8457cfa042"></span><a class="reference internal" href="#_CPPv4N3hpx6tuning9spin_costE" title="hpx::tuning::spin_cost"><span class="n"><span class="pre">spin_cost</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">measure_spin_cost</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../topology/api/topology.html#_CPPv4N3hpx7threads8topologyE" title="hpx::threads::topology"><span class="n"><span class="pre">topology</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">topo</span></span>, <a class="reference internal" href="#_CPPv4N3hpx6tuning22microbenchmark_optionsE" title="hpx::tuning::microbenchmark_options"><span class="n"><span class="pre">microbenchmark_options</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">options</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx6tuning17measure_spin_costERKN7threads8topologyERK22microbenchmark_options" title="Link to this definition">#</a><br /></dt>
+<dd><p>Measure <a class="reference internal" href="#structhpx_1_1tuning_1_1spin__cost"><span class="std std-ref">spin_cost</span></a> with threads of the operating system bound to the processing units of the given topology. The placements alternate within each repeat. A placement whose threads couldn’t be bound as it says isn’t measured (its slowdown stays -1); nothing is if the kernel’s own thread couldn’t be. </p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1849,6 +1871,73 @@ document.write(`
 </div>
 </dd></dl>
 
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_costE">
+<span id="_CPPv3N3hpx6tuning9spin_costE"></span><span id="_CPPv2N3hpx6tuning9spin_costE"></span><span id="hpx::tuning::spin_cost"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spin_cost</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_costE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;microbenchmarks.hpp&gt;</em></div>
+<p>How much idle workers that spin slow down a busy one: the time of a fixed compute kernel on the first processing unit of core 0 (where HPX puts its first worker thread) with nothing else running, and with threads spinning as an idle worker spins (rounds of scheduling_policy::calibration_pauses_per_round pauses and a relaxed load) on the first processing unit of other cores, as HPX places its worker threads (one per core): one neighbouring core, and all other cores. On the kernel’s SMT sibling as well, for information (HPX leaves the siblings free by default). A slowdown is the ratio of the medians less 1, at least 0; -1 where it wasn’t measured (a machine of one core, a core without a sibling). Its p is that of the one-sided rank test that the kernel is slower with the spinning threads than alone (rank_test_larger_p), 1 where it wasn’t measured: the kernel’s time varies between repeats (the clock of the core, the operating system), often by more than spinning neighbours take. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_cost8alone_msE">
+<span id="_CPPv3N3hpx6tuning9spin_cost8alone_msE"></span><span id="_CPPv2N3hpx6tuning9spin_cost8alone_msE"></span><span id="hpx::tuning::spin_cost::alone_ms__summary"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost_1aa08f7ffd65dfdb9298ecd7aece8e70b7"></span><a class="reference internal" href="statistics.html#_CPPv4N3hpx6tuning7summaryE" title="hpx::tuning::summary"><span class="n"><span class="pre">summary</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">alone_ms</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_cost8alone_msE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_cost12neighbour_msE">
+<span id="_CPPv3N3hpx6tuning9spin_cost12neighbour_msE"></span><span id="_CPPv2N3hpx6tuning9spin_cost12neighbour_msE"></span><span id="hpx::tuning::spin_cost::neighbour_ms__summary"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost_1ac4b0983a3c01d73e81b2b1cdcf7f54db"></span><a class="reference internal" href="statistics.html#_CPPv4N3hpx6tuning7summaryE" title="hpx::tuning::summary"><span class="n"><span class="pre">summary</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">neighbour_ms</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_cost12neighbour_msE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_cost13all_others_msE">
+<span id="_CPPv3N3hpx6tuning9spin_cost13all_others_msE"></span><span id="_CPPv2N3hpx6tuning9spin_cost13all_others_msE"></span><span id="hpx::tuning::spin_cost::all_others_ms__summary"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost_1a4402d67a589093cbdf7e61d59f08f811"></span><a class="reference internal" href="statistics.html#_CPPv4N3hpx6tuning7summaryE" title="hpx::tuning::summary"><span class="n"><span class="pre">summary</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">all_others_ms</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_cost13all_others_msE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_cost10sibling_msE">
+<span id="_CPPv3N3hpx6tuning9spin_cost10sibling_msE"></span><span id="_CPPv2N3hpx6tuning9spin_cost10sibling_msE"></span><span id="hpx::tuning::spin_cost::sibling_ms__summary"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost_1aa1fd31e42cc1cdcfc612be9f1775d0f7"></span><a class="reference internal" href="statistics.html#_CPPv4N3hpx6tuning7summaryE" title="hpx::tuning::summary"><span class="n"><span class="pre">summary</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sibling_ms</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_cost10sibling_msE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_cost9neighbourE">
+<span id="_CPPv3N3hpx6tuning9spin_cost9neighbourE"></span><span id="_CPPv2N3hpx6tuning9spin_cost9neighbourE"></span><span id="hpx::tuning::spin_cost::neighbour__double"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost_1a0993e644b0d138caae7994e62b0ba777"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">neighbour</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1.0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_cost9neighbourE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_cost10all_othersE">
+<span id="_CPPv3N3hpx6tuning9spin_cost10all_othersE"></span><span id="_CPPv2N3hpx6tuning9spin_cost10all_othersE"></span><span id="hpx::tuning::spin_cost::all_others__double"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost_1a6564a9cbfa0816770179844855c9fac0"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">all_others</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1.0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_cost10all_othersE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_cost7siblingE">
+<span id="_CPPv3N3hpx6tuning9spin_cost7siblingE"></span><span id="_CPPv2N3hpx6tuning9spin_cost7siblingE"></span><span id="hpx::tuning::spin_cost::sibling__double"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost_1a3ac1ac9cf2c71aa69f71a84cc89e0dc2"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sibling</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1.0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_cost7siblingE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_cost11neighbour_pE">
+<span id="_CPPv3N3hpx6tuning9spin_cost11neighbour_pE"></span><span id="_CPPv2N3hpx6tuning9spin_cost11neighbour_pE"></span><span id="hpx::tuning::spin_cost::neighbour_p__double"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost_1a425123df0e815eb44aa4df67cee861ce"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">neighbour_p</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1.0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_cost11neighbour_pE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_cost12all_others_pE">
+<span id="_CPPv3N3hpx6tuning9spin_cost12all_others_pE"></span><span id="_CPPv2N3hpx6tuning9spin_cost12all_others_pE"></span><span id="hpx::tuning::spin_cost::all_others_p__double"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost_1a1a0193476e0e40555c06a616d798facc"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">all_others_p</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1.0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_cost12all_others_pE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_cost9sibling_pE">
+<span id="_CPPv3N3hpx6tuning9spin_cost9sibling_pE"></span><span id="_CPPv2N3hpx6tuning9spin_cost9sibling_pE"></span><span id="hpx::tuning::spin_cost::sibling_p__double"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost_1a75433fe9cd0e630be8669e36adf51539"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sibling_p</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1.0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_cost9sibling_pE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_cost14spinning_coresE">
+<span id="_CPPv3N3hpx6tuning9spin_cost14spinning_coresE"></span><span id="_CPPv2N3hpx6tuning9spin_cost14spinning_coresE"></span><span id="hpx::tuning::spin_cost::spinning_cores__std::s"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost_1a4f5c310fc3b5b13e97237ca49411d2b8"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spinning_cores</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_cost14spinning_coresE" title="Link to this definition">#</a><br /></dt>
+<dd><p>the cores spinning in all_others </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
 </dd></dl>
 
 </dd></dl>
@@ -1906,6 +1995,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17measure_spin_rateERK22microbenchmark_options"><code class="docutils literal notranslate"><span class="pre">measure_spin_rate()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19measure_timed_waitsEdRK22microbenchmark_options"><code class="docutils literal notranslate"><span class="pre">measure_timed_waits()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17measure_wake_costERK22microbenchmark_options"><code class="docutils literal notranslate"><span class="pre">measure_wake_cost()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning17measure_spin_costERKN7threads8topologyERK22microbenchmark_options"><code class="docutils literal notranslate"><span class="pre">measure_spin_cost()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning19timer_resolution_usEv"><code class="docutils literal notranslate"><span class="pre">timer_resolution_us()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning22microbenchmark_optionsE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::microbenchmark_options</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning22microbenchmark_options7repeatsE"><code class="docutils literal notranslate"><span class="pre">repeats</span></code></a></li>
@@ -1919,6 +2009,20 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9wake_costE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::wake_cost</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9wake_cost9asleep_usE"><code class="docutils literal notranslate"><span class="pre">asleep_us</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9wake_cost11spinning_usE"><code class="docutils literal notranslate"><span class="pre">spinning_us</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_costE"><code class="docutils literal notranslate"><span class="pre">hpx::tuning::spin_cost</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost8alone_msE"><code class="docutils literal notranslate"><span class="pre">alone_ms</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost12neighbour_msE"><code class="docutils literal notranslate"><span class="pre">neighbour_ms</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost13all_others_msE"><code class="docutils literal notranslate"><span class="pre">all_others_ms</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost10sibling_msE"><code class="docutils literal notranslate"><span class="pre">sibling_ms</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost9neighbourE"><code class="docutils literal notranslate"><span class="pre">neighbour</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost10all_othersE"><code class="docutils literal notranslate"><span class="pre">all_others</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost7siblingE"><code class="docutils literal notranslate"><span class="pre">sibling</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost11neighbour_pE"><code class="docutils literal notranslate"><span class="pre">neighbour_p</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost12all_others_pE"><code class="docutils literal notranslate"><span class="pre">all_others_p</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost9sibling_pE"><code class="docutils literal notranslate"><span class="pre">sibling_p</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx6tuning9spin_cost14spinning_coresE"><code class="docutils literal notranslate"><span class="pre">spinning_cores</span></code></a></li>
 </ul>
 </li>
 </ul>

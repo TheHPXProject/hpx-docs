@@ -1349,6 +1349,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/threading_base/api/adaptive_spin_tuner.html">hpx/threading_base/tuners/adaptive_spin_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1791,13 +1792,25 @@ with <code class="docutils literal notranslate"><span class="pre">hpx::threads::
 is started.</p>
 <p>The scheduler counts what it does where it makes its decisions: the threads it
 creates, runs and steals by their size, whom it wakes up for new threads, and
-how the idle periods of its worker threads end. A tuner with an update period
+how the idle periods of its worker threads end and how long they were. A
+tuner with an update period
 (<code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::scheduler_tuner::update_period</span></code>) reads these
 counters every period, run by a worker of the scheduler’s pool in its scheduling
 loop (the tuner has no thread of its own), and may change
 the settings in response. The <code class="docutils literal notranslate"><span class="pre">recording</span></code> tuner keeps the configured values
 and writes the counters to a CSV file, to collect what a tuner would see from
-real workloads (see <span class="xref std std-ref">ini_hpx_scheduler_tuner</span>). With
+real workloads (see <span class="xref std std-ref">ini_hpx_scheduler_tuner</span>). The <code class="docutils literal notranslate"><span class="pre">adaptive-spin</span></code>
+tuner learns the idle spin time of each worker thread
+(<code class="docutils literal notranslate"><span class="pre">hpx.min_idle_backoff_time</span></code>) from how long its idle periods were: it spins
+through the backoff steps that the periods seen so far are expected to end in
+and sleeps through the others, weighing the time spent spinning against what
+it costs to wake up a sleeping worker thread (<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.wake_cost</span></code>
+and <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.spin_weight</span></code>), once for each step slept through
+after the spin, or once for a worker thread without a spin, which sleeps
+through a single long period. In fast idle mode it also chooses how many empty
+scheduling loop iterations each worker thread runs before a backoff step
+(<code class="docutils literal notranslate"><span class="pre">hpx.idle_backoff_rounds_scale</span></code>), from the idle periods that ended in them.
+With
 <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.record</span></code> any tuner writes the same rows after each of
 its updates, so that what it decided can be checked against what it saw.
 Recording is a mixin, <code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::recorded&lt;Base&gt;</span></code>, that adds

@@ -1349,6 +1349,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/thread_pool_base.html">hpx/threading_base/thread_pool_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/scheduler_base.html">hpx/threading_base/scheduler_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/recording_tuner.html">hpx/threading_base/tuners/recording_tuner.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../threading_base/api/adaptive_spin_tuner.html">hpx/threading_base/tuners/adaptive_spin_tuner.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../threadmanager/api/full_api.html">threadmanager</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1753,6 +1754,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_IDLE_LOOP_COUNT_MAX"><code class="docutils literal notranslate"><span class="pre">HPX_IDLE_LOOP_COUNT_MAX</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_IDLE_LOOP_COUNT_STEAL_STAGED"><code class="docutils literal notranslate"><span class="pre">HPX_IDLE_LOOP_COUNT_STEAL_STAGED</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_BUSY_LOOP_COUNT_MAX"><code class="docutils literal notranslate"><span class="pre">HPX_BUSY_LOOP_COUNT_MAX</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_SCHEDULER_TUNER_SPIN_WEIGHT_DEFAULT"><code class="docutils literal notranslate"><span class="pre">HPX_SCHEDULER_TUNER_SPIN_WEIGHT_DEFAULT</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_THREAD_QUEUE_MAX_THREAD_COUNT"><code class="docutils literal notranslate"><span class="pre">HPX_THREAD_QUEUE_MAX_THREAD_COUNT</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_THREAD_QUEUE_MIN_TASKS_TO_STEAL_PENDING"><code class="docutils literal notranslate"><span class="pre">HPX_THREAD_QUEUE_MIN_TASKS_TO_STEAL_PENDING</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_THREAD_QUEUE_MIN_TASKS_TO_STEAL_STAGED"><code class="docutils literal notranslate"><span class="pre">HPX_THREAD_QUEUE_MIN_TASKS_TO_STEAL_STAGED</span></code></a></li>
@@ -2046,6 +2048,11 @@ document.write(`
 <dd></dd></dl>
 
 <dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HPX_SCHEDULER_TUNER_SPIN_WEIGHT_DEFAULT">
+<span class="target" id="config_8hpp_1a12be519a65026462bcec436f0226f266"></span><span class="sig-name descname"><span class="n"><span class="pre">HPX_SCHEDULER_TUNER_SPIN_WEIGHT_DEFAULT</span></span></span><a class="headerlink" href="#c.HPX_SCHEDULER_TUNER_SPIN_WEIGHT_DEFAULT" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
 <dt class="sig sig-object cpp" id="c.HPX_THREAD_QUEUE_MAX_THREAD_COUNT">
 <span class="target" id="config_8hpp_1ac8fc1e80eabd431518f1577583cbe7f1"></span><span class="sig-name descname"><span class="n"><span class="pre">HPX_THREAD_QUEUE_MAX_THREAD_COUNT</span></span></span><a class="headerlink" href="#c.HPX_THREAD_QUEUE_MAX_THREAD_COUNT" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
@@ -2231,6 +2238,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_IDLE_LOOP_COUNT_MAX"><code class="docutils literal notranslate"><span class="pre">HPX_IDLE_LOOP_COUNT_MAX</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_IDLE_LOOP_COUNT_STEAL_STAGED"><code class="docutils literal notranslate"><span class="pre">HPX_IDLE_LOOP_COUNT_STEAL_STAGED</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_BUSY_LOOP_COUNT_MAX"><code class="docutils literal notranslate"><span class="pre">HPX_BUSY_LOOP_COUNT_MAX</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_SCHEDULER_TUNER_SPIN_WEIGHT_DEFAULT"><code class="docutils literal notranslate"><span class="pre">HPX_SCHEDULER_TUNER_SPIN_WEIGHT_DEFAULT</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_THREAD_QUEUE_MAX_THREAD_COUNT"><code class="docutils literal notranslate"><span class="pre">HPX_THREAD_QUEUE_MAX_THREAD_COUNT</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_THREAD_QUEUE_MIN_TASKS_TO_STEAL_PENDING"><code class="docutils literal notranslate"><span class="pre">HPX_THREAD_QUEUE_MIN_TASKS_TO_STEAL_PENDING</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_THREAD_QUEUE_MIN_TASKS_TO_STEAL_STAGED"><code class="docutils literal notranslate"><span class="pre">HPX_THREAD_QUEUE_MIN_TASKS_TO_STEAL_STAGED</span></code></a></li>
