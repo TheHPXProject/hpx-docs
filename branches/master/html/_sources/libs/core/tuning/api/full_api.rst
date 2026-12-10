@@ -20,13 +20,13 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 .. toctree::
    :maxdepth: 1
 
-   /libs/core/tuning/api/microbenchmarks.rst
-   /libs/core/tuning/api/json.rst
-   /libs/core/tuning/api/host_fingerprint.rst
-   /libs/core/tuning/api/ini_file.rst
-   /libs/core/tuning/api/chunk_costs.rst
-   /libs/core/tuning/api/tuning_table.rst
    /libs/core/tuning/api/idle_settings.rst
-   /libs/core/tuning/api/tuned_setting.rst
    /libs/core/tuning/api/machine_description.rst
+   /libs/core/tuning/api/host_fingerprint.rst
    /libs/core/tuning/api/statistics.rst
+   /libs/core/tuning/api/ini_file.rst
+   /libs/core/tuning/api/microbenchmarks.rst
+   /libs/core/tuning/api/tuning_table.rst
+   /libs/core/tuning/api/tuned_setting.rst
+   /libs/core/tuning/api/json.rst
+   /libs/core/tuning/api/chunk_costs.rst
