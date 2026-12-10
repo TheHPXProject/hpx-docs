@@ -2133,6 +2133,42 @@ shortest. It is left out if it is not above zero.</p>
 <p>An executor and pool size without the times on two workers get neither. The
 costs are measured with the loops back to back, so a suspending executor
 whose workers suspended before a loop pays more.</p>
+<p>The cost of a continuation is measured with chains of tasks:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">continuation_options</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">chains</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span><span class="w">     </span><span class="c1">// chains timed together for one sample</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">repeats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">21</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lengths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">};</span>
+<span class="p">};</span>
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">continuation_time</span><span class="o">&gt;</span><span class="w"> </span><span class="n">median_of_continuation_runs</span><span class="p">(</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">continuation_time</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">times</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">continuation_time</span><span class="o">&gt;</span><span class="w"> </span><span class="n">measure_continuation_times</span><span class="p">(</span>
+<span class="w">    </span><span class="n">continuation_options</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{});</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">continuation_cost</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">executor</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">pool_size</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">chain_us</span><span class="p">,</span><span class="w"> </span><span class="n">continuation_us</span><span class="p">,</span><span class="w"> </span><span class="n">residual_us</span><span class="p">,</span><span class="w"> </span><span class="n">spread</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">continuation_cost</span><span class="o">&gt;</span><span class="w"> </span><span class="n">fit_continuation_costs</span><span class="p">(</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">continuation_time</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">times</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">add_continuation_cost_settings</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">ini_section</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">sections</span><span class="p">,</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">continuation_cost</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">costs</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>A chain is a number of tasks with a trivial body, each a continuation of the
+one before it on the executor (<code class="docutils literal notranslate"><span class="pre">future::then</span></code>), so that only one of them is
+ready at any time and the other workers go idle meanwhile. It is built before
+it is timed, and the time runs from making its first task ready to the end of
+its last one. All executors of <code class="docutils literal notranslate"><span class="pre">chunk_executors()</span></code> are measured.
+<code class="docutils literal notranslate"><span class="pre">fit_continuation_costs</span></code> fits the
+medians of each executor and pool size by least squares: a chain of <code class="docutils literal notranslate"><span class="pre">n</span></code>
+tasks takes about <code class="docutils literal notranslate"><span class="pre">chain_us</span> <span class="pre">+</span> <span class="pre">n</span> <span class="pre">*</span> <span class="pre">continuation_us</span></code>.
+<code class="docutils literal notranslate"><span class="pre">add_continuation_cost_settings</span></code> writes <code class="docutils literal notranslate"><span class="pre">continuation_cost_ns</span></code>, the
+fitted <code class="docutils literal notranslate"><span class="pre">continuation_us</span></code>, for each executor and pool size where it is
+above zero, and the value of the largest pool size into
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;</span></code>.</p>
 </section>
 <section id="settings-as-an-ini-file">
 <span id="modules-tuning-ini"></span><h2>Settings as an ini file<a class="headerlink" href="#settings-as-an-ini-file" title="Link to this heading">#</a></h2>

@@ -2025,6 +2025,15 @@ region on two worker threads and on the whole pool. With it,
 of its run time on one core over this cost. It is written only if it is
 above zero.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.continuation_cost_ns</span></code></dt><dd><p>What a task that waits for another one costs: the time from the other
+task finishing to this one running, on a worker that is idle until then.
+The area times chains of tasks with a trivial body, each a continuation
+of the one before it on the executor (<code class="docutils literal notranslate"><span class="pre">future::then</span></code>), so that only
+one task is ready at any time, and fits a chain’s time as a
+fixed cost plus a cost per task, the value written. Algorithms that run
+such chains get it from <code class="docutils literal notranslate"><span class="pre">get_chunking_costs</span></code> (<code class="docutils literal notranslate"><span class="pre">continuation_cost</span></code>).
+It is written for each executor, and only if it is above zero. Without it, an executor gets <em>HPX</em>’s default, measured on Linux.</p>
+</dd>
 </dl>
 <p>How the settings follow from the region times is described in
 <a class="reference internal" href="../libs/core/tuning/docs/index.html#modules-tuning-chunk"><span class="std std-ref">The costs of a parallel region</span></a>. The settings are written into
@@ -2058,7 +2067,11 @@ worker threads.</p></td>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--chunk-regions</span></code></p></td>
 <td><p>The loops timed together for one sample, <code class="docutils literal notranslate"><span class="pre">2000</span></code> by default.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--chunk-runs</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--chunk-chains</span></code></p></td>
+<td><p>The chains of continuations timed together for one sample, <code class="docutils literal notranslate"><span class="pre">50</span></code> by
+default.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--chunk-runs</span></code></p></td>
 <td><p>The child processes that time the regions of each pool size, one after
 the other (<code class="docutils literal notranslate"><span class="pre">3</span></code> by default); the median of their times is used.</p></td>
 </tr>
@@ -2073,8 +2086,8 @@ the section the runtime takes for it, <code class="docutils literal notranslate"
 loop by it and run it on the cores the executor’s costs give it (one core for a
 loop shorter than the cost of starting the cores, the square root of the loop’s
 time over the cost of a core with such a cost, else the cores that get chunks of
-the minimal run time), and the executor’s costs of a core and of starting the
-cores have to be those of the file.</p>
+the minimal run time), and the executor’s costs of a core, of starting the
+cores and of a continuation have to be those of the file.</p>
 </section>
 <section id="the-memory-area-memory">
 <span id="hpx-tune-memory"></span><h3>The memory area (<code class="docutils literal notranslate"><span class="pre">--memory</span></code>)<a class="headerlink" href="#the-memory-area-memory" title="Link to this heading">#</a></h3>

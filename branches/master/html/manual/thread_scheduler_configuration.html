@@ -1959,8 +1959,10 @@ worker threads of a program with short gaps between its tasks awake. With the
 (0 by default: no scale) can tie the iterations to the steps instead: they
 then last about as long as the step itself (2<sup>n</sup> microseconds, at most
 <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_backoff_time</span></code>) times the scale, and at most as many as without
-it, so that an idle worker sleeps within about a millisecond. Its tuner may
-change the scale for each worker thread (see <span class="xref std std-ref">ini_hpx_scheduler_tuner</span>).
+it, so that an idle worker sleeps within about a millisecond. The
+<code class="docutils literal notranslate"><span class="pre">adaptive-spin</span></code> tuner changes the scale for each worker thread if
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.tune_rounds_scale</span></code> is <code class="docutils literal notranslate"><span class="pre">1</span></code> (see
+<span class="xref std std-ref">ini_hpx_scheduler_tuner</span>).
 The other schedulers use no scale. Each worker thread measures how many
 iterations it runs per microsecond over each run of them between two steps
 (one clock read before and one after each step, none in between) and turns
@@ -2029,13 +2031,20 @@ spins, it wakes up one sleeping worker thread;</p></li>
 one sleeping worker thread, since its creator may wait for it without
 yielding.</p></li>
 </ul>
-<p>The <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code> scheduler applies the same rules to unsized
-tasks (<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_unsized</span></code>, on by default) and to threads
-made pending again, for instance when the future a thread waited for becomes
-ready, by their size. With the other schedulers, an unsized task and a thread
-made pending again restart the backoff of all idle worker threads and wake up
-the sleeping ones as described above. With many idle worker threads that
-restart is costly: it keeps them looking for work instead of backing off.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code> scheduler applies the same rules by default
+to medium and large tasks (<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_max_size</span></code>), to
+unsized tasks (<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_one_unsized</span></code>) and to threads made
+pending again, for instance when the future a thread waited for becomes
+ready, by their size. A medium or large task of normal priority placed on
+another worker thread that is awake wakes up one other sleeping worker thread,
+which may steal it, since the worker thread it was placed on may be busy for a
+while (<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.wake_target_only_max_size</span></code>). As for the smaller
+tasks, a task with a priority other than normal wakes up the sleeping worker
+threads as described above. With the other
+schedulers, a medium, large or unsized task and a thread made pending again
+restart the backoff of all idle worker threads and wake up the sleeping ones as
+described above. With many idle worker threads that restart is costly: it
+keeps them looking for work instead of backing off.</p>
 <p>A worker thread that goes to sleep and new work created at the same time can
 miss each other; the worker thread then sleeps until its backoff period ends
 (at most <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_backoff_time</span></code>) and finds the work then, unless
