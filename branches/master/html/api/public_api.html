@@ -664,6 +664,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/uninitialized_default_construct_hpx_ranges_uninitialized_default_construct_n.html">hpx::ranges::uninitialized_default_construct_n</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/includes_hpx_ranges_includes.html">hpx::ranges::includes</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/make_heap_hpx_ranges_make_heap.html">hpx::ranges::make_heap</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/radix_sort_hpx_ranges_radix_sort.html">hpx::ranges::radix_sort</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/rotate_hpx_ranges_rotate.html">hpx::ranges::rotate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/rotate_hpx_ranges_rotate_copy.html">hpx::ranges::rotate_copy</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/fold_hpx_ranges_fold_left.html">hpx::ranges::fold_left</a></li>
@@ -776,6 +777,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/algorithms_includes_hpx_includes.html">hpx::includes</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/for_loop_reduction_multiplies_hpx_experimental_reduction_multiplies.html">hpx::experimental::reduction_multiplies</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/algorithms_make_heap_hpx_make_heap.html">hpx::make_heap</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/algorithms_radix_sort_hpx_radix_sort.html">hpx::radix_sort</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/algorithms_rotate_hpx_rotate.html">hpx::rotate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/algorithms_rotate_hpx_rotate_copy.html">hpx::rotate_copy</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/algorithms_minmax_hpx_min_element.html">hpx::min_element</a></li>
@@ -1724,8 +1726,8 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-any-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/any.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-assert-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/assert.hpp</span></code></a><ul class="nav section-nav flex-column">
@@ -1733,131 +1735,131 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-barrier-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Classes</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-channel-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/channel.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-chrono-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/chrono.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-channel-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/channel.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-condition-variable-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/condition_variable.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-chrono-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/chrono.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Classes</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-condition-variable-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/condition_variable.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Classes</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-exception-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/exception.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Macros</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Macros</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-execution-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/execution.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-functional-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/functional.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Constants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Constants</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-future-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/future.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-init-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/init.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-latch-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-mutex-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/mutex.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Functions</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-memory-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/memory.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Classes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">Functions</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-numeric-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/numeric.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-memory-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/memory.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Functions</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-numeric-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/numeric.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Functions</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-optional-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/optional.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Constants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Constants</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-runtime-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/runtime.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#typedefs">Typedefs</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-experimental-scope-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/experimental/scope.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Classes</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-semaphore-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/semaphore.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-shared-mutex-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/shared_mutex.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-semaphore-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/semaphore.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-source-location-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/source_location.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-shared-mutex-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/shared_mutex.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-stop-token-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/stop_token.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">Constants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-source-location-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/source_location.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-system-error-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/system_error.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-stop-token-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/stop_token.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Constants</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-task-block-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/task_block.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-system-error-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/system_error.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">Functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-task-block-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/task_block.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-experimental-task-group-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/experimental/task_group.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-thread-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/thread.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-tuple-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/tuple.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">Constants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">Constants</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-type-traits-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/type_traits.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-unwrap-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/unwrap.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id44">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id44">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id45">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-version-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/version.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id45">Macros</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id46">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id46">Macros</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id47">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-wrap-main-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/wrap_main.hpp</span></code></a></li>
@@ -1881,13 +1883,13 @@ otherwise noted. The names in <code class="docutils literal notranslate"><span c
 sub-namespaces will eventually be removed.</p>
 <section id="hpx-algorithm-hpp">
 <span id="public-api-header-hpx-algorithm"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/algorithm.hpp</span></code><a class="headerlink" href="#hpx-algorithm-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/full/include/include/hpx/algorithm.hpp">hpx/algorithm.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/full/include/include/hpx/algorithm.hpp">hpx/algorithm.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/algorithm">algorithm</a>. See <a class="reference internal" href="../manual/writing_single_node_hpx_applications.html#parallel-algorithms"><span class="std std-ref">Using parallel algorithms</span></a> for
 more information about the parallel algorithms.</p>
 <section id="classes">
 <h3>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id47">
-<caption><span class="caption-number">Table 133 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/algorithm.hpp</span></code></span><a class="headerlink" href="#id47" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id48">
+<caption><span class="caption-number">Table 133 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/algorithm.hpp</span></code></span><a class="headerlink" href="#id48" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -1906,8 +1908,8 @@ more information about the parallel algorithms.</p>
 </section>
 <section id="functions">
 <h3>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id48">
-<caption><span class="caption-number">Table 134 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/algorithm.hpp</span></code></span><a class="headerlink" href="#id48" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id49">
+<caption><span class="caption-number">Table 134 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/algorithm.hpp</span></code></span><a class="headerlink" href="#id49" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p><cite>hpx</cite> function</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2118,44 +2120,47 @@ more information about the parallel algorithms.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_sort_heap.html#_CPPv4N3hpx9sort_heapE" title="hpx::sort_heap"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::sort_heap</span></code></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/sort_heap">std::sort_heap</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_partition_hpx_stable_partition.html#modules-algorithms-partition-hpx-stable-partition-api"><span class="std std-ref">hpx::stable_partition</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_radix_sort_hpx_radix_sort.html#modules-algorithms-radix-sort-hpx-radix-sort-api"><span class="std std-ref">hpx::radix_sort</span></a></p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2009.13569">IPS2Ra</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_partition_hpx_stable_partition.html#modules-algorithms-partition-hpx-stable-partition-api"><span class="std std-ref">hpx::stable_partition</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/stable_partition">std::stable_partition</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_stable_sort_hpx_stable_sort.html#modules-algorithms-stable-sort-hpx-stable-sort-api"><span class="std std-ref">hpx::stable_sort</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_stable_sort_hpx_stable_sort.html#modules-algorithms-stable-sort-hpx-stable-sort-api"><span class="std std-ref">hpx::stable_sort</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/stable_sort">std::stable_sort</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_starts_with_hpx_starts_with.html#modules-algorithms-starts-with-hpx-starts-with-api"><span class="std std-ref">hpx::starts_with</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_starts_with_hpx_starts_with.html#modules-algorithms-starts-with-hpx-starts-with-api"><span class="std std-ref">hpx::starts_with</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/starts_with">std::starts_with</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_swap_ranges_hpx_swap_ranges.html#modules-algorithms-swap-ranges-hpx-swap-ranges-api"><span class="std std-ref">hpx::swap_ranges</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_swap_ranges_hpx_swap_ranges.html#modules-algorithms-swap-ranges-hpx-swap-ranges-api"><span class="std std-ref">hpx::swap_ranges</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/swap_ranges">std::swap_ranges</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_transform_hpx_transform.html#modules-algorithms-transform-hpx-transform-api"><span class="std std-ref">hpx::transform</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_transform_hpx_transform.html#modules-algorithms-transform-hpx-transform-api"><span class="std std-ref">hpx::transform</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/transform">std::transform</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_unique_hpx_unique.html#modules-algorithms-unique-hpx-unique-api"><span class="std std-ref">hpx::unique</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_unique_hpx_unique.html#modules-algorithms-unique-hpx-unique-api"><span class="std std-ref">hpx::unique</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/unique">std::unique</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_unique_hpx_unique_copy.html#modules-algorithms-unique-hpx-unique-copy-api"><span class="std std-ref">hpx::unique_copy</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_unique_hpx_unique_copy.html#modules-algorithms-unique-hpx-unique-copy-api"><span class="std std-ref">hpx::unique_copy</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/unique_copy">std::unique_copy</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_for_loop_hpx_experimental_for_loop.html#modules-algorithms-for-loop-hpx-experimental-for-loop-api"><span class="std std-ref">hpx::experimental::for_loop</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_for_loop_hpx_experimental_for_loop.html#modules-algorithms-for-loop-hpx-experimental-for-loop-api"><span class="std std-ref">hpx::experimental::for_loop</span></a></p></td>
 <td><p><a class="reference external" href="http://wg21.link/n4808">N4808</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_for_loop_hpx_experimental_for_loop_strided.html#modules-algorithms-for-loop-hpx-experimental-for-loop-strided-api"><span class="std std-ref">hpx::experimental::for_loop_strided</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_for_loop_hpx_experimental_for_loop_strided.html#modules-algorithms-for-loop-hpx-experimental-for-loop-strided-api"><span class="std std-ref">hpx::experimental::for_loop_strided</span></a></p></td>
 <td><p><a class="reference external" href="http://wg21.link/n4808">N4808</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_for_loop_hpx_experimental_for_loop_n.html#modules-algorithms-for-loop-hpx-experimental-for-loop-n-api"><span class="std std-ref">hpx::experimental::for_loop_n</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_for_loop_hpx_experimental_for_loop_n.html#modules-algorithms-for-loop-hpx-experimental-for-loop-n-api"><span class="std std-ref">hpx::experimental::for_loop_n</span></a></p></td>
 <td><p><a class="reference external" href="http://wg21.link/n4808">N4808</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_for_loop_hpx_experimental_for_loop_n_strided.html#modules-algorithms-for-loop-hpx-experimental-for-loop-n-strided-api"><span class="std std-ref">hpx::experimental::for_loop_n_strided</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/algorithms_for_loop_hpx_experimental_for_loop_n_strided.html#modules-algorithms-for-loop-hpx-experimental-for-loop-n-strided-api"><span class="std std-ref">hpx::experimental::for_loop_n_strided</span></a></p></td>
 <td><p><a class="reference external" href="http://wg21.link/n4808">N4808</a></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id49">
-<caption><span class="caption-number">Table 135 </span><span class="caption-text"><cite>hpx::ranges</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/algorithm.hpp</span></code></span><a class="headerlink" href="#id49" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id50">
+<caption><span class="caption-number">Table 135 </span><span class="caption-text"><cite>hpx::ranges</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/algorithm.hpp</span></code></span><a class="headerlink" href="#id50" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p><cite>hpx::ranges</cite> function</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2291,55 +2296,58 @@ more information about the parallel algorithms.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/push_heap.html#_CPPv4N3hpx6ranges9push_heapE" title="hpx::ranges::push_heap"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::ranges::push_heap</span></code></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/push_heap">std::push_heap</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/set_difference_hpx_ranges_set_difference.html#modules-set-difference-hpx-ranges-set-difference-api"><span class="std std-ref">hpx::ranges::set_difference</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/radix_sort_hpx_ranges_radix_sort.html#modules-radix-sort-hpx-ranges-radix-sort-api"><span class="std std-ref">hpx::ranges::radix_sort</span></a></p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2009.13569">IPS2Ra</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/set_difference_hpx_ranges_set_difference.html#modules-set-difference-hpx-ranges-set-difference-api"><span class="std std-ref">hpx::ranges::set_difference</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/set_difference">std::set_difference</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/set_intersection_hpx_ranges_set_intersection.html#modules-set-intersection-hpx-ranges-set-intersection-api"><span class="std std-ref">hpx::ranges::set_intersection</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/set_intersection_hpx_ranges_set_intersection.html#modules-set-intersection-hpx-ranges-set-intersection-api"><span class="std std-ref">hpx::ranges::set_intersection</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/set_intersection">std::set_intersection</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/set_symmetric_difference_hpx_ranges_set_symmetric_difference.html#modules-set-symmetric-difference-hpx-ranges-set-symmetric-difference-api"><span class="std std-ref">hpx::ranges::set_symmetric_difference</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/set_symmetric_difference_hpx_ranges_set_symmetric_difference.html#modules-set-symmetric-difference-hpx-ranges-set-symmetric-difference-api"><span class="std std-ref">hpx::ranges::set_symmetric_difference</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/set_symmetric_difference">std::set_symmetric_difference</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/set_union_hpx_ranges_set_union.html#modules-set-union-hpx-ranges-set-union-api"><span class="std std-ref">hpx::ranges::set_union</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/set_union_hpx_ranges_set_union.html#modules-set-union-hpx-ranges-set-union-api"><span class="std std-ref">hpx::ranges::set_union</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/set_union">std::set_union</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/shift_left_hpx_ranges_shift_left.html#modules-shift-left-hpx-ranges-shift-left-api"><span class="std std-ref">hpx::ranges::shift_left</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/shift_left_hpx_ranges_shift_left.html#modules-shift-left-hpx-ranges-shift-left-api"><span class="std std-ref">hpx::ranges::shift_left</span></a></p></td>
 <td><p><a class="reference external" href="https://wg21.link/p2440">P2440</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/shift_right_hpx_ranges_shift_right.html#modules-shift-right-hpx-ranges-shift-right-api"><span class="std std-ref">hpx::ranges::shift_right</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/shift_right_hpx_ranges_shift_right.html#modules-shift-right-hpx-ranges-shift-right-api"><span class="std std-ref">hpx::ranges::shift_right</span></a></p></td>
 <td><p><a class="reference external" href="https://wg21.link/p2440">P2440</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/sort_hpx_ranges_sort.html#modules-sort-hpx-ranges-sort-api"><span class="std std-ref">hpx::ranges::sort</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/sort_hpx_ranges_sort.html#modules-sort-hpx-ranges-sort-api"><span class="std std-ref">hpx::ranges::sort</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/sort">std::sort</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/sort_heap.html#_CPPv4N3hpx6ranges9sort_heapE" title="hpx::ranges::sort_heap"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::ranges::sort_heap</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/sort_heap.html#_CPPv4N3hpx6ranges9sort_heapE" title="hpx::ranges::sort_heap"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::ranges::sort_heap</span></code></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/sort_heap">std::sort_heap</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/partition_hpx_ranges_stable_partition.html#modules-partition-hpx-ranges-stable-partition-api"><span class="std std-ref">hpx::ranges::stable_partition</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/partition_hpx_ranges_stable_partition.html#modules-partition-hpx-ranges-stable-partition-api"><span class="std std-ref">hpx::ranges::stable_partition</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/stable_partition">std::stable_partition</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/stable_sort_hpx_ranges_stable_sort.html#modules-stable-sort-hpx-ranges-stable-sort-api"><span class="std std-ref">hpx::ranges::stable_sort</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/stable_sort_hpx_ranges_stable_sort.html#modules-stable-sort-hpx-ranges-stable-sort-api"><span class="std std-ref">hpx::ranges::stable_sort</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/stable_sort">std::stable_sort</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/starts_with_hpx_ranges_starts_with.html#modules-starts-with-hpx-ranges-starts-with-api"><span class="std std-ref">hpx::ranges::starts_with</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/starts_with_hpx_ranges_starts_with.html#modules-starts-with-hpx-ranges-starts-with-api"><span class="std std-ref">hpx::ranges::starts_with</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/starts_with">std::starts_with</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/swap_ranges_hpx_ranges_swap_ranges.html#modules-swap-ranges-hpx-ranges-swap-ranges-api"><span class="std std-ref">hpx::ranges::swap_ranges</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/swap_ranges_hpx_ranges_swap_ranges.html#modules-swap-ranges-hpx-ranges-swap-ranges-api"><span class="std std-ref">hpx::ranges::swap_ranges</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/swap_ranges">std::swap_ranges</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/transform_hpx_ranges_transform.html#modules-transform-hpx-ranges-transform-api"><span class="std std-ref">hpx::ranges::transform</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/transform_hpx_ranges_transform.html#modules-transform-hpx-ranges-transform-api"><span class="std std-ref">hpx::ranges::transform</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/transform">std::transform</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/unique_hpx_ranges_unique.html#modules-unique-hpx-ranges-unique-api"><span class="std std-ref">hpx::ranges::unique</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/unique_hpx_ranges_unique.html#modules-unique-hpx-ranges-unique-api"><span class="std std-ref">hpx::ranges::unique</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/unique">std::unique</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/unique_hpx_ranges_unique_copy.html#modules-unique-hpx-ranges-unique-copy-api"><span class="std std-ref">hpx::ranges::unique_copy</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/unique_hpx_ranges_unique_copy.html#modules-unique-hpx-ranges-unique-copy-api"><span class="std std-ref">hpx::ranges::unique_copy</span></a></p></td>
 <td><p><a class="reference external" href="http://en.cppreference.com/w/cpp/algorithm/ranges/unique_copy">std::unique_copy</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/for_loop_hpx_ranges_experimental_for_loop.html#modules-for-loop-hpx-ranges-experimental-for-loop-api"><span class="std std-ref">hpx::ranges::experimental::for_loop</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/for_loop_hpx_ranges_experimental_for_loop.html#modules-for-loop-hpx-ranges-experimental-for-loop-api"><span class="std std-ref">hpx::ranges::experimental::for_loop</span></a></p></td>
 <td><p><a class="reference external" href="http://wg21.link/n4808">N4808</a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../libs/core/algorithms/api/for_loop_hpx_ranges_experimental_for_loop_strided.html#modules-for-loop-hpx-ranges-experimental-for-loop-strided-api"><span class="std std-ref">hpx::ranges::experimental::for_loop_strided</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../libs/core/algorithms/api/for_loop_hpx_ranges_experimental_for_loop_strided.html#modules-for-loop-hpx-ranges-experimental-for-loop-strided-api"><span class="std std-ref">hpx::ranges::experimental::for_loop_strided</span></a></p></td>
 <td><p><a class="reference external" href="http://wg21.link/n4808">N4808</a></p></td>
 </tr>
 </tbody>
@@ -2349,17 +2357,17 @@ more information about the parallel algorithms.</p>
 </section>
 <section id="hpx-any-hpp">
 <span id="public-api-header-hpx-any"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/any.hpp</span></code><a class="headerlink" href="#hpx-any-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/any.hpp">hpx/any.hpp</a> corresponds to the C++
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/any.hpp">hpx/any.hpp</a> corresponds to the C++
 standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/any">any</a>.</p>
 <p><a class="reference internal" href="../libs/core/datastructures/api/serializable_any_hpx_any.html#modules-serializable-any-hpx-any-api"><span class="std std-ref">hpx::any</span></a> is compatible with <code class="docutils literal notranslate"><span class="pre">std::any</span></code>.</p>
 <p><code class="xref cpp cpp-type docutils literal notranslate"><span class="pre">hpx::any_nonser</span></code>, <a class="reference internal" href="../libs/core/datastructures/api/any_hpx_unique_any_nonser.html#modules-any-hpx-unique-any-nonser-api"><span class="std std-ref">hpx::unique_any_nonser</span></a>, and their
 corresponding factory functions <a class="reference internal" href="../libs/core/datastructures/api/any_hpx_make_any_nonser.html#modules-any-hpx-make-any-nonser-api"><span class="std std-ref">hpx::make_any_nonser</span></a> and
 <a class="reference internal" href="../libs/core/datastructures/api/any_hpx_make_unique_any_nonser.html#modules-any-hpx-make-unique-any-nonser-api"><span class="std std-ref">hpx::make_unique_any_nonser</span></a> are <em>HPX</em> extensions that do not
 support serialization and have no counterparts in the C++ standard library.</p>
-<section id="id3">
-<h3>Classes<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id50">
-<caption><span class="caption-number">Table 136 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/any.hpp</span></code></span><a class="headerlink" href="#id50" title="Link to this table">#</a></caption>
+<section id="id4">
+<h3>Classes<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id51">
+<caption><span class="caption-number">Table 136 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/any.hpp</span></code></span><a class="headerlink" href="#id51" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2382,10 +2390,10 @@ support serialization and have no counterparts in the C++ standard library.</p>
 </table>
 </div>
 </section>
-<section id="id4">
-<h3>Functions<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id51">
-<caption><span class="caption-number">Table 137 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/any.hpp</span></code></span><a class="headerlink" href="#id51" title="Link to this table">#</a></caption>
+<section id="id5">
+<h3>Functions<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id52">
+<caption><span class="caption-number">Table 137 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/any.hpp</span></code></span><a class="headerlink" href="#id52" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2411,14 +2419,14 @@ support serialization and have no counterparts in the C++ standard library.</p>
 </section>
 <section id="hpx-assert-hpp">
 <span id="public-api-header-hpx-assert"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/assert.hpp</span></code><a class="headerlink" href="#hpx-assert-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/assertion/include/hpx/assert.hpp">hpx/assert.hpp</a> corresponds to the C++ standard
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/assertion/include/hpx/assert.hpp">hpx/assert.hpp</a> corresponds to the C++ standard
 library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/cassert">cassert</a>.</p>
 <p><a class="reference internal" href="../libs/core/assertion/api/macros_HPX_ASSERT.html#c.HPX_ASSERT" title="HPX_ASSERT"><code class="xref c c-macro docutils literal notranslate"><span class="pre">HPX_ASSERT</span></code></a> is the <em>HPX</em> equivalent to <code class="docutils literal notranslate"><span class="pre">assert</span></code> in <code class="docutils literal notranslate"><span class="pre">cassert</span></code>.
 <a class="reference internal" href="../libs/core/assertion/api/macros_HPX_ASSERT.html#c.HPX_ASSERT" title="HPX_ASSERT"><code class="xref c c-macro docutils literal notranslate"><span class="pre">HPX_ASSERT</span></code></a> can also be used in CUDA device code.</p>
 <section id="macros">
 <h3>Macros<a class="headerlink" href="#macros" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id52">
-<caption><span class="caption-number">Table 138 </span><span class="caption-text">Macros of header <code class="docutils literal notranslate"><span class="pre">hpx/assert.hpp</span></code></span><a class="headerlink" href="#id52" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id53">
+<caption><span class="caption-number">Table 138 </span><span class="caption-text">Macros of header <code class="docutils literal notranslate"><span class="pre">hpx/assert.hpp</span></code></span><a class="headerlink" href="#id53" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Macro</p></th>
 </tr>
@@ -2435,14 +2443,14 @@ library header <a class="reference external" href="http://en.cppreference.com/w/
 </section>
 <section id="hpx-barrier-hpp">
 <span id="public-api-header-hpx-barrier"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code><a class="headerlink" href="#hpx-barrier-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/full/include/include/hpx/barrier.hpp">hpx/barrier.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/full/include/include/hpx/barrier.hpp">hpx/barrier.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/barrier">barrier</a> and contains a distributed barrier implementation. This
 functionality is also exposed through the <code class="docutils literal notranslate"><span class="pre">hpx::distributed</span></code> namespace. The name in
 <code class="docutils literal notranslate"><span class="pre">hpx::distributed</span></code> should be preferred.</p>
-<section id="id5">
-<h3>Classes<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id53">
-<caption><span class="caption-number">Table 139 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code></span><a class="headerlink" href="#id53" title="Link to this table">#</a></caption>
+<section id="id6">
+<h3>Classes<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id54">
+<caption><span class="caption-number">Table 139 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code></span><a class="headerlink" href="#id54" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2455,8 +2463,8 @@ functionality is also exposed through the <code class="docutils literal notransl
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id54">
-<caption><span class="caption-number">Table 140 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code></span><a class="headerlink" href="#id54" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id55">
+<caption><span class="caption-number">Table 140 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code></span><a class="headerlink" href="#id55" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -2471,15 +2479,15 @@ functionality is also exposed through the <code class="docutils literal notransl
 </section>
 <section id="hpx-channel-hpp">
 <span id="public-api-header-hpx-channel"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/channel.hpp</span></code><a class="headerlink" href="#hpx-channel-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/full/include/include/hpx/channel.hpp">hpx/channel.hpp</a> contains a local and a
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/full/include/include/hpx/channel.hpp">hpx/channel.hpp</a> contains a local and a
 distributed channel implementation. This  functionality is also exposed through the <code class="docutils literal notranslate"><span class="pre">hpx::distributed</span></code>
 namespace. The name in <code class="docutils literal notranslate"><span class="pre">hpx::distributed</span></code> should be preferred.</p>
 <p>The channel functionality is specific to <em>HPX</em> and has no counterpart in the
 C++ standard library.</p>
-<section id="id6">
-<h3>Classes<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id55">
-<caption><span class="caption-number">Table 141 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/channel.hpp</span></code></span><a class="headerlink" href="#id55" title="Link to this table">#</a></caption>
+<section id="id7">
+<h3>Classes<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id56">
+<caption><span class="caption-number">Table 141 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/channel.hpp</span></code></span><a class="headerlink" href="#id56" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -2490,8 +2498,8 @@ C++ standard library.</p>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id56">
-<caption><span class="caption-number">Table 142 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/channel.hpp</span></code></span><a class="headerlink" href="#id56" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id57">
+<caption><span class="caption-number">Table 142 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/channel.hpp</span></code></span><a class="headerlink" href="#id57" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -2506,13 +2514,13 @@ C++ standard library.</p>
 </section>
 <section id="hpx-chrono-hpp">
 <span id="public-api-header-hpx-chrono"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/chrono.hpp</span></code><a class="headerlink" href="#hpx-chrono-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/chrono.hpp">hpx/chrono.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/chrono.hpp">hpx/chrono.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/chrono">chrono</a>. The following replacements and
 extensions are provided compared to <a class="reference external" href="http://en.cppreference.com/w/cpp/header/chrono">chrono</a>.</p>
-<section id="id7">
-<h3>Classes<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id57">
-<caption><span class="caption-number">Table 143 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/chrono.hpp</span></code></span><a class="headerlink" href="#id57" title="Link to this table">#</a></caption>
+<section id="id8">
+<h3>Classes<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id58">
+<caption><span class="caption-number">Table 143 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/chrono.hpp</span></code></span><a class="headerlink" href="#id58" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2535,12 +2543,12 @@ extensions are provided compared to <a class="reference external" href="http://e
 </section>
 <section id="hpx-condition-variable-hpp">
 <span id="public-api-header-hpx-condition-variable"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/condition_variable.hpp</span></code><a class="headerlink" href="#hpx-condition-variable-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/condition_variable.hpp">hpx/condition_variable.hpp</a> corresponds to the C++
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/condition_variable.hpp">hpx/condition_variable.hpp</a> corresponds to the C++
 standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/condition_variable">condition_variable</a>.</p>
-<section id="id8">
-<h3>Classes<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id58">
-<caption><span class="caption-number">Table 144 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/condition_variable.hpp</span></code></span><a class="headerlink" href="#id58" title="Link to this table">#</a></caption>
+<section id="id9">
+<h3>Classes<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id59">
+<caption><span class="caption-number">Table 144 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/condition_variable.hpp</span></code></span><a class="headerlink" href="#id59" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2563,21 +2571,21 @@ standard library header <a class="reference external" href="http://en.cppreferen
 </section>
 <section id="hpx-exception-hpp">
 <span id="public-api-header-hpx-exception"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/exception.hpp</span></code><a class="headerlink" href="#hpx-exception-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/exception.hpp">hpx/exception.hpp</a> corresponds to
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/exception.hpp">hpx/exception.hpp</a> corresponds to
 the C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/exception">exception</a>. <a class="reference internal" href="../libs/core/errors/api/exception_hpx_exception.html#modules-exception-hpx-exception-api"><span class="std std-ref">hpx::exception</span></a>
 extends <code class="docutils literal notranslate"><span class="pre">std::exception</span></code> and is the base class for all exceptions thrown in <em>HPX</em>.
 <a class="reference internal" href="../libs/core/errors/api/macros.html#c.HPX_THROW_EXCEPTION" title="HPX_THROW_EXCEPTION"><code class="xref c c-macro docutils literal notranslate"><span class="pre">HPX_THROW_EXCEPTION</span></code></a> can be used to throw <em>HPX</em> exceptions with file and line information
 attached to the exception.</p>
-<section id="id9">
-<h3>Macros<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<section id="id10">
+<h3>Macros<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="../libs/core/errors/api/macros.html#c.HPX_THROW_EXCEPTION" title="HPX_THROW_EXCEPTION"><code class="xref c c-macro docutils literal notranslate"><span class="pre">HPX_THROW_EXCEPTION</span></code></a></p></li>
 </ul>
 </section>
-<section id="id10">
-<h3>Classes<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id59">
-<caption><span class="caption-number">Table 145 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/exception.hpp</span></code></span><a class="headerlink" href="#id59" title="Link to this table">#</a></caption>
+<section id="id11">
+<h3>Classes<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id60">
+<caption><span class="caption-number">Table 145 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/exception.hpp</span></code></span><a class="headerlink" href="#id60" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2594,7 +2602,7 @@ attached to the exception.</p>
 </section>
 <section id="hpx-execution-hpp">
 <span id="public-api-header-hpx-execution"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/execution.hpp</span></code><a class="headerlink" href="#hpx-execution-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/execution.hpp">hpx/execution.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/execution.hpp">hpx/execution.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/execution">execution</a>. See <a class="reference internal" href="../manual/writing_single_node_hpx_applications.html#parallel"><span class="std std-ref">High level parallel facilities</span></a>,
 <a class="reference internal" href="../manual/writing_single_node_hpx_applications.html#parallel-algorithms"><span class="std std-ref">Using parallel algorithms</span></a> and <a class="reference internal" href="../manual/writing_single_node_hpx_applications.html#executor-parameters"><span class="std std-ref">Executor parameters and executor parameter traits</span></a> for more information about execution
 policies and executor parameters.</p>
@@ -2605,8 +2613,8 @@ the top-level <code class="docutils literal notranslate"><span class="pre">hpx</
 </div>
 <section id="constants">
 <h3>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id60">
-<caption><span class="caption-number">Table 146 </span><span class="caption-text">Constants of header <code class="docutils literal notranslate"><span class="pre">hpx/execution.hpp</span></code></span><a class="headerlink" href="#id60" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id61">
+<caption><span class="caption-number">Table 146 </span><span class="caption-text">Constants of header <code class="docutils literal notranslate"><span class="pre">hpx/execution.hpp</span></code></span><a class="headerlink" href="#id61" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Constant</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2629,10 +2637,10 @@ the top-level <code class="docutils literal notranslate"><span class="pre">hpx</
 </table>
 </div>
 </section>
-<section id="id11">
-<h3>Classes<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id61">
-<caption><span class="caption-number">Table 147 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/execution.hpp</span></code></span><a class="headerlink" href="#id61" title="Link to this table">#</a></caption>
+<section id="id12">
+<h3>Classes<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id62">
+<caption><span class="caption-number">Table 147 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/execution.hpp</span></code></span><a class="headerlink" href="#id62" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2679,14 +2687,14 @@ the top-level <code class="docutils literal notranslate"><span class="pre">hpx</
 </section>
 <section id="hpx-functional-hpp">
 <span id="public-api-header-hpx-functional"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/functional.hpp</span></code><a class="headerlink" href="#hpx-functional-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/functional.hpp">hpx/functional.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/functional.hpp">hpx/functional.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/functional">functional</a>. <a class="reference internal" href="../libs/core/functional/api/function_hpx_function.html#modules-function-hpx-function-api"><span class="std std-ref">hpx::function</span></a> is a more
 efficient and serializable replacement for <code class="docutils literal notranslate"><span class="pre">std::function</span></code>.</p>
-<section id="id12">
-<h3>Constants<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<section id="id13">
+<h3>Constants<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
 <p>The following constants correspond to the C++ standard <a class="reference external" href="http://en.cppreference.com/w/cpp/utility/functional/placeholders">std::placeholders</a></p>
-<div class="pst-scrollable-table-container"><table class="table" id="id62">
-<caption><span class="caption-number">Table 148 </span><span class="caption-text">Constants of header <code class="docutils literal notranslate"><span class="pre">hpx/functional.hpp</span></code></span><a class="headerlink" href="#id62" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id63">
+<caption><span class="caption-number">Table 148 </span><span class="caption-text">Constants of header <code class="docutils literal notranslate"><span class="pre">hpx/functional.hpp</span></code></span><a class="headerlink" href="#id63" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Constant</p></th>
 </tr>
@@ -2704,10 +2712,10 @@ efficient and serializable replacement for <code class="docutils literal notrans
 </table>
 </div>
 </section>
-<section id="id13">
-<h3>Classes<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id63">
-<caption><span class="caption-number">Table 149 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/functional.hpp</span></code></span><a class="headerlink" href="#id63" title="Link to this table">#</a></caption>
+<section id="id14">
+<h3>Classes<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id64">
+<caption><span class="caption-number">Table 149 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/functional.hpp</span></code></span><a class="headerlink" href="#id64" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2736,10 +2744,10 @@ efficient and serializable replacement for <code class="docutils literal notrans
 </table>
 </div>
 </section>
-<section id="id14">
-<h3>Functions<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id64">
-<caption><span class="caption-number">Table 150 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/functional.hpp</span></code></span><a class="headerlink" href="#id64" title="Link to this table">#</a></caption>
+<section id="id15">
+<h3>Functions<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id65">
+<caption><span class="caption-number">Table 150 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/functional.hpp</span></code></span><a class="headerlink" href="#id65" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2777,16 +2785,16 @@ efficient and serializable replacement for <code class="docutils literal notrans
 </section>
 <section id="hpx-future-hpp">
 <span id="public-api-header-hpx-future"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/future.hpp</span></code><a class="headerlink" href="#hpx-future-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/full/include/include/hpx/future.hpp">hpx/future.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/full/include/include/hpx/future.hpp">hpx/future.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/future">future</a>. See <a class="reference internal" href="../manual/writing_single_node_hpx_applications.html#extend-futures"><span class="std std-ref">Extended facilities for futures</span></a> for more
 information about extensions to futures compared to the C++ standard library.</p>
 <p>This header file also contains overloads of <a class="reference internal" href="../libs/core/async_local/api/async_function_pointer_hpx_async.html#modules-async-function-pointer-hpx-async-api"><span class="std std-ref">hpx::async</span></a>,
 <a class="reference internal" href="../libs/core/async_local/api/async_function_pointer_hpx_post.html#modules-async-function-pointer-hpx-post-api"><span class="std std-ref">hpx::post</span></a>, <a class="reference internal" href="../libs/core/async_base/api/sync_hpx_sync.html#modules-sync-hpx-sync-api"><span class="std std-ref">hpx::sync</span></a>, and <a class="reference internal" href="../libs/core/async_base/api/dataflow_hpx_dataflow.html#modules-dataflow-hpx-dataflow-api"><span class="std std-ref">hpx::dataflow</span></a> that can be used with
 actions. See <a class="reference internal" href="../manual/writing_distributed_hpx_applications.html#action-invocation"><span class="std std-ref">Action invocation</span></a> for more information about invoking actions.</p>
-<section id="id15">
-<h3>Classes<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id65">
-<caption><span class="caption-number">Table 151 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/future.hpp</span></code></span><a class="headerlink" href="#id65" title="Link to this table">#</a></caption>
+<section id="id16">
+<h3>Classes<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id66">
+<caption><span class="caption-number">Table 151 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/future.hpp</span></code></span><a class="headerlink" href="#id66" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2819,8 +2827,8 @@ the top-level <code class="docutils literal notranslate"><span class="pre">hpx</
 <a class="reference internal" href="../libs/core/futures/api/promise_hpx_promise.html#modules-promise-hpx-promise-api"><span class="std std-ref">hpx::promise</span></a>, but will eventually refer to
 <a class="reference internal" href="../libs/core/futures/api/promise_hpx_promise.html#modules-promise-hpx-promise-api"><span class="std std-ref">hpx::promise</span></a> after a deprecation period.</p>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id66">
-<caption><span class="caption-number">Table 152 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/future.hpp</span></code></span><a class="headerlink" href="#id66" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id67">
+<caption><span class="caption-number">Table 152 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/future.hpp</span></code></span><a class="headerlink" href="#id67" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -2832,10 +2840,10 @@ the top-level <code class="docutils literal notranslate"><span class="pre">hpx</
 </table>
 </div>
 </section>
-<section id="id16">
-<h3>Functions<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id67">
-<caption><span class="caption-number">Table 153 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/future.hpp</span></code></span><a class="headerlink" href="#id67" title="Link to this table">#</a></caption>
+<section id="id17">
+<h3>Functions<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id68">
+<caption><span class="caption-number">Table 153 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/future.hpp</span></code></span><a class="headerlink" href="#id68" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2906,13 +2914,13 @@ the top-level <code class="docutils literal notranslate"><span class="pre">hpx</
 </section>
 <section id="hpx-init-hpp">
 <span id="public-api-header-hpx-init"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/init.hpp</span></code><a class="headerlink" href="#hpx-init-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/full/init_runtime/include/hpx/init.hpp">hpx/init.hpp</a> contains functionality for
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/full/init_runtime/include/hpx/init.hpp">hpx/init.hpp</a> contains functionality for
 starting, stopping, suspending, and resuming the <em>HPX</em> runtime. This is the main way to explicitly
 start the <em>HPX</em> runtime. See <a class="reference internal" href="../manual/starting_the_hpx_runtime.html#starting-hpx"><span class="std std-ref">Starting the HPX runtime</span></a> for more details on starting the <em>HPX</em> runtime.</p>
-<section id="id17">
-<h3>Classes<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id68">
-<caption><span class="caption-number">Table 154 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/init.hpp</span></code></span><a class="headerlink" href="#id68" title="Link to this table">#</a></caption>
+<section id="id18">
+<h3>Classes<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id69">
+<caption><span class="caption-number">Table 154 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/init.hpp</span></code></span><a class="headerlink" href="#id69" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -2926,10 +2934,10 @@ start the <em>HPX</em> runtime. See <a class="reference internal" href="../manua
 </table>
 </div>
 </section>
-<section id="id18">
-<h3>Functions<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id69">
-<caption><span class="caption-number">Table 155 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/init.hpp</span></code></span><a class="headerlink" href="#id69" title="Link to this table">#</a></caption>
+<section id="id19">
+<h3>Functions<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id70">
+<caption><span class="caption-number">Table 155 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/init.hpp</span></code></span><a class="headerlink" href="#id70" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 </tr>
@@ -2954,14 +2962,14 @@ start the <em>HPX</em> runtime. See <a class="reference internal" href="../manua
 </section>
 <section id="hpx-latch-hpp">
 <span id="public-api-header-hpx-latch"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code><a class="headerlink" href="#hpx-latch-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/full/include/include/hpx/latch.hpp">hpx/latch.hpp</a> corresponds to the C++
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/full/include/include/hpx/latch.hpp">hpx/latch.hpp</a> corresponds to the C++
 standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/latch">latch</a>. It contains a local and a distributed latch
 implementation. This functionality is also exposed through the <code class="docutils literal notranslate"><span class="pre">hpx::distributed</span></code> namespace.
 The name in <code class="docutils literal notranslate"><span class="pre">hpx::distributed</span></code> should be preferred.</p>
-<section id="id19">
-<h3>Classes<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id70">
-<caption><span class="caption-number">Table 156 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code></span><a class="headerlink" href="#id70" title="Link to this table">#</a></caption>
+<section id="id20">
+<h3>Classes<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id71">
+<caption><span class="caption-number">Table 156 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code></span><a class="headerlink" href="#id71" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -2974,8 +2982,8 @@ The name in <code class="docutils literal notranslate"><span class="pre">hpx::di
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id71">
-<caption><span class="caption-number">Table 157 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code></span><a class="headerlink" href="#id71" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id72">
+<caption><span class="caption-number">Table 157 </span><span class="caption-text">Distributed implementation of classes of header <code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code></span><a class="headerlink" href="#id72" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -2990,12 +2998,12 @@ The name in <code class="docutils literal notranslate"><span class="pre">hpx::di
 </section>
 <section id="hpx-mutex-hpp">
 <span id="public-api-header-hpx-mutex"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/mutex.hpp</span></code><a class="headerlink" href="#hpx-mutex-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/mutex.hpp">hpx/mutex.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/mutex.hpp">hpx/mutex.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/mutex">mutex</a>.</p>
-<section id="id20">
-<h3>Classes<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id72">
-<caption><span class="caption-number">Table 158 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/mutex.hpp</span></code></span><a class="headerlink" href="#id72" title="Link to this table">#</a></caption>
+<section id="id21">
+<h3>Classes<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id73">
+<caption><span class="caption-number">Table 158 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/mutex.hpp</span></code></span><a class="headerlink" href="#id73" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3027,10 +3035,10 @@ C++ standard library header <a class="reference external" href="http://en.cppref
 </table>
 </div>
 </section>
-<section id="id21">
-<h3>Functions<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id73">
-<caption><span class="caption-number">Table 159 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/mutex.hpp</span></code></span><a class="headerlink" href="#id73" title="Link to this table">#</a></caption>
+<section id="id22">
+<h3>Functions<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id74">
+<caption><span class="caption-number">Table 159 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/mutex.hpp</span></code></span><a class="headerlink" href="#id74" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3047,14 +3055,14 @@ C++ standard library header <a class="reference external" href="http://en.cppref
 </section>
 <section id="hpx-memory-hpp">
 <span id="public-api-header-hpx-memory"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/memory.hpp</span></code><a class="headerlink" href="#hpx-memory-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/memory.hpp">hpx/memory.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/memory.hpp">hpx/memory.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/memory">memory</a>. It contains parallel versions of the
 copy, fill, move, and construct helper functions in <a class="reference external" href="http://en.cppreference.com/w/cpp/header/memory">memory</a>. See
 <a class="reference internal" href="../manual/writing_single_node_hpx_applications.html#parallel-algorithms"><span class="std std-ref">Using parallel algorithms</span></a> for more information about the parallel algorithms.</p>
-<section id="id22">
-<h3>Functions<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id74">
-<caption><span class="caption-number">Table 160 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/memory.hpp</span></code></span><a class="headerlink" href="#id74" title="Link to this table">#</a></caption>
+<section id="id23">
+<h3>Functions<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id75">
+<caption><span class="caption-number">Table 160 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/memory.hpp</span></code></span><a class="headerlink" href="#id75" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p><cite>hpx</cite> function</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3094,8 +3102,8 @@ copy, fill, move, and construct helper functions in <a class="reference external
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id75">
-<caption><span class="caption-number">Table 161 </span><span class="caption-text"><cite>hpx::ranges</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/memory.hpp</span></code></span><a class="headerlink" href="#id75" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id76">
+<caption><span class="caption-number">Table 161 </span><span class="caption-text"><cite>hpx::ranges</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/memory.hpp</span></code></span><a class="headerlink" href="#id76" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p><cite>hpx::ranges</cite> function</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3139,13 +3147,13 @@ copy, fill, move, and construct helper functions in <a class="reference external
 </section>
 <section id="hpx-numeric-hpp">
 <span id="public-api-header-hpx-numeric"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/numeric.hpp</span></code><a class="headerlink" href="#hpx-numeric-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/numeric.hpp">hpx/numeric.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/numeric.hpp">hpx/numeric.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/numeric">numeric</a>. See <a class="reference internal" href="../manual/writing_single_node_hpx_applications.html#parallel-algorithms"><span class="std std-ref">Using parallel algorithms</span></a> for more
 information about the parallel algorithms.</p>
-<section id="id23">
-<h3>Functions<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id76">
-<caption><span class="caption-number">Table 162 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/numeric.hpp</span></code></span><a class="headerlink" href="#id76" title="Link to this table">#</a></caption>
+<section id="id24">
+<h3>Functions<a class="headerlink" href="#id24" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id77">
+<caption><span class="caption-number">Table 162 </span><span class="caption-text"><cite>hpx</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/numeric.hpp</span></code></span><a class="headerlink" href="#id77" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p><cite>hpx</cite> function</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3176,8 +3184,8 @@ information about the parallel algorithms.</p>
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id77">
-<caption><span class="caption-number">Table 163 </span><span class="caption-text"><cite>hpx::ranges</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/numeric.hpp</span></code></span><a class="headerlink" href="#id77" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id78">
+<caption><span class="caption-number">Table 163 </span><span class="caption-text"><cite>hpx::ranges</cite> functions of header <code class="docutils literal notranslate"><span class="pre">hpx/numeric.hpp</span></code></span><a class="headerlink" href="#id78" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p><cite>hpx::ranges</cite> function</p></th>
 </tr>
@@ -3204,19 +3212,19 @@ information about the parallel algorithms.</p>
 </section>
 <section id="hpx-optional-hpp">
 <span id="public-api-header-hpx-optional"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/optional.hpp</span></code><a class="headerlink" href="#hpx-optional-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/optional.hpp">hpx/optional.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/optional.hpp">hpx/optional.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/optional">optional</a>. <code class="xref cpp cpp-type docutils literal notranslate"><span class="pre">hpx::optional</span></code> is compatible
 with <code class="docutils literal notranslate"><span class="pre">std::optional</span></code>.</p>
-<section id="id24">
-<h3>Constants<a class="headerlink" href="#id24" title="Link to this heading">#</a></h3>
+<section id="id25">
+<h3>Constants<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="xref cpp cpp-var docutils literal notranslate"><span class="pre">hpx::nullopt</span></code></p></li>
 </ul>
 </section>
-<section id="id25">
-<h3>Classes<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id78">
-<caption><span class="caption-number">Table 164 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/optional.hpp</span></code></span><a class="headerlink" href="#id78" title="Link to this table">#</a></caption>
+<section id="id26">
+<h3>Classes<a class="headerlink" href="#id26" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id79">
+<caption><span class="caption-number">Table 164 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/optional.hpp</span></code></span><a class="headerlink" href="#id79" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3239,12 +3247,12 @@ with <code class="docutils literal notranslate"><span class="pre">std::optional<
 </section>
 <section id="hpx-runtime-hpp">
 <span id="public-api-header-hpx-runtime"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/runtime.hpp</span></code><a class="headerlink" href="#hpx-runtime-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/full/include/include/hpx/runtime.hpp">hpx/runtime.hpp</a> contains functions for accessing
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/full/include/include/hpx/runtime.hpp">hpx/runtime.hpp</a> contains functions for accessing
 local and distributed runtime information.</p>
 <section id="typedefs">
 <h3>Typedefs<a class="headerlink" href="#typedefs" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id79">
-<caption><span class="caption-number">Table 165 </span><span class="caption-text">Typedefs of header <code class="docutils literal notranslate"><span class="pre">hpx/runtime.hpp</span></code></span><a class="headerlink" href="#id79" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id80">
+<caption><span class="caption-number">Table 165 </span><span class="caption-text">Typedefs of header <code class="docutils literal notranslate"><span class="pre">hpx/runtime.hpp</span></code></span><a class="headerlink" href="#id80" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Typedef</p></th>
 </tr>
@@ -3258,10 +3266,10 @@ local and distributed runtime information.</p>
 </table>
 </div>
 </section>
-<section id="id26">
-<h3>Functions<a class="headerlink" href="#id26" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id80">
-<caption><span class="caption-number">Table 166 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/runtime.hpp</span></code></span><a class="headerlink" href="#id80" title="Link to this table">#</a></caption>
+<section id="id27">
+<h3>Functions<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id81">
+<caption><span class="caption-number">Table 166 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/runtime.hpp</span></code></span><a class="headerlink" href="#id81" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 </tr>
@@ -3304,12 +3312,12 @@ local and distributed runtime information.</p>
 </section>
 <section id="hpx-experimental-scope-hpp">
 <span id="public-api-header-hpx-scope"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/experimental/scope.hpp</span></code><a class="headerlink" href="#hpx-experimental-scope-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/experimental/scope.hpp">hpx/experimental/scope.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/experimental/scope.hpp">hpx/experimental/scope.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/experimental/scope">experimental/scope</a>.</p>
-<section id="id27">
-<h3>Classes<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id81">
-<caption><span class="caption-number">Table 167 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/scope.hpp</span></code></span><a class="headerlink" href="#id81" title="Link to this table">#</a></caption>
+<section id="id28">
+<h3>Classes<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id82">
+<caption><span class="caption-number">Table 167 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/scope.hpp</span></code></span><a class="headerlink" href="#id82" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3332,12 +3340,12 @@ C++ standard library header <a class="reference external" href="http://en.cppref
 </section>
 <section id="hpx-semaphore-hpp">
 <span id="public-api-header-hpx-semaphore"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/semaphore.hpp</span></code><a class="headerlink" href="#hpx-semaphore-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/semaphore.hpp">hpx/semaphore.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/semaphore.hpp">hpx/semaphore.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/semaphore">semaphore</a>.</p>
-<section id="id28">
-<h3>Classes<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id82">
-<caption><span class="caption-number">Table 168 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/semaphore.hpp</span></code></span><a class="headerlink" href="#id82" title="Link to this table">#</a></caption>
+<section id="id29">
+<h3>Classes<a class="headerlink" href="#id29" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id83">
+<caption><span class="caption-number">Table 168 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/semaphore.hpp</span></code></span><a class="headerlink" href="#id83" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3357,12 +3365,12 @@ C++ standard library header <a class="reference external" href="http://en.cppref
 </section>
 <section id="hpx-shared-mutex-hpp">
 <span id="public-api-header-hpx-shared-mutex"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/shared_mutex.hpp</span></code><a class="headerlink" href="#hpx-shared-mutex-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/shared_mutex.hpp">hpx/shared_mutex.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/shared_mutex.hpp">hpx/shared_mutex.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/shared_mutex">shared_mutex</a>.</p>
-<section id="id29">
-<h3>Classes<a class="headerlink" href="#id29" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id83">
-<caption><span class="caption-number">Table 169 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/shared_mutex.hpp</span></code></span><a class="headerlink" href="#id83" title="Link to this table">#</a></caption>
+<section id="id30">
+<h3>Classes<a class="headerlink" href="#id30" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id84">
+<caption><span class="caption-number">Table 169 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/shared_mutex.hpp</span></code></span><a class="headerlink" href="#id84" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3379,12 +3387,12 @@ C++ standard library header <a class="reference external" href="http://en.cppref
 </section>
 <section id="hpx-source-location-hpp">
 <span id="public-api-header-hpx-source-location"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/source_location.hpp</span></code><a class="headerlink" href="#hpx-source-location-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/source_location.hpp">hpx/source_location.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/source_location.hpp">hpx/source_location.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/source_location">source_location</a>.</p>
-<section id="id30">
-<h3>Classes<a class="headerlink" href="#id30" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id84">
-<caption><span class="caption-number">Table 170 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/system_error.hpp</span></code></span><a class="headerlink" href="#id84" title="Link to this table">#</a></caption>
+<section id="id31">
+<h3>Classes<a class="headerlink" href="#id31" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id85">
+<caption><span class="caption-number">Table 170 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/system_error.hpp</span></code></span><a class="headerlink" href="#id85" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3401,12 +3409,12 @@ C++ standard library header <a class="reference external" href="http://en.cppref
 </section>
 <section id="hpx-stop-token-hpp">
 <span id="public-api-header-hpx-stop-token"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/stop_token.hpp</span></code><a class="headerlink" href="#hpx-stop-token-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/stop_token.hpp">hpx/stop_token.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/stop_token.hpp">hpx/stop_token.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/stop_token">stop_token</a>.</p>
-<section id="id31">
-<h3>Constants<a class="headerlink" href="#id31" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id85">
-<caption><span class="caption-number">Table 171 </span><span class="caption-text">Constants of header <code class="docutils literal notranslate"><span class="pre">hpx/stop_token.hpp</span></code></span><a class="headerlink" href="#id85" title="Link to this table">#</a></caption>
+<section id="id32">
+<h3>Constants<a class="headerlink" href="#id32" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id86">
+<caption><span class="caption-number">Table 171 </span><span class="caption-text">Constants of header <code class="docutils literal notranslate"><span class="pre">hpx/stop_token.hpp</span></code></span><a class="headerlink" href="#id86" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Constant</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3420,10 +3428,10 @@ C++ standard library header <a class="reference external" href="http://en.cppref
 </table>
 </div>
 </section>
-<section id="id32">
-<h3>Classes<a class="headerlink" href="#id32" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id86">
-<caption><span class="caption-number">Table 172 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/stop_token.hpp</span></code></span><a class="headerlink" href="#id86" title="Link to this table">#</a></caption>
+<section id="id33">
+<h3>Classes<a class="headerlink" href="#id33" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id87">
+<caption><span class="caption-number">Table 172 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/stop_token.hpp</span></code></span><a class="headerlink" href="#id87" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3449,12 +3457,12 @@ C++ standard library header <a class="reference external" href="http://en.cppref
 </section>
 <section id="hpx-system-error-hpp">
 <span id="public-api-header-hpx-system-error"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/system_error.hpp</span></code><a class="headerlink" href="#hpx-system-error-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/system_error.hpp">hpx/system_error.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/system_error.hpp">hpx/system_error.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/system_error">system_error</a>.</p>
-<section id="id33">
-<h3>Classes<a class="headerlink" href="#id33" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id87">
-<caption><span class="caption-number">Table 173 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/system_error.hpp</span></code></span><a class="headerlink" href="#id87" title="Link to this table">#</a></caption>
+<section id="id34">
+<h3>Classes<a class="headerlink" href="#id34" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id88">
+<caption><span class="caption-number">Table 173 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/system_error.hpp</span></code></span><a class="headerlink" href="#id88" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3471,13 +3479,13 @@ C++ standard library header <a class="reference external" href="http://en.cppref
 </section>
 <section id="hpx-task-block-hpp">
 <span id="public-api-header-hpx-task-block"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/task_block.hpp</span></code><a class="headerlink" href="#hpx-task-block-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/task_block.hpp">hpx/task_block.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/task_block.hpp">hpx/task_block.hpp</a> corresponds to the
 <code class="docutils literal notranslate"><span class="pre">task_block</span></code> feature in <a class="reference external" href="http://wg21.link/n4755">N4755</a>. See <span class="xref std std-ref">using_task_block</span> for more details on using task
 blocks.</p>
-<section id="id34">
-<h3>Classes<a class="headerlink" href="#id34" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id88">
-<caption><span class="caption-number">Table 174 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/task_block.hpp</span></code></span><a class="headerlink" href="#id88" title="Link to this table">#</a></caption>
+<section id="id35">
+<h3>Classes<a class="headerlink" href="#id35" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id89">
+<caption><span class="caption-number">Table 174 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/task_block.hpp</span></code></span><a class="headerlink" href="#id89" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -3491,10 +3499,10 @@ blocks.</p>
 </table>
 </div>
 </section>
-<section id="id35">
-<h3>Functions<a class="headerlink" href="#id35" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id89">
-<caption><span class="caption-number">Table 175 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/task_block.hpp</span></code></span><a class="headerlink" href="#id89" title="Link to this table">#</a></caption>
+<section id="id36">
+<h3>Functions<a class="headerlink" href="#id36" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id90">
+<caption><span class="caption-number">Table 175 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/task_block.hpp</span></code></span><a class="headerlink" href="#id90" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 </tr>
@@ -3511,12 +3519,12 @@ blocks.</p>
 </section>
 <section id="hpx-experimental-task-group-hpp">
 <span id="public-api-header-hpx-task-group"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/experimental/task_group.hpp</span></code><a class="headerlink" href="#hpx-experimental-task-group-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/experimental/task_group.hpp">hpx/experimental/task_group.hpp</a>
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/experimental/task_group.hpp">hpx/experimental/task_group.hpp</a>
 corresponds to the <code class="docutils literal notranslate"><span class="pre">task_group</span></code> feature in <a class="reference external" href="https://spec.oneapi.io/versions/1.0-rev-3/elements/oneTBB/source/task_scheduler/task_group/task_group_cls.html">oneAPI Threading Building Blocks (oneTBB)</a>.</p>
-<section id="id36">
-<h3>Classes<a class="headerlink" href="#id36" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id90">
-<caption><span class="caption-number">Table 176 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/experimental/task_group.hpp</span></code></span><a class="headerlink" href="#id90" title="Link to this table">#</a></caption>
+<section id="id37">
+<h3>Classes<a class="headerlink" href="#id37" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id91">
+<caption><span class="caption-number">Table 176 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/experimental/task_group.hpp</span></code></span><a class="headerlink" href="#id91" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -3531,14 +3539,14 @@ corresponds to the <code class="docutils literal notranslate"><span class="pre">
 </section>
 <section id="hpx-thread-hpp">
 <span id="public-api-header-hpx-thread"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/thread.hpp</span></code><a class="headerlink" href="#hpx-thread-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/thread.hpp">hpx/thread.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/thread.hpp">hpx/thread.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/thread">thread</a>. The functionality in this header is
 equivalent to the standard library thread functionality, with the exception that the <em>HPX</em>
 equivalents are implemented on top of lightweight threads and the <em>HPX</em> runtime.</p>
-<section id="id37">
-<h3>Classes<a class="headerlink" href="#id37" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id91">
-<caption><span class="caption-number">Table 177 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/thread.hpp</span></code></span><a class="headerlink" href="#id91" title="Link to this table">#</a></caption>
+<section id="id38">
+<h3>Classes<a class="headerlink" href="#id38" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id92">
+<caption><span class="caption-number">Table 177 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/thread.hpp</span></code></span><a class="headerlink" href="#id92" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3555,10 +3563,10 @@ equivalents are implemented on top of lightweight threads and the <em>HPX</em> r
 </table>
 </div>
 </section>
-<section id="id38">
-<h3>Functions<a class="headerlink" href="#id38" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id92">
-<caption><span class="caption-number">Table 178 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/thread.hpp</span></code></span><a class="headerlink" href="#id92" title="Link to this table">#</a></caption>
+<section id="id39">
+<h3>Functions<a class="headerlink" href="#id39" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id93">
+<caption><span class="caption-number">Table 178 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/thread.hpp</span></code></span><a class="headerlink" href="#id93" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3584,13 +3592,13 @@ equivalents are implemented on top of lightweight threads and the <em>HPX</em> r
 </section>
 <section id="hpx-tuple-hpp">
 <span id="public-api-header-hpx-tuple"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/tuple.hpp</span></code><a class="headerlink" href="#hpx-tuple-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/tuple.hpp">hpx/tuple.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/tuple.hpp">hpx/tuple.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/tuple">tuple</a>. <a class="reference internal" href="../libs/core/datastructures/api/tuple_hpx_tuple.html#modules-tuple-hpx-tuple-api"><span class="std std-ref">hpx::tuple</span></a> can be used in
 CUDA device code, unlike <code class="docutils literal notranslate"><span class="pre">std::tuple</span></code>.</p>
-<section id="id39">
-<h3>Constants<a class="headerlink" href="#id39" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id93">
-<caption><span class="caption-number">Table 179 </span><span class="caption-text">Constants of header <code class="docutils literal notranslate"><span class="pre">hpx/tuple.hpp</span></code></span><a class="headerlink" href="#id93" title="Link to this table">#</a></caption>
+<section id="id40">
+<h3>Constants<a class="headerlink" href="#id40" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id94">
+<caption><span class="caption-number">Table 179 </span><span class="caption-text">Constants of header <code class="docutils literal notranslate"><span class="pre">hpx/tuple.hpp</span></code></span><a class="headerlink" href="#id94" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Constant</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3604,10 +3612,10 @@ CUDA device code, unlike <code class="docutils literal notranslate"><span class=
 </table>
 </div>
 </section>
-<section id="id40">
-<h3>Classes<a class="headerlink" href="#id40" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id94">
-<caption><span class="caption-number">Table 180 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/tuple.hpp</span></code></span><a class="headerlink" href="#id94" title="Link to this table">#</a></caption>
+<section id="id41">
+<h3>Classes<a class="headerlink" href="#id41" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id95">
+<caption><span class="caption-number">Table 180 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/tuple.hpp</span></code></span><a class="headerlink" href="#id95" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3627,10 +3635,10 @@ CUDA device code, unlike <code class="docutils literal notranslate"><span class=
 </table>
 </div>
 </section>
-<section id="id41">
-<h3>Functions<a class="headerlink" href="#id41" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id95">
-<caption><span class="caption-number">Table 181 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/tuple.hpp</span></code></span><a class="headerlink" href="#id95" title="Link to this table">#</a></caption>
+<section id="id42">
+<h3>Functions<a class="headerlink" href="#id42" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id96">
+<caption><span class="caption-number">Table 181 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/tuple.hpp</span></code></span><a class="headerlink" href="#id96" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3659,12 +3667,12 @@ CUDA device code, unlike <code class="docutils literal notranslate"><span class=
 </section>
 <section id="hpx-type-traits-hpp">
 <span id="public-api-header-hpx-type-traits"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/type_traits.hpp</span></code><a class="headerlink" href="#hpx-type-traits-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/type_traits.hpp">hpx/type_traits.hpp</a> corresponds to the
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/type_traits.hpp">hpx/type_traits.hpp</a> corresponds to the
 C++ standard library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/type_traits">type_traits</a>.</p>
-<section id="id42">
-<h3>Classes<a class="headerlink" href="#id42" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id96">
-<caption><span class="caption-number">Table 182 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/type_traits.hpp</span></code></span><a class="headerlink" href="#id96" title="Link to this table">#</a></caption>
+<section id="id43">
+<h3>Classes<a class="headerlink" href="#id43" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id97">
+<caption><span class="caption-number">Table 182 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/type_traits.hpp</span></code></span><a class="headerlink" href="#id97" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 <th class="head"><p>C++ standard</p></th>
@@ -3684,12 +3692,12 @@ C++ standard library header <a class="reference external" href="http://en.cppref
 </section>
 <section id="hpx-unwrap-hpp">
 <span id="public-api-header-hpx-unwrap"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/unwrap.hpp</span></code><a class="headerlink" href="#hpx-unwrap-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/include_local/include/hpx/unwrap.hpp">hpx/unwrap.hpp</a> contains utilities for
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/include_local/include/hpx/unwrap.hpp">hpx/unwrap.hpp</a> contains utilities for
 unwrapping futures.</p>
-<section id="id43">
-<h3>Classes<a class="headerlink" href="#id43" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id97">
-<caption><span class="caption-number">Table 183 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/unwrap.hpp</span></code></span><a class="headerlink" href="#id97" title="Link to this table">#</a></caption>
+<section id="id44">
+<h3>Classes<a class="headerlink" href="#id44" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id98">
+<caption><span class="caption-number">Table 183 </span><span class="caption-text">Classes of header <code class="docutils literal notranslate"><span class="pre">hpx/unwrap.hpp</span></code></span><a class="headerlink" href="#id98" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
 </tr>
@@ -3705,10 +3713,10 @@ unwrapping futures.</p>
 </table>
 </div>
 </section>
-<section id="id44">
-<h3>Functions<a class="headerlink" href="#id44" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id98">
-<caption><span class="caption-number">Table 184 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/unwrap.hpp</span></code></span><a class="headerlink" href="#id98" title="Link to this table">#</a></caption>
+<section id="id45">
+<h3>Functions<a class="headerlink" href="#id45" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id99">
+<caption><span class="caption-number">Table 184 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/unwrap.hpp</span></code></span><a class="headerlink" href="#id99" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 </tr>
@@ -3733,14 +3741,14 @@ unwrapping futures.</p>
 </section>
 <section id="hpx-version-hpp">
 <span id="public-api-header-hpx-version"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/version.hpp</span></code><a class="headerlink" href="#hpx-version-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/libs/core/version/include/hpx/version.hpp">hpx/version.hpp</a> provides version information
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/libs/core/version/include/hpx/version.hpp">hpx/version.hpp</a> provides version information
 about <em>HPX</em>.</p>
 <p>The macros and functions provided by this header are specific to <em>HPX</em> and
 have no counterparts in the C++ standard library.</p>
-<section id="id45">
-<h3>Macros<a class="headerlink" href="#id45" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id99">
-<caption><span class="caption-number">Table 185 </span><span class="caption-text">Macros of header <code class="docutils literal notranslate"><span class="pre">hpx/version.hpp</span></code></span><a class="headerlink" href="#id99" title="Link to this table">#</a></caption>
+<section id="id46">
+<h3>Macros<a class="headerlink" href="#id46" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id100">
+<caption><span class="caption-number">Table 185 </span><span class="caption-text">Macros of header <code class="docutils literal notranslate"><span class="pre">hpx/version.hpp</span></code></span><a class="headerlink" href="#id100" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Macro</p></th>
 </tr>
@@ -3764,10 +3772,10 @@ have no counterparts in the C++ standard library.</p>
 </table>
 </div>
 </section>
-<section id="id46">
-<h3>Functions<a class="headerlink" href="#id46" title="Link to this heading">#</a></h3>
-<div class="pst-scrollable-table-container"><table class="table" id="id100">
-<caption><span class="caption-number">Table 186 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/version.hpp</span></code></span><a class="headerlink" href="#id100" title="Link to this table">#</a></caption>
+<section id="id47">
+<h3>Functions<a class="headerlink" href="#id47" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id101">
+<caption><span class="caption-number">Table 186 </span><span class="caption-text">Functions of header <code class="docutils literal notranslate"><span class="pre">hpx/version.hpp</span></code></span><a class="headerlink" href="#id101" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Function</p></th>
 </tr>
@@ -3798,7 +3806,7 @@ have no counterparts in the C++ standard library.</p>
 </section>
 <section id="hpx-wrap-main-hpp">
 <span id="public-api-header-hpx-wrap-main"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/wrap_main.hpp</span></code><a class="headerlink" href="#hpx-wrap-main-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/wrap/include/hpx/wrap_main.hpp">hpx/wrap_main.hpp</a> does not provide any direct functionality
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/aaed77d609adf5578b334c4b196a58094f0e7774/wrap/include/hpx/wrap_main.hpp">hpx/wrap_main.hpp</a> does not provide any direct functionality
 but is used for implicitly using <code class="docutils literal notranslate"><span class="pre">main</span></code> as the runtime entry point. See <a class="reference internal" href="../manual/starting_the_hpx_runtime.html#minimal"><span class="std std-ref">Re-use the main() function as the main HPX entry point</span></a> for more
 details on implicitly starting the <em>HPX</em> runtime.</p>
 </section>
@@ -3855,8 +3863,8 @@ details on implicitly starting the <em>HPX</em> runtime.</p>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-any-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/any.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-assert-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/assert.hpp</span></code></a><ul class="nav section-nav flex-column">
@@ -3864,131 +3872,131 @@ details on implicitly starting the <em>HPX</em> runtime.</p>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-barrier-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Classes</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-channel-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/channel.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-chrono-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/chrono.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-channel-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/channel.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-condition-variable-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/condition_variable.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-chrono-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/chrono.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Classes</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-condition-variable-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/condition_variable.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Classes</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-exception-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/exception.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Macros</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Macros</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-execution-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/execution.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-functional-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/functional.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Constants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Constants</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-future-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/future.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-init-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/init.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-latch-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-mutex-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/mutex.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Functions</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-memory-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/memory.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Classes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">Functions</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-numeric-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/numeric.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-memory-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/memory.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Functions</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-numeric-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/numeric.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Functions</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-optional-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/optional.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Constants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Constants</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-runtime-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/runtime.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#typedefs">Typedefs</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-experimental-scope-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/experimental/scope.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Classes</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-semaphore-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/semaphore.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-shared-mutex-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/shared_mutex.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-semaphore-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/semaphore.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-source-location-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/source_location.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-shared-mutex-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/shared_mutex.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-stop-token-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/stop_token.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">Constants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-source-location-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/source_location.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-system-error-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/system_error.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-stop-token-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/stop_token.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Constants</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">Classes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-task-block-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/task_block.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-system-error-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/system_error.hpp</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">Functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-task-block-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/task_block.hpp</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-experimental-task-group-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/experimental/task_group.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-thread-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/thread.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-tuple-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/tuple.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">Constants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">Constants</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-type-traits-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/type_traits.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">Classes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-unwrap-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/unwrap.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id44">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id44">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id45">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-version-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/version.hpp</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id45">Macros</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id46">Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id46">Macros</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id47">Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hpx-wrap-main-hpp"><code class="docutils literal notranslate"><span class="pre">hpx/wrap_main.hpp</span></code></a></li>

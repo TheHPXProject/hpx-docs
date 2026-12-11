@@ -42,6 +42,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /libs/core/algorithms/api/uninitialized_default_construct_hpx_ranges_uninitialized_default_construct_n.rst
    /libs/core/algorithms/api/includes_hpx_ranges_includes.rst
    /libs/core/algorithms/api/make_heap_hpx_ranges_make_heap.rst
+   /libs/core/algorithms/api/radix_sort_hpx_ranges_radix_sort.rst
    /libs/core/algorithms/api/rotate_hpx_ranges_rotate.rst
    /libs/core/algorithms/api/rotate_hpx_ranges_rotate_copy.rst
    /libs/core/algorithms/api/fold_hpx_ranges_fold_left.rst
@@ -154,6 +155,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /libs/core/algorithms/api/algorithms_includes_hpx_includes.rst
    /libs/core/algorithms/api/for_loop_reduction_multiplies_hpx_experimental_reduction_multiplies.rst
    /libs/core/algorithms/api/algorithms_make_heap_hpx_make_heap.rst
+   /libs/core/algorithms/api/algorithms_radix_sort_hpx_radix_sort.rst
    /libs/core/algorithms/api/algorithms_rotate_hpx_rotate.rst
    /libs/core/algorithms/api/algorithms_rotate_hpx_rotate_copy.rst
    /libs/core/algorithms/api/algorithms_minmax_hpx_min_element.rst
