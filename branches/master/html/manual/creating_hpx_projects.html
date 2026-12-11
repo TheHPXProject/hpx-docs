@@ -52,7 +52,7 @@
     <link rel="prev" title="Building tests and examples" href="building_tests_examples.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 10, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 11, 2026"/>
   </head>
   
   
@@ -871,6 +871,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/for_loop_reduction_min_hpx_experimental_reduction_min.html">hpx::experimental::reduction_min</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/algorithms_shift_right_hpx_shift_right.html">hpx::shift_right</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/known_operations.html">hpx/parallel/datapar/known_operations.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/datapar_sort.html">hpx/parallel/datapar/sort.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/allocator_support/api/full_api.html">allocator_support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -2045,14 +2046,14 @@ CMake target <code class="docutils literal notranslate"><span class="pre">HPX::w
 executables if you are using the macros described below
 (<a class="reference internal" href="#using-hpx-cmake-macros"><span class="std std-ref">Using macros to create new targets</span></a>). See <a class="reference internal" href="starting_the_hpx_runtime.html#minimal"><span class="std std-ref">Re-use the main() function as the main HPX entry point</span></a> for more information on
 implicitly using <code class="docutils literal notranslate"><span class="pre">main()</span></code> as the entry point. If you want the same wrapping
-behavior without including <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/e8688f8f77ac2ec1499a55ab5602e510559b4fa4/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>, link to
+behavior without including <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>, link to
 the <code class="docutils literal notranslate"><span class="pre">HPX::auto_wrap_main</span></code> target instead. This enables the runtime
 initialization around <code class="docutils literal notranslate"><span class="pre">main()</span></code> unconditionally and is useful for codebases
 where adding the header to <code class="docutils literal notranslate"><span class="pre">main.cpp</span></code> is impractical</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When using the native Windows MSVC toolchain, <code class="docutils literal notranslate"><span class="pre">HPX::auto_wrap_main</span></code>
-force-includes <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/e8688f8f77ac2ec1499a55ab5602e510559b4fa4/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a> into all C++
+force-includes <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a> into all C++
 source files of the executable (using <code class="docutils literal notranslate"><span class="pre">/FI</span></code>), as MSVC does not support
 the weak symbols the wrapping relies on elsewhere.</p>
 </div>
@@ -2209,7 +2210,7 @@ Please also consult the CMake documentation <a class="reference external" href="
 <section id="using-hpx-with-makefile">
 <span id="makefile"></span><h2>Using <em>HPX</em> with Makefile<a class="headerlink" href="#using-hpx-with-makefile" title="Link to this heading">#</a></h2>
 <p>A basic project building with <em>HPX</em> is through creating makefiles. On Linux and
-macOS, applications that include <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/e8688f8f77ac2ec1499a55ab5602e510559b4fa4/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>
+macOS, applications that include <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/40cf282e8da064e873ba65f60e1ec61d62e79a1b/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>
 have to link <code class="docutils literal notranslate"><span class="pre">libhpx_wrap.a</span></code> and redirect the program’s entry point when
 linking.</p>
 <section id="how-to-build-hpx-applications-with-makefile">
@@ -2530,7 +2531,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 10, 2026.
+  Last updated on Dec 11, 2026.
   <br/>
 </p>
   </div>

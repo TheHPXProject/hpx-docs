@@ -249,3 +249,4 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /libs/core/algorithms/api/for_loop_reduction_min_hpx_experimental_reduction_min.rst
    /libs/core/algorithms/api/algorithms_shift_right_hpx_shift_right.rst
    /libs/core/algorithms/api/known_operations.rst
+   /libs/core/algorithms/api/datapar_sort.rst
