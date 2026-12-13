@@ -52,7 +52,7 @@
     <link rel="prev" title="Releases" href="../releases.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 12, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 13, 2026"/>
   </head>
   
   
@@ -1841,6 +1841,22 @@ when <em>HPX</em> is built with C++26 (<code class="docutils literal notranslate
 standard library has <code class="docutils literal notranslate"><span class="pre">&lt;simd&gt;</span></code>; such builds had no data-parallel support
 before unless a backend was chosen. Set <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=NONE</span></code>
 to keep that.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx::supervision::check_admission()</span></code> now rejects an epoch older than the
+target’s current one (see “Supervision Module” below). In particular,
+<code class="docutils literal notranslate"><span class="pre">check_admission(target)</span></code> with the default epoch <code class="docutils literal notranslate"><span class="pre">0</span></code> now returns
+<code class="docutils literal notranslate"><span class="pre">dispatch_outcome::rejected_fenced</span></code> for every target that has moved past
+epoch 0, for instance any locality once its <code class="docutils literal notranslate"><span class="pre">hpx::supervision::init()</span></code>
+has completed. <code class="docutils literal notranslate"><span class="pre">hpx::supervision::dispatch_work()</span></code> checks
+the epoch it is given against the current epoch of the target’s locality
+(not against the epoch of a component it targets). Under an outdated epoch,
+such as a <code class="docutils literal notranslate"><span class="pre">join_epoch</span></code> from before the peer started a newer epoch, it now
+fails with <code class="docutils literal notranslate"><span class="pre">hpx::error::target_fenced</span></code> instead of running the action. Pass
+the current epoch of the target’s locality instead. Note that a
+<code class="docutils literal notranslate"><span class="pre">join_epoch</span></code> is the epoch last observed for a peer: <code class="docutils literal notranslate"><span class="pre">registry::join()</span></code>
+for a peer that is already joined returns that same value without asking
+the peer, while <code class="docutils literal notranslate"><span class="pre">query_state(locality,</span> <span class="pre">locality)</span></code> asks the locality for
+its current state. The locality can still move on to a newer epoch before
+the dispatch arrives, in which case the dispatch is fenced.</p></li>
 </ul>
 </section>
 <section id="supervision-module">
@@ -1856,6 +1872,18 @@ a peer that started a newer epoch meanwhile (<a class="reference external" href=
 its local state before the registry was notified of it, as for a registry
 that joined its own locality, as long as that happened before the removal’s
 final check of the local state (<a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8030">Issue #8030</a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx::supervision::check_admission()</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">dispatch_outcome::rejected_fenced</span></code> for an epoch older than the target’s
+current one, whether or not that epoch latched a terminal event, instead of
+admitting it. <code class="docutils literal notranslate"><span class="pre">hpx::supervision::dispatch_work()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">hpx::supervision::invoke_fenced_action()</span></code>, which check the epoch against
+the target’s locality, therefore fail with <code class="docutils literal notranslate"><span class="pre">hpx::error::target_fenced</span></code> for
+such an epoch, on the caller’s and on the target’s locality alike. This
+matches the rest of the module: <code class="docutils literal notranslate"><span class="pre">publish_event()</span></code> already rejected such an
+epoch as stale, and <code class="docutils literal notranslate"><span class="pre">await_terminal()</span></code> waiters for it failed with
+<code class="docutils literal notranslate"><span class="pre">hpx::error::stale_state</span></code>. An epoch newer than the current one, and a
+target that is unknown locally, are still admitted (<a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7834">Issue #7834</a>,
+<a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8439">PR #8439</a>).</p></li>
 </ul>
 </section>
 </section>
@@ -1941,7 +1969,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 12, 2026.
+  Last updated on Dec 13, 2026.
   <br/>
 </p>
   </div>

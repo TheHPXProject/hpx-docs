@@ -52,7 +52,7 @@
     <link rel="prev" title="The HPX I/O-streams component" href="iostreams.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 12, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 13, 2026"/>
   </head>
   
   
@@ -1874,8 +1874,10 @@ filtering.</p></li>
 <li><p>The ids of individual localities/components that fenced work is dispatched
 against via <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">hpx::supervision::dispatch_work</span></a>
 (<code class="docutils literal notranslate"><span class="pre">dispatch_work(target,</span> <span class="pre">epoch,</span> <span class="pre">...)</span></code>) - these need not be peers’
-localities at all; any component id that has had lifecycle events published
-for it can be fenced.</p></li>
+localities at all; any component id can be dispatched to. Its dispatch is
+fenced by the lifecycle state of the locality hosting it, not by lifecycle
+events published for the component itself (see “Epochs and when to change
+them” below).</p></li>
 </ul>
 <p>Unlike joining a peer registry, there is no explicit “register this target”
 call for the underlying supervision manager. A target is introduced
@@ -1890,9 +1892,10 @@ recorded state is rejected as an invalid transition. Put simply:</p>
 <span class="c1">// only step required - no prior registration call exists.</span>
 <span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">publish_event</span><span class="p">(</span><span class="n">some_actor</span><span class="p">,</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">event</span><span class="o">::</span><span class="n">started</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 
-<span class="c1">// From this point on, `some_actor` has recorded state: query_state(),</span>
-<span class="c1">// check_admission(), and dispatch_work() against it now reflect that</span>
-<span class="c1">// state rather than &quot;unknown.&quot;</span>
+<span class="c1">// From this point on, `some_actor` has recorded state: query_state() and</span>
+<span class="c1">// check_admission() against it now reflect that state rather than</span>
+<span class="c1">// &quot;unknown.&quot; dispatch_work() to it checks the state of the locality</span>
+<span class="c1">// hosting it, which is `some_actor` itself only if it is a locality.</span>
 </pre></div>
 </div>
 <p>Before a target’s first <code class="docutils literal notranslate"><span class="pre">started</span></code> publication, it has no recorded state at
@@ -2297,10 +2300,28 @@ has gone terminal.</p></li>
 </ul>
 <p>The same epoch value is consulted end-to-end: <code class="docutils literal notranslate"><span class="pre">check_admission(target,</span>
 <span class="pre">epoch)</span></code> compares the <em>epoch you pass in</em> against the target’s current epoch,
-not just whether the target is terminal in some absolute sense. This is why
-both <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">dispatch_work()</span></a>’s local check and <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_invoke_fenced_action.html#modules-dispatch-work-hpx-supervision-invoke-fenced-action-api"><span class="std std-ref">invoke_fenced_action()</span></a>’s
-remote re-check take an explicit <code class="docutils literal notranslate"><span class="pre">epoch</span></code> argument rather than operating on
-“the” state of the target.</p>
+not just whether the target is terminal in some absolute sense. A lower epoch
+than the current one is rejected, since the generation of the target it refers
+to is gone; the current epoch is rejected once the target is terminal; and a
+higher epoch is admitted. Since <code class="docutils literal notranslate"><span class="pre">check_admission()</span></code>’s <code class="docutils literal notranslate"><span class="pre">epoch</span></code> defaults to
+<code class="docutils literal notranslate"><span class="pre">0</span></code>, leaving it out is only correct for a target that never left epoch 0.</p>
+<p>Fenced dispatch applies this rule to the <em>locality</em> hosting <code class="docutils literal notranslate"><span class="pre">target</span></code>, not to
+<code class="docutils literal notranslate"><span class="pre">target</span></code> itself: both <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">dispatch_work()</span></a>’s local check and
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_invoke_fenced_action.html#modules-dispatch-work-hpx-supervision-invoke-fenced-action-api"><span class="std std-ref">invoke_fenced_action()</span></a>’s remote re-check call <code class="docutils literal notranslate"><span class="pre">check_admission()</span></code> for
+that locality. The <code class="docutils literal notranslate"><span class="pre">epoch</span></code> passed to <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">dispatch_work()</span></a> is therefore the
+epoch of the target’s locality - for a peer, its <code class="docutils literal notranslate"><span class="pre">join_epoch</span></code> - even if
+<code class="docutils literal notranslate"><span class="pre">target</span></code> is a component that publishes lifecycle events, and so has an epoch,
+of its own; that epoch is not consulted. A locality whose
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> has completed is at epoch 1 or later, so dispatch to it under
+epoch <code class="docutils literal notranslate"><span class="pre">0</span></code> is fenced, as long as its state stays recorded (after
+<a class="reference internal" href="../libs/full/supervision/api/supervision_api_hpx_supervision_remove_target.html#modules-supervision-api-hpx-supervision-remove-target-api"><span class="std std-ref">remove_target()</span></a> erased it, epoch <code class="docutils literal notranslate"><span class="pre">0</span></code> is admitted again until the
+next <code class="docutils literal notranslate"><span class="pre">started</span></code> event). A <code class="docutils literal notranslate"><span class="pre">join_epoch</span></code> is the epoch last observed for the
+peer; calling <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry4joinERKN3hpx7id_typeE" title="hpx::supervision::registry::join"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry::join()</span></code></a> again for a peer that is already joined
+returns that same value rather than asking the peer.
+<code class="docutils literal notranslate"><span class="pre">query_state(locality,</span> <span class="pre">locality)</span></code> asks the locality itself for its current
+epoch, and even that epoch can be superseded before the dispatch arrives, in
+which case the dispatch is fenced. This is why both checks take an explicit
+<code class="docutils literal notranslate"><span class="pre">epoch</span></code> argument rather than operating on “the” state of the target.</p>
 <section id="when-to-keep-the-epoch-the-same">
 <h3>When to keep the epoch the same<a class="headerlink" href="#when-to-keep-the-epoch-the-same" title="Link to this heading">#</a></h3>
 <p>Use the same epoch value across all fenced dispatches that belong to the same
@@ -2335,8 +2356,12 @@ protection rather than fixing the underlying condition.</p>
 is the entry point callers use. It performs two distinct steps, on two different localities:</p>
 <ol class="arabic">
 <li><p><strong>Local, non-authoritative early-out (caller’s locality).</strong>
-<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">dispatch_work()</span></a> first calls <code class="docutils literal notranslate"><span class="pre">check_admission(target,</span> <span class="pre">epoch)</span></code> against
-the caller’s own locally cached shadow state. If this reports
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">dispatch_work()</span></a> first calls <code class="docutils literal notranslate"><span class="pre">check_admission()</span></code> for the locality
+encoded in the GID of <code class="docutils literal notranslate"><span class="pre">target</span></code>
+(<code class="docutils literal notranslate"><span class="pre">check_admission(get_locality_from_id(target),</span> <span class="pre">epoch)</span></code>) against the
+caller’s own locally cached shadow state of that locality. For a component
+that was migrated, this is the locality that created it, not necessarily
+the one hosting it now. If this reports
 <code class="docutils literal notranslate"><span class="pre">dispatch_outcome::rejected_fenced</span></code>, <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">dispatch_work()</span></a> returns an
 already-exceptional future carrying <code class="docutils literal notranslate"><span class="pre">hpx::error::target_fenced</span></code>
 immediately - no parcel is ever sent, and the wrapped action is never
@@ -2350,13 +2375,15 @@ action in a generated <a class="reference internal" href="../components/supervis
 locality that hosts <code class="docutils literal notranslate"><span class="pre">target</span></code> and owns its authoritative supervision
 state. The action body that actually runs there is
 <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_invoke_fenced_action.html#modules-dispatch-work-hpx-supervision-invoke-fenced-action-api"><span class="std std-ref">invoke_fenced_action()</span></a>, which performs a <em>second</em>
-<code class="docutils literal notranslate"><span class="pre">check_admission(target,</span> <span class="pre">epoch)</span></code> call. Because this call executes on
-the same locality/thread that owns the target’s supervision state, with
+<code class="docutils literal notranslate"><span class="pre">check_admission()</span></code> call, for the locality it runs on
+(<code class="docutils literal notranslate"><span class="pre">check_admission(find_here(),</span> <span class="pre">epoch)</span></code>). Because this call executes on
+the same locality/thread that owns that locality’s supervision state, with
 no suspension point before the wrapped action runs immediately afterward
 (via <a class="reference internal" href="../libs/core/async_base/api/sync_hpx_sync.html#modules-sync-hpx-sync-api"><span class="std std-ref">hpx::sync</span></a>, invoked directly/locally with no further parcel hop),
 this second check is authoritative. If it also reports
-<code class="docutils literal notranslate"><span class="pre">rejected_fenced</span></code> - meaning the target latched a terminal event for
-this epoch sometime between the caller’s stale check and this point -
+<code class="docutils literal notranslate"><span class="pre">rejected_fenced</span></code> - meaning the target’s locality latched a terminal
+event for this epoch, or moved on to a newer one, without the caller’s
+shadow state reflecting it yet -
 <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_invoke_fenced_action.html#modules-dispatch-work-hpx-supervision-invoke-fenced-action-api"><span class="std std-ref">invoke_fenced_action()</span></a> throws <code class="docutils literal notranslate"><span class="pre">hpx::error::target_fenced</span></code> instead of
 invoking the action.</p>
 <p>Note that “dispatched to the target’s locality” does not imply a network
@@ -2382,14 +2409,16 @@ handle a single error regardless of which side detected the fence:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>caller locality                          target locality
 ----------------                         ---------------
 dispatch_work(action, target, epoch, args...)
-  check_admission(target, epoch)   &lt;-- reads local shadow (non-authoritative)
+  check_admission(locality of target, epoch)
+                                   &lt;-- reads local shadow (non-authoritative)
     rejected -&gt; exceptional future, done (no dispatch sent)
     admitted -&gt; hpx::async(fenced_action, hpx::colocated(target), ...)
                                       |
                                       v
                                 invoke_fenced_action(action, target, epoch)
-                                  check_admission(target, epoch)  &lt;-- authoritative,
-                                                                      same locality/thread
+                                  check_admission(find_here(), epoch)
+                                                &lt;-- authoritative,
+                                                    same locality/thread
                                     rejected -&gt; throw target_fenced
                                     admitted -&gt; hpx::sync(action, target, ...)
 </pre></div>
@@ -2575,8 +2604,11 @@ elapsed.</p>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">get_error</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">error</span><span class="o">::</span><span class="n">target_fenced</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">// Authoritative rejection: the target latched a terminal event</span>
-<span class="w">        </span><span class="c1">// for this epoch before the action could run.</span>
+<span class="w">        </span><span class="c1">// Fenced, the action did not run: either the caller&#39;s own</span>
+<span class="w">        </span><span class="c1">// admission check rejected it (based on its local view, which</span>
+<span class="w">        </span><span class="c1">// can be stale), or the target&#39;s authoritative re-check found</span>
+<span class="w">        </span><span class="c1">// that the target&#39;s locality latched a terminal event for this</span>
+<span class="w">        </span><span class="c1">// epoch or moved on to a newer one.</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">else</span>
 <span class="w">    </span><span class="p">{</span>
@@ -2753,7 +2785,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 12, 2026.
+  Last updated on Dec 13, 2026.
   <br/>
 </p>
   </div>

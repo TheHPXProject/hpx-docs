@@ -52,7 +52,7 @@
     <link rel="prev" title="Public distributed API" href="../../../api/public_distributed_api.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 12, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 13, 2026"/>
   </head>
   
   
@@ -2289,8 +2289,8 @@ and, if admitted, invokes <code class="docutils literal notranslate"><span class
 <dl class="field-list simple">
 <dt class="field-odd">Throws<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../../../libs/core/errors/api/exception_hpx_exception.html#modules-exception-hpx-exception-api"><span class="std std-ref">hpx::exception</span></a> with <code class="docutils literal notranslate"><span class="pre">hpx::error::target_fenced</span></code> if the
-target has latched a terminal event for <code class="docutils literal notranslate"><span class="pre">epoch</span></code>; <code class="docutils literal notranslate"><span class="pre">act</span></code> is
-not invoked in that case. The caller of <a class="reference internal" href="../api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">dispatch_work()</span></a>
+target has latched a terminal event for <code class="docutils literal notranslate"><span class="pre">epoch</span></code> or has moved on
+to a newer epoch; <code class="docutils literal notranslate"><span class="pre">act</span></code> is not invoked in that case. The caller of <a class="reference internal" href="../api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">dispatch_work()</span></a>
 sees this as the exceptional state of the returned future.</p>
 </dd>
 </dl>
@@ -2547,7 +2547,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 12, 2026.
+  Last updated on Dec 13, 2026.
   <br/>
 </p>
   </div>

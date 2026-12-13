@@ -52,7 +52,7 @@
     <link rel="prev" title="statistics" href="../../statistics/docs/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 12, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 13, 2026"/>
   </head>
   
   
@@ -2021,11 +2021,18 @@ is a pure, <code class="docutils literal notranslate"><span class="pre">noexcept
 consulted by <code class="docutils literal notranslate"><span class="pre">await_terminal</span></code>: it returns
 <code class="docutils literal notranslate"><span class="pre">dispatch_outcome::rejected_fenced</span></code> if <code class="docutils literal notranslate"><span class="pre">target</span></code> has already latched a
 terminal event (<code class="docutils literal notranslate"><span class="pre">event::completed</span></code> or <code class="docutils literal notranslate"><span class="pre">event::failed</span></code>) under
-<code class="docutils literal notranslate"><span class="pre">epoch</span></code>, and <code class="docutils literal notranslate"><span class="pre">dispatch_outcome::admitted</span></code> otherwise. Unlike
-<code class="docutils literal notranslate"><span class="pre">publish_result</span></code>, which reports how a publication was resolved,
-<code class="docutils literal notranslate"><span class="pre">dispatch_outcome</span></code> answers the separate, consumer-side question of
-whether dispatch should proceed; it must only be called on the locality
-<code class="docutils literal notranslate"><span class="pre">target</span></code> lives on.</p>
+<code class="docutils literal notranslate"><span class="pre">epoch</span></code>, or if <code class="docutils literal notranslate"><span class="pre">epoch</span></code> is older than <code class="docutils literal notranslate"><span class="pre">target</span></code>’s current epoch, and
+<code class="docutils literal notranslate"><span class="pre">dispatch_outcome::admitted</span></code> otherwise. An epoch newer than the current
+one is admitted. Unlike <code class="docutils literal notranslate"><span class="pre">publish_result</span></code>, which reports how a
+publication was resolved, <code class="docutils literal notranslate"><span class="pre">dispatch_outcome</span></code> answers the separate,
+consumer-side question of whether dispatch should proceed; it must only
+be called on the locality <code class="docutils literal notranslate"><span class="pre">target</span></code> lives on.</p>
+<p>Pass the epoch the dispatch belongs to, normally <code class="docutils literal notranslate"><span class="pre">target</span></code>’s current one
+as reported by <code class="docutils literal notranslate"><span class="pre">query_state(target)</span></code>, or, for a peer locality, the join
+epoch last observed for it. The default of <code class="docutils literal notranslate"><span class="pre">0</span></code> only makes sense for a
+target that never left epoch 0: once <code class="docutils literal notranslate"><span class="pre">target</span></code> has moved on to a newer
+epoch, as any locality has once its <code class="docutils literal notranslate"><span class="pre">hpx::supervision::init()</span></code> has
+completed, epoch 0 is rejected as an outdated epoch.</p>
 <p>This admission fence is scoped to a single locality’s latch state: it
 reflects only terminal events published to the supervision manager
 hosting <code class="docutils literal notranslate"><span class="pre">target</span></code>, and it fails open (returns <code class="docutils literal notranslate"><span class="pre">admitted</span></code>) when
@@ -2240,7 +2247,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 12, 2026.
+  Last updated on Dec 13, 2026.
   <br/>
 </p>
   </div>
