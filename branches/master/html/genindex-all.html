@@ -1056,7 +1056,9 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="libs/core/execution_base/api/full_api.html">execution_base</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="libs/core/execution_base/api/dependency_graph_hpx_execution_experimental_dependency_graph.html">hpx::execution::experimental::dependency_graph</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/core/execution_base/api/execution.html">hpx/execution_base/execution.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="libs/core/execution_base/api/job_graph_hpx_execution_experimental_job_graph.html">hpx::execution::experimental::job_graph</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/core/execution_base/api/is_executor_parameters.html">hpx/execution_base/traits/is_executor_parameters.hpp</a></li>
 </ul>
 </details></li>
@@ -4952,6 +4954,8 @@ document.write(`
 </li>
       <li><a href="libs/core/execution/api/default_parameters.html#_CPPv4N3hpx9execution12experimental18default_parameters18default_parametersEv">hpx::execution::experimental::default_parameters::default_parameters (C++ function)</a>
 </li>
+      <li><a href="libs/core/execution_base/api/dependency_graph_hpx_execution_experimental_dependency_graph.html#_CPPv4N3hpx9execution12experimental16dependency_graphE">hpx::execution::experimental::dependency_graph (C++ class)</a>
+</li>
       <li><a href="libs/full/executors_distributed/api/distribution_policy_executor.html#_CPPv4I0EN3hpx9execution12experimental28distribution_policy_executorE">hpx::execution::experimental::distribution_policy_executor (C++ class)</a>
 
       <ul>
@@ -5432,7 +5436,11 @@ document.write(`
 </li>
       <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I00DpENK3hpx9execution24parallel_policy_executor18bulk_async_executeEDcRR1FRK1SDpRR2Ts">hpx::execution::parallel_policy_executor::bulk_async_execute (C++ function)</a>
 </li>
+      <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0_N3hpx9execution12experimental16static_job_graphEDpENK3hpx9execution24parallel_policy_executor28bulk_async_execute_dependentEN3hpx6futureIvEERR1FRK5GraphDpRR2Ts">hpx::execution::parallel_policy_executor::bulk_async_execute_dependent (C++ function)</a>
+</li>
       <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I00DpENK3hpx9execution24parallel_policy_executor17bulk_sync_executeEDcRR1FRK1SDpRR2Ts">hpx::execution::parallel_policy_executor::bulk_sync_execute (C++ function)</a>
+</li>
+      <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0_N3hpx9execution12experimental16static_job_graphEDpENK3hpx9execution24parallel_policy_executor27bulk_sync_execute_dependentEvRR1FRK5GraphDpRR2Ts">hpx::execution::parallel_policy_executor::bulk_sync_execute_dependent (C++ function)</a>
 </li>
       <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I000DpENK3hpx9execution24parallel_policy_executor17bulk_then_executeEDcRR1FRK1SRR6FutureDpRR2Ts">hpx::execution::parallel_policy_executor::bulk_then_execute (C++ function)</a>
 </li>
@@ -6364,11 +6372,23 @@ document.write(`
 </li>
       <li><a href="libs/core/execution_base/api/execution.html#_CPPv4N3hpx8parallel9execution18bulk_async_executeE">hpx::parallel::execution::bulk_async_execute (C++ member)</a>
 </li>
+      <li><a href="libs/core/execution_base/api/execution.html#_CPPv4N3hpx8parallel9execution28bulk_async_execute_dependentE">hpx::parallel::execution::bulk_async_execute_dependent (C++ member)</a>
+</li>
+      <li><a href="libs/core/execution_base/api/execution.html#_CPPv4N3hpx8parallel9execution30bulk_async_execute_dependent_tE">hpx::parallel::execution::bulk_async_execute_dependent_t (C++ struct)</a>
+</li>
+      <li><a href="libs/core/execution_base/api/execution.html#_CPPv4I00_N3hpx9execution12experimental9job_graphEDpENK3hpx8parallel9execution30bulk_async_execute_dependent_tclEDcRR8ExecutorRR1FRK5GraphDpRR2Ts">hpx::parallel::execution::bulk_async_execute_dependent_t::operator() (C++ function)</a>, <a href="libs/core/execution_base/api/execution.html#_CPPv4I_12executor_any0_N3hpx9execution12experimental9job_graphEDpENK3hpx8parallel9execution30bulk_async_execute_dependent_tclEDcRR8ExecutorRR1FRK5GraphDpRR2Ts">[1]</a>
+</li>
       <li><a href="libs/core/execution_base/api/execution.html#_CPPv4N3hpx8parallel9execution20bulk_async_execute_tE">hpx::parallel::execution::bulk_async_execute_t (C++ struct)</a>
 </li>
       <li><a href="libs/core/execution_base/api/execution.html#_CPPv4I000DpENK3hpx8parallel9execution20bulk_async_execute_tclEDTcldtclNSt7forwardI8ExecutorEE4execE18bulk_async_executeclNSt7forwardI1FEE1fE5shapespclNSt7forwardI2TsEE2tsEEERR8ExecutorRR1FRK5ShapeDpRR2Ts">hpx::parallel::execution::bulk_async_execute_t::operator() (C++ function)</a>, <a href="libs/core/execution_base/api/execution.html#_CPPv4I000DpENK3hpx8parallel9execution20bulk_async_execute_tclEDcRR8ExecutorRR1FRK5ShapeDpRR2Ts">[1]</a>, <a href="libs/core/execution_base/api/execution.html#_CPPv4I000DpENK3hpx8parallel9execution20bulk_async_execute_tclEDcRR8ExecutorRR1FRK5ShapeDpRR2Ts">[2]</a>, <a href="libs/core/execution_base/api/execution.html#_CPPv4I_12executor_any00DpENK3hpx8parallel9execution20bulk_async_execute_tclEDcRR8ExecutorRR1FRK5ShapeDpRR2Ts">[3]</a>, <a href="libs/core/execution_base/api/execution.html#_CPPv4I_12executor_any00DpENK3hpx8parallel9execution20bulk_async_execute_tclEDcRR8ExecutorRR1FRK5ShapeDpRR2Ts">[4]</a>
 </li>
       <li><a href="libs/core/execution_base/api/execution.html#_CPPv4N3hpx8parallel9execution17bulk_sync_executeE">hpx::parallel::execution::bulk_sync_execute (C++ member)</a>
+</li>
+      <li><a href="libs/core/execution_base/api/execution.html#_CPPv4N3hpx8parallel9execution27bulk_sync_execute_dependentE">hpx::parallel::execution::bulk_sync_execute_dependent (C++ member)</a>
+</li>
+      <li><a href="libs/core/execution_base/api/execution.html#_CPPv4N3hpx8parallel9execution29bulk_sync_execute_dependent_tE">hpx::parallel::execution::bulk_sync_execute_dependent_t (C++ struct)</a>
+</li>
+      <li><a href="libs/core/execution_base/api/execution.html#_CPPv4I00_N3hpx9execution12experimental9job_graphEDpENK3hpx8parallel9execution29bulk_sync_execute_dependent_tclEvRR8ExecutorRR1FRK5GraphDpRR2Ts">hpx::parallel::execution::bulk_sync_execute_dependent_t::operator() (C++ function)</a>, <a href="libs/core/execution_base/api/execution.html#_CPPv4I_12executor_any0_N3hpx9execution12experimental16static_job_graphEDpENK3hpx8parallel9execution29bulk_sync_execute_dependent_tclEvRR8ExecutorRR1FRK5GraphDpRR2Ts">[1]</a>, <a href="libs/core/execution_base/api/execution.html#_CPPv4I_12executor_any0_N3hpx9execution12experimental9job_graphEDpENK3hpx8parallel9execution29bulk_sync_execute_dependent_tclEvRR8ExecutorRR1FRK5GraphDpRR2Ts">[2]</a>
 </li>
       <li><a href="libs/core/execution_base/api/execution.html#_CPPv4N3hpx8parallel9execution19bulk_sync_execute_tE">hpx::parallel::execution::bulk_sync_execute_t (C++ struct)</a>
 </li>
@@ -7718,6 +7738,8 @@ document.write(`
 </li>
       <li><a href="components/supervision_dispatch/api/discovery_hpx_supervision_fan_out_join.html#_CPPv4N3hpx11supervision12fan_out_joinERK8registryRKNSt6vectorI15discovered_peerEERKN6chrono15steady_durationE">hpx::supervision::fan_out_join (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision12fan_out_joinERKN3hpx11supervision8registryERKNSt6vectorIN3hpx11supervision15discovered_peerEEERKN3hpx6chrono15steady_durationE">[1]</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4I000DpEN3hpx11supervision13fenced_actionE">hpx::supervision::fenced_action (C++ struct)</a>
 </li>
       <li><a href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#_CPPv4N3hpx11supervision8finalizeEv">hpx::supervision::finalize (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision8finalizeEv">[1]</a>
@@ -7726,8 +7748,6 @@ document.write(`
 </li>
       <li><a href="components/supervision_dispatch/api/dispatch_work_hpx_supervision_invoke_fenced_action.html#_CPPv4I000DpEN3hpx11supervision20invoke_fenced_actionEDc6Action6IdTypeK5EpochDp2Ts">hpx::supervision::invoke_fenced_action (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4I000DpEN3hpx11supervision20invoke_fenced_actionEDc6Action6IdTypeK5EpochDp2Ts">[1]</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_is_initialized.html#_CPPv4N3hpx11supervision14is_initializedEv">hpx::supervision::is_initialized (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision14is_initializedEv">[1]</a>
 </li>
       <li><a href="libs/full/supervision/api/supervision_api_hpx_supervision_is_valid_transition.html#_CPPv4N3hpx11supervision19is_valid_transitionE5event5event">hpx::supervision::is_valid_transition (C++ function)</a>
