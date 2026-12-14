@@ -1766,6 +1766,7 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads10cache_info9line_sizeE"><code class="docutils literal notranslate"><span class="pre">line_size</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads10cache_info5coresE"><code class="docutils literal notranslate"><span class="pre">cores</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads10cache_info3pusE"><code class="docutils literal notranslate"><span class="pre">pus</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads10cache_info5indexE"><code class="docutils literal notranslate"><span class="pre">index</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kindE"><code class="docutils literal notranslate"><span class="pre">hpx::threads::core_kind</span></code></a><ul class="nav section-nav flex-column">
@@ -1784,6 +1785,7 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topologyD0Ev"><code class="docutils literal notranslate"><span class="pre">~topology()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology17get_socket_numberENSt6size_tER10error_code"><code class="docutils literal notranslate"><span class="pre">get_socket_number()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology20get_numa_node_numberENSt6size_tER10error_code"><code class="docutils literal notranslate"><span class="pre">get_numa_node_number()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology16get_cache_numberENSt6size_tEi"><code class="docutils literal notranslate"><span class="pre">get_cache_number()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology17get_numa_distanceENSt6size_tENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">get_numa_distance()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology25get_machine_affinity_maskER10error_code"><code class="docutils literal notranslate"><span class="pre">get_machine_affinity_mask()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology25get_service_affinity_maskE14mask_cref_typeR10error_code"><code class="docutils literal notranslate"><span class="pre">get_service_affinity_mask()</span></code></a></li>
@@ -1837,6 +1839,8 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology14bitmap_to_maskE14hwloc_bitmap_t16hwloc_obj_type_t"><code class="docutils literal notranslate"><span class="pre">bitmap_to_mask()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology12print_vectorERNSt7ostreamERKNSt6vectorINSt6size_tEEE"><code class="docutils literal notranslate"><span class="pre">print_vector()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology17print_mask_vectorERNSt7ostreamERKNSt6vectorI9mask_typeEE"><code class="docutils literal notranslate"><span class="pre">print_mask_vector()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology8no_cacheE"><code class="docutils literal notranslate"><span class="pre">no_cache</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology15max_cache_levelE"><code class="docutils literal notranslate"><span class="pre">max_cache_level</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology10mutex_typeE"><code class="docutils literal notranslate"><span class="pre">mutex_type</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology16init_node_numberENSt6size_tE16hwloc_obj_type_t"><code class="docutils literal notranslate"><span class="pre">init_node_number()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology18init_socket_numberENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">init_socket_number()</span></code></a></li>
@@ -1860,6 +1864,7 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology15socket_numbers_E"><code class="docutils literal notranslate"><span class="pre">socket_numbers_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology18numa_node_numbers_E"><code class="docutils literal notranslate"><span class="pre">numa_node_numbers_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology13core_numbers_E"><code class="docutils literal notranslate"><span class="pre">core_numbers_</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology14cache_numbers_E"><code class="docutils literal notranslate"><span class="pre">cache_numbers_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology22machine_affinity_mask_E"><code class="docutils literal notranslate"><span class="pre">machine_affinity_mask_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology22socket_affinity_masks_E"><code class="docutils literal notranslate"><span class="pre">socket_affinity_masks_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology25numa_node_affinity_masks_E"><code class="docutils literal notranslate"><span class="pre">numa_node_affinity_masks_</span></code></a></li>
@@ -2065,6 +2070,12 @@ document.write(`
 <dd><p>The number of processing units that share the cache. </p>
 </dd></dl>
 
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads10cache_info5indexE">
+<span id="_CPPv3N3hpx7threads10cache_info5indexE"></span><span id="_CPPv2N3hpx7threads10cache_info5indexE"></span><span id="hpx::threads::cache_info::index__std::s"></span><span class="target" id="structhpx_1_1threads_1_1cache__info_1a4ba52a2e5cd886adfa78b6cebc52b32d"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">index</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads10cache_info5indexE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The logical index of the cache among the caches of its level (with hwloc before 2.0, among all caches): processing units with a cache of the level share it if its index is the same. </p>
+</dd></dl>
+
 </div>
 </dd></dl>
 
@@ -2162,6 +2173,23 @@ document.write(`
 <li><p><strong>num_thread</strong> – [in] </p></li>
 <li><p><strong>ec</strong> – [in,out] this represents the error status on exit, if this is pre-initialized to <em>hpx::throws</em> the function will throw on error instead. </p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hpx7threads8topology16get_cache_numberENSt6size_tEi">
+<span id="_CPPv3NK3hpx7threads8topology16get_cache_numberENSt6size_tEi"></span><span id="_CPPv2NK3hpx7threads8topology16get_cache_numberENSt6size_tEi"></span><span id="hpx::threads::topology::get_cache_number__std::s.iC"></span><span class="target" id="structhpx_1_1threads_1_1topology_1ada4a48af051eccce1e11b00ea36c3634"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_cache_number</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">num_pu</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">level</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx7threads8topology16get_cache_numberENSt6size_tEi" title="Link to this definition">#</a><br /></dt>
+<dd><p>Return the number of the cache of the given level above the given processing unit: processing units share the cache of a level if its number is the same (the logical index of the cache, see <a class="reference internal" href="#structhpx_1_1threads_1_1cache__info_1a4ba52a2e5cd886adfa78b6cebc52b32d"><span class="std std-ref">cache_info::index</span></a>). </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_pu</strong> – [in] The processing unit. </p></li>
+<li><p><strong>level</strong> – [in] The level of the cache, 1 to 5 (as for get_cache_info).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>no_cache if the processing unit has no cache of the level, or if the level is not 1 to 5. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -2569,6 +2597,19 @@ document.write(`
 
 </div>
 <div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8topology8no_cacheE">
+<span id="_CPPv3N3hpx7threads8topology8no_cacheE"></span><span id="_CPPv2N3hpx7threads8topology8no_cacheE"></span><span id="hpx::threads::topology::no_cache__std::s"></span><span class="target" id="structhpx_1_1threads_1_1topology_1a87e764c0b2ca324162812ae951cf0de1"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_cache</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">static_cast</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">(</span></span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads8topology8no_cacheE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8topology15max_cache_levelE">
+<span id="_CPPv3N3hpx7threads8topology15max_cache_levelE"></span><span id="_CPPv2N3hpx7threads8topology15max_cache_levelE"></span><span id="hpx::threads::topology::max_cache_level__i"></span><span class="target" id="structhpx_1_1threads_1_1topology_1afa11c5f3a4e08aa2dba5119654f0082e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_cache_level</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads8topology15max_cache_levelE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-types">Private Types</p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8topology10mutex_typeE">
@@ -2689,6 +2730,11 @@ document.write(`
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8topology13core_numbers_E">
 <span id="_CPPv3N3hpx7threads8topology13core_numbers_E"></span><span id="_CPPv2N3hpx7threads8topology13core_numbers_E"></span><span id="hpx::threads::topology::core_numbers___std::vector:std::s:"></span><span class="target" id="structhpx_1_1threads_1_1topology_1a09f9d6aa8a2111bc694a1ab0f53fabdd"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">core_numbers_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads8topology13core_numbers_E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8topology14cache_numbers_E">
+<span id="_CPPv3N3hpx7threads8topology14cache_numbers_E"></span><span id="_CPPv2N3hpx7threads8topology14cache_numbers_E"></span><span id="hpx::threads::topology::cache_numbers___std::array:std::vector:std::s:.max_cache_level:"></span><span class="target" id="structhpx_1_1threads_1_1topology_1ab05256b8c40f131010a37538507b5cbf"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads8topology15max_cache_levelE" title="hpx::threads::topology::max_cache_level"><span class="n"><span class="pre">max_cache_level</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cache_numbers_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads8topology14cache_numbers_E" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp var">
@@ -2827,6 +2873,7 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads10cache_info9line_sizeE"><code class="docutils literal notranslate"><span class="pre">line_size</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads10cache_info5coresE"><code class="docutils literal notranslate"><span class="pre">cores</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads10cache_info3pusE"><code class="docutils literal notranslate"><span class="pre">pus</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads10cache_info5indexE"><code class="docutils literal notranslate"><span class="pre">index</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads9core_kindE"><code class="docutils literal notranslate"><span class="pre">hpx::threads::core_kind</span></code></a><ul class="nav section-nav flex-column">
@@ -2845,6 +2892,7 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topologyD0Ev"><code class="docutils literal notranslate"><span class="pre">~topology()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology17get_socket_numberENSt6size_tER10error_code"><code class="docutils literal notranslate"><span class="pre">get_socket_number()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology20get_numa_node_numberENSt6size_tER10error_code"><code class="docutils literal notranslate"><span class="pre">get_numa_node_number()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology16get_cache_numberENSt6size_tEi"><code class="docutils literal notranslate"><span class="pre">get_cache_number()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology17get_numa_distanceENSt6size_tENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">get_numa_distance()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology25get_machine_affinity_maskER10error_code"><code class="docutils literal notranslate"><span class="pre">get_machine_affinity_mask()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology25get_service_affinity_maskE14mask_cref_typeR10error_code"><code class="docutils literal notranslate"><span class="pre">get_service_affinity_mask()</span></code></a></li>
@@ -2898,6 +2946,8 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology14bitmap_to_maskE14hwloc_bitmap_t16hwloc_obj_type_t"><code class="docutils literal notranslate"><span class="pre">bitmap_to_mask()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology12print_vectorERNSt7ostreamERKNSt6vectorINSt6size_tEEE"><code class="docutils literal notranslate"><span class="pre">print_vector()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology17print_mask_vectorERNSt7ostreamERKNSt6vectorI9mask_typeEE"><code class="docutils literal notranslate"><span class="pre">print_mask_vector()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology8no_cacheE"><code class="docutils literal notranslate"><span class="pre">no_cache</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology15max_cache_levelE"><code class="docutils literal notranslate"><span class="pre">max_cache_level</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology10mutex_typeE"><code class="docutils literal notranslate"><span class="pre">mutex_type</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology16init_node_numberENSt6size_tE16hwloc_obj_type_t"><code class="docutils literal notranslate"><span class="pre">init_node_number()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7threads8topology18init_socket_numberENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">init_socket_number()</span></code></a></li>
@@ -2921,6 +2971,7 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology15socket_numbers_E"><code class="docutils literal notranslate"><span class="pre">socket_numbers_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology18numa_node_numbers_E"><code class="docutils literal notranslate"><span class="pre">numa_node_numbers_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology13core_numbers_E"><code class="docutils literal notranslate"><span class="pre">core_numbers_</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology14cache_numbers_E"><code class="docutils literal notranslate"><span class="pre">cache_numbers_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology22machine_affinity_mask_E"><code class="docutils literal notranslate"><span class="pre">machine_affinity_mask_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology22socket_affinity_masks_E"><code class="docutils literal notranslate"><span class="pre">socket_affinity_masks_</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7threads8topology25numa_node_affinity_masks_E"><code class="docutils literal notranslate"><span class="pre">numa_node_affinity_masks_</span></code></a></li>

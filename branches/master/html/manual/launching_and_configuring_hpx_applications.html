@@ -3124,7 +3124,9 @@ default. Without any entry of <code class="docutils literal notranslate"><span c
 for the minimal run time of a chunk, the cost of a core or the cost
 of starting the cores, these executors use defaults of their own,
 measured on Linux, each in place of the general property only while
-that is not set: <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code> a core cost of <code class="docutils literal notranslate"><span class="pre">710</span></code> and a
+that is not set (the general core and start costs count as not set
+when they are empty or <code class="docutils literal notranslate"><span class="pre">0</span></code>; an explicit minimal run time of <code class="docutils literal notranslate"><span class="pre">0</span></code>
+counts as set): <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code> a core cost of <code class="docutils literal notranslate"><span class="pre">710</span></code> and a
 start cost of <code class="docutils literal notranslate"><span class="pre">12000</span></code> nanoseconds, the suspending fork-join
 executors a minimal run time of <code class="docutils literal notranslate"><span class="pre">1</span></code> microsecond, a core cost of
 <code class="docutils literal notranslate"><span class="pre">230</span></code> and a start cost of <code class="docutils literal notranslate"><span class="pre">3000</span></code> nanoseconds. The worker threads
