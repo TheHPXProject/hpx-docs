@@ -253,16 +253,19 @@
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/format/docs/index.html">format</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/functional/docs/index.html">functional</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/futures/docs/index.html">futures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/core/gasnet_base/docs/index.html">gasnet_base</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/hardware/docs/index.html">hardware</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/hashing/docs/index.html">hashing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/include_local/docs/index.html">include_local</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/ini/docs/index.html">ini</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/init_runtime_local/docs/index.html">init_runtime_local</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/io_service/docs/index.html">io_service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/core/iostream/docs/index.html">iostream</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/iterator_support/docs/index.html">iterator_support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/itt_notify/docs/index.html">itt_notify</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/lci_base/docs/index.html">lci_base</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/lcos_local/docs/index.html">lcos_local</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/core/lcw_base/docs/index.html">lcw_base</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/likwid/docs/index.html">likwid</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/lock_registration/docs/index.html">lock_registration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/logging/docs/index.html">logging</a></li>
@@ -317,6 +320,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/components/docs/index.html">components</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/components_base/docs/index.html">components_base</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/compute/docs/index.html">compute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/full/device_conduit_nccl/docs/index.html">device_conduit_nccl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/full/device_conduit_ucx/docs/index.html">device_conduit_ucx</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/distribution_policies/docs/index.html">distribution_policies</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/execution_distributed/docs/index.html">execution_distributed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/executors_distributed/docs/index.html">executors_distributed</a></li>
@@ -326,7 +331,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/naming/docs/index.html">naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/naming_base/docs/index.html">naming_base</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcel_tuning/docs/index.html">parcel_tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_gasnet/docs/index.html">parcelport_gasnet</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_lci/docs/index.html">parcelport_lci</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_lcw/docs/index.html">parcelport_lcw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_mpi/docs/index.html">parcelport_mpi</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_tcp/docs/index.html">parcelport_tcp</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelset/docs/index.html">parcelset</a></li>
@@ -2053,14 +2060,14 @@ CMake target <code class="docutils literal notranslate"><span class="pre">HPX::w
 executables if you are using the macros described below
 (<a class="reference internal" href="#using-hpx-cmake-macros"><span class="std std-ref">Using macros to create new targets</span></a>). See <a class="reference internal" href="starting_the_hpx_runtime.html#minimal"><span class="std std-ref">Re-use the main() function as the main HPX entry point</span></a> for more information on
 implicitly using <code class="docutils literal notranslate"><span class="pre">main()</span></code> as the entry point. If you want the same wrapping
-behavior without including <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>, link to
+behavior without including <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>, link to
 the <code class="docutils literal notranslate"><span class="pre">HPX::auto_wrap_main</span></code> target instead. This enables the runtime
 initialization around <code class="docutils literal notranslate"><span class="pre">main()</span></code> unconditionally and is useful for codebases
 where adding the header to <code class="docutils literal notranslate"><span class="pre">main.cpp</span></code> is impractical</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When using the native Windows MSVC toolchain, <code class="docutils literal notranslate"><span class="pre">HPX::auto_wrap_main</span></code>
-force-includes <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a> into all C++
+force-includes <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a> into all C++
 source files of the executable (using <code class="docutils literal notranslate"><span class="pre">/FI</span></code>), as MSVC does not support
 the weak symbols the wrapping relies on elsewhere.</p>
 </div>
@@ -2217,7 +2224,7 @@ Please also consult the CMake documentation <a class="reference external" href="
 <section id="using-hpx-with-makefile">
 <span id="makefile"></span><h2>Using <em>HPX</em> with Makefile<a class="headerlink" href="#using-hpx-with-makefile" title="Link to this heading">#</a></h2>
 <p>A basic project building with <em>HPX</em> is through creating makefiles. On Linux and
-macOS, applications that include <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>
+macOS, applications that include <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>
 have to link <code class="docutils literal notranslate"><span class="pre">libhpx_wrap.a</span></code> and redirect the program’s entry point when
 linking.</p>
 <section id="how-to-build-hpx-applications-with-makefile">

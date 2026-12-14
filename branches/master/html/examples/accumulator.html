@@ -253,16 +253,19 @@
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/format/docs/index.html">format</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/functional/docs/index.html">functional</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/futures/docs/index.html">futures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/core/gasnet_base/docs/index.html">gasnet_base</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/hardware/docs/index.html">hardware</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/hashing/docs/index.html">hashing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/include_local/docs/index.html">include_local</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/ini/docs/index.html">ini</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/init_runtime_local/docs/index.html">init_runtime_local</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/io_service/docs/index.html">io_service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/core/iostream/docs/index.html">iostream</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/iterator_support/docs/index.html">iterator_support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/itt_notify/docs/index.html">itt_notify</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/lci_base/docs/index.html">lci_base</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/lcos_local/docs/index.html">lcos_local</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/core/lcw_base/docs/index.html">lcw_base</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/likwid/docs/index.html">likwid</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/lock_registration/docs/index.html">lock_registration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/core/logging/docs/index.html">logging</a></li>
@@ -317,6 +320,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/components/docs/index.html">components</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/components_base/docs/index.html">components_base</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/compute/docs/index.html">compute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/full/device_conduit_nccl/docs/index.html">device_conduit_nccl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/full/device_conduit_ucx/docs/index.html">device_conduit_ucx</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/distribution_policies/docs/index.html">distribution_policies</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/execution_distributed/docs/index.html">execution_distributed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/executors_distributed/docs/index.html">executors_distributed</a></li>
@@ -326,7 +331,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/naming/docs/index.html">naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/naming_base/docs/index.html">naming_base</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcel_tuning/docs/index.html">parcel_tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_gasnet/docs/index.html">parcelport_gasnet</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_lci/docs/index.html">parcelport_lci</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_lcw/docs/index.html">parcelport_lcw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_mpi/docs/index.html">parcelport_mpi</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelport_tcp/docs/index.html">parcelport_tcp</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/full/parcelset/docs/index.html">parcelset</a></li>
@@ -1846,7 +1853,7 @@ names of the two classes in accumulator are:</p>
 <section id="the-server-class">
 <h4>The server class<a class="headerlink" href="#the-server-class" title="Link to this heading">#</a></h4>
 <p>The following code is from
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/examples/accumulators/server/accumulator.hpp">server/accumulator.hpp</a>.</p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/examples/accumulators/server/accumulator.hpp">server/accumulator.hpp</a>.</p>
 <p>All <em>HPX</em> component server classes must inherit publicly from the <em>HPX</em>
 component base class: <a class="reference internal" href="../libs/full/components_base/api/components_base_fwd_hpx_components_component_base.html#modules-components-base-fwd-hpx-components-component-base-api"><span class="std std-ref">hpx::components::component_base</span></a></p>
 <p>The accumulator component inherits from
@@ -1902,7 +1909,7 @@ action type registration code:</p>
 <p>The code above must be placed in the global namespace.</p>
 </div>
 <p>The rest of the registration code is in
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/examples/accumulators/accumulator.cpp">accumulator.cpp</a></p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/examples/accumulators/accumulator.cpp">accumulator.cpp</a></p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">///////////////////////////////////////////////////////////////////////////////</span>
 <span class="c1">// Add factory registration functionality.</span>
 <span class="n">HPX_REGISTER_COMPONENT_MODULE</span><span class="p">()</span>
@@ -1931,7 +1938,7 @@ action type registration code:</p>
 <section id="the-client-class">
 <h4>The client class<a class="headerlink" href="#the-client-class" title="Link to this heading">#</a></h4>
 <p>The following code is from
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/examples/accumulators/accumulator.hpp">accumulator.hpp</a></p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/examples/accumulators/accumulator.hpp">accumulator.hpp</a></p>
 <p>The client class is the primary interface to a component instance. Client classes
 are used to create components:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Create a component on this locality.</span>
@@ -2019,7 +2026,7 @@ returned by <a class="reference internal" href="../libs/full/runtime_distributed
 <section id="id3">
 <h4>The server class<a class="headerlink" href="#id3" title="Link to this heading">#</a></h4>
 <p>The following code is from
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/examples/accumulators/server/template_accumulator.hpp">server/template_accumulator.hpp</a>.</p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/examples/accumulators/server/template_accumulator.hpp">server/template_accumulator.hpp</a>.</p>
 <p>Similarly to the accumulator example, the component server class
 inherits publicly from <a class="reference internal" href="../libs/full/components_base/api/components_base_fwd_hpx_components_component_base.html#modules-components-base-fwd-hpx-components-component-base-api"><span class="std std-ref">hpx::components::component_base</span></a> and from
 <code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">hpx::components::locking_hook</span></code> ensuring thread-safe method invocations.</p>
@@ -2114,13 +2121,13 @@ actions and the component for the specified type, using macros to handle boilerp
 <p>The code above must be placed in the global namespace.</p>
 </div>
 <p>Finally, <cite>HPX_REGISTER_COMPONENT_MODULE()</cite> in file
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/examples/accumulators/server/template_accumulator.cpp">server/template_accumulator.cpp</a>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/examples/accumulators/server/template_accumulator.cpp">server/template_accumulator.cpp</a>
 adds the factory registration functionality.</p>
 </section>
 <section id="id4">
 <h4>The client class<a class="headerlink" href="#id4" title="Link to this heading">#</a></h4>
 <p>The client class of the template accumulator can be found in
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/examples/accumulators/template_accumulator.hpp">template_accumulator.hpp</a> and is very similar to
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/examples/accumulators/template_accumulator.hpp">template_accumulator.hpp</a> and is very similar to
 the client class of the accumulator with the only difference that it uses templates
 and hence can work with different types.</p>
 </section>
@@ -2133,7 +2140,7 @@ and hence can work with different types.</p>
 <section id="id6">
 <h4>The server class<a class="headerlink" href="#id6" title="Link to this heading">#</a></h4>
 <p>The following code is from
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/examples/accumulators/server/template_function_accumulator.hpp">server/template_function_accumulator.hpp</a>.</p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/examples/accumulators/server/template_function_accumulator.hpp">server/template_function_accumulator.hpp</a>.</p>
 <p>The component server class inherits publicly from <a class="reference internal" href="../libs/full/components_base/api/components_base_fwd_hpx_components_component_base.html#modules-components-base-fwd-hpx-components-component-base-api"><span class="std std-ref">hpx::components::component_base</span></a>.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">template_function_accumulator</span>
 <span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">components</span><span class="o">::</span><span class="n">component_base</span><span class="o">&lt;</span><span class="n">template_function_accumulator</span><span class="o">&gt;</span>
@@ -2215,7 +2222,7 @@ However, actions with template arguments require special type definitions. There
 <p>The code above must be placed in the global namespace.</p>
 </div>
 <p>The rest of the registration code is in
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/examples/accumulators/accumulator.cpp">accumulator.cpp</a></p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/examples/accumulators/accumulator.cpp">accumulator.cpp</a></p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">///////////////////////////////////////////////////////////////////////////////</span>
 <span class="c1">// Add factory registration functionality.</span>
 <span class="n">HPX_REGISTER_COMPONENT_MODULE</span><span class="p">()</span>
@@ -2243,7 +2250,7 @@ However, actions with template arguments require special type definitions. There
 <section id="id7">
 <h4>The client class<a class="headerlink" href="#id7" title="Link to this heading">#</a></h4>
 <p>The client class of the template accumulator can be found in
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/c519586d321928488ec0b435ad8167bee58ecc65/examples/accumulators/template_function_accumulator.hpp">template_function_accumulator.hpp</a> and is very similar
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ee1d5d6e0e72732fcd60914d77c08b64208d7fca/examples/accumulators/template_function_accumulator.hpp">template_function_accumulator.hpp</a> and is very similar
 to the client class of the accumulator with the only difference that it uses templates
 and hence can work with different types.</p>
 </section>
