@@ -2990,7 +2990,9 @@ defaults compiled into <em>HPX</em>.</p>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.min_chunk_time_us</span></code></p></td>
 <td><p>The value of this property defines the minimal run time of a chunk, in
-microseconds, up to <code class="docutils literal notranslate"><span class="pre">1000000</span></code> (one second). The default is <code class="docutils literal notranslate"><span class="pre">2.5</span></code>.</p></td>
+microseconds, up to <code class="docutils literal notranslate"><span class="pre">1000000</span></code> (one second). The default is <code class="docutils literal notranslate"><span class="pre">2.5</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">1</span></code> for the suspending fork-join executors (see
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.core_cost_ns</span></code> below).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.chunks_per_core</span></code></p></td>
 <td><p>The value of this property defines the number of chunks each core gets
@@ -3059,13 +3061,19 @@ costs it, in nanoseconds, up to <code class="docutils literal notranslate"><span
 on as many cores as the square root of its run time on one core over
 this cost (up to all of them); the minimal run time of a chunk then
 only limits the size of the chunks. Empty by default: a loop gets a
-core for each <code class="docutils literal notranslate"><span class="pre">chunks_per_core</span></code> chunks of the minimal run time.</p></td>
+core for each <code class="docutils literal notranslate"><span class="pre">chunks_per_core</span></code> chunks of the minimal run time,
+except on <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code>, which uses <code class="docutils literal notranslate"><span class="pre">710</span></code>, and on the
+suspending fork-join executors, which use <code class="docutils literal notranslate"><span class="pre">230</span></code> (see
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.core_cost_ns</span></code> below).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.start_cost_ns</span></code></p></td>
 <td><p>The value of this property defines what starting the cores of a loop
 costs it (waking the workers, starting the parallel region), in
 nanoseconds, up to <code class="docutils literal notranslate"><span class="pre">1000000</span></code>. A loop whose run time on one core is
-shorter runs on the calling thread. Empty by default: no such limit.</p></td>
+shorter runs on the calling thread. Empty by default: no such limit,
+except on <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code>, which uses <code class="docutils literal notranslate"><span class="pre">12000</span></code>, and on the
+suspending fork-join executors, which use <code class="docutils literal notranslate"><span class="pre">3000</span></code> (see
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.core_cost_ns</span></code> below).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.continuation_cost_ns</span></code></p></td>
 <td><p>The value of this property defines what a task that waits for another
@@ -3112,7 +3120,21 @@ nanoseconds, for one executor (with the names of
 <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.continuation_cost_ns</span></code>. They depend on the
 executor, the number of its worker threads and the operating system;
 <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> measures them (see <a class="reference internal" href="tuning_hpx_for_a_machine.html#hpx-tune-chunk"><span class="std std-ref">The chunk area (--chunk)</span></a>). Not set by
-default.</p></td>
+default. Without any entry of <code class="docutils literal notranslate"><span class="pre">parallel</span></code> or <code class="docutils literal notranslate"><span class="pre">suspending_fork_join</span></code>
+for the minimal run time of a chunk, the cost of a core or the cost
+of starting the cores, these executors use defaults of their own,
+measured on Linux, each in place of the general property only while
+that is not set (the general core and start costs count as not set
+when they are empty or <code class="docutils literal notranslate"><span class="pre">0</span></code>; an explicit minimal run time of <code class="docutils literal notranslate"><span class="pre">0</span></code>
+counts as set): <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code> a core cost of <code class="docutils literal notranslate"><span class="pre">710</span></code> and a
+start cost of <code class="docutils literal notranslate"><span class="pre">12000</span></code> nanoseconds, the suspending fork-join
+executors a minimal run time of <code class="docutils literal notranslate"><span class="pre">1</span></code> microsecond, a core cost of
+<code class="docutils literal notranslate"><span class="pre">230</span></code> and a start cost of <code class="docutils literal notranslate"><span class="pre">3000</span></code> nanoseconds. The worker threads
+of the suspending fork-join executors wait for the next loop, so
+starting them costs less than starting the tasks of
+<code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code>. With one of these entries
+(as <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> writes them), the general properties and their
+defaults apply to the values it doesn’t set.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;.core_cost_ns</span></code>,
 <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;.start_cost_ns</span></code>,

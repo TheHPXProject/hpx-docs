@@ -1924,7 +1924,7 @@ variable. Its configuration can be serialized, for instance as the
 executor of a policy sent to another locality.</p></li>
 </ul>
 <p>If <em>HPX</em> is configured with
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_SUSPENDING_FORK_JOIN_EXECUTOR_AS_DEFAULT=ON</span></code> (default: <code class="docutils literal notranslate"><span class="pre">OFF</span></code>),
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_SUSPENDING_FORK_JOIN_EXECUTOR_AS_DEFAULT=ON</span></code> (the default),
 <code class="docutils literal notranslate"><span class="pre">shared_suspending_fork_join_executor</span></code> is the executor of the parallel
 execution policies <code class="docutils literal notranslate"><span class="pre">par</span></code> and <code class="docutils literal notranslate"><span class="pre">par_unseq</span></code>, instead of
 <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code>. The task policies <code class="docutils literal notranslate"><span class="pre">par(task)</span></code> and
@@ -2597,8 +2597,8 @@ each executor and pool size of a machine (see <a class="reference internal" href
 entries are not predefined, so on the command line (<code class="docutils literal notranslate"><span class="pre">--hpx:ini</span></code>) they need a <code class="docutils literal notranslate"><span class="pre">!</span></code>
 after the key, for instance
 <code class="docutils literal notranslate"><span class="pre">--hpx:ini=hpx.task_size_chunk_size.fork_join.min_chunk_time_us!=0.5</span></code>.</p>
-<p>If <em>HPX</em> is configured with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_TASK_SIZE_DEFAULT_PARAMETERS=ON</span></code>, the
-default executor parameters (<code class="docutils literal notranslate"><span class="pre">default_parameters</span></code>, used by <code class="docutils literal notranslate"><span class="pre">par</span></code> and by
+<p>If <em>HPX</em> is configured with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_TASK_SIZE_DEFAULT_PARAMETERS=ON</span></code> (the
+default), the default executor parameters (<code class="docutils literal notranslate"><span class="pre">default_parameters</span></code>, used by <code class="docutils literal notranslate"><span class="pre">par</span></code> and by
 the executors unless other parameters are given) are derived from
 <code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code>. A loop whose body has a task size is then chunked as
 described here without passing <code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code> explicitly, all other

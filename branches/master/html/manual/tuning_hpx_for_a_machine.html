@@ -2029,7 +2029,7 @@ a cost per chunk. The executors are <code class="docutils literal notranslate"><
 <code class="docutils literal notranslate"><span class="pre">suspending_fork_join</span></code>); <code class="docutils literal notranslate"><span class="pre">shared_suspending_fork_join_executor</span></code> uses the
 values of <code class="docutils literal notranslate"><span class="pre">suspending_fork_join</span></code>. For each executor and pool size the area
 writes:</p>
-<dl class="simple">
+<dl>
 <dt><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.min_chunk_time_us</span></code></dt><dd><p>The minimal run time of a chunk. <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code> keeps <em>HPX</em>’s
 default, and an executor whose region and chunks cost less gets a shorter
 one, in proportion to that cost. It is never shorter than what moving a
@@ -2045,6 +2045,12 @@ region on two worker threads and on the whole pool. With it,
 <code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code> runs a loop on as many cores as the square root
 of its run time on one core over this cost. It is written only if it is
 above zero.</p>
+<p>The suspending fork-join executors have defaults of their own for this
+cost and the start cost, which any entry of theirs turns off (see
+<span class="xref std std-ref">ini_hpx_task_size_chunk_size</span>). Where the area doesn’t measure one
+of them for these executors, it writes their default in their section
+for all pool sizes, so that the file doesn’t leave them with the global
+costs.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.continuation_cost_ns</span></code></dt><dd><p>What a task that waits for another one costs: the time from the other
 task finishing to this one running, on a worker that is idle until then.
