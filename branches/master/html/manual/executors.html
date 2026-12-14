@@ -2367,7 +2367,7 @@ a given parallel algorithm or execution policy.</p>
 </pre></div>
 </div>
 <ul class="simple">
-<li><p><cite>is_never_blocking_one_way_executor</cite> indicates whether the executor provides <cite>post</cite>, which runs a task in a fire-and-forget style (no result is returned). Most executors return from <cite>post</cite> as soon as the task is scheduled, but some run the task before <cite>post</cite> returns, for example <cite>sequenced_executor</cite>, <cite>fork_join_executor</cite>, or a <cite>parallel_executor</cite> with the <cite>hpx::launch::sync</cite> policy. A task passed to <cite>post</cite> must therefore not wait for something the caller does after <cite>post</cite> returns.</p></li>
+<li><p><cite>is_never_blocking_one_way_executor</cite> indicates whether the executor can schedule tasks in a fire-and-forget style without blocking.</p></li>
 <li><p><cite>is_one_way_executor</cite> indicates support for one-way execution (tasks can be scheduled but no result is returned).</p></li>
 <li><p><cite>is_two_way_executor</cite> indicates support for two-way execution (tasks return a result or a future).</p></li>
 </ul>
