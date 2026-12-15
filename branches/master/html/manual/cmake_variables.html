@@ -1907,7 +1907,7 @@ includes the comprehensive list.</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING">
 <span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_BACKEND:STRING</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING" title="Link to this definition">#</a></dt>
-<dd><p>Define which vectorization library should be used. Options are: EVE, STD_SIMD (C++26 std::simd), STD_EXPERIMENTAL_SIMD, SVE, EMULATE, NONE (default: STD_SIMD if the standard library has &lt;simd&gt; with C++26, NONE otherwise)</p>
+<dd><p>Define which vectorization library should be used. Options are: EVE, STD_SIMD (C++26 std::simd), STD_EXPERIMENTAL_SIMD, SVE, EMULATE, NONE (default: STD_SIMD if the standard library has &lt;simd&gt; with C++26, otherwise EVE if it is found or fetched and supports the target, NONE otherwise)</p>
 </dd></dl>
 
 <dl class="std option">

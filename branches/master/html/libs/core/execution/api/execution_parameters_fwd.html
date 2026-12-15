@@ -2052,7 +2052,7 @@ document.write(`
 <dd class="field-even"><p>[in] The number of tasks of the loop.</p>
 </dd>
 <dt class="field-odd">Return<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Whether processing_units_count returns 1 for the loop and get_chunk_size gives it one chunk, so that they don’t have to be called; false if that can’t be told cheaply. </p>
+<dd class="field-odd"><p>Whether processing_units_count returns 1 for the loop, which then runs as one chunk, so that processing_units_count and get_chunk_size don’t have to be called; false if that can’t be told cheaply. </p>
 </dd>
 </dl>
 <div class="breathe-sectiondef docutils container">
