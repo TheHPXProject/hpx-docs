@@ -204,6 +204,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/profiling_and_tracing.html">Profiling and tracing <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/using_the_lci_parcelport.html">Using the LCI parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/using_the_lcw_parcelport.html">Using the LCW parcelport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../manual/using_the_gasnet_parcelport.html">Using the GASNet parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/hpx_runtime_and_resources.html"><em>HPX</em> runtime and resources</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/thread_scheduler_configuration.html">Configuring and tuning the thread schedulers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/executors.html">Executors</a></li>
@@ -1743,12 +1744,9 @@ document.write(`
 <span id="modules-parcelport-gasnet"></span><h1>parcelport_gasnet<a class="headerlink" href="#parcelport-gasnet" title="Link to this heading">#</a></h1>
 <p>A parcelport based on GASNet-EX. Enable it with
 <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET=ON</span></code> and select the GASNet conduit with
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET_CONDUIT</span></code> (<code class="docutils literal notranslate"><span class="pre">smp</span></code>, <code class="docutils literal notranslate"><span class="pre">udp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">ofi</span></code> or
-<code class="docutils literal notranslate"><span class="pre">ucx</span></code>, <code class="docutils literal notranslate"><span class="pre">udp</span></code> by default). <em>HPX</em> looks for an installed GASNet-EX for that
-conduit with pkg-config (<code class="docutils literal notranslate"><span class="pre">gasnet-&lt;conduit&gt;-par</span></code>) and uses it if it is found,
-even when <code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_GASNET=ON</span></code> is set. GASNet-EX is downloaded and
-built together with <em>HPX</em> only if no installation is found and
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_GASNET=ON</span></code> is set.</p>
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET_CONDUIT</span></code> (<code class="docutils literal notranslate"><span class="pre">smp</span></code>, <code class="docutils literal notranslate"><span class="pre">udp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">ofi</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ucx</span></code> or <code class="docutils literal notranslate"><span class="pre">ibv</span></code>, <code class="docutils literal notranslate"><span class="pre">udp</span></code> by default). <em>HPX</em> looks for an installed GASNet-EX
+for that conduit with pkg-config (<code class="docutils literal notranslate"><span class="pre">gasnet-&lt;conduit&gt;-par</span></code>).</p>
 <p>At runtime the parcelport reads its settings from the <code class="docutils literal notranslate"><span class="pre">hpx.parcel.gasnet</span></code>
 section, for instance <code class="docutils literal notranslate"><span class="pre">hpx.parcel.gasnet.enable</span></code> and
 <code class="docutils literal notranslate"><span class="pre">hpx.parcel.gasnet.priority</span></code>. The detection of the GASNet environment is in

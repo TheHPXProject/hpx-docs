@@ -204,6 +204,7 @@
 <li class="toctree-l2"><a class="reference internal" href="manual/profiling_and_tracing.html">Profiling and tracing <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/using_the_lci_parcelport.html">Using the LCI parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/using_the_lcw_parcelport.html">Using the LCW parcelport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="manual/using_the_gasnet_parcelport.html">Using the GASNet parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/hpx_runtime_and_resources.html"><em>HPX</em> runtime and resources</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/thread_scheduler_configuration.html">Configuring and tuning the thread schedulers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/executors.html">Executors</a></li>
@@ -1759,7 +1760,7 @@ document.write(`
 </li>
         <li><a href="manual/launching_and_configuring_hpx_applications.html#cmdoption-hpx-info">--hpx:info</a>
 </li>
-        <li><a href="manual/launching_and_configuring_hpx_applications.html#cmdoption-hpx-ini">--hpx:ini</a>, <a href="manual/using_the_lci_parcelport.html#cmdoption-0">[1]</a>, <a href="manual/using_the_lci_parcelport.html#cmdoption-hpx-ini">[2]</a>, <a href="manual/using_the_lcw_parcelport.html#cmdoption-hpx-ini">[3]</a>
+        <li><a href="manual/launching_and_configuring_hpx_applications.html#cmdoption-hpx-ini">--hpx:ini</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-0">[1]</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-1">[2]</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-2">[3]</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-3">[4]</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-4">[5]</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-5">[6]</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-6">[7]</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-7">[8]</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-8">[9]</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-hpx-ini">[10]</a>, <a href="manual/using_the_lci_parcelport.html#cmdoption-0">[11]</a>, <a href="manual/using_the_lci_parcelport.html#cmdoption-hpx-ini">[12]</a>, <a href="manual/using_the_lcw_parcelport.html#cmdoption-hpx-ini">[13]</a>
 </li>
         <li><a href="manual/launching_and_configuring_hpx_applications.html#cmdoption-hpx-list-component-types">--hpx:list-component-types</a>
 </li>
@@ -1832,6 +1833,8 @@ document.write(`
         <li><a href="manual/using_the_lci_parcelport.html#cmdoption-arg-FETCHCONTENT_SOURCE_DIR_LCI">FETCHCONTENT_SOURCE_DIR_LCI</a>
 </li>
         <li><a href="manual/using_the_lcw_parcelport.html#cmdoption-arg-FETCHCONTENT_SOURCE_DIR_LCW">FETCHCONTENT_SOURCE_DIR_LCW</a>
+</li>
+        <li><a href="manual/using_the_gasnet_parcelport.html#cmdoption-arg-GASNet_ROOT">GASNet_ROOT</a>
 </li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-Hdf5_ROOT-PATH">Hdf5_ROOT:PATH</a>
 </li>
@@ -1969,8 +1972,6 @@ document.write(`
 </li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_FETCH_BOOST-BOOL">HPX_WITH_FETCH_BOOST:BOOL</a>
 </li>
-        <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_FETCH_GASNET-BOOL">HPX_WITH_FETCH_GASNET:BOOL</a>
-</li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_FETCH_HWLOC-BOOL">HPX_WITH_FETCH_HWLOC:BOOL</a>
 </li>
         <li><a href="manual/using_the_lci_parcelport.html#cmdoption-arg-HPX_WITH_FETCH_LCI">HPX_WITH_FETCH_LCI</a>
@@ -2057,7 +2058,11 @@ document.write(`
 </li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_PARCELPORT_COUNTERS-BOOL">HPX_WITH_PARCELPORT_COUNTERS:BOOL</a>
 </li>
+        <li><a href="manual/building_hpx.html#cmdoption-arg-HPX_WITH_PARCELPORT_GASNET">HPX_WITH_PARCELPORT_GASNET</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-arg-HPX_WITH_PARCELPORT_GASNET">[1]</a>
+</li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_PARCELPORT_GASNET-BOOL">HPX_WITH_PARCELPORT_GASNET:BOOL</a>
+</li>
+        <li><a href="manual/using_the_gasnet_parcelport.html#cmdoption-arg-HPX_WITH_PARCELPORT_GASNET_CONDUIT">HPX_WITH_PARCELPORT_GASNET_CONDUIT</a>
 </li>
         <li><a href="manual/building_hpx.html#cmdoption-arg-HPX_WITH_PARCELPORT_LCI">HPX_WITH_PARCELPORT_LCI</a>, <a href="manual/using_the_lci_parcelport.html#cmdoption-arg-HPX_WITH_PARCELPORT_LCI">[1]</a>
 </li>

@@ -204,6 +204,7 @@
 <li class="toctree-l2"><a class="reference internal" href="manual/profiling_and_tracing.html">Profiling and tracing <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/using_the_lci_parcelport.html">Using the LCI parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/using_the_lcw_parcelport.html">Using the LCW parcelport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="manual/using_the_gasnet_parcelport.html">Using the GASNet parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/hpx_runtime_and_resources.html"><em>HPX</em> runtime and resources</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/thread_scheduler_configuration.html">Configuring and tuning the thread schedulers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/executors.html">Executors</a></li>
@@ -6578,10 +6579,10 @@ document.write(`
 </li>
       <li><a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4N3hpx13serialization19serialization_chunk5data_E">hpx::serialization::serialization_chunk::data_ (C++ member)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4NK3hpx13serialization19serialization_chunk16is_device_memoryEv">hpx::serialization::serialization_chunk::is_device_memory (C++ function)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4N3hpx13serialization19serialization_chunk7memory_E">hpx::serialization::serialization_chunk::memory_ (C++ member)</a>
 </li>
       <li><a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4NK3hpx13serialization19serialization_chunk4sizeEv">hpx::serialization::serialization_chunk::size (C++ function)</a>
@@ -10822,6 +10823,8 @@ document.write(`
 </li>
       <li><a href="libs/core/config/api/config.html#c.HPX_PARCEL_BOOTSTRAP">HPX_PARCEL_BOOTSTRAP (C macro)</a>
 </li>
+      <li><a href="libs/core/config/api/config.html#c.HPX_PARCEL_GASNET_MTU">HPX_PARCEL_GASNET_MTU (C macro)</a>
+</li>
       <li><a href="libs/core/config/api/config.html#c.HPX_PARCEL_IPC_DATA_BUFFER_CACHE_SIZE">HPX_PARCEL_IPC_DATA_BUFFER_CACHE_SIZE (C macro)</a>
 </li>
       <li><a href="libs/core/config/api/config.html#c.HPX_PARCEL_MAX_CONNECTIONS">HPX_PARCEL_MAX_CONNECTIONS (C macro)</a>
@@ -11534,13 +11537,6 @@ document.write(`
 </li>
       </ul></li>
       <li>
-    HPX_WITH_FETCH_GASNET:BOOL
-
-      <ul>
-        <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_FETCH_GASNET-BOOL">command line option</a>
-</li>
-      </ul></li>
-      <li>
     HPX_WITH_FETCH_HWLOC:BOOL
 
       <ul>
@@ -11842,10 +11838,24 @@ document.write(`
 </li>
       </ul></li>
       <li>
+    HPX_WITH_PARCELPORT_GASNET
+
+      <ul>
+        <li><a href="manual/building_hpx.html#cmdoption-arg-HPX_WITH_PARCELPORT_GASNET">command line option</a>, <a href="manual/using_the_gasnet_parcelport.html#cmdoption-arg-HPX_WITH_PARCELPORT_GASNET">[1]</a>
+</li>
+      </ul></li>
+      <li>
     HPX_WITH_PARCELPORT_GASNET:BOOL
 
       <ul>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_PARCELPORT_GASNET-BOOL">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    HPX_WITH_PARCELPORT_GASNET_CONDUIT
+
+      <ul>
+        <li><a href="manual/using_the_gasnet_parcelport.html#cmdoption-arg-HPX_WITH_PARCELPORT_GASNET_CONDUIT">command line option</a>
 </li>
       </ul></li>
       <li>

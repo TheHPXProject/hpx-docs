@@ -204,6 +204,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/profiling_and_tracing.html">Profiling and tracing <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/using_the_lci_parcelport.html">Using the LCI parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/using_the_lcw_parcelport.html">Using the LCW parcelport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../manual/using_the_gasnet_parcelport.html">Using the GASNet parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/hpx_runtime_and_resources.html"><em>HPX</em> runtime and resources</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/thread_scheduler_configuration.html">Configuring and tuning the thread schedulers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../manual/executors.html">Executors</a></li>
@@ -1746,6 +1747,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_IPC_DATA_BUFFER_CACHE_SIZE"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_IPC_DATA_BUFFER_CACHE_SIZE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_MPI_MAX_REQUESTS"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_MPI_MAX_REQUESTS</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_HAVE_PARCELPORT_MPI_BACKGROUND_THREADS"><code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI_BACKGROUND_THREADS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_GASNET_MTU"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_GASNET_MTU</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_MAX_CONNECTIONS_PER_LOCALITY"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_MAX_CONNECTIONS_PER_LOCALITY</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_MAX_MESSAGE_SIZE"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_MAX_MESSAGE_SIZE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_MAX_OUTBOUND_MESSAGE_SIZE"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_MAX_OUTBOUND_MESSAGE_SIZE</span></code></a></li>
@@ -1879,6 +1881,11 @@ document.write(`
 <p>hpx.parcel.mpi.background_threads = …</p>
 <p>(or by setting the corresponding environment variable HPX_HAVE_PARCELPORT_MPI_BACKGROUND_THREADS). </p>
 </dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HPX_PARCEL_GASNET_MTU">
+<span class="target" id="config_8hpp_1aec7ee61b5f5ede2e66c078b3b5d74634"></span><span class="sig-name descname"><span class="n"><span class="pre">HPX_PARCEL_GASNET_MTU</span></span></span><a class="headerlink" href="#c.HPX_PARCEL_GASNET_MTU" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
 
 <dl class="cpp macro">
 <dt class="sig sig-object cpp" id="c.HPX_PARCEL_MAX_CONNECTIONS_PER_LOCALITY">
@@ -2230,6 +2237,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_IPC_DATA_BUFFER_CACHE_SIZE"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_IPC_DATA_BUFFER_CACHE_SIZE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_MPI_MAX_REQUESTS"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_MPI_MAX_REQUESTS</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_HAVE_PARCELPORT_MPI_BACKGROUND_THREADS"><code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI_BACKGROUND_THREADS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_GASNET_MTU"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_GASNET_MTU</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_MAX_CONNECTIONS_PER_LOCALITY"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_MAX_CONNECTIONS_PER_LOCALITY</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_MAX_MESSAGE_SIZE"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_MAX_MESSAGE_SIZE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c.HPX_PARCEL_MAX_OUTBOUND_MESSAGE_SIZE"><code class="docutils literal notranslate"><span class="pre">HPX_PARCEL_MAX_OUTBOUND_MESSAGE_SIZE</span></code></a></li>

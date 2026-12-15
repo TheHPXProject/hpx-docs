@@ -204,6 +204,7 @@
 <li class="toctree-l2"><a class="reference internal" href="profiling_and_tracing.html">Profiling and tracing <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="using_the_lci_parcelport.html">Using the LCI parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="using_the_lcw_parcelport.html">Using the LCW parcelport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="using_the_gasnet_parcelport.html">Using the GASNet parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hpx_runtime_and_resources.html"><em>HPX</em> runtime and resources</a></li>
 <li class="toctree-l2"><a class="reference internal" href="thread_scheduler_configuration.html">Configuring and tuning the thread schedulers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="executors.html">Executors</a></li>
@@ -1843,6 +1844,14 @@ However, it’s only recommended for debugging purposes, as it is slower than th
 The default value is <code class="docutils literal notranslate"><span class="pre">OFF</span></code> because it’s not available on all systems and/or requires another dependency. However,
 this experimental parcelport may provide better performance than the MPI parcelport. Please refer to
 <a class="reference internal" href="using_the_lci_parcelport.html#using-the-lci-parcelport"><span class="std std-ref">Using the LCI parcelport</span></a> for more information about the LCI parcelport.</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_PARCELPORT_GASNET">
+<span class="sig-name descname"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_PARCELPORT_GASNET" title="Link to this definition">#</a></dt>
+<dd><p>Enable the GASNet parcelport. This enables the use of GASNet-EX for the networking operations in the HPX
+runtime. The default value is <code class="docutils literal notranslate"><span class="pre">OFF</span></code> because it requires a GASNet-EX installation. Please refer to
+<a class="reference internal" href="using_the_gasnet_parcelport.html#using-the-gasnet-parcelport"><span class="std std-ref">Using the GASNet parcelport</span></a> for how to build and run <em>HPX</em> with the GASNet parcelport.</p>
 </dd></dl>
 
 <dl class="std option">
