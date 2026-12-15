@@ -1418,6 +1418,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../core/tuning/api/full_api.html">tuning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../core/tuning/api/shared_rates.html">hpx/tuning/shared_rates.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../core/tuning/api/microbenchmarks.html">hpx/tuning/microbenchmarks.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../core/tuning/api/json.html">hpx/tuning/json.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../core/tuning/api/host_fingerprint.html">hpx/tuning/host_fingerprint.hpp</a></li>
@@ -1426,7 +1427,9 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../core/tuning/api/tuning_table.html">hpx/tuning/tuning_table.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../core/tuning/api/idle_settings.html">hpx/tuning/idle_settings.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../core/tuning/api/tuned_setting.html">hpx/tuning/tuned_setting.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../core/tuning/api/fast_idle_runs.html">hpx/tuning/fast_idle_runs.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../core/tuning/api/machine_description.html">hpx/tuning/machine_description.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../core/tuning/api/memory_rates.html">hpx/tuning/memory_rates.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../core/tuning/api/statistics.html">hpx/tuning/statistics.hpp</a></li>
 </ul>
 </details></li>
@@ -1456,6 +1459,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/registry_hpx_supervision_registry.html">hpx::supervision::registry</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/dispatch_work_hpx_supervision_dispatch_work.html">hpx::supervision::dispatch_work</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/dispatch_work_hpx_supervision_invoke_fenced_action.html">hpx::supervision::invoke_fenced_action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/macros_HPX_REGISTER_FENCED_ACTION.html">HPX_REGISTER_FENCED_ACTION</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/macros_HPX_REGISTER_FENCED_ACTION_DECLARATION.html">HPX_REGISTER_FENCED_ACTION_DECLARATION</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_local_snapshot_peers.html">hpx::supervision::testing::local_snapshot_peers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_failure_detection_poll_timeout_for_testing.html">hpx::supervision::testing::set_failure_detection_poll_timeout_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_last_join_locality.html">hpx::supervision::testing::last_join_locality</a></li>
@@ -1751,7 +1756,7 @@ document.write(`
 <em>HPX</em> API.</p>
 <dl class="cpp macro">
 <dt class="sig sig-object cpp" id="c.HPX_DEFINE_COMPONENT_ACTION">
-<span class="target" id="full_2actions__base_2include_2hpx_2actions__base_2macros_8hpp_1a155152f9f75f6aa5cae3f0434b84540f"></span><span class="sig-name descname"><span class="n"><span class="pre">HPX_DEFINE_COMPONENT_ACTION</span></span></span><span class="sig-paren">(</span><span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.HPX_DEFINE_COMPONENT_ACTION" title="Link to this definition">#</a><br /></dt>
+<span class="target" id="libs_2full_2actions__base_2include_2hpx_2actions__base_2macros_8hpp_1a155152f9f75f6aa5cae3f0434b84540f"></span><span class="sig-name descname"><span class="n"><span class="pre">HPX_DEFINE_COMPONENT_ACTION</span></span></span><span class="sig-paren">(</span><span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.HPX_DEFINE_COMPONENT_ACTION" title="Link to this definition">#</a><br /></dt>
 <dd><p>Registers a member function of a component as an action type with HPX. </p>
 <p>The macro <em>HPX_DEFINE_COMPONENT_ACTION</em> can be used to register a member function of a component as an action type named <em>action_type</em>.</p>
 <p>The parameter <em>component</em> is the type of the component exposing the member function <em>func</em> which should be associated with the newly defined action type. The parameter <code class="docutils literal notranslate"><span class="pre">action_type</span></code> is the name of the action type to register with HPX.</p>

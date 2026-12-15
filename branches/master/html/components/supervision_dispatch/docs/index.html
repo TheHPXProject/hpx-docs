@@ -1418,6 +1418,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../libs/core/tuning/api/full_api.html">tuning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/tuning/api/shared_rates.html">hpx/tuning/shared_rates.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/tuning/api/microbenchmarks.html">hpx/tuning/microbenchmarks.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/tuning/api/json.html">hpx/tuning/json.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/tuning/api/host_fingerprint.html">hpx/tuning/host_fingerprint.hpp</a></li>
@@ -1426,7 +1427,9 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/tuning/api/tuning_table.html">hpx/tuning/tuning_table.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/tuning/api/idle_settings.html">hpx/tuning/idle_settings.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/tuning/api/tuned_setting.html">hpx/tuning/tuned_setting.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/tuning/api/fast_idle_runs.html">hpx/tuning/fast_idle_runs.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/tuning/api/machine_description.html">hpx/tuning/machine_description.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/tuning/api/memory_rates.html">hpx/tuning/memory_rates.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/tuning/api/statistics.html">hpx/tuning/statistics.hpp</a></li>
 </ul>
 </details></li>
@@ -1456,6 +1459,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../api/registry_hpx_supervision_registry.html">hpx::supervision::registry</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/dispatch_work_hpx_supervision_dispatch_work.html">hpx::supervision::dispatch_work</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/dispatch_work_hpx_supervision_invoke_fenced_action.html">hpx::supervision::invoke_fenced_action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/macros_HPX_REGISTER_FENCED_ACTION.html">HPX_REGISTER_FENCED_ACTION</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/macros_HPX_REGISTER_FENCED_ACTION_DECLARATION.html">HPX_REGISTER_FENCED_ACTION_DECLARATION</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/testing_hpx_supervision_testing_local_snapshot_peers.html">hpx::supervision::testing::local_snapshot_peers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/testing_hpx_supervision_testing_set_failure_detection_poll_timeout_for_testing.html">hpx::supervision::testing::set_failure_detection_poll_timeout_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/testing_hpx_supervision_testing_last_join_locality.html">hpx::supervision::testing::last_join_locality</a></li>
@@ -1794,6 +1799,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I000DpEN3hpx11supervision20invoke_fenced_actionEDc6Action6IdTypeK5EpochDp2Ts"><code class="docutils literal notranslate"><span class="pre">invoke_fenced_action</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I000DpEN3hpx11supervision13fenced_actionE"><code class="docutils literal notranslate"><span class="pre">fenced_action</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hpx11supervision18make_fenced_actionE"><code class="docutils literal notranslate"><span class="pre">make_fenced_action</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fenced-action-registration-macros">Fenced action registration macros</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-support">Testing support</a><ul class="nav section-nav flex-column">
@@ -2326,6 +2332,46 @@ with <code class="docutils literal notranslate"><span class="pre">IdType</span><
 is shorthand for <code class="docutils literal notranslate"><span class="pre">make_fenced_action&lt;Action&gt;::type</span></code>.</p>
 </dd></dl>
 
+<section id="fenced-action-registration-macros">
+<h4>Fenced action registration macros<a class="headerlink" href="#fenced-action-registration-macros" title="Link to this heading">#</a></h4>
+<p>Defined in <code class="docutils literal notranslate"><span class="pre">hpx/supervision_dispatch/macros.hpp</span></code> (also included by
+<code class="docutils literal notranslate"><span class="pre">hpx/supervision_dispatch/dispatch_work.hpp</span></code> and
+<code class="docutils literal notranslate"><span class="pre">hpx/supervision_dispatch.hpp</span></code>). Each macro accepts either one argument
+(<code class="docutils literal notranslate"><span class="pre">action</span></code>) when <code class="docutils literal notranslate"><span class="pre">action</span></code> is a plain identifier, or two arguments
+(<code class="docutils literal notranslate"><span class="pre">action,</span> <span class="pre">actionname</span></code>) when <code class="docutils literal notranslate"><span class="pre">action</span></code> is namespace-qualified or a template
+specialization. Template specializations containing commas (e.g. <code class="docutils literal notranslate"><span class="pre">act&lt;A,</span> <span class="pre">B&gt;</span></code>)
+must be aliased to a comma-free type alias first.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.HPX_REGISTER_FENCED_ACTION_DECLARATION">
+<span class="sig-name descname"><span class="n"><span class="pre">HPX_REGISTER_FENCED_ACTION_DECLARATION</span></span></span><span class="sig-paren">(</span><span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Forward-declares the <code class="docutils literal notranslate"><span class="pre">make_fenced_action_t&lt;action&gt;</span></code> wrapper at global
+namespace scope. Must be visible in all translation units that register or
+dispatch the fenced action.</p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.HPX_REGISTER_FENCED_ACTION">
+<span class="sig-name descname"><span class="n"><span class="pre">HPX_REGISTER_FENCED_ACTION</span></span></span><span class="sig-paren">(</span><span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Instantiates and registers the <code class="docutils literal notranslate"><span class="pre">make_fenced_action_t&lt;action&gt;</span></code> wrapper
+once per executable at global namespace scope for actions that may be
+received via <code class="docutils literal notranslate"><span class="pre">hpx::supervision::dispatch_work()</span></code>.</p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.HPX_REGISTER_ACTION_AND_FENCED_DECLARATION">
+<span class="sig-name descname"><span class="n"><span class="pre">HPX_REGISTER_ACTION_AND_FENCED_DECLARATION</span></span></span><span class="sig-paren">(</span><span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.HPX_REGISTER_ACTION_AND_FENCED_DECLARATION" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convenience macro equivalent to <code class="docutils literal notranslate"><span class="pre">HPX_REGISTER_ACTION_DECLARATION(__VA_ARGS__)</span></code>
+followed by <code class="docutils literal notranslate"><span class="pre">HPX_REGISTER_FENCED_ACTION_DECLARATION(__VA_ARGS__)</span></code>.</p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.HPX_REGISTER_ACTION_AND_FENCED">
+<span class="sig-name descname"><span class="n"><span class="pre">HPX_REGISTER_ACTION_AND_FENCED</span></span></span><span class="sig-paren">(</span><span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.HPX_REGISTER_ACTION_AND_FENCED" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convenience macro equivalent to <code class="docutils literal notranslate"><span class="pre">HPX_REGISTER_ACTION(__VA_ARGS__)</span></code>
+followed by <code class="docutils literal notranslate"><span class="pre">HPX_REGISTER_FENCED_ACTION(__VA_ARGS__)</span></code>.</p>
+</dd></dl>
+
+</section>
 </section>
 <section id="testing-support">
 <span id="supervision-dispatch-testing-support"></span><h3>Testing support<a class="headerlink" href="#testing-support" title="Link to this heading">#</a></h3>
@@ -2507,6 +2553,7 @@ builds on.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I000DpEN3hpx11supervision20invoke_fenced_actionEDc6Action6IdTypeK5EpochDp2Ts"><code class="docutils literal notranslate"><span class="pre">invoke_fenced_action</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I000DpEN3hpx11supervision13fenced_actionE"><code class="docutils literal notranslate"><span class="pre">fenced_action</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hpx11supervision18make_fenced_actionE"><code class="docutils literal notranslate"><span class="pre">make_fenced_action</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fenced-action-registration-macros">Fenced action registration macros</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-support">Testing support</a><ul class="nav section-nav flex-column">

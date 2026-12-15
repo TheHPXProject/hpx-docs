@@ -1418,6 +1418,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/tuning/api/full_api.html">tuning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/shared_rates.html">hpx/tuning/shared_rates.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/microbenchmarks.html">hpx/tuning/microbenchmarks.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/json.html">hpx/tuning/json.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/host_fingerprint.html">hpx/tuning/host_fingerprint.hpp</a></li>
@@ -1426,7 +1427,9 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/tuning_table.html">hpx/tuning/tuning_table.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/idle_settings.html">hpx/tuning/idle_settings.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/tuned_setting.html">hpx/tuning/tuned_setting.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/fast_idle_runs.html">hpx/tuning/fast_idle_runs.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/machine_description.html">hpx/tuning/machine_description.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/memory_rates.html">hpx/tuning/memory_rates.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/tuning/api/statistics.html">hpx/tuning/statistics.hpp</a></li>
 </ul>
 </details></li>
@@ -1456,6 +1459,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/registry_hpx_supervision_registry.html">hpx::supervision::registry</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_dispatch_work.html">hpx::supervision::dispatch_work</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_invoke_fenced_action.html">hpx::supervision::invoke_fenced_action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/macros_HPX_REGISTER_FENCED_ACTION.html">HPX_REGISTER_FENCED_ACTION</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/macros_HPX_REGISTER_FENCED_ACTION_DECLARATION.html">HPX_REGISTER_FENCED_ACTION_DECLARATION</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_local_snapshot_peers.html">hpx::supervision::testing::local_snapshot_peers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_failure_detection_poll_timeout_for_testing.html">hpx::supervision::testing::set_failure_detection_poll_timeout_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_last_join_locality.html">hpx::supervision::testing::last_join_locality</a></li>
@@ -2965,6 +2970,14 @@ each queue creates when its worker thread starts.</p></td>
 <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> measures for it (see <a class="reference internal" href="tuning_hpx_for_a_machine.html#hpx-tune-chunk"><span class="std std-ref">The chunk area (--chunk)</span></a> and
 <a class="reference internal" href="tuning_hpx_for_a_machine.html#hpx-tune-memory"><span class="std std-ref">The memory area (--memory)</span></a>). They are empty by default, which stands for the
 defaults compiled into <em>HPX</em>.</p>
+<p>Their numbers are read like all numbers of the configuration, with the
+conversions of the C library, which follow the locale set for numbers
+(<code class="docutils literal notranslate"><span class="pre">LC_NUMERIC</span></code>), the C locale unless the application sets another. A
+fraction is written with a decimal point, as in the C locale (<code class="docutils literal notranslate"><span class="pre">2.5</span></code>). An
+application that sets a locale whose decimal separator is not a point (for
+instance with <code class="docutils literal notranslate"><span class="pre">std::setlocale</span></code>) before <em>HPX</em> reads its configuration has
+the entries with a fraction ignored, as values that are not numbers; it
+should set that locale only after <em>HPX</em> has started.</p>
 <div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.task_size_chunk_size]</span>
 <span class="na">min_chunk_time_us</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_MIN_CHUNK_TIME_US}</span>
 <span class="na">chunks_per_core</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TASK_SIZE_CHUNK_SIZE_CHUNKS_PER_CORE}</span>
@@ -3162,6 +3175,22 @@ the cores, not the application’s pools. On a machine whose cores
 are all of one kind, no <code class="docutils literal notranslate"><span class="pre">&lt;composition&gt;</span></code> is written: such values
 are given as the entries for <code class="docutils literal notranslate"><span class="pre">&lt;pool</span> <span class="pre">size&gt;</span></code>, and entries for a
 <code class="docutils literal notranslate"><span class="pre">&lt;composition&gt;</span></code> are ignored there. Not set by default.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.cores_by_work_us</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;.cores_by_work_us</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;composition&gt;.cores_by_work_us</span></code></p></td>
+<td><p>The value of these properties is a table of the number of cores a
+loop gets on one executor by its work, the run time of the loop on
+one core: <code class="docutils literal notranslate"><span class="pre">&lt;work</span> <span class="pre">in</span> <span class="pre">us&gt;:&lt;cores&gt;</span></code> breakpoints separated by commas,
+in strictly increasing work, taken in whole picoseconds. A loop gets
+the cores of the last breakpoint at or below its work, one core below
+the first, at most as many as the executor has. For instance, <code class="docutils literal notranslate"><span class="pre">2:2,8:4,32:16</span></code> runs a
+loop of less than 2 us on one core, one of 2 to 8 us on two cores,
+one of 8 to 32 us on four and longer ones on 16. The table replaces
+the number of cores computed from the costs above; it is looked up
+like them, for the executor’s composition, else its number of worker
+threads, else for all numbers. A value that is not such a table is
+ignored. Not set by default.</p></td>
 </tr>
 </tbody>
 </table>
