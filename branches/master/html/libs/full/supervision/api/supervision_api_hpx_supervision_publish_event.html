@@ -1845,6 +1845,10 @@ document.write(`
 <p class="admonition-title">Note</p>
 <p>Local observers of <em>target</em> are notified synchronously as part of this call. </p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The futures returned from <em><a class="reference internal" href="supervision_api_hpx_supervision_await_terminal.html#namespacehpx_1_1supervision_1a2a285791c5f29ed49d9c9fbcf5108691"><span class="std std-ref">await_terminal()</span></a></em> are made ready on a separate HPX thread, possibly only after this call has returned. </p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
