@@ -204,6 +204,7 @@
 <li class="toctree-l2"><a class="reference internal" href="profiling_and_tracing.html">Profiling and tracing <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="using_the_lci_parcelport.html">Using the LCI parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="using_the_lcw_parcelport.html">Using the LCW parcelport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="using_the_openshmem_parcelport.html">Using the OpenSHMEM parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="using_the_gasnet_parcelport.html">Using the GASNet parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hpx_runtime_and_resources.html"><em>HPX</em> runtime and resources</a></li>
 <li class="toctree-l2"><a class="reference internal" href="thread_scheduler_configuration.html">Configuring and tuning the thread schedulers</a></li>
@@ -3687,6 +3688,26 @@ whatever memory the sender sent the data from. The default is <code class="docut
 </tr>
 </tbody>
 </table>
+</div>
+<p>The following settings relate to the OpenSHMEM parcelport. These settings take
+effect only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_OPENSHMEM</span></code> is set
+(the equivalent CMake variable is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code> and has to be
+set to <code class="docutils literal notranslate"><span class="pre">ON</span></code>). See <a class="reference internal" href="using_the_openshmem_parcelport.html#openshmem-pp-settings"><span class="std std-ref">Runtime settings</span></a> for their description.</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.parcel.openshmem]</span>
+<span class="na">enable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">$[hpx.parcel.enable]</span>
+<span class="na">mtu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_HAVE_PARCELPORT_OPENSHMEM_MTU:&lt;hpx_with_parcelport_openshmem_mtu&gt;}</span>
+<span class="na">slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_HAVE_PARCELPORT_OPENSHMEM_SLOTS:&lt;hpx_with_parcelport_openshmem_slots&gt;}</span>
+<span class="na">symmetric_memory_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">268435456</span>
+<span class="na">stop_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">30</span>
+<span class="na">checksum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">uniform_check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">scan_window</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">8</span>
+<span class="na">worker_progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">sendimm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<span class="na">remote_delivery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
+<span class="na">progress_interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">16</span>
+<span class="na">io_pool_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">2</span>
+</pre></div>
 </div>
 </section>
 <section id="the-hpx-agas-configuration-section">

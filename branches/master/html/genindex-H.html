@@ -204,6 +204,7 @@
 <li class="toctree-l2"><a class="reference internal" href="manual/profiling_and_tracing.html">Profiling and tracing <em>HPX</em> applications</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/using_the_lci_parcelport.html">Using the LCI parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/using_the_lcw_parcelport.html">Using the LCW parcelport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="manual/using_the_openshmem_parcelport.html">Using the OpenSHMEM parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/using_the_gasnet_parcelport.html">Using the GASNet parcelport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/hpx_runtime_and_resources.html"><em>HPX</em> runtime and resources</a></li>
 <li class="toctree-l2"><a class="reference internal" href="manual/thread_scheduler_configuration.html">Configuring and tuning the thread schedulers</a></li>
@@ -6583,14 +6584,14 @@ document.write(`
 </li>
       <li><a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4N3hpx13serialization19serialization_chunk4dataEv">hpx::serialization::serialization_chunk::data (C++ function)</a>, <a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4NK3hpx13serialization19serialization_chunk4dataEv">[1]</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4N3hpx13serialization19serialization_chunk5data_E">hpx::serialization::serialization_chunk::data_ (C++ member)</a>
 </li>
       <li><a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4NK3hpx13serialization19serialization_chunk16is_device_memoryEv">hpx::serialization::serialization_chunk::is_device_memory (C++ function)</a>
 </li>
       <li><a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4N3hpx13serialization19serialization_chunk7memory_E">hpx::serialization::serialization_chunk::memory_ (C++ member)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4NK3hpx13serialization19serialization_chunk4sizeEv">hpx::serialization::serialization_chunk::size (C++ function)</a>
 </li>
       <li><a href="libs/core/serialization/api/serialization_chunk.html#_CPPv4N3hpx13serialization19serialization_chunk5size_E">hpx::serialization::serialization_chunk::size_ (C++ member)</a>
@@ -10827,6 +10828,13 @@ document.write(`
 </li>
       <li><a href="libs/core/config/api/config.html#c.HPX_NUM_TIMER_POOL_SIZE">HPX_NUM_TIMER_POOL_SIZE (C macro)</a>
 </li>
+      <li>
+    HPX_OPENSHMEM_REQUIRE_UCX
+
+      <ul>
+        <li><a href="manual/using_the_openshmem_parcelport.html#cmdoption-arg-HPX_OPENSHMEM_REQUIRE_UCX">command line option</a>
+</li>
+      </ul></li>
       <li><a href="libs/core/config/api/config.html#c.HPX_PARCEL_BOOTSTRAP">HPX_PARCEL_BOOTSTRAP (C macro)</a>
 </li>
       <li><a href="libs/core/config/api/config.html#c.HPX_PARCEL_GASNET_MTU">HPX_PARCEL_GASNET_MTU (C macro)</a>
@@ -11939,6 +11947,34 @@ document.write(`
 
       <ul>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_PARCELPORT_MPI-BOOL">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    HPX_WITH_PARCELPORT_OPENSHMEM
+
+      <ul>
+        <li><a href="manual/building_hpx.html#cmdoption-arg-HPX_WITH_PARCELPORT_OPENSHMEM">command line option</a>, <a href="manual/using_the_openshmem_parcelport.html#cmdoption-arg-HPX_WITH_PARCELPORT_OPENSHMEM">[1]</a>
+</li>
+      </ul></li>
+      <li>
+    HPX_WITH_PARCELPORT_OPENSHMEM:BOOL
+
+      <ul>
+        <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_PARCELPORT_OPENSHMEM-BOOL">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    HPX_WITH_PARCELPORT_OPENSHMEM_MTU
+
+      <ul>
+        <li><a href="manual/using_the_openshmem_parcelport.html#cmdoption-arg-HPX_WITH_PARCELPORT_OPENSHMEM_MTU">command line option</a>
+</li>
+      </ul></li>
+      <li>
+    HPX_WITH_PARCELPORT_OPENSHMEM_SLOTS
+
+      <ul>
+        <li><a href="manual/using_the_openshmem_parcelport.html#cmdoption-arg-HPX_WITH_PARCELPORT_OPENSHMEM_SLOTS">command line option</a>
 </li>
       </ul></li>
       <li>
