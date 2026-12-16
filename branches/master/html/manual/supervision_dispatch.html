@@ -52,7 +52,7 @@
     <link rel="prev" title="The HPX I/O-streams component" href="iostreams.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 15, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 16, 2026"/>
   </head>
   
   
@@ -2054,7 +2054,13 @@ has itself gone silent, which is treated as genuine evidence of a stall,
 and the failure-detection loop fences the peer locally by publishing
 <code class="docutils literal notranslate"><span class="pre">event::failed</span></code> against its shadow (never against the peer’s own,
 remote, authoritative state - see “Shadow state versus the authoritative
-registry” above).</p></li>
+registry” above). Calls to that peer that still wait for a result at this
+point, supervised or not, fail with
+<code class="docutils literal notranslate"><span class="pre">hpx::error::locality_was_disconnected</span></code>, as a crashed peer will never
+send it. If the peer is alive after all, its late results are dropped.
+This doesn’t cover <code class="docutils literal notranslate"><span class="pre">hpx::async_continue</span></code>, nor calls to an object
+that supports migration if the caller didn’t know the object’s current
+locality when it made the call: these may still wait forever.</p></li>
 </ul>
 </section>
 <section id="operational-properties">
@@ -2803,7 +2809,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 15, 2026.
+  Last updated on Dec 16, 2026.
   <br/>
 </p>
   </div>
