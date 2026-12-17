@@ -2002,7 +2002,7 @@ instance <code class="docutils literal notranslate"><span class="pre">hpx::equal
 with <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code>, see below).
 Possible values are <code class="docutils literal notranslate"><span class="pre">STD_SIMD</span></code> (the C++26 <code class="docutils literal notranslate"><span class="pre">std::simd</span></code> of <code class="docutils literal notranslate"><span class="pre">&lt;simd&gt;</span></code>, so far only in
 libstdc++ 16 and later, on x86), <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;experimental/simd&gt;</span></code> from
-libstdc++), <code class="docutils literal notranslate"><span class="pre">EVE</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE</span></code>, <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> and <code class="docutils literal notranslate"><span class="pre">NONE</span></code> (no data-parallel support). The default
+libstdc++), <code class="docutils literal notranslate"><span class="pre">EVE</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV</span></code>, <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> and <code class="docutils literal notranslate"><span class="pre">NONE</span></code> (no data-parallel support). The default
 is <code class="docutils literal notranslate"><span class="pre">STD_SIMD</span></code> if <a class="reference internal" href="#cmdoption-arg-HPX_WITH_CXX_STANDARD"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_CXX_STANDARD</span></code></a> is 26 or later and the standard library has
 <code class="docutils literal notranslate"><span class="pre">&lt;simd&gt;</span></code>. Otherwise it is <code class="docutils literal notranslate"><span class="pre">EVE</span></code> if neither a backend nor <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR=OFF</span></code> was given,
 EVE is found (<code class="docutils literal notranslate"><span class="pre">Eve_ROOT</span></code> as a CMake or environment variable, or the prefix paths) or fetched
@@ -2010,6 +2010,14 @@ EVE is found (<code class="docutils literal notranslate"><span class="pre">Eve_R
 compiler targets and, unless cross-compiling, the configuring machine has it. Where EVE isn’t
 found or doesn’t support the target, the default is <code class="docutils literal notranslate"><span class="pre">NONE</span></code>, and the configuration says why;
 it doesn’t when <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND</span></code> is set (<code class="docutils literal notranslate"><span class="pre">NONE</span></code> included).</p>
+<p><code class="docutils literal notranslate"><span class="pre">RVV</span></code> uses the library <a class="reference external" href="https://github.com/TheHPXProject/rvv">rvv</a>, an implementation of
+<code class="docutils literal notranslate"><span class="pre">std::experimental::simd</span></code> for the RISC-V vector extension (RVV 1.0). It is fetched with
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_RVV=ON</span></code> (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_RVV_TAG</span></code> selects the tag or branch, default:
+<code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code>), otherwise
+<code class="docutils literal notranslate"><span class="pre">Rvv_ROOT</span></code> has to point to an installed one. It needs GCC 14 or later (or another compiler that supports
+<code class="docutils literal notranslate"><span class="pre">-mrvv-vector-bits=zvl</span></code>) and a vector length fixed at compile time, see
+<a class="reference internal" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH</span></code></a>. Use it instead of <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> on RISC-V, where
+the native packs of libstdc++ have a single lane.</p>
 <p><code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> uses <em>HPX</em>’s own emulation of <code class="docutils literal notranslate"><span class="pre">std::experimental::simd</span></code> and is meant for platforms
 without a vectorization library, for instance MSVC, mainly to build and test the data-parallel
 algorithms. It runs each operation on a pack as a loop over the lanes, so the data-parallel
@@ -2021,7 +2029,7 @@ algorithms are usually slower with it than with the <code class="docutils litera
 <span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_ARCH</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH" title="Link to this definition">#</a></dt>
 <dd><p>Select the instruction set <em>HPX</em> and the code using it are compiled for, and with it the width
 of the native vector packs (<code class="docutils literal notranslate"><span class="pre">simd</span></code> and <code class="docutils literal notranslate"><span class="pre">par_simd</span></code>) of the data-parallel backends <code class="docutils literal notranslate"><span class="pre">EVE</span></code>,
-<code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> and <code class="docutils literal notranslate"><span class="pre">SVE</span></code>. It isn’t offered with <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code>, whose native packs
+<code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE</span></code> and <code class="docutils literal notranslate"><span class="pre">RVV</span></code>. It isn’t offered with <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code>, whose native packs
 are always 32 bytes wide, nor without a backend (<code class="docutils literal notranslate"><span class="pre">NONE</span></code>); a value given there is ignored.
 Empty (the default) leaves the compiler’s default. The values depend on the target:</p>
 <ul class="simple">
@@ -2033,12 +2041,19 @@ doesn’t use the x87 unit.</p></li>
 vector length of SVE is chosen by the hardware, but the data-parallel backends need it at
 compile time, so the <code class="docutils literal notranslate"><span class="pre">SVE</span></code> values name it in bits (<code class="docutils literal notranslate"><span class="pre">-msve-vector-bits</span></code>); binaries compiled
 for one length don’t run correctly on a machine with another.</p></li>
+<li><p>RISC-V (64 bit): <code class="docutils literal notranslate"><span class="pre">RVV128</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV256</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV512</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV1024</span></code> and <code class="docutils literal notranslate"><span class="pre">AUTO</span></code>. They compile
+for <code class="docutils literal notranslate"><span class="pre">rv64gcv</span></code> with the named vector length in bits (<code class="docutils literal notranslate"><span class="pre">-mrvv-vector-bits=zvl</span></code>); binaries
+compiled for one length don’t run correctly on a machine with another. To use more extensions
+of a CPU, leave the option empty and set the flags, for instance
+<code class="docutils literal notranslate"><span class="pre">CMAKE_CXX_FLAGS=&quot;-mcpu=sifive-x280</span> <span class="pre">-mrvv-vector-bits=zvl&quot;</span></code>; code using <em>HPX</em> then needs the
+same flags.</p></li>
 <li><p>Every target, GCC and Clang only: <code class="docutils literal notranslate"><span class="pre">native</span></code> (<code class="docutils literal notranslate"><span class="pre">-march=native</span></code>).</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">AUTO</span></code> runs a test program while configuring and picks the widest of the values for the
 target that the CPU and the operating system of the configuring machine support (on AArch64,
-SVE with the vector length of the machine on Linux, <code class="docutils literal notranslate"><span class="pre">NEON</span></code> otherwise); the binaries then need
-a machine with at least that instruction set (with SVE: the same vector length). It can’t be
+SVE with the vector length of the machine on Linux, <code class="docutils literal notranslate"><span class="pre">NEON</span></code> otherwise; on RISC-V, the vector
+length of the machine); the binaries then need
+a machine with at least that instruction set (with SVE and RVV: the same vector length). It can’t be
 used when cross-compiling or with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_BUILD_BINARY_PACKAGE</span></code>. Unlike <code class="docutils literal notranslate"><span class="pre">native</span></code>, it sets
 only the vector instruction set, not the tuning for the CPU.</p>
 <p>The flags (<code class="docutils literal notranslate"><span class="pre">/arch:...</span></code> with MSVC, <code class="docutils literal notranslate"><span class="pre">-m...</span></code> with GCC and Clang) are public: targets linking to

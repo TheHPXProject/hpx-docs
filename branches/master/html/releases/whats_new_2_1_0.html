@@ -1860,6 +1860,12 @@ when <em>HPX</em> is built with C++26 (<code class="docutils literal notranslate
 standard library has <code class="docutils literal notranslate"><span class="pre">&lt;simd&gt;</span></code>; such builds had no data-parallel support
 before unless a backend was chosen. Set <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=NONE</span></code>
 to keep that.</p></li>
+<li><p>The data-parallel algorithms have a backend for the RISC-V vector extension
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=RVV</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_DATAPAR_RVV</span></code>) using the
+library <a class="reference external" href="https://github.com/TheHPXProject/rvv">rvv</a>, which can be fetched
+with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_RVV=ON</span></code>. The vector length is fixed at compile time,
+for instance with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH=RVV512</span></code>. It isn’t chosen by
+default.</p></li>
 <li><p>Without C++26 <code class="docutils literal notranslate"><span class="pre">std::simd</span></code>, <code class="docutils literal notranslate"><span class="pre">EVE</span></code> is the default backend of the
 data-parallel algorithms where EVE is found (<code class="docutils literal notranslate"><span class="pre">Eve_ROOT</span></code> as a CMake or
 environment variable, or the prefix paths) or fetched
