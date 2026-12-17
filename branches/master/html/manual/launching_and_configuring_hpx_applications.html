@@ -3036,9 +3036,10 @@ is in the cache of that level. The run time of a loop takes the rate
 of the last level (the cache above the first processing unit, if at
 least half of the cores the worker threads run on share it) if the
 whole loop’s data fits that cache. Where each few cores have a last
-level of their own, as on many AMD processors, only small pools use its
-rate: most of the data of a larger one is in the caches of other cores,
-as slow to reach as memory.
+level of their own, as on many AMD processors, most of the data of a
+larger pool is in the caches of other cores, as slow to reach as
+memory: there, only loops whose whole data fits the largest cache a
+core has to itself take the rate of the last level.
 The rates of the levels a core has to itself (<code class="docutils literal notranslate"><span class="pre">_l1</span></code> and <code class="docutils literal notranslate"><span class="pre">_l2</span></code> on
 most machines) are accepted but not used: a loop’s data is in them
 only if the same cores touched it last, which a loop doesn’t know, and
@@ -3048,8 +3049,8 @@ too few cores. Empty by default: such data is copied at
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.copy_bytes_per_ns_memory</span></code></p></td>
 <td><p>The value of this property defines the number of bytes a core copies in
-a nanosecond, from <code class="docutils literal notranslate"><span class="pre">1</span></code> up to <code class="docutils literal notranslate"><span class="pre">4096</span></code>, if the whole loop’s data
-doesn’t fit the last cache. Empty by default: such data is copied at
+a nanosecond, from <code class="docutils literal notranslate"><span class="pre">1</span></code> up to <code class="docutils literal notranslate"><span class="pre">4096</span></code>, for loops that don’t take the
+rate of the last level. Empty by default: such data is copied at
 <code class="docutils literal notranslate"><span class="pre">copy_bytes_per_ns</span></code>. Without this entry and the one of the last
 level, <code class="docutils literal notranslate"><span class="pre">copy_bytes_per_ns</span></code> is the rate for all data.</p></td>
 </tr>
@@ -3061,8 +3062,8 @@ level, <code class="docutils literal notranslate"><span class="pre">copy_bytes_p
 core changes in place in a nanosecond, from <code class="docutils literal notranslate"><span class="pre">1</span></code> up to <code class="docutils literal notranslate"><span class="pre">4096</span></code>, each
 byte read and written back (counted as for a copy, so that the rates
 compare), if the data is in the cache of that level or, for
-<code class="docutils literal notranslate"><span class="pre">_memory</span></code>, doesn’t fit the last cache. The run time of a loop that
-writes the elements it reads (<code class="docutils literal notranslate"><span class="pre">replace</span></code>, <code class="docutils literal notranslate"><span class="pre">reverse</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_memory</span></code>, in memory. The run time of a loop that writes the
+elements it reads (<code class="docutils literal notranslate"><span class="pre">replace</span></code>, <code class="docutils literal notranslate"><span class="pre">reverse</span></code>,
 <code class="docutils literal notranslate"><span class="pre">swap_ranges</span></code>, <code class="docutils literal notranslate"><span class="pre">transform</span></code> into its input) takes this rate instead
 of the copy rate: such a loop skips the read for ownership of a
 separate output and runs faster than a copy where the data is in a
@@ -3200,8 +3201,14 @@ loop of less than 2 us on one core, one of 2 to 8 us on two cores,
 one of 8 to 32 us on four and longer ones on 16. The table replaces
 the number of cores computed from the costs above; it is looked up
 like them, for the executor’s composition, else its number of worker
-threads, else for all numbers. A value that is not such a table is
-ignored. Not set by default.</p></td>
+threads, else for all numbers. The table describes ordinary loops.
+<code class="docutils literal notranslate"><span class="pre">inclusive_scan</span></code> and <code class="docutils literal notranslate"><span class="pre">exclusive_scan</span></code> pay 700 ns more for each
+core, so they get fewer cores, with a table as well as without one: if
+the executor has a cost of a core (<code class="docutils literal notranslate"><span class="pre">core_cost_ns</span></code>), their work is
+multiplied by that cost over the cost plus 700 ns before it is looked
+up (a table that gives longer loops fewer cores can give them more
+cores). A value that is not such a table is ignored. Not set by
+default.</p></td>
 </tr>
 </tbody>
 </table>

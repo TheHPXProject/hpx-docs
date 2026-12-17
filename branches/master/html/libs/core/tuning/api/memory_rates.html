@@ -1895,7 +1895,7 @@ document.write(`
 <span id="_CPPv3N3hpx6tuning16memory_footprintE"></span><span id="_CPPv2N3hpx6tuning16memory_footprintE"></span><span id="hpx::tuning::memory_footprint"></span><span class="target" id="structhpx_1_1tuning_1_1memory__footprint"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">memory_footprint</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning16memory_footprintE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
 <em>#include &lt;memory_rates.hpp&gt;</em></div>
-<p>What is timed for a level: a footprint inside the level but outside the level below, four times the level below, at most half of the level; for memory (level 0) four times the largest cache. Only the shared level and memory become settings (task_size_chunk_size takes a loop’s rate from the shared level, for the loop’s whole footprint against the level’s whole size, else from memory); the private levels’ rates are timed for the report. </p>
+<p>What is timed for a level: a footprint inside the level but outside the level below, four times the level below, at most half of the level; for memory (level 0) four times the largest cache. Only the shared level and memory become settings (task_size_chunk_size takes a loop’s rate from the shared level if the loop’s whole footprint fits it, or a core’s own cache where only a few cores share that level, else from memory); the private levels’ rates are timed for the report. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
