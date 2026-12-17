@@ -3134,7 +3134,8 @@ the <a class="reference internal" href="../terminology.html#term-AGAS"><span cla
 <td><p><code class="docutils literal notranslate"><span class="pre">/data/count/&lt;connection_type&gt;/&lt;operation&gt;</span></code></p>
 <p>where:
 <code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">lci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3152,11 +3153,11 @@ id is a (zero based) number identifying the <a class="reference internal" href="
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
 core library (which is not defined by default). The corresponding cmake
 configuration constant is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_COUNTERS</span></code>.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3174,7 +3175,8 @@ The corresponding cmake configuration constant is
 <td><p><code class="docutils literal notranslate"><span class="pre">/data/time/&lt;connection_type&gt;/&lt;operation&gt;</span></code></p>
 <p>where:</p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">lci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3193,11 +3195,11 @@ operation for the specified <code class="docutils literal notranslate"><span cla
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
 core library (which is not defined by default). The corresponding cmake
 configuration constant is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_COUNTERS</span></code>.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3215,7 +3217,8 @@ The corresponding cmake configuration constant is
 <td><p><code class="docutils literal notranslate"><span class="pre">/serialize/count/&lt;connection_type&gt;/&lt;operation&gt;</span></code></p>
 <p>where:</p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">lci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3233,11 +3236,11 @@ e.g. <code class="docutils literal notranslate"><span class="pre">sent</span></c
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
 core library (which is not defined by default). The corresponding cmake
 configuration constant is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_COUNTERS</span></code>.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3261,7 +3264,8 @@ bytes transmitted for the given action only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/serialize/time/&lt;connection_type&gt;/&lt;operation&gt;</span></code></p>
 <p>where:</p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">lci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3279,11 +3283,11 @@ the specified <code class="docutils literal notranslate"><span class="pre">&lt;c
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
 core library (which is not defined by default). The corresponding cmake
 configuration constant is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_COUNTERS</span></code>.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3345,7 +3349,8 @@ parcels for the given action only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/parcels/count/&lt;connection_type&gt;/&lt;operation&gt;</span></code></p>
 <p>where:</p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">lci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3363,11 +3368,11 @@ e.g. <code class="docutils literal notranslate"><span class="pre">sent</span></c
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
 core library (which is not defined by default). The corresponding cmake
 configuration constant is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_COUNTERS</span></code>.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3385,7 +3390,8 @@ The corresponding cmake configuration constant is
 <td><p><code class="docutils literal notranslate"><span class="pre">/messages/count/&lt;connection_type&gt;/&lt;operation&gt;</span></code>
 where:</p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">lci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3403,11 +3409,11 @@ specified <code class="docutils literal notranslate"><span class="pre">&lt;conne
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
 core library (which is not defined by default). The corresponding cmake
 configuration constant is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_COUNTERS</span></code>.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3425,7 +3431,8 @@ The corresponding cmake configuration constant is
 <td><p><code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/zero_copy_chunks/&lt;operation&gt;</span></code></p>
 <p>where:</p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">lci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3443,11 +3450,11 @@ id is a (zero based) number identifying the <a class="reference internal" href="
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
 core library (which is not defined by default). The corresponding cmake
 configuration constant is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_COUNTERS</span></code>.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3465,7 +3472,8 @@ The corresponding cmake configuration constant is
 <td><p><code class="docutils literal notranslate"><span class="pre">/parcelport/count-max/&lt;connection_type&gt;/zero_copy_chunks/&lt;operation&gt;</span></code></p>
 <p>where:</p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">lci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3483,11 +3491,11 @@ id is a (zero based) number identifying the <a class="reference internal" href="
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
 core library (which is not defined by default). The corresponding cmake
 configuration constant is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_COUNTERS</span></code>.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3505,7 +3513,8 @@ The corresponding cmake configuration constant is
 <td><p><code class="docutils literal notranslate"><span class="pre">/parcelport/size/&lt;connection_type&gt;/zero_copy_chunks/&lt;operation&gt;</span></code></p>
 <p>where:</p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">lci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3523,11 +3532,11 @@ id is a (zero based) number identifying the <a class="reference internal" href="
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
 core library (which is not defined by default). The corresponding cmake
 configuration constant is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_COUNTERS</span></code>.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3545,7 +3554,8 @@ The corresponding cmake configuration constant is
 <td><p><code class="docutils literal notranslate"><span class="pre">/parcelport/size-max/&lt;connection_type&gt;/zero_copy_chunks/&lt;operation&gt;</span></code></p>
 <p>where:</p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">lci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3563,11 +3573,11 @@ id is a (zero based) number identifying the <a class="reference internal" href="
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
 core library (which is not defined by default). The corresponding cmake
 configuration constant is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_COUNTERS</span></code>.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3575,7 +3585,7 @@ The corresponding cmake configuration constant is
 </table>
 </div>
 <div class="pst-scrollable-table-container"><table class="table" id="id36">
-<caption><span class="caption-number">Table 48 </span><span class="caption-text"><a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">Parcel</span></a> layer performance counters <code class="docutils literal notranslate"><span class="pre">/device_conduit/count/&lt;conduit&gt;/&lt;operation&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">/device_conduit/data/&lt;conduit&gt;/&lt;operation&gt;</span></code></span><a class="headerlink" href="#id36" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 48 </span><span class="caption-text"><a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">Parcel</span></a> layer performance counters <code class="docutils literal notranslate"><span class="pre">/device_conduit/count/&lt;conduit&gt;/&lt;operation&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">/device_conduit/data/&lt;conduit&gt;/&lt;operation&gt;</span></code>, and <code class="docutils literal notranslate"><span class="pre">/device_conduit/time/&lt;conduit&gt;/&lt;operation&gt;</span></code></span><a class="headerlink" href="#id36" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -3584,6 +3594,7 @@ The corresponding cmake configuration constant is
 <tr class="row-odd"><td><p>Counter type</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/device_conduit/count/&lt;conduit&gt;/&lt;operation&gt;</span></code></p>
 <p><code class="docutils literal notranslate"><span class="pre">/device_conduit/data/&lt;conduit&gt;/&lt;operation&gt;</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">/device_conduit/time/&lt;conduit&gt;/&lt;operation&gt;</span></code></p>
 <p>where:</p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">sent</span></code>, <code class="docutils literal notranslate"><span class="pre">received</span></code></p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;conduit&gt;</span></code> is the device conduit in use (see
@@ -3602,9 +3613,13 @@ chunks moved by the device conduit should be queried for. The
 </tr>
 <tr class="row-odd"><td><p>Description</p></td>
 <td><p>Returns the number of chunks (<code class="docutils literal notranslate"><span class="pre">count</span></code>) or bytes (<code class="docutils literal notranslate"><span class="pre">data</span></code>) the device
-conduit has sent or received (see <code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code>): chunks of device
-memory, and chunks of host memory where the conduit moves them (see
+conduit has sent or received (see <code class="docutils literal notranslate"><span class="pre">&lt;operation&gt;</span></code>), or the time this took
+in nanoseconds (<code class="docutils literal notranslate"><span class="pre">time</span></code>): chunks of device memory, and chunks of host
+memory where the conduit moves them (see
 <code class="docutils literal notranslate"><span class="pre">hpx.parcel.conduit_host_chunks</span></code>).</p>
+<p>The time of a chunk starts when it is handed to the conduit and ends when
+the conduit has sent or received it. The times of chunks that are moved
+concurrently add up.</p>
 <p>The performance counters exist only while a device conduit is in use.
 They are available only if the compile time constant
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_COUNTERS</span></code> was defined while compiling the <em>HPX</em>
@@ -3629,7 +3644,8 @@ configuration constant is <code class="docutils literal notranslate"><span class
 <p><code class="docutils literal notranslate"><span class="pre">&lt;cache_statistics&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">cache/insertions</span></code>,
 <code class="docutils literal notranslate"><span class="pre">cache/evictions</span></code>, <code class="docutils literal notranslate"><span class="pre">cache/hits</span></code>, <code class="docutils literal notranslate"><span class="pre">cache/misses</span></code>,
 <code class="docutils literal notranslate"><span class="pre">cache/reclaims</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">lci</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3645,11 +3661,11 @@ misses, and reclaims) for the connection cache of the given connection
 type on the given <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> (see <code class="docutils literal notranslate"><span class="pre">&lt;cache_statistics</span></code>, e.g.
 <code class="docutils literal notranslate"><span class="pre">ache/insertions</span></code>, <code class="docutils literal notranslate"><span class="pre">cache/evictions</span></code>, <code class="docutils literal notranslate"><span class="pre">cache/hits</span></code>,
 <code class="docutils literal notranslate"><span class="pre">cache/misses</span></code> or``cache/reclaims``.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3665,7 +3681,8 @@ The corresponding cmake configuration constant is
 <tbody>
 <tr class="row-odd"><td><p>Counter type</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/cache-reservation-failures</span></code></p>
-<p>where <code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p>where <code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lci</span></code>, <code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3689,11 +3706,11 @@ ini configuration will relieve the saturation.</p>
 message (throttled to at most once every five seconds) of the form:
 <code class="docutils literal notranslate"><span class="pre">parcelport</span> <span class="pre">connection</span> <span class="pre">cache</span> <span class="pre">exhausted:</span> <span class="pre">N/M</span> <span class="pre">connections</span> <span class="pre">in</span> <span class="pre">use,</span> <span class="pre">K</span>
 <span class="pre">deferred</span> <span class="pre">reservation(s)</span> <span class="pre">since</span> <span class="pre">last</span> <span class="pre">reset</span></code>.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
@@ -3710,7 +3727,8 @@ The corresponding cmake configuration constant is
 <tr class="row-odd"><td><p>Counter type</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/cache-connections</span></code></p>
 <p><code class="docutils literal notranslate"><span class="pre">/parcelport/count/&lt;connection_type&gt;/cache-max-connections</span></code></p>
-<p>where <code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code></p>
+<p>where <code class="docutils literal notranslate"><span class="pre">&lt;connection_type&gt;</span></code> is one of the following: <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lci</span></code>, <code class="docutils literal notranslate"><span class="pre">lcw</span></code>, <code class="docutils literal notranslate"><span class="pre">gasnet</span></code>, <code class="docutils literal notranslate"><span class="pre">openshmem</span></code></p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Counter instance formatting</p></td>
@@ -3732,11 +3750,11 @@ fixed at startup and corresponds to the <code class="docutils literal notranslat
 <code class="docutils literal notranslate"><span class="pre">cache-connections</span></code> is consistently equal to <code class="docutils literal notranslate"><span class="pre">cache-max-connections</span></code>
 and <code class="docutils literal notranslate"><span class="pre">cache-reservation-failures</span></code> is increasing, the connection pool is
 saturated and the limit should be raised.</p>
-<p>The performance counters for the connection type <code class="docutils literal notranslate"><span class="pre">mpi</span></code> are available
-only if the compile time constant <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_PARCELPORT_MPI</span></code> was defined
-while compiling the <em>HPX</em> core library (which is not defined by default).
-The corresponding cmake configuration constant is
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>.</p>
+<p>The performance counters for a connection type other than <code class="docutils literal notranslate"><span class="pre">tcp</span></code> are
+available only if <em>HPX</em> was configured with the corresponding parcelport
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_LCW</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM</span></code>, all off by default).</p>
 <p>Please see <a class="reference internal" href="cmake_variables.html#cmake-variables"><span class="std std-ref">CMake options</span></a> for more details.</p>
 </td>
 </tr>
