@@ -336,6 +336,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../full/parcelport_gasnet/docs/index.html">parcelport_gasnet</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../full/parcelport_lci/docs/index.html">parcelport_lci</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../full/parcelport_lcw/docs/index.html">parcelport_lcw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../full/parcelport_mailbox/docs/index.html">parcelport_mailbox</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../full/parcelport_mpi/docs/index.html">parcelport_mpi</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../full/parcelport_tcp/docs/index.html">parcelport_tcp</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../full/parcelset/docs/index.html">parcelset</a></li>
@@ -882,6 +883,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../algorithms/api/for_loop_reduction_min_hpx_experimental_reduction_min.html">hpx::experimental::reduction_min</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../algorithms/api/algorithms_shift_right_hpx_shift_right.html">hpx::shift_right</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../algorithms/api/known_operations.html">hpx/parallel/datapar/known_operations.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../algorithms/api/predicates.html">hpx/parallel/datapar/predicates.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../algorithms/api/datapar_sort.html">hpx/parallel/datapar/sort.hpp</a></li>
 </ul>
 </details></li>
@@ -1126,6 +1128,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/bind_hpx_placeholders__2.html">hpx::placeholders::_2</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/bind_.html">—</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/bind_hpx_placeholders__9.html">hpx::placeholders::_9</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../functional/api/simd_safe_hpx_simd_safe.html">hpx::simd_safe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/function_ref_hpx_function_ref.html">hpx::function_ref</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/bind_front_hpx_bind_front.html">hpx::bind_front</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/invoke_fused_hpx_invoke_fused.html">hpx::invoke_fused</a></li>
@@ -1135,8 +1138,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/is_bind_expression_hpx_is_bind_expression.html">hpx::is_bind_expression</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/is_identity_projection.html">hpx/functional/traits/is_identity_projection.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/comparator_order.html">hpx/functional/traits/comparator_order.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../functional/api/is_simd_safe.html">hpx/functional/traits/is_simd_safe.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/binary_operation.html">hpx/functional/traits/binary_operation.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/is_placeholder_hpx_is_placeholder.html">hpx::is_placeholder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../functional/api/unary_operation.html">hpx/functional/traits/unary_operation.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/scope_exit_hpx_experimental_scope_exit.html">hpx::experimental::scope_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/scope_success_hpx_experimental_scope_success.html">hpx::experimental::scope_success</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../functional/api/scope_fail_hpx_experimental_scope_fail.html">hpx::experimental::scope_fail</a></li>
@@ -1753,7 +1758,7 @@ document.write(`
                   
   <section id="hpx-threads-with-annotations">
 <span id="modules-with-annotations-hpx-threads-with-annotations-api"></span><h1>hpx::threads::with_annotations<a class="headerlink" href="#hpx-threads-with-annotations" title="Link to this heading">#</a></h1>
-<p>Defined in header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/26f1050cd6b7e238296a6a65070129a6e4ee86b8/libs/core/include_local/include/hpx/functional.hpp">hpx/functional.hpp</a>.</p>
+<p>Defined in header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/8087be2e37788861ed7bd826e11490167a4468a3/libs/core/include_local/include/hpx/functional.hpp">hpx/functional.hpp</a>.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
 <em>HPX</em> API.</p>
 <dl class="cpp function">

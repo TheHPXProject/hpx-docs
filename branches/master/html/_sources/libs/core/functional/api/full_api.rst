@@ -30,6 +30,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /libs/core/functional/api/bind_hpx_placeholders__2.rst
    /libs/core/functional/api/bind_.rst
    /libs/core/functional/api/bind_hpx_placeholders__9.rst
+   /libs/core/functional/api/simd_safe_hpx_simd_safe.rst
    /libs/core/functional/api/function_ref_hpx_function_ref.rst
    /libs/core/functional/api/bind_front_hpx_bind_front.rst
    /libs/core/functional/api/invoke_fused_hpx_invoke_fused.rst
@@ -39,8 +40,10 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /libs/core/functional/api/is_bind_expression_hpx_is_bind_expression.rst
    /libs/core/functional/api/is_identity_projection.rst
    /libs/core/functional/api/comparator_order.rst
+   /libs/core/functional/api/is_simd_safe.rst
    /libs/core/functional/api/binary_operation.rst
    /libs/core/functional/api/is_placeholder_hpx_is_placeholder.rst
+   /libs/core/functional/api/unary_operation.rst
    /libs/core/functional/api/scope_exit_hpx_experimental_scope_exit.rst
    /libs/core/functional/api/scope_success_hpx_experimental_scope_success.rst
    /libs/core/functional/api/scope_fail_hpx_experimental_scope_fail.rst
