@@ -882,6 +882,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/for_loop_reduction_min_hpx_experimental_reduction_min.html">hpx::experimental::reduction_min</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/algorithms_shift_right_hpx_shift_right.html">hpx::shift_right</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/known_operations.html">hpx/parallel/datapar/known_operations.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/predicates.html">hpx/parallel/datapar/predicates.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/algorithms/api/datapar_sort.html">hpx/parallel/datapar/sort.hpp</a></li>
 </ul>
 </details></li>
@@ -1126,6 +1127,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/bind_hpx_placeholders__2.html">hpx::placeholders::_2</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/bind_.html">—</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/bind_hpx_placeholders__9.html">hpx::placeholders::_9</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/simd_safe_hpx_simd_safe.html">hpx::simd_safe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/function_ref_hpx_function_ref.html">hpx::function_ref</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/bind_front_hpx_bind_front.html">hpx::bind_front</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/invoke_fused_hpx_invoke_fused.html">hpx::invoke_fused</a></li>
@@ -1135,8 +1137,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/is_bind_expression_hpx_is_bind_expression.html">hpx::is_bind_expression</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/is_identity_projection.html">hpx/functional/traits/is_identity_projection.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/comparator_order.html">hpx/functional/traits/comparator_order.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/is_simd_safe.html">hpx/functional/traits/is_simd_safe.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/binary_operation.html">hpx/functional/traits/binary_operation.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/is_placeholder_hpx_is_placeholder.html">hpx::is_placeholder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/unary_operation.html">hpx/functional/traits/unary_operation.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/scope_exit_hpx_experimental_scope_exit.html">hpx::experimental::scope_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/scope_success_hpx_experimental_scope_success.html">hpx::experimental::scope_success</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/functional/api/scope_fail_hpx_experimental_scope_fail.html">hpx::experimental::scope_fail</a></li>
@@ -2067,14 +2071,14 @@ CMake target <code class="docutils literal notranslate"><span class="pre">HPX::w
 executables if you are using the macros described below
 (<a class="reference internal" href="#using-hpx-cmake-macros"><span class="std std-ref">Using macros to create new targets</span></a>). See <a class="reference internal" href="starting_the_hpx_runtime.html#minimal"><span class="std std-ref">Re-use the main() function as the main HPX entry point</span></a> for more information on
 implicitly using <code class="docutils literal notranslate"><span class="pre">main()</span></code> as the entry point. If you want the same wrapping
-behavior without including <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d07f42825e99c0386094efae98fb878bf324d287/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>, link to
+behavior without including <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/a7f9ff2a8f5212e42648f793b934627aa6800bdc/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>, link to
 the <code class="docutils literal notranslate"><span class="pre">HPX::auto_wrap_main</span></code> target instead. This enables the runtime
 initialization around <code class="docutils literal notranslate"><span class="pre">main()</span></code> unconditionally and is useful for codebases
 where adding the header to <code class="docutils literal notranslate"><span class="pre">main.cpp</span></code> is impractical</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When using the native Windows MSVC toolchain, <code class="docutils literal notranslate"><span class="pre">HPX::auto_wrap_main</span></code>
-force-includes <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d07f42825e99c0386094efae98fb878bf324d287/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a> into all C++
+force-includes <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/a7f9ff2a8f5212e42648f793b934627aa6800bdc/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a> into all C++
 source files of the executable (using <code class="docutils literal notranslate"><span class="pre">/FI</span></code>), as MSVC does not support
 the weak symbols the wrapping relies on elsewhere.</p>
 </div>
@@ -2231,7 +2235,7 @@ Please also consult the CMake documentation <a class="reference external" href="
 <section id="using-hpx-with-makefile">
 <span id="makefile"></span><h2>Using <em>HPX</em> with Makefile<a class="headerlink" href="#using-hpx-with-makefile" title="Link to this heading">#</a></h2>
 <p>A basic project building with <em>HPX</em> is through creating makefiles. On Linux and
-macOS, applications that include <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d07f42825e99c0386094efae98fb878bf324d287/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>
+macOS, applications that include <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/a7f9ff2a8f5212e42648f793b934627aa6800bdc/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>
 have to link <code class="docutils literal notranslate"><span class="pre">libhpx_wrap.a</span></code> and redirect the program’s entry point when
 linking.</p>
 <section id="how-to-build-hpx-applications-with-makefile">
