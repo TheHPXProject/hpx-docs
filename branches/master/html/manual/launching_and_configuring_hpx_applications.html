@@ -3201,14 +3201,8 @@ loop of less than 2 us on one core, one of 2 to 8 us on two cores,
 one of 8 to 32 us on four and longer ones on 16. The table replaces
 the number of cores computed from the costs above; it is looked up
 like them, for the executor’s composition, else its number of worker
-threads, else for all numbers. The table describes ordinary loops.
-<code class="docutils literal notranslate"><span class="pre">inclusive_scan</span></code> and <code class="docutils literal notranslate"><span class="pre">exclusive_scan</span></code> pay 700 ns more for each
-core, so they get fewer cores, with a table as well as without one: if
-the executor has a cost of a core (<code class="docutils literal notranslate"><span class="pre">core_cost_ns</span></code>), their work is
-multiplied by that cost over the cost plus 700 ns before it is looked
-up (a table that gives longer loops fewer cores can give them more
-cores). A value that is not such a table is ignored. Not set by
-default.</p></td>
+threads, else for all numbers. A value that is not such a table is
+ignored. Not set by default.</p></td>
 </tr>
 </tbody>
 </table>
