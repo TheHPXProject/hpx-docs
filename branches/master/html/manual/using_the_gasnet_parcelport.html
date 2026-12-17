@@ -1944,21 +1944,23 @@ own.</p>
 <p>The following settings configure the parcelport at runtime. <code class="docutils literal notranslate"><span class="pre">mtu</span></code>, <code class="docutils literal notranslate"><span class="pre">slots</span></code>
 and <code class="docutils literal notranslate"><span class="pre">checksum</span></code> are part of the wire protocol and must be the same on all
 localities; at startup the parcelport compares them across all localities
-unless <code class="docutils literal notranslate"><span class="pre">hpx.parcel.gasnet.uniform_check</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
+unless <code class="docutils literal notranslate"><span class="pre">hpx.parcel.gasnet.uniform_check</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code>. Invalid values of <code class="docutils literal notranslate"><span class="pre">mtu</span></code> and
+<code class="docutils literal notranslate"><span class="pre">slots</span></code> on any locality end the whole job.</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-hpx-ini">
 <span class="sig-name descname"><span class="pre">--hpx:ini</span></span><span class="sig-prename descclassname"><span class="pre">=hpx.parcel.gasnet.mtu=&lt;bytes&gt;</span></span><a class="headerlink" href="#cmdoption-hpx-ini" title="Link to this definition">#</a></dt>
 <dd><p>Size of a page, the unit in which parcels are transferred. The default value
 <code class="docutils literal notranslate"><span class="pre">0</span></code> selects it automatically: as large as 1 MiB, but smaller for large jobs,
 so that the receive and send rings stay within about 256 MiB of the
-registered segment.</p>
+registered segment. Other values must be a multiple of 64 and at least 4096.
+A parcel that needs more than 1048576 pages can’t be sent.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-0">
 <span class="sig-name descname"><span class="pre">--hpx:ini</span></span><span class="sig-prename descclassname"><span class="pre">=hpx.parcel.gasnet.slots=&lt;n&gt;</span></span><a class="headerlink" href="#cmdoption-0" title="Link to this definition">#</a></dt>
-<dd><p>Number of pages in flight between each pair of localities. The default value
-is <code class="docutils literal notranslate"><span class="pre">8</span></code>.</p>
+<dd><p>Number of pages in flight between each pair of localities. The value must be
+a power of two, <code class="docutils literal notranslate"><span class="pre">0</span></code> is the same as <code class="docutils literal notranslate"><span class="pre">1</span></code>. The default value is <code class="docutils literal notranslate"><span class="pre">8</span></code>.</p>
 </dd></dl>
 
 <dl class="std option">
