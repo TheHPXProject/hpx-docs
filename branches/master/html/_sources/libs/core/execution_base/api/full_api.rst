@@ -20,7 +20,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 .. toctree::
    :maxdepth: 1
 
-   /libs/core/execution_base/api/dependency_graph_hpx_execution_experimental_dependency_graph.rst
    /libs/core/execution_base/api/execution.rst
    /libs/core/execution_base/api/job_graph_hpx_execution_experimental_job_graph.rst
+   /libs/core/execution_base/api/dependency_graph_hpx_execution_experimental_dependency_graph.rst
    /libs/core/execution_base/api/is_executor_parameters.rst

@@ -20,5 +20,5 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 .. toctree::
    :maxdepth: 1
 
-   /libs/core/async_sycl/api/sycl_polling_helper.rst
    /libs/core/async_sycl/api/sycl_executor.rst
+   /libs/core/async_sycl/api/sycl_polling_helper.rst
