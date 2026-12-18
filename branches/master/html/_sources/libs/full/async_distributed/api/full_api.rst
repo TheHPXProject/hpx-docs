@@ -36,6 +36,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /libs/full/async_distributed/api/async_continue_callback_fwd.rst
    /libs/full/async_distributed/api/async_callback.rst
    /libs/full/async_distributed/api/async_continue.rst
+   /libs/full/async_distributed/api/component_host.rst
    /libs/full/async_distributed/api/async_continue_callback.rst
    /libs/full/async_distributed/api/dataflow_hpx_dataflow_distributed.rst
    /libs/full/async_distributed/api/continuation.rst

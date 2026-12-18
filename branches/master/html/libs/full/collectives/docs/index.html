@@ -420,6 +420,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../async_distributed/api/async_continue_callback_fwd.html">hpx/async_distributed/async_continue_callback_fwd.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../async_distributed/api/async_callback.html">hpx/async_distributed/async_callback.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../async_distributed/api/async_continue.html">hpx/async_distributed/async_continue.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../async_distributed/api/component_host.html">hpx/async_distributed/component_host.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../async_distributed/api/async_continue_callback.html">hpx/async_distributed/async_continue_callback.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../async_distributed/api/dataflow_hpx_dataflow_distributed.html">hpx::dataflow (distributed)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../async_distributed/api/continuation.html">hpx/async_distributed/continuation.hpp</a></li>
@@ -1460,6 +1461,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../components/component_storage/api/full_api.html">component_storage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/component_storage/api/migrate_to_storage.html">hpx/components/component_storage/migrate_to_storage.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html">hpx/components/component_storage/migrate_from_storage.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/component_storage/api/server_migrate_to_storage.html">hpx/components/component_storage/server/migrate_to_storage.hpp</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../components/process/api/full_api.html">process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1894,7 +1896,7 @@ call, whatever the operation, as described in the next section:</p>
 </pre></div>
 </div>
 <p>The complete program is
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/6f96553bb627ed53982b045589682a326a53e636/libs/full/collectives/examples/hierarchical_collectives.cpp">hierarchical_collectives.cpp</a>. It
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/5573b6ff3949458592ab575c1f2be5d09bce0a66/libs/full/collectives/examples/hierarchical_collectives.cpp">hierarchical_collectives.cpp</a>. It
 runs <code class="docutils literal notranslate"><span class="pre">hpx_main</span></code> on all localities, so start it on several localities, for
 example with <code class="docutils literal notranslate"><span class="pre">hpxrun.py</span> <span class="pre">-l</span> <span class="pre">4</span> <span class="pre">-t</span> <span class="pre">1</span> <span class="pre">bin/hierarchical_collectives</span> <span class="pre">--</span> <span class="pre">--arity=2</span></code>.</p>
 <p>A few rules apply to all hierarchical collectives:</p>
