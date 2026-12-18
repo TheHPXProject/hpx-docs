@@ -2023,26 +2023,14 @@ instance <code class="docutils literal notranslate"><span class="pre">hpx::equal
 with <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code>, see below).
 Possible values are <code class="docutils literal notranslate"><span class="pre">STD_SIMD</span></code> (the C++26 <code class="docutils literal notranslate"><span class="pre">std::simd</span></code> of <code class="docutils literal notranslate"><span class="pre">&lt;simd&gt;</span></code>, so far only in
 libstdc++ 16 and later, on x86), <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;experimental/simd&gt;</span></code> from
-libstdc++), <code class="docutils literal notranslate"><span class="pre">EVE</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV</span></code>, <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> and <code class="docutils literal notranslate"><span class="pre">NONE</span></code> (no data-parallel support).</p>
-<p>The default is the first of these that is supported:</p>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">STD_SIMD</span></code>, if <a class="reference internal" href="#cmdoption-arg-HPX_WITH_CXX_STANDARD"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_CXX_STANDARD</span></code></a> is 26 or later and the standard library has
-<code class="docutils literal notranslate"><span class="pre">&lt;simd&gt;</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RVV</span></code>, on RISC-V only, if the library is found or fetched (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_RVV=ON</span></code>) and the
-vector length is known: given, for instance with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH=RVV256</span></code>, or, unless
-cross-compiling, detected on the configuring machine. Otherwise the configuration prints a
-warning. The length has to be the one of the hardware <em>HPX</em> will run on.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code>, if the standard library has a complete <code class="docutils literal notranslate"><span class="pre">&lt;experimental/simd&gt;</span></code> whose
-native packs have more than one lane (with libstdc++ they have a single one on RISC-V). With
-Clang, only some versions of libstdc++ support AVX-512, which the configuration checks.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">EVE</span></code>, if it is found (<code class="docutils literal notranslate"><span class="pre">Eve_ROOT</span></code> as a CMake or environment variable, or the prefix paths)
-or fetched (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_EVE=ON</span></code>), and supports the target: it knows the instruction set
-the compiler targets and, unless cross-compiling, the configuring machine has it.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">NONE</span></code>. The configuration says why; it doesn’t when <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND</span></code> is set
-(<code class="docutils literal notranslate"><span class="pre">NONE</span></code> included).</p></li>
-</ol>
-<p><code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR=OFF</span></code> turns the data-parallel support off whatever the default is. To use
-<code class="docutils literal notranslate"><span class="pre">EVE</span></code> where <code class="docutils literal notranslate"><span class="pre">std::experimental::simd</span></code> is supported, set <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=EVE</span></code>.</p>
+libstdc++), <code class="docutils literal notranslate"><span class="pre">EVE</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV</span></code>, <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> and <code class="docutils literal notranslate"><span class="pre">NONE</span></code> (no data-parallel support). The default
+is <code class="docutils literal notranslate"><span class="pre">STD_SIMD</span></code> if <a class="reference internal" href="#cmdoption-arg-HPX_WITH_CXX_STANDARD"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_CXX_STANDARD</span></code></a> is 26 or later and the standard library has
+<code class="docutils literal notranslate"><span class="pre">&lt;simd&gt;</span></code>. Otherwise it is <code class="docutils literal notranslate"><span class="pre">EVE</span></code> if neither a backend nor <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR=OFF</span></code> was given,
+EVE is found (<code class="docutils literal notranslate"><span class="pre">Eve_ROOT</span></code> as a CMake or environment variable, or the prefix paths) or fetched
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_EVE=ON</span></code>), and EVE supports the target: it knows the instruction set the
+compiler targets and, unless cross-compiling, the configuring machine has it. Where EVE isn’t
+found or doesn’t support the target, the default is <code class="docutils literal notranslate"><span class="pre">NONE</span></code>, and the configuration says why;
+it doesn’t when <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND</span></code> is set (<code class="docutils literal notranslate"><span class="pre">NONE</span></code> included).</p>
 <p><code class="docutils literal notranslate"><span class="pre">RVV</span></code> uses the library <a class="reference external" href="https://github.com/TheHPXProject/rvv">rvv</a>, an implementation of
 <code class="docutils literal notranslate"><span class="pre">std::experimental::simd</span></code> for the RISC-V vector extension (RVV 1.0). It is fetched with
 <code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_RVV=ON</span></code> (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_RVV_TAG</span></code> selects the tag or branch, default:
@@ -2064,9 +2052,7 @@ algorithms are usually slower with it than with the <code class="docutils litera
 of the native vector packs (<code class="docutils literal notranslate"><span class="pre">simd</span></code> and <code class="docutils literal notranslate"><span class="pre">par_simd</span></code>) of the data-parallel backends <code class="docutils literal notranslate"><span class="pre">EVE</span></code>,
 <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE</span></code> and <code class="docutils literal notranslate"><span class="pre">RVV</span></code>. It isn’t offered with <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code>, whose native packs
 are always 32 bytes wide, nor without a backend (<code class="docutils literal notranslate"><span class="pre">NONE</span></code>); a value given there is ignored.
-Empty (the default) leaves the compiler’s default. With <code class="docutils literal notranslate"><span class="pre">RVV</span></code> the default is the vector length
-of the configuring machine, unless cross-compiling or building a binary package. The values
-depend on the target:</p>
+Empty (the default) leaves the compiler’s default. The values depend on the target:</p>
 <ul class="simple">
 <li><p>x86 (64 and 32 bit): <code class="docutils literal notranslate"><span class="pre">SSE2</span></code>, <code class="docutils literal notranslate"><span class="pre">SSE4.2</span></code>, <code class="docutils literal notranslate"><span class="pre">AVX</span></code>, <code class="docutils literal notranslate"><span class="pre">AVX2</span></code>, <code class="docutils literal notranslate"><span class="pre">AVX512</span></code> and <code class="docutils literal notranslate"><span class="pre">AUTO</span></code>. On
 32-bit x86, GCC and Clang also get <code class="docutils literal notranslate"><span class="pre">-mfpmath=sse</span></code>, so that the scalar floating-point math
