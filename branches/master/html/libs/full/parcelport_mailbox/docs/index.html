@@ -1792,7 +1792,7 @@ parcelport has to supply:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">environment</span></code>: <code class="docutils literal notranslate"><span class="pre">enabled()</span></code>, <code class="docutils literal notranslate"><span class="pre">rank()</span></code>, <code class="docutils literal notranslate"><span class="pre">size()</span></code> and
 <code class="docutils literal notranslate"><span class="pre">get_processor_name()</span></code> of the job,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">thread_multiple()</span></code>: whether several threads may call the library at the same
-time,</p></li>
+time; the thread that sends a parcel then starts the transfer itself,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">barrier()</span></code>: wait for all localities, and for all that was sent before,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>: its name, for messages and settings,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">verbose_variable</span></code>: the environment variable that has messages reported that
