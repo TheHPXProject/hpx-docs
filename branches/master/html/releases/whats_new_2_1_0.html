@@ -1886,16 +1886,18 @@ to keep that.</p></li>
 (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=RVV</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_DATAPAR_RVV</span></code>) using the
 library <a class="reference external" href="https://github.com/TheHPXProject/rvv">rvv</a>, which can be fetched
 with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_RVV=ON</span></code>. The vector length is fixed at compile time,
-for instance with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH=RVV512</span></code>. It isn’t chosen by
-default.</p></li>
-<li><p>Without C++26 <code class="docutils literal notranslate"><span class="pre">std::simd</span></code>, <code class="docutils literal notranslate"><span class="pre">EVE</span></code> is the default backend of the
-data-parallel algorithms where EVE is found (<code class="docutils literal notranslate"><span class="pre">Eve_ROOT</span></code> as a CMake or
-environment variable, or the prefix paths) or fetched
-(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_EVE=ON</span></code>) and supports the target; such builds had no
-data-parallel support before unless a backend was chosen. Where EVE isn’t
-found, the configuration says so and the backend stays <code class="docutils literal notranslate"><span class="pre">NONE</span></code>. Set
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=NONE</span></code> to keep the earlier behavior without the
-message.</p></li>
+for instance with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH=RVV512</span></code>; unless cross-compiling,
+it is detected if it isn’t given. It is the default backend on RISC-V where
+the library is found or fetched and the vector length is known.</p></li>
+<li><p>Without C++26 <code class="docutils literal notranslate"><span class="pre">std::simd</span></code>, <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> is the default backend
+of the data-parallel algorithms where the standard library supports
+<code class="docutils literal notranslate"><span class="pre">&lt;experimental/simd&gt;</span></code> (libstdc++, except on RISC-V). Otherwise it is
+<code class="docutils literal notranslate"><span class="pre">EVE</span></code>, where EVE is found (<code class="docutils literal notranslate"><span class="pre">Eve_ROOT</span></code> as a CMake or environment variable,
+or the prefix paths) or fetched (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_EVE=ON</span></code>) and supports the
+target. Such builds had no data-parallel support before unless a backend was
+chosen. Where none of them is available, the configuration says so and the
+backend stays <code class="docutils literal notranslate"><span class="pre">NONE</span></code>. Set <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=NONE</span></code> to keep the
+earlier behavior without the message.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">hpx::supervision::check_admission()</span></code> now rejects an epoch older than the
 target’s current one (see “Supervision Module” below). In particular,
 <code class="docutils literal notranslate"><span class="pre">check_admission(target)</span></code> with the default epoch <code class="docutils literal notranslate"><span class="pre">0</span></code> now returns
