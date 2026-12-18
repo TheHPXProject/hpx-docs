@@ -86,6 +86,7 @@ refer to the full documentation below.
    /libs/core/runtime_local/api/full_api.rst
    /libs/core/schedulers/api/full_api.rst
    /libs/core/serialization/api/full_api.rst
+   /libs/core/string_util/api/full_api.rst
    /libs/core/synchronization/api/full_api.rst
    /libs/core/tag_invoke/api/full_api.rst
    /libs/core/testing/api/full_api.rst

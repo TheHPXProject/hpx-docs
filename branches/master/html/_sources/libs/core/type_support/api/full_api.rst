@@ -21,3 +21,4 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    :maxdepth: 1
 
    /libs/core/type_support/api/identity_hpx_identity.rst
+   /libs/core/type_support/api/atomic_thread_fence.rst
