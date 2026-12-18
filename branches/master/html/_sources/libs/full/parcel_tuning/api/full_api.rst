@@ -21,5 +21,5 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    :maxdepth: 1
 
    /libs/full/parcel_tuning/api/parcel_settings.rst
-   /libs/full/parcel_tuning/api/transfers.rst
    /libs/full/parcel_tuning/api/peer_nodes.rst
+   /libs/full/parcel_tuning/api/transfers.rst
