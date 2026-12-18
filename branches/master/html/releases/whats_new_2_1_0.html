@@ -1753,6 +1753,7 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heap-algorithms">Heap algorithms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-in-other-repositories">Modules in other repositories</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supervision-module">Supervision Module</a></li>
@@ -1776,6 +1777,13 @@ algorithms are available without execution policies (<a class="reference externa
 Their <code class="docutils literal notranslate"><span class="pre">hpx::ranges</span></code> counterparts accept iterator/sentinel pairs or ranges,
 with optional comparators and projections. The range overloads return a
 <code class="docutils literal notranslate"><span class="pre">std::ranges::dangling</span></code> result for non-borrowed temporary ranges.</p>
+</section>
+<section id="modules-in-other-repositories">
+<h2>Modules in other repositories<a class="headerlink" href="#modules-in-other-repositories" title="Link to this heading">#</a></h2>
+<p>The new CMake option <code class="docutils literal notranslate"><span class="pre">HPX_WITH_EXTERNAL_MODULES</span></code> lists directories or git
+repositories with additional modules that are built as a part of <em>HPX</em>, including
+parcelports. The script <code class="docutils literal notranslate"><span class="pre">libs/create_external_module_skeleton.py</span></code> generates the
+skeleton of such a module. See <a class="reference internal" href="../contributing/modules.html#external-modules"><span class="std std-ref">Modules in other repositories</span></a>.</p>
 </section>
 <section id="breaking-changes">
 <h2>Breaking changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">#</a></h2>
@@ -1878,16 +1886,18 @@ to keep that.</p></li>
 (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=RVV</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_DATAPAR_RVV</span></code>) using the
 library <a class="reference external" href="https://github.com/TheHPXProject/rvv">rvv</a>, which can be fetched
 with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_RVV=ON</span></code>. The vector length is fixed at compile time,
-for instance with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH=RVV512</span></code>. It isn’t chosen by
-default.</p></li>
-<li><p>Without C++26 <code class="docutils literal notranslate"><span class="pre">std::simd</span></code>, <code class="docutils literal notranslate"><span class="pre">EVE</span></code> is the default backend of the
-data-parallel algorithms where EVE is found (<code class="docutils literal notranslate"><span class="pre">Eve_ROOT</span></code> as a CMake or
-environment variable, or the prefix paths) or fetched
-(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_EVE=ON</span></code>) and supports the target; such builds had no
-data-parallel support before unless a backend was chosen. Where EVE isn’t
-found, the configuration says so and the backend stays <code class="docutils literal notranslate"><span class="pre">NONE</span></code>. Set
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=NONE</span></code> to keep the earlier behavior without the
-message.</p></li>
+for instance with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH=RVV512</span></code>; unless cross-compiling,
+it is detected if it isn’t given. It is the default backend on RISC-V where
+the library is found or fetched and the vector length is known.</p></li>
+<li><p>Without C++26 <code class="docutils literal notranslate"><span class="pre">std::simd</span></code>, <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> is the default backend
+of the data-parallel algorithms where the standard library supports
+<code class="docutils literal notranslate"><span class="pre">&lt;experimental/simd&gt;</span></code> (libstdc++, except on RISC-V). Otherwise it is
+<code class="docutils literal notranslate"><span class="pre">EVE</span></code>, where EVE is found (<code class="docutils literal notranslate"><span class="pre">Eve_ROOT</span></code> as a CMake or environment variable,
+or the prefix paths) or fetched (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_EVE=ON</span></code>) and supports the
+target. Such builds had no data-parallel support before unless a backend was
+chosen. Where none of them is available, the configuration says so and the
+backend stays <code class="docutils literal notranslate"><span class="pre">NONE</span></code>. Set <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=NONE</span></code> to keep the
+earlier behavior without the message.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">hpx::supervision::check_admission()</span></code> now rejects an epoch older than the
 target’s current one (see “Supervision Module” below). In particular,
 <code class="docutils literal notranslate"><span class="pre">check_admission(target)</span></code> with the default epoch <code class="docutils literal notranslate"><span class="pre">0</span></code> now returns
@@ -1997,6 +2007,7 @@ target that is unknown locally, are still admitted (<a class="reference external
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heap-algorithms">Heap algorithms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-in-other-repositories">Modules in other repositories</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supervision-module">Supervision Module</a></li>

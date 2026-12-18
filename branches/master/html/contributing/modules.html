@@ -1752,6 +1752,8 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#support-for-c-20-modules">Support for C++20 modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-in-other-repositories">Modules in other repositories</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-circular-dependencies">Finding circular dependencies</a></li>
 </ul>
             </nav>
@@ -1767,13 +1769,20 @@ document.write(`
   <section id="module-structure">
 <span id="id2"></span><h1>Module structure<a class="headerlink" href="#module-structure" title="Link to this heading">#</a></h1>
 <p>This section explains the structure of an <em>HPX</em> module.</p>
-<p>The tool <a class="reference external" href="https://github.com/TheHPXProject/hpx/blob/master/libs/create_module_skeleton.py">create_library_skeleton.py</a>
-can be used to generate a basic skeleton. To create a library skeleton, run the
-tool in the <code class="docutils literal notranslate"><span class="pre">libs</span></code> subdirectory with the module name as an argument:</p>
-<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>./create_library_skeleton<span class="w"> </span>&lt;lib_name&gt;
+<p>The tool <a class="reference external" href="https://github.com/TheHPXProject/hpx/blob/master/libs/create_module_skeleton.py">create_module_skeleton.py</a>
+can be used to generate a basic skeleton. Run the tool in the <code class="docutils literal notranslate"><span class="pre">libs</span></code>
+subdirectory with the library that the module belongs to (<code class="docutils literal notranslate"><span class="pre">core</span></code> or <code class="docutils literal notranslate"><span class="pre">full</span></code>)
+and the name of the module as arguments:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>libs
+<span class="gp">$ </span>./create_module_skeleton.py<span class="w"> </span>&lt;core<span class="p">|</span>full&gt;<span class="w"> </span>&lt;module_name&gt;
 </pre></div>
 </div>
-<p>This creates a skeleton with the necessary files for an <em>HPX</em> module. It will not create any actual source files. The structure of this skeleton is as follows:</p>
+<p>This creates a skeleton with the necessary files for an <em>HPX</em> module, and adds the
+module to the files <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">modules.rst</span></code> of the library. The tool
+generates these two files, so they should not be edited. After a module was
+renamed or removed, <code class="docutils literal notranslate"><span class="pre">./create_module_skeleton.py</span> <span class="pre">&lt;core|full&gt;</span> <span class="pre">--recreate-index</span></code>
+recreates them. The tool will not create any actual source files. The structure of
+the skeleton is as follows:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&lt;lib_name&gt;/</span></code></p>
 <ul>
@@ -1845,6 +1854,10 @@ header files in most cases.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">COMPAT_HEADERS</span></code>: List of compatibility header files.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">DEPENDENCIES</span></code>: Libraries that this module depends on, such as other modules.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">CMAKE_SUBDIRS</span></code>: List of subdirectories to add to the module.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MACRO_HEADERS</span></code>: List of header files that define macros, see
+<a class="reference internal" href="#cxx-modules-headers"><span class="std std-ref">Support for C++20 modules</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">THIRD_PARTY_HEADERS</span></code>: List of headers of other libraries that the header
+files of the module include, see <a class="reference internal" href="#cxx-modules-headers"><span class="std std-ref">Support for C++20 modules</span></a>.</p></li>
 </ul>
 <p>The <code class="docutils literal notranslate"><span class="pre">include</span></code> directory should contain only headers that other libraries need.
 For each of those headers, an automatic header test to check for self
@@ -1863,6 +1876,117 @@ automatically be processed by Doxygen and included into the documentation.</p>
 <p>Tests are placed in suitable subdirectories of <code class="docutils literal notranslate"><span class="pre">tests</span></code>.</p>
 <p>When in doubt, consult existing modules for examples on how to structure the
 module.</p>
+<section id="support-for-c-20-modules">
+<span id="cxx-modules-headers"></span><h2>Support for C++20 modules<a class="headerlink" href="#support-for-c-20-modules" title="Link to this heading">#</a></h2>
+<p>If <em>HPX</em> is built with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_CXX_MODULES=ON</span></code>, the headers of all modules
+that set <code class="docutils literal notranslate"><span class="pre">GLOBAL_HEADER_MODULE_GEN</span> <span class="pre">ON</span></code> become part of the C++ modules
+<code class="docutils literal notranslate"><span class="pre">HPX.Core</span></code> and <code class="docutils literal notranslate"><span class="pre">HPX.Full</span></code>. This includes <a class="reference internal" href="#external-modules"><span class="std std-ref">external modules</span></a>. The headers need some preparation:</p>
+<ul class="simple">
+<li><p>Mark what should be visible outside of the module with
+<code class="docutils literal notranslate"><span class="pre">HPX_CXX_CORE_EXPORT</span></code> (in <code class="docutils literal notranslate"><span class="pre">libs/core</span></code>) or <code class="docutils literal notranslate"><span class="pre">HPX_CXX_EXPORT</span></code> (in
+<code class="docutils literal notranslate"><span class="pre">libs/full</span></code>).</p></li>
+<li><p>Wrap the <code class="docutils literal notranslate"><span class="pre">#include</span></code> of standard headers in <code class="docutils literal notranslate"><span class="pre">#if</span>
+<span class="pre">defined(HPX_HAVE_TEXTUAL_STD_INCLUDES)</span></code>, except for those that define macros.
+<a class="reference external" href="https://www.cmake.org">CMake</a> finds these headers and adds them to the generated file
+<code class="docutils literal notranslate"><span class="pre">hpx/config/std_headers.hpp</span></code>.</p></li>
+<li><p>List the headers of other libraries as <code class="docutils literal notranslate"><span class="pre">THIRD_PARTY_HEADERS</span></code> of
+<code class="docutils literal notranslate"><span class="pre">add_hpx_module</span></code>, for instance <code class="docutils literal notranslate"><span class="pre">THIRD_PARTY_HEADERS</span> <span class="pre">my_library.h</span></code>. They are
+added to the generated file <code class="docutils literal notranslate"><span class="pre">hpx/config/third_party_headers.hpp</span></code>.</p></li>
+<li><p>C++ modules don’t export macros. List the header files that define them as
+<code class="docutils literal notranslate"><span class="pre">MACRO_HEADERS</span></code>, in addition to <code class="docutils literal notranslate"><span class="pre">HEADERS</span></code>.</p></li>
+</ul>
+</section>
+<section id="modules-in-other-repositories">
+<span id="external-modules"></span><h2>Modules in other repositories<a class="headerlink" href="#modules-in-other-repositories" title="Link to this heading">#</a></h2>
+<p>Modules don’t have to be part of the <em>HPX</em> repository. <em>HPX</em> builds the modules
+of all repositories listed in the <a class="reference external" href="https://www.cmake.org">CMake</a> option
+<a class="reference internal" href="../manual/building_hpx.html#cmdoption-arg-HPX_WITH_EXTERNAL_MODULES"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_EXTERNAL_MODULES</span></code></a> as if they were its own:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>cmake<span class="w"> </span>-DHPX_WITH_EXTERNAL_MODULES<span class="o">=</span><span class="s2">&quot;/path/to/modules;https://example.org/more.git#v1.0&quot;</span><span class="w"> </span>...
+</pre></div>
+</div>
+<p>An entry is a directory, or the URL of a git repository. The URL can be followed
+by <code class="docutils literal notranslate"><span class="pre">#</span></code> and a tag or a commit. Without it, <em>HPX</em> uses the latest commit of the
+repository’s default branch, and looks for a newer one each time <a class="reference external" href="https://www.cmake.org">CMake</a> runs.
+This needs the network, unless <code class="docutils literal notranslate"><span class="pre">FETCHCONTENT_UPDATES_DISCONNECTED=ON</span></code> is set.
+Use a tag or a commit if a build has to be reproducible.</p>
+<p>The modules become part of the <em>HPX</em> libraries: applications include their
+headers (<code class="docutils literal notranslate"><span class="pre">hpx/modules/&lt;module&gt;.hpp</span></code>) and link to <code class="docutils literal notranslate"><span class="pre">HPX::hpx</span></code> as usual, also
+with an installed <em>HPX</em>. This way a repository can also contain a parcelport.</p>
+<p>Such a repository has the same structure as <em>HPX</em>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx_external_modules.cmake</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cmake/</span></code> (optional)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libs/core/&lt;module&gt;/</span></code> (for modules of the core library)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libs/full/&lt;module&gt;/</span></code> (for modules of the full library)</p></li>
+</ul>
+<p>A repository can have modules for only one of the two libraries. The modules are
+written like those of <em>HPX</em> and use <code class="docutils literal notranslate"><span class="pre">add_hpx_module</span></code>. <em>HPX</em> adds them after its
+own modules. They can depend on modules of <em>HPX</em>, but not the other way around.</p>
+<p>The tool <a class="reference external" href="https://github.com/TheHPXProject/hpx/blob/master/libs/create_external_module_skeleton.py">create_external_module_skeleton.py</a>
+generates the skeleton of a module in such a repository:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>libs/create_external_module_skeleton.py<span class="w"> </span>&lt;repository&gt;<span class="w"> </span>&lt;core<span class="p">|</span>full&gt;<span class="w"> </span>&lt;module&gt;
+</pre></div>
+</div>
+<p>It creates the repository if needed, and adds the module to
+<code class="docutils literal notranslate"><span class="pre">hpx_external_modules.cmake</span></code>. The skeleton of the module is the same as for the
+modules of <em>HPX</em>. Use <code class="docutils literal notranslate"><span class="pre">--copyright</span></code> to set the copyright holder.</p>
+<p>For a new repository, the tool also creates a <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>. It fetches <em>HPX</em>
+and builds it with the modules of the repository, so that they can be developed
+and tested without any other preparation:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>cmake<span class="w"> </span>-S<span class="w"> </span>&lt;repository&gt;<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DHPX_WITH_TESTS<span class="o">=</span>ON<span class="w"> </span>-DHPX_WITH_TESTS_HEADERS<span class="o">=</span>ON
+<span class="gp">$ </span>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>check
+</pre></div>
+</div>
+<p>The target <code class="docutils literal notranslate"><span class="pre">check</span></code> builds and runs the tests of these modules only. The file
+contains the commit of <em>HPX</em> to use, <code class="docutils literal notranslate"><span class="pre">-DHPX_COMMIT=&lt;commit&gt;</span></code> selects another one,
+and <code class="docutils literal notranslate"><span class="pre">-DFETCHCONTENT_SOURCE_DIR_HPX=&lt;directory&gt;</span></code> uses existing sources. <em>HPX</em>
+ignores this file if the repository is listed in <code class="docutils literal notranslate"><span class="pre">HPX_WITH_EXTERNAL_MODULES</span></code>.</p>
+<p>The tool also creates a GitHub workflow, <code class="docutils literal notranslate"><span class="pre">.github/workflows/tests.yml</span></code>, which
+does the same for each pull request. Every night, it tests the modules with the
+current <code class="docutils literal notranslate"><span class="pre">master</span></code> branch of <em>HPX</em>.</p>
+<p>The file <code class="docutils literal notranslate"><span class="pre">hpx_external_modules.cmake</span></code> lists the modules, and defines their
+options:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">hpx_add_external_modules</span><span class="p">(</span>
+<span class="w">  </span><span class="s">my_modules</span>
+<span class="w">  </span><span class="s">MINIMUM_HPX_VERSION</span><span class="w"> </span><span class="s">2.1.0</span>
+<span class="w">  </span><span class="s">CORE</span><span class="w"> </span><span class="s">my_module</span>
+<span class="w">  </span><span class="s">FULL</span><span class="w"> </span><span class="s">parcelport_my_network</span>
+<span class="w">  </span><span class="s">PACKAGE_INCLUDES</span><span class="w"> </span><span class="s">HPX_SetupMyModule</span>
+<span class="p">)</span>
+
+<span class="nb">hpx_option</span><span class="p">(</span><span class="s">HPX_WITH_PARCELPORT_MY_NETWORK</span><span class="w"> </span><span class="s">BOOL</span><span class="w"> </span><span class="s2">&quot;Enable my parcelport.&quot;</span><span class="w"> </span><span class="s">OFF</span><span class="p">)</span>
+<span class="nb">if</span><span class="p">(</span><span class="s">HPX_WITH_PARCELPORT_MY_NETWORK</span><span class="p">)</span>
+<span class="w">  </span><span class="nb">hpx_add_config_define</span><span class="p">(</span><span class="s">HPX_HAVE_PARCELPORT_MY_NETWORK</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MINIMUM_HPX_VERSION</span></code>: The oldest version of <em>HPX</em> that the modules work with.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CORE</span></code>, <code class="docutils literal notranslate"><span class="pre">FULL</span></code>: The modules in <code class="docutils literal notranslate"><span class="pre">libs/core</span></code> and <code class="docutils literal notranslate"><span class="pre">libs/full</span></code>. Leave out the
+one that the repository has no modules for. The modules in <code class="docutils literal notranslate"><span class="pre">libs/full</span></code> are left
+out if <em>HPX</em> is built with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DISTRIBUTED_RUNTIME=OFF</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PACKAGE_INCLUDES</span></code>: Files in the directory <code class="docutils literal notranslate"><span class="pre">cmake</span></code> (without the extension
+<code class="docutils literal notranslate"><span class="pre">.cmake</span></code>) that <code class="docutils literal notranslate"><span class="pre">find_package(HPX)</span></code> includes as well.</p></li>
+</ul>
+<p>The directory <code class="docutils literal notranslate"><span class="pre">cmake</span></code> is added to the module path of <a class="reference external" href="https://www.cmake.org">CMake</a> and is installed
+together with the <a class="reference external" href="https://www.cmake.org">CMake</a> files of <em>HPX</em>. Its files, like the modules, need names
+that <em>HPX</em> doesn’t use.</p>
+<p>A parcelport has to add itself to <code class="docutils literal notranslate"><span class="pre">HPX_STATIC_PARCELPORT_PLUGINS</span></code> in the
+<code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> of its module, as the parcelports of <em>HPX</em> do, and needs a
+priority that no other parcelport has. <em>HPX</em> reports an error if
+<code class="docutils literal notranslate"><span class="pre">hpx_external_modules.cmake</span></code> changes that list, as this is too early.</p>
+<p>There are some limitations:</p>
+<ul class="simple">
+<li><p>The documentation of <em>HPX</em> doesn’t include the one of external modules.</p></li>
+<li><p>Building the tests of <em>HPX</em> with an installed <em>HPX</em> leaves out those of external
+modules.</p></li>
+<li><p>Modules use interfaces of <em>HPX</em> that can change at any time. Between two
+releases the version of <em>HPX</em> stays the same, so <code class="docutils literal notranslate"><span class="pre">MINIMUM_HPX_VERSION</span></code> can’t
+detect this. Test the modules with a fixed commit of <em>HPX</em>.</p></li>
+</ul>
+<p>The directory <code class="docutils literal notranslate"><span class="pre">tests/unit/build/external_modules/repository</span></code> contains a small
+example.</p>
+</section>
 <section id="finding-circular-dependencies">
 <h2>Finding circular dependencies<a class="headerlink" href="#finding-circular-dependencies" title="Link to this heading">#</a></h2>
 <p>Our CI will perform a check to see if there are circular dependencies between
@@ -1948,6 +2072,8 @@ long list of paths from <code class="docutils literal notranslate"><span class="
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#support-for-c-20-modules">Support for C++20 modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-in-other-repositories">Modules in other repositories</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-circular-dependencies">Finding circular dependencies</a></li>
 </ul>
   </nav></div>

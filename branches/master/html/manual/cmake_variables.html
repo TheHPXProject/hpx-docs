@@ -1809,6 +1809,7 @@ includes the comprehensive list.</p>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_CXX_MODULES-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_CXX_MODULES:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_CXX_MODULE_STD-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_CXX_MODULE_STD:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_CXX_STANDARD-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_CXX_STANDARD:STRING</span></code></a></p></li>
+<li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DATAPAR-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND:STRING</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DEPRECATION_WARNINGS-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DEPRECATION_WARNINGS:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DISABLED_SIGNAL_EXCEPTION_HANDLERS-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DISABLED_SIGNAL_EXCEPTION_HANDLERS:BOOL</span></code></a></p></li>
@@ -1919,9 +1920,15 @@ includes the comprehensive list.</p>
 </dd></dl>
 
 <dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR-BOOL">
+<span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR:BOOL</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR-BOOL" title="Link to this definition">#</a></dt>
+<dd><p>Enable data parallel algorithm support using std experimental/simd (default: ON)</p>
+</dd></dl>
+
+<dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING">
 <span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_BACKEND:STRING</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING" title="Link to this definition">#</a></dt>
-<dd><p>Define which vectorization library should be used. Options are: EVE, STD_SIMD (C++26 std::simd), STD_EXPERIMENTAL_SIMD, SVE, RVV, EMULATE, NONE (default: STD_SIMD if the standard library has &lt;simd&gt; with C++26, otherwise EVE if it is found or fetched and supports the target, NONE otherwise)</p>
+<dd><p>Define which vectorization library should be used. Options are: EVE, STD_SIMD (C++26 std::simd), STD_EXPERIMENTAL_SIMD, SVE, RVV, EMULATE, NONE (default: the first one supported of STD_SIMD (with C++26 only), RVV (on RISC-V, if it is found or fetched and the vector length is known), STD_EXPERIMENTAL_SIMD, EVE (if it is found or fetched), NONE)</p>
 </dd></dl>
 
 <dl class="std option">
@@ -2110,6 +2117,7 @@ includes the comprehensive list.</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_ASIO_TAG-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_ASIO_TAG:STRING</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_COMPILE_ONLY_TESTS-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_COMPILE_ONLY_TESTS:BOOL</span></code></a></p></li>
+<li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH:STRING</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DISTRIBUTED_RUNTIME-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DISTRIBUTED_RUNTIME:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DOCUMENTATION-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DOCUMENTATION:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DOCUMENTATION_OUTPUT_FORMATS-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DOCUMENTATION_OUTPUT_FORMATS:STRING</span></code></a></p></li>
@@ -2154,6 +2162,12 @@ includes the comprehensive list.</p>
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_COMPILE_ONLY_TESTS-BOOL">
 <span class="sig-name descname"><span class="pre">HPX_WITH_COMPILE_ONLY_TESTS:BOOL</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_COMPILE_ONLY_TESTS-BOOL" title="Link to this definition">#</a></dt>
 <dd><p>Create build system support for compile time only HPX tests (default ON)</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_ARCH-STRING">
+<span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_ARCH:STRING</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH-STRING" title="Link to this definition">#</a></dt>
+<dd><p>Instruction set to compile HPX and its dependents for, which sets the native vector width: SSE2, SSE4.2, AVX, AVX2, AVX512, AUTO (the widest of these that the CPU and the operating system of the configuring machine support), native (-march=native); empty uses the compiler’s default (default: “”, with RVV the vector length of the configuring machine if it is known)</p>
 </dd></dl>
 
 <dl class="std option">
@@ -2861,6 +2875,7 @@ includes the comprehensive list.</p>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_SERIALIZATION_WITH_BOOST_TYPES-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_SERIALIZATION_WITH_BOOST_TYPES:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_SERIALIZATION_WITH_SUPPORTS_ENDIANESS-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_SERIALIZATION_WITH_SUPPORTS_ENDIANESS:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_TOPOLOGY_WITH_ADDITIONAL_HWLOC_TESTING-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_TOPOLOGY_WITH_ADDITIONAL_HWLOC_TESTING:BOOL</span></code></a></p></li>
+<li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_EXTERNAL_MODULES-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_EXTERNAL_MODULES:STRING</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_POWER_COUNTER-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_POWER_COUNTER:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_SUPERVISION-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_SUPERVISION:BOOL</span></code></a></p></li>
 </ul>
@@ -2968,6 +2983,12 @@ includes the comprehensive list.</p>
 </div></blockquote>
 <p>option supporting better testing - do not enable under normal circumstances.
 (default: OFF)</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_EXTERNAL_MODULES-STRING">
+<span class="sig-name descname"><span class="pre">HPX_WITH_EXTERNAL_MODULES:STRING</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_EXTERNAL_MODULES-STRING" title="Link to this definition">#</a></dt>
+<dd><p>List of repositories with additional modules to build as a part of HPX. Each is a directory, or the URL of a git repository, optionally with a tag or commit: &lt;url&gt;#&lt;tag&gt; (default: empty)</p>
 </dd></dl>
 
 <dl class="std option">
