@@ -1773,6 +1773,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-task-size-chunk-size-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-components-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.components</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-parcel-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.parcel</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#localities-on-several-networks">Localities on several networks</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-agas-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.agas</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-commandline-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.commandline</span></code> configuration section</a></li>
 </ul>
@@ -3316,7 +3317,10 @@ values are specified (for instance, using the <a class="reference internal" href
 line option). The expected format is any valid IP address or domain name
 format that can be resolved into an IP address. The default depends on
 the compile time preprocessor constant <code class="docutils literal notranslate"><span class="pre">HPX_INITIAL_IP_ADDRESS</span></code>
-(<code class="docutils literal notranslate"><span class="pre">&quot;127.0.0.1&quot;</span></code>).</p></td>
+(<code class="docutils literal notranslate"><span class="pre">&quot;127.0.0.1&quot;</span></code>). A <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> that is reachable on several
+networks can be given a comma separated list of addresses (for instance,
+<code class="docutils literal notranslate"><span class="pre">accel-host,lan-host</span></code>) for the TCP parcelport, see
+<a class="reference internal" href="#tcp-multiple-addresses"><span class="std std-ref">Localities on several networks</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.port</span></code></p></td>
 <td><p>This property defines the default IP port to be used for the <a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">parcel</span></a> layer
@@ -3478,6 +3482,7 @@ operations. The default is <code class="docutils literal notranslate"><span clas
 <span class="na">max_message_size</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="s">${HPX_PARCEL_TCP_MAX_MESSAGE_SIZE:$[hpx.parcel.max_message_size]}</span>
 <span class="na">max_outbound_message_size</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="s">${HPX_PARCEL_TCP_MAX_OUTBOUND_MESSAGE_SIZE:$[hpx.parcel.max_outbound_message_size]}</span>
 <span class="na">max_background_threads</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="s">${HPX_PARCEL_TCP_MAX_BACKGROUND_THREADS:$[hpx.parcel.max_background_threads]}</span>
+<span class="na">connect_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_TCP_CONNECT_TIMEOUT:10000}</span>
 </pre></div>
 </div>
 <div class="pst-scrollable-table-container"><table class="table" id="ini-hpx-parcel-tcp">
@@ -3549,6 +3554,14 @@ taken from <code class="docutils literal notranslate"><span class="pre">hpx.parc
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.tcp.max_background_threads</span></code></p></td>
 <td><p>This property defines how many cores should be used to perform background
 operations. The default is taken from <code class="docutils literal notranslate"><span class="pre">hpx.parcel.max_background_threads</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.tcp.connect_timeout</span></code></p></td>
+<td><p>This property defines the time limit (in milliseconds) of one attempt to
+connect to a <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> that has several addresses (see
+<a class="reference internal" href="#tcp-multiple-addresses"><span class="std std-ref">Localities on several networks</span></a>): the addresses that have not answered
+when it expires count as unreachable. <code class="docutils literal notranslate"><span class="pre">0</span></code> leaves the time limit to the
+operating system. It does not apply to localities with a single address,
+which are connected to as before. The default is <code class="docutils literal notranslate"><span class="pre">10000</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -3732,6 +3745,49 @@ set to <code class="docutils literal notranslate"><span class="pre">ON</span></c
 </pre></div>
 </div>
 </section>
+<section id="localities-on-several-networks">
+<span id="tcp-multiple-addresses"></span><h4>Localities on several networks<a class="headerlink" href="#localities-on-several-networks" title="Link to this heading">#</a></h4>
+<p>A host can be attached to more than one network, for instance to a LAN and to
+a separate network that connects it to accelerator nodes. If the
+<a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> running there is to be reached from localities started on
+machines of either network, it has to be reachable under more than one
+address. For the TCP parcelport, <code class="docutils literal notranslate"><span class="pre">hpx.parcel.address</span></code> (and with it
+<a class="reference internal" href="#cmdoption-hpx-hpx"><code class="xref std std-option docutils literal notranslate"><span class="pre">--hpx:hpx</span></code></a>), as well as <code class="docutils literal notranslate"><span class="pre">hpx.agas.address</span></code> (<a class="reference internal" href="#cmdoption-hpx-agas"><code class="xref std std-option docutils literal notranslate"><span class="pre">--hpx:agas</span></code></a>,
+<code class="docutils literal notranslate"><span class="pre">HPX_AGAS_SERVER_ADDRESS</span></code>), accept a comma separated list of addresses or
+host names. All addresses share one port, which may be given once at the end
+of the list:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>./app<span class="w"> </span>--hpx:hpx<span class="o">=</span>accel-host,lan-host:7910<span class="w"> </span>--hpx:expect-connecting-localities
+</pre></div>
+</div>
+<p>A <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> that is given a single address behaves exactly as it always
+did: it listens on that address only, and that address is the one it
+advertises.</p>
+<p>A <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> that is given several addresses listens on all network
+interfaces (on the IPv4 wildcard address, or on the IPv6 one, which accepts
+IPv4 connections as well, if one of the addresses is an IPv6 address). It
+advertises the list it was given, so the list must contain only addresses
+under which the host can be reached. Make sure that the port isn’t reachable
+from networks it shouldn’t be reached from, for instance with a firewall.</p>
+<p>Another <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> that connects to it tries all of its addresses at the
+same time and uses whichever connection is established first. An address that
+can’t be reached from there (because it belongs to a network the connecting
+host isn’t attached to) doesn’t delay the connection. The address that worked
+is tried first, and alone, the next time a connection to the same
+<a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> is made; if that fails, all addresses are tried again. An
+attempt is limited by <code class="docutils literal notranslate"><span class="pre">hpx.parcel.tcp.connect_timeout</span></code>. As for a single
+address, a refused connection is retried for a while (the destination may
+still be starting); addresses that did not answer within the time limit are
+not tried again in the same attempt. With <code class="docutils literal notranslate"><span class="pre">hpx.enable_fault_tolerance</span></code>, a
+destination is reported as gone only if none of its addresses could be
+reached.</p>
+<p>A <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> started with
+<code class="docutils literal notranslate"><span class="pre">hpx::components::process::launch_connecting_locality</span></code> gets the list of the
+launching <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> in <code class="docutils literal notranslate"><span class="pre">HPX_AGAS_SERVER_ADDRESS</span></code>, so it can connect to
+it from either network.</p>
+<p>Localities that use lists of addresses can’t exchange messages with localities
+built with an older version of <em>HPX</em>: the serialized form of a TCP
+<a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> address has changed.</p>
+</section>
 <section id="the-hpx-agas-configuration-section">
 <h4>The <code class="docutils literal notranslate"><span class="pre">hpx.agas</span></code> configuration section<a class="headerlink" href="#the-hpx-agas-configuration-section" title="Link to this heading">#</a></h4>
 <div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.agas]</span>
@@ -3758,7 +3814,9 @@ other values are specified (for instance, using the <a class="reference internal
 command line option). The expected format is any valid IP address or
 domain name format that can be resolved into an IP address. The default
 depends on the compile time preprocessor constant
-<code class="docutils literal notranslate"><span class="pre">HPX_INITIAL_IP_ADDRESS</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;127.0.0.1&quot;</span></code>).</p></td>
+<code class="docutils literal notranslate"><span class="pre">HPX_INITIAL_IP_ADDRESS</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;127.0.0.1&quot;</span></code>). If the <a class="reference internal" href="../terminology.html#term-AGAS"><span class="xref std std-term">AGAS</span></a> root
+server is reachable on several networks, this is a comma separated list
+of its addresses, see <a class="reference internal" href="#tcp-multiple-addresses"><span class="std std-ref">Localities on several networks</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.agas.port</span></code></p></td>
 <td><p>This property defines the default IP port to be used for the <a class="reference internal" href="../terminology.html#term-AGAS"><span class="xref std std-term">AGAS</span></a>
@@ -4521,14 +4579,19 @@ one of the localities the application runs on.</p>
 <dt class="sig sig-object std" id="cmdoption-hpx-hpx">
 <span class="sig-name descname"><span class="pre">--hpx:hpx</span></span><span class="sig-prename descclassname"> <span class="pre">arg</span></span><a class="headerlink" href="#cmdoption-hpx-hpx" title="Link to this definition">#</a></dt>
 <dd><p>The IP address the <em>HPX</em> parcelport is listening on, expected format:
-<code class="docutils literal notranslate"><span class="pre">address:port</span></code> (default: <code class="docutils literal notranslate"><span class="pre">127.0.0.1:7910</span></code>).</p>
+<code class="docutils literal notranslate"><span class="pre">address:port</span></code> (default: <code class="docutils literal notranslate"><span class="pre">127.0.0.1:7910</span></code>). A <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> that is
+reachable on several networks is given a comma separated list of addresses
+that share one port, <code class="docutils literal notranslate"><span class="pre">address1,address2:port</span></code> (see
+<a class="reference internal" href="#tcp-multiple-addresses"><span class="std std-ref">Localities on several networks</span></a>).</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-hpx-agas">
 <span class="sig-name descname"><span class="pre">--hpx:agas</span></span><span class="sig-prename descclassname"> <span class="pre">arg</span></span><a class="headerlink" href="#cmdoption-hpx-agas" title="Link to this definition">#</a></dt>
 <dd><p>The IP address the <a class="reference internal" href="../terminology.html#term-AGAS"><span class="xref std std-term">AGAS</span></a> root server is running on, expected format:
-<code class="docutils literal notranslate"><span class="pre">address:port</span></code> (default: <code class="docutils literal notranslate"><span class="pre">127.0.0.1:7910</span></code>).</p>
+<code class="docutils literal notranslate"><span class="pre">address:port</span></code> (default: <code class="docutils literal notranslate"><span class="pre">127.0.0.1:7910</span></code>). If it is reachable on
+several networks, a comma separated list of its addresses that share one
+port, <code class="docutils literal notranslate"><span class="pre">address1,address2:port</span></code>.</p>
 </dd></dl>
 
 <dl class="std option">
@@ -5277,6 +5340,7 @@ activated.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-task-size-chunk-size-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-components-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.components</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-parcel-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.parcel</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#localities-on-several-networks">Localities on several networks</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-agas-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.agas</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-commandline-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.commandline</span></code> configuration section</a></li>
 </ul>
