@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx::is_bind_expression" href="is_bind_expression_hpx_is_bind_expression.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1801,7 +1801,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-functional-traits-binary-operation-hpp">
+  <span class="target" id="binary-operation-8hpp"></span><section id="hpx-functional-traits-binary-operation-hpp">
 <span id="modules-hpx-functional-traits-binary-operation-hpp-api"></span><h1>hpx/functional/traits/binary_operation.hpp<a class="headerlink" href="#hpx-functional-traits-binary-operation-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/functional/traits/binary_operation.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1976,7 +1976,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4I000EN3hpx6traits19binary_operation_ofE">
 <span id="_CPPv3I000EN3hpx6traits19binary_operation_ofE"></span><span id="_CPPv2I000EN3hpx6traits19binary_operation_ofE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Op</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Enable</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhpx_1_1traits_1_1binary__operation__of"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">binary_operation_of</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">integral_constant</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hpx6traits16binary_operationE" title="hpx::traits::binary_operation"><span class="n"><span class="pre">binary_operation</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx6traits16binary_operationE" title="hpx::traits::binary_operation"><span class="n"><span class="pre">binary_operation</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hpx6traits16binary_operation4noneE" title="hpx::traits::binary_operation::none"><span class="n"><span class="pre">none</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I000EN3hpx6traits19binary_operation_ofE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;binary_operation.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#binary-operation-8hpp"><span class="std std-ref">binary_operation.hpp</span></a>&gt;</em></div>
 <p>The operation the function object <em>Op</em> applies to two values of type <em>T</em>. The algorithms then apply the operation themselves, for instance to packs of values in the data-parallel algorithms, or pass the corresponding operation to another library, instead of calling <em>Op</em> for each pair of elements.</p>
 <p>Specialize it for a function object type deriving from std::integral_constant&lt;binary_operation, binary_operation::…&gt;. A function object that converts its arguments to another type first (as std::plus&lt;U&gt; does) may change the result, it counts only for its own type. Wrappers of function objects (see underlying_function) apply the operation of the function object they wrap.</p>
 <p>The result is the result of the operation converted to <em>T</em>, which is how the algorithms use it (they store it as <em>T</em>, and packs of <em>T</em> compute in <em>T</em>): for unsigned char, std::minus&lt;unsigned char&gt; gives 0 - 1 as 255, where a - b gives the int -1; both are 255 as unsigned char. A function object whose result differs from the operation’s result after that conversion must not be specialized. </p>
@@ -2107,7 +2107,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

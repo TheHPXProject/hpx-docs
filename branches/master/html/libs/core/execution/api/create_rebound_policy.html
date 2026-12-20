@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx::execution::experimental::dynamic_chunk_size" href="dynamic_chunk_size_hpx_execution_experimental_dynamic_chunk_size.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1799,13 +1799,13 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-execution-executors-create-rebound-policy-hpp">
+  <span class="target" id="create-rebound-policy-8hpp"></span><section id="hpx-execution-executors-create-rebound-policy-hpp">
 <span id="modules-hpx-execution-executors-create-rebound-policy-hpp-api"></span><h1>hpx/execution/executors/create_rebound_policy.hpp<a class="headerlink" href="#hpx-execution-executors-create-rebound-policy-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/execution/executors/create_rebound_policy.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
 <em>HPX</em> API.</p>
 <p>create_rebound_policy and the per-axis construction customization points it dispatches to. </p>
-<p>rebind_executor.hpp includes this header, so code that includes rebind_executor.hpp directly still gets create_rebound_policy. </p>
+<p><a class="reference internal" href="rebind_executor.html#rebind-executor-8hpp"><span class="std std-ref">rebind_executor.hpp</span></a> includes this header, so code that includes <a class="reference internal" href="rebind_executor.html#rebind-executor-8hpp"><span class="std std-ref">rebind_executor.hpp</span></a> directly still gets create_rebound_policy. </p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv43hpx">
 <span id="_CPPv33hpx"></span><span id="_CPPv23hpx"></span><span id="hpx"></span><span class="target" id="namespacehpx"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hpx</span></span></span><br /></dt>
@@ -1851,7 +1851,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4I00EN3hpx9execution12experimental33construct_rebound_policy_executorE">
 <span id="_CPPv3I00EN3hpx9execution12experimental33construct_rebound_policy_executorE"></span><span id="_CPPv2I00EN3hpx9execution12experimental33construct_rebound_policy_executorE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Policy</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Executor</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhpx_1_1execution_1_1experimental_1_1construct__rebound__policy__executor"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">construct_rebound_policy_executor</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hpx9execution12experimental33construct_rebound_policy_executorE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;create_rebound_policy.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#create-rebound-policy-8hpp"><span class="std std-ref">create_rebound_policy.hpp</span></a>&gt;</em></div>
 <p>Customization point controlling how an execution policy rebound to a new executor is constructed from the original policy. </p>
 <p><a class="reference internal" href="rebind_policy.html#structhpx_1_1execution_1_1experimental_1_1rebind__policy__executor"><span class="std std-ref">rebind_policy_executor</span></a> only computes the rebound type. A policy that carries additional state, or that cannot be constructed from just (executor, parameters), specializes this template to build the rebound policy itself. <code class="docutils literal notranslate"><span class="pre">call</span></code> receives the original policy, forwarded with the value category it was passed with, so any such state can be carried over, and the new executor.</p>
 <p><code class="docutils literal notranslate"><span class="pre">call</span></code> must return exactly rebind_policy_executor_t&lt;Policy, Executor&gt;. It must also be SFINAE-friendly: create_rebound_policy_executor checks the call in a requires expression, so a specialization that can’t handle some arguments has to make the call expression itself ill-formed, for example by constraining <code class="docutils literal notranslate"><span class="pre">call</span></code> or by giving it a return type that depends on its own template parameters. A failure inside the body of <code class="docutils literal notranslate"><span class="pre">call</span></code>, or in a member declaration that depends only on Policy and Executor, is a hard error.</p>
@@ -1878,7 +1878,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4I00EN3hpx9execution12experimental35construct_rebound_policy_parametersE">
 <span id="_CPPv3I00EN3hpx9execution12experimental35construct_rebound_policy_parametersE"></span><span id="_CPPv2I00EN3hpx9execution12experimental35construct_rebound_policy_parametersE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Policy</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Parameters</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhpx_1_1execution_1_1experimental_1_1construct__rebound__policy__parameters"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">construct_rebound_policy_parameters</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hpx9execution12experimental35construct_rebound_policy_parametersE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;create_rebound_policy.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#create-rebound-policy-8hpp"><span class="std std-ref">create_rebound_policy.hpp</span></a>&gt;</em></div>
 <p>Customization point controlling how an execution policy rebound to new executor parameters is constructed from the original policy. </p>
 <p>Mirrors <a class="reference internal" href="#structhpx_1_1execution_1_1experimental_1_1construct__rebound__policy__executor"><span class="std std-ref">construct_rebound_policy_executor</span></a> along the parameters axis, with the same requirements: <code class="docutils literal notranslate"><span class="pre">call</span></code> must return exactly rebind_policy_parameters_t&lt;Policy, Parameters&gt; and be SFINAE-friendly.</p>
 <p>The default constructs the rebound policy from the original policy’s executor() and the new parameters.</p>
@@ -1904,7 +1904,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx9execution12experimental32create_rebound_policy_executor_tE">
 <span id="_CPPv3N3hpx9execution12experimental32create_rebound_policy_executor_tE"></span><span id="_CPPv2N3hpx9execution12experimental32create_rebound_policy_executor_tE"></span><span id="hpx::execution::experimental::create_rebound_policy_executor_t"></span><span class="target" id="structhpx_1_1execution_1_1experimental_1_1create__rebound__policy__executor__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">create_rebound_policy_executor_t</span></span></span><a class="headerlink" href="#_CPPv4N3hpx9execution12experimental32create_rebound_policy_executor_tE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;create_rebound_policy.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#create-rebound-policy-8hpp"><span class="std std-ref">create_rebound_policy.hpp</span></a>&gt;</em></div>
 <p>Rebind the executor of <em>policy</em> to <em>exec</em> and construct the result through <a class="reference internal" href="#structhpx_1_1execution_1_1experimental_1_1construct__rebound__policy__executor"><span class="std std-ref">construct_rebound_policy_executor</span></a>. </p>
 <p>Only participates in overload resolution if rebound_policy_executor_constructible&lt;Policy, Executor&gt; is satisfied. </p>
 <div class="breathe-sectiondef docutils container">
@@ -1921,7 +1921,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx9execution12experimental34create_rebound_policy_parameters_tE">
 <span id="_CPPv3N3hpx9execution12experimental34create_rebound_policy_parameters_tE"></span><span id="_CPPv2N3hpx9execution12experimental34create_rebound_policy_parameters_tE"></span><span id="hpx::execution::experimental::create_rebound_policy_parameters_t"></span><span class="target" id="structhpx_1_1execution_1_1experimental_1_1create__rebound__policy__parameters__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">create_rebound_policy_parameters_t</span></span></span><a class="headerlink" href="#_CPPv4N3hpx9execution12experimental34create_rebound_policy_parameters_tE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;create_rebound_policy.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#create-rebound-policy-8hpp"><span class="std std-ref">create_rebound_policy.hpp</span></a>&gt;</em></div>
 <p>Rebind the executor parameters of <em>policy</em> to <em>parameters</em> and construct the result through <a class="reference internal" href="#structhpx_1_1execution_1_1experimental_1_1construct__rebound__policy__parameters"><span class="std std-ref">construct_rebound_policy_parameters</span></a>. </p>
 <p>Only participates in overload resolution if rebound_policy_parameters_constructible&lt;Policy, Parameters&gt; is satisfied. </p>
 <div class="breathe-sectiondef docutils container">
@@ -1937,7 +1937,10 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx9execution12experimental23create_rebound_policy_tE">
 <span id="_CPPv3N3hpx9execution12experimental23create_rebound_policy_tE"></span><span id="_CPPv2N3hpx9execution12experimental23create_rebound_policy_tE"></span><span id="hpx::execution::experimental::create_rebound_policy_t"></span><span class="target" id="structhpx_1_1execution_1_1experimental_1_1create__rebound__policy__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">create_rebound_policy_t</span></span></span><a class="headerlink" href="#_CPPv4N3hpx9execution12experimental23create_rebound_policy_tE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#create-rebound-policy-8hpp"><span class="std std-ref">create_rebound_policy.hpp</span></a>&gt;</em></div>
+<p>Customization point for creating an execution policy with new settings. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4I000ENK3hpx9execution12experimental23create_rebound_policy_tclEDcRR8ExPolicyRR8ExecutorRR10Parameters">
@@ -2081,7 +2084,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

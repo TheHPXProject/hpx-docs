@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx::components::component_base" href="components_base_fwd_hpx_components_component_base.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1859,7 +1859,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-components-base-server-managed-component-base-hpp">
+  <span class="target" id="managed-component-base-8hpp"></span><section id="hpx-components-base-server-managed-component-base-hpp">
 <span id="modules-hpx-components-base-server-managed-component-base-hpp-api"></span><h1>hpx/components_base/server/managed_component_base.hpp<a class="headerlink" href="#hpx-components-base-server-managed-component-base-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/components_base/server/managed_component_base.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1887,7 +1887,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4I00EN3hpx10components17managed_componentE">
 <span id="_CPPv3I00EN3hpx10components17managed_componentE"></span><span id="_CPPv2I00EN3hpx10components17managed_componentE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Component</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Derived</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhpx_1_1components_1_1managed__component"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">managed_component</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hpx10components17managed_componentE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;managed_component_base.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#managed-component-base-8hpp"><span class="std std-ref">managed_component_base.hpp</span></a>&gt;</em></div>
 <p>The <a class="reference internal" href="#classhpx_1_1components_1_1managed__component"><span class="std std-ref">managed_component</span></a> template is used as an indirection layer for components allowing to gracefully handle the access to non-existing components.</p>
 <p>Additionally, it provides memory management capabilities for the wrapping instances, and it integrates the memory management with the AGAS service. Every instance of a <a class="reference internal" href="#classhpx_1_1components_1_1managed__component"><span class="std std-ref">managed_component</span></a> gets assigned a global id. The provided memory management allocates the <a class="reference internal" href="#classhpx_1_1components_1_1managed__component"><span class="std std-ref">managed_component</span></a> instances from a special heap, ensuring fast allocation and avoids a full network round trip to the AGAS service for each of the allocated instances.</p>
 <dl class="field-list simple">
@@ -2071,7 +2071,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4I0000EN3hpx10components22managed_component_baseE">
 <span id="_CPPv3I0000EN3hpx10components22managed_component_baseE"></span><span id="_CPPv2I0000EN3hpx10components22managed_component_baseE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Component</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Wrapper</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CtorPolicy</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DtorPolicy</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhpx_1_1components_1_1managed__component__base"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">managed_component_base</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv4N3hpx10componentsE" title="hpx::components"><span class="n"><span class="pre">components</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">base_managed_component</span></span><a class="headerlink" href="#_CPPv4I0000EN3hpx10components22managed_component_baseE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;managed_component_base.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#managed-component-base-8hpp"><span class="std std-ref">managed_component_base.hpp</span></a>&gt;</em></div>
 <p>Provides lifetime management for managed component instances. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
@@ -2481,7 +2481,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

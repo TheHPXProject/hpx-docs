@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/tracing/tracing.hpp" href="tracing.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1828,7 +1828,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-tracing-backends-apex-hpp">
+  <span class="target" id="apex-8hpp"></span><section id="hpx-tracing-backends-apex-hpp">
 <span id="modules-hpx-tracing-backends-apex-hpp-api"></span><h1>hpx/tracing/backends/apex.hpp<a class="headerlink" href="#hpx-tracing-backends-apex-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/tracing/backends/apex.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1986,12 +1986,21 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing16region_init_dataE">
 <span id="_CPPv3N3hpx7tracing16region_init_dataE"></span><span id="_CPPv2N3hpx7tracing16region_init_dataE"></span><span id="hpx::tracing::region_init_data"></span><span class="target" id="structhpx_1_1tracing_1_1region__init__data"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">region_init_data</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing16region_init_dataE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+<p>Initialization data for a tracing region. </p>
+</dd></dl>
 
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing12loop_contextE">
 <span id="_CPPv3N3hpx7tracing12loop_contextE"></span><span id="_CPPv2N3hpx7tracing12loop_contextE"></span><span id="hpx::tracing::loop_context"></span><span class="target" id="structhpx_1_1tracing_1_1loop__context"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">loop_context</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing12loop_contextE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+<p>No-op tracing context for a scheduling loop in the APEX backend. </p>
+<p>No-op loop context for the Tracy backend.</p>
+<p>Holds ITT state for tracing a scheduling loop.</p>
+<p>No-op tracing context for a scheduling loop. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing12loop_context12loop_contextEv">
@@ -2019,12 +2028,19 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing6regionE">
 <span id="_CPPv3N3hpx7tracing6regionE"></span><span id="_CPPv2N3hpx7tracing6regionE"></span><span id="hpx::tracing::region"></span><span class="target" id="structhpx_1_1tracing_1_1region"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">region</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing6regionE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+<p>No-op tracing-region scope in the APEX backend. </p>
+<p>Scoped Tracy region.</p>
+<p>Scoped ITT tracing region.</p>
+<p>No-op scope for a tracing region. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing6region6regionER12loop_contextRK16region_init_dataNSt6size_tE">
 <span id="_CPPv3N3hpx7tracing6region6regionER12loop_contextRK16region_init_dataNSt6size_tE"></span><span id="_CPPv2N3hpx7tracing6region6regionER12loop_contextRK16region_init_dataNSt6size_tE"></span><span id="hpx::tracing::region::region__loop_contextR.region_init_dataCR.std::sCE"></span><span class="target" id="structhpx_1_1tracing_1_1region_1af2fe8e6d52514bd8a41725ad99d0ded8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">region</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7tracing12loop_contextE" title="hpx::tracing::loop_context"><span class="n"><span class="pre">loop_context</span></span></a><span class="p"><span class="pre">&amp;</span></span>, <a class="reference internal" href="#_CPPv4N3hpx7tracing16region_init_dataE" title="hpx::tracing::region_init_data"><span class="n"><span class="pre">region_init_data</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing6region6regionER12loop_contextRK16region_init_dataNSt6size_tE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs a no-op region scope. </p>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -2032,12 +2048,19 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing10mark_eventE">
 <span id="_CPPv3N3hpx7tracing10mark_eventE"></span><span id="_CPPv2N3hpx7tracing10mark_eventE"></span><span id="hpx::tracing::mark_event"></span><span class="target" id="structhpx_1_1tracing_1_1mark__event"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mark_event</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing10mark_eventE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+<p>No-op event marker in the APEX backend. </p>
+<p>Marks a named Tracy event.</p>
+<p>Marks a named ITT event.</p>
+<p>No-op marker for a tracing event. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing10mark_event10mark_eventEPKc">
 <span id="_CPPv3N3hpx7tracing10mark_event10mark_eventEPKc"></span><span id="_CPPv2N3hpx7tracing10mark_event10mark_eventEPKc"></span><span id="hpx::tracing::mark_event::mark_event__cCPCE"></span><span class="target" id="structhpx_1_1tracing_1_1mark__event_1a399344a7890db13934c3b85e75965dbb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mark_event</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">*</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing10mark_event10mark_eventEPKc" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs a no-op event marker. </p>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -2045,17 +2068,27 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing22fiber_region_init_dataE">
 <span id="_CPPv3N3hpx7tracing22fiber_region_init_dataE"></span><span id="_CPPv2N3hpx7tracing22fiber_region_init_dataE"></span><span id="hpx::tracing::fiber_region_init_data"></span><span class="target" id="structhpx_1_1tracing_1_1fiber__region__init__data"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fiber_region_init_data</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing22fiber_region_init_dataE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+<p>Initialization data for a fiber tracing region. </p>
+</dd></dl>
 
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing12fiber_regionE">
 <span id="_CPPv3N3hpx7tracing12fiber_regionE"></span><span id="_CPPv2N3hpx7tracing12fiber_regionE"></span><span id="hpx::tracing::fiber_region"></span><span class="target" id="structhpx_1_1tracing_1_1fiber__region"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fiber_region</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing12fiber_regionE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+<p>No-op fiber-region scope in the APEX backend. </p>
+<p>Scoped Tracy region for a fiber.</p>
+<p>Scoped ITT tracing region for a fiber.</p>
+<p>No-op scope for a fiber tracing region. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing12fiber_region12fiber_regionERK22fiber_region_init_dataNSt6size_tE">
 <span id="_CPPv3N3hpx7tracing12fiber_region12fiber_regionERK22fiber_region_init_dataNSt6size_tE"></span><span id="_CPPv2N3hpx7tracing12fiber_region12fiber_regionERK22fiber_region_init_dataNSt6size_tE"></span><span id="hpx::tracing::fiber_region::fiber_region__fiber_region_init_dataCR.std::sCE"></span><span class="target" id="structhpx_1_1tracing_1_1fiber__region_1afb4ad7764a6aef164cb7a593f57a21d4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fiber_region</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7tracing22fiber_region_init_dataE" title="hpx::tracing::fiber_region_init_data"><span class="n"><span class="pre">fiber_region_init_data</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing12fiber_region12fiber_regionERK22fiber_region_init_dataNSt6size_tE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs a no-op fiber region scope. </p>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -2063,12 +2096,19 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing20fiber_suspend_regionE">
 <span id="_CPPv3N3hpx7tracing20fiber_suspend_regionE"></span><span id="_CPPv2N3hpx7tracing20fiber_suspend_regionE"></span><span id="hpx::tracing::fiber_suspend_region"></span><span class="target" id="structhpx_1_1tracing_1_1fiber__suspend__region"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fiber_suspend_region</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing20fiber_suspend_regionE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+<p>No-op fiber-suspension scope in the APEX backend. </p>
+<p>Scoped Tracy marker for a suspended fiber.</p>
+<p>Scoped ITT marker for a suspended fiber.</p>
+<p>No-op scope marking a fiber suspension. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing20fiber_suspend_region20fiber_suspend_regionEPKc">
 <span id="_CPPv3N3hpx7tracing20fiber_suspend_region20fiber_suspend_regionEPKc"></span><span id="_CPPv2N3hpx7tracing20fiber_suspend_region20fiber_suspend_regionEPKc"></span><span id="hpx::tracing::fiber_suspend_region::fiber_suspend_region__cCPCE"></span><span class="target" id="structhpx_1_1tracing_1_1fiber__suspend__region_1a176ad53d87237f007f45b8568d88c3f1"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fiber_suspend_region</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">*</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing20fiber_suspend_region20fiber_suspend_regionEPKc" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs a no-op suspension scope. </p>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -2076,12 +2116,19 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing22background_work_regionE">
 <span id="_CPPv3N3hpx7tracing22background_work_regionE"></span><span id="_CPPv2N3hpx7tracing22background_work_regionE"></span><span id="hpx::tracing::background_work_region"></span><span class="target" id="structhpx_1_1tracing_1_1background__work__region"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">background_work_region</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing22background_work_regionE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+<p>No-op background-work scope in the APEX backend. </p>
+<p>Scoped Tracy region for background work.</p>
+<p>Scoped ITT tracing region for background work.</p>
+<p>No-op scope for background work. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing22background_work_region22background_work_regionENSt6size_tE">
 <span id="_CPPv3N3hpx7tracing22background_work_region22background_work_regionENSt6size_tE"></span><span id="_CPPv2N3hpx7tracing22background_work_region22background_work_regionENSt6size_tE"></span><span id="hpx::tracing::background_work_region::background_work_region__std::sCE"></span><span class="target" id="structhpx_1_1tracing_1_1background__work__region_1a47bd4c885bc8fd9d4f808f7d509def43"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">background_work_region</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing22background_work_region22background_work_regionENSt6size_tE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs a no-op background-work scope. </p>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -2089,7 +2136,13 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing15task_timer_dataE">
 <span id="_CPPv3N3hpx7tracing15task_timer_dataE"></span><span id="_CPPv2N3hpx7tracing15task_timer_dataE"></span><span id="hpx::tracing::task_timer_data"></span><span class="target" id="structhpx_1_1tracing_1_1task__timer__data"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">task_timer_data</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing15task_timer_dataE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+<p>Holds the APEX task wrapper used for task timing. </p>
+<p>No-op task timer data for the Tracy backend.</p>
+<p>No-op task timer data for the ITT backend.</p>
+<p>No-op task timer data for the empty backend. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing15task_timer_data15task_timer_dataEv">
@@ -2099,17 +2152,20 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing15task_timer_data15task_timer_dataENSt10shared_ptrIN4util14external_timer12task_wrapperEEE">
 <span id="_CPPv3N3hpx7tracing15task_timer_data15task_timer_dataENSt10shared_ptrIN4util14external_timer12task_wrapperEEE"></span><span id="_CPPv2N3hpx7tracing15task_timer_data15task_timer_dataENSt10shared_ptrIN4util14external_timer12task_wrapperEEE"></span><span id="hpx::tracing::task_timer_data::task_timer_data__std::shared_ptr:util::external_timer::task_wrapper:"></span><span class="target" id="structhpx_1_1tracing_1_1task__timer__data_1a82d14aacf897bc39df393b3bf39c5e3a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">task_timer_data</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../allocator_support/api/page_allocator.html#_CPPv4N3hpx4utilE" title="hpx::util"><span class="n"><span class="pre">util</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="tracing.html#_CPPv4N3hpx4util14external_timerE" title="hpx::util::external_timer"><span class="n"><span class="pre">external_timer</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">task_wrapper</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing15task_timer_data15task_timer_dataENSt10shared_ptrIN4util14external_timer12task_wrapperEEE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs timer data from an APEX task wrapper. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx7tracing15task_timer_datacvNSt10shared_ptrIN4util14external_timer12task_wrapperEEEEv">
 <span id="_CPPv3NK3hpx7tracing15task_timer_datacvNSt10shared_ptrIN4util14external_timer12task_wrapperEEEEv"></span><span id="_CPPv2NK3hpx7tracing15task_timer_datacvNSt10shared_ptrIN4util14external_timer12task_wrapperEEEEv"></span><span id="hpx::tracing::task_timer_data::castto-std::shared_ptr:util::external_timer::task_wrapper:-operatorC"></span><span class="target" id="structhpx_1_1tracing_1_1task__timer__data_1aa6d4a83afb328e5959869dabf698692f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../allocator_support/api/page_allocator.html#_CPPv4N3hpx4utilE" title="hpx::util"><span class="n"><span class="pre">util</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="tracing.html#_CPPv4N3hpx4util14external_timerE" title="hpx::util::external_timer"><span class="n"><span class="pre">external_timer</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">task_wrapper</span></span><span class="p"><span class="pre">&gt;</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx7tracing15task_timer_datacvNSt10shared_ptrIN4util14external_timer12task_wrapperEEEEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the stored APEX task wrapper. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx7tracing15task_timer_data5validEv">
 <span id="_CPPv3NK3hpx7tracing15task_timer_data5validEv"></span><span id="_CPPv2NK3hpx7tracing15task_timer_data5validEv"></span><span id="hpx::tracing::task_timer_data::validC"></span><span class="target" id="structhpx_1_1tracing_1_1task__timer__data_1a0587b524c700ad3fc902579675794469"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">valid</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx7tracing15task_timer_data5validEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns whether a task wrapper is present. </p>
+</dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -2117,7 +2173,8 @@ document.write(`
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing15task_timer_data4dataE">
 <span id="_CPPv3N3hpx7tracing15task_timer_data4dataE"></span><span id="_CPPv2N3hpx7tracing15task_timer_data4dataE"></span><span id="hpx::tracing::task_timer_data::data__std::shared_ptr:util::external_timer::task_wrapper:"></span><span class="target" id="structhpx_1_1tracing_1_1task__timer__data_1a76ea92d6dd8928d4fcb9c1d23f9f118d"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../allocator_support/api/page_allocator.html#_CPPv4N3hpx4utilE" title="hpx::util"><span class="n"><span class="pre">util</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="tracing.html#_CPPv4N3hpx4util14external_timerE" title="hpx::util::external_timer"><span class="n"><span class="pre">external_timer</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">task_wrapper</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">data</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing15task_timer_data4dataE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Task wrapper used by APEX. </p>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -2269,7 +2326,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

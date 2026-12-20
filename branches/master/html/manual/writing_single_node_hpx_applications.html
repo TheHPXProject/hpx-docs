@@ -52,7 +52,7 @@
     <link rel="prev" title="Launching and configuring HPX applications" href="launching_and_configuring_hpx_applications.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1766,6 +1766,7 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-control">Execution control</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#futures">Futures</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#common-future-call-shapes">Common future call shapes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#common-pitfalls-with-futures">Common pitfalls with futures</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#extended-facilities-for-futures">Extended facilities for futures</a></li>
 </ul>
@@ -2386,6 +2387,57 @@ for all the future or shared_future arguments to be ready before executing the c
 <code class="docutils literal notranslate"><span class="pre">hpx::make_ready_future()</span></code> function is used to create a future with a given value. The
 <code class="docutils literal notranslate"><span class="pre">hpx::split_future()</span></code> function is used to split a future of a tuple into a tuple of futures. The last
 line retrieves the value of the second future in the tuple using <code class="docutils literal notranslate"><span class="pre">hpx::get()</span></code> and prints it to the console.</p>
+<section id="common-future-call-shapes">
+<h4>Common future call shapes<a class="headerlink" href="#common-future-call-shapes" title="Link to this heading">#</a></h4>
+<p>The following call shapes show the types a callable receives and the result
+of each operation. Here <code class="docutils literal notranslate"><span class="pre">F&lt;T&gt;</span></code> means <code class="docutils literal notranslate"><span class="pre">hpx::future&lt;T&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">g</span></code> is a callable,
+<code class="docutils literal notranslate"><span class="pre">args</span></code> are its arguments, and <code class="docutils literal notranslate"><span class="pre">U</span></code> is the type returned by <code class="docutils literal notranslate"><span class="pre">g</span></code>. These are
+usage sketches rather than complete C++ declarations; overloads also accept
+actions, launch policies, executors, and <code class="docutils literal notranslate"><span class="pre">hpx::shared_future</span></code> where
+appropriate.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id12">
+<caption><span class="caption-number">Table 10 </span><span class="caption-text">Common future call shapes</span><a class="headerlink" href="#id12" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Call shape</p></td>
+<td><p>Meaning</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx::async(g,</span> <span class="pre">args...)</span> <span class="pre">-&gt;</span> <span class="pre">F&lt;U&gt;</span></code></p></td>
+<td><p>Calls <code class="docutils literal notranslate"><span class="pre">g(args...)</span></code> asynchronously and stores its return value (or
+exception) in the returned future. A callable returning <code class="docutils literal notranslate"><span class="pre">void</span></code> gives
+<code class="docutils literal notranslate"><span class="pre">F&lt;void&gt;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx::post(g,</span> <span class="pre">args...)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code></p></td>
+<td><p>Starts <code class="docutils literal notranslate"><span class="pre">g(args...)</span></code> without returning a future. <code class="docutils literal notranslate"><span class="pre">hpx::apply</span></code> is a
+deprecated alias for <code class="docutils literal notranslate"><span class="pre">hpx::post</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">F&lt;T&gt;::then(g:</span> <span class="pre">F&lt;T&gt;</span> <span class="pre">-&gt;</span> <span class="pre">U)</span> <span class="pre">-&gt;</span> <span class="pre">F&lt;U&gt;</span></code></p></td>
+<td><p>Calls <code class="docutils literal notranslate"><span class="pre">g</span></code> after the predecessor is ready. <code class="docutils literal notranslate"><span class="pre">g</span></code> receives the
+predecessor future, not its unwrapped <code class="docutils literal notranslate"><span class="pre">T</span></code> value; call <code class="docutils literal notranslate"><span class="pre">get()</span></code> to
+retrieve that value. For a <code class="docutils literal notranslate"><span class="pre">shared_future&lt;T&gt;</span></code>, the continuation
+receives a <code class="docutils literal notranslate"><span class="pre">shared_future&lt;T&gt;</span></code> instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">F&lt;T&gt;::then(g:</span> <span class="pre">F&lt;T&gt;</span> <span class="pre">-&gt;</span> <span class="pre">F&lt;U&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">F&lt;U&gt;</span></code></p></td>
+<td><p>Unwraps a future returned by the continuation, so the result holds
+<code class="docutils literal notranslate"><span class="pre">U</span></code> rather than <code class="docutils literal notranslate"><span class="pre">F&lt;U&gt;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">F&lt;T&gt;::wait()</span> <span class="pre">-&gt;</span> <span class="pre">void</span></code></p></td>
+<td><p>Waits for readiness without retrieving the value. Use <code class="docutils literal notranslate"><span class="pre">get()</span></code> to
+obtain the value or rethrow a stored exception.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx::wait_all(f1,</span> <span class="pre">f2,</span> <span class="pre">...)</span> <span class="pre">-&gt;</span> <span class="pre">void</span></code></p></td>
+<td><p>Waits for all supplied futures. It also accepts an iterator pair or a
+vector or array of futures and rethrows stored exceptions after all
+inputs are ready. <code class="docutils literal notranslate"><span class="pre">hpx::wait_all_nothrow</span></code> waits without rethrowing
+stored exceptions.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="common-pitfalls-with-futures">
 <h4>Common pitfalls with futures<a class="headerlink" href="#common-pitfalls-with-futures" title="Link to this heading">#</a></h4>
 <p>A few behaviors of <a class="reference internal" href="../libs/core/futures/api/future_hpx_future.html#modules-future-hpx-future-api"><span class="std std-ref">hpx::future</span></a>, <a class="reference internal" href="../libs/core/async_local/api/async_function_pointer_hpx_async.html#modules-async-function-pointer-hpx-async-api"><span class="std std-ref">hpx::async</span></a>, and the
@@ -2502,8 +2554,8 @@ proposal introduces the following key asynchronous operations to
 <a class="reference internal" href="../libs/core/futures/api/future_hpx_future.html#modules-future-hpx-future-api"><span class="std std-ref">hpx::future</span></a>, <a class="reference internal" href="../libs/core/futures/api/future_hpx_shared_future.html#modules-future-hpx-shared-future-api"><span class="std std-ref">hpx::shared_future</span></a> and
 <a class="reference internal" href="../libs/core/async_local/api/async_function_pointer_hpx_async.html#modules-async-function-pointer-hpx-async-api"><span class="std std-ref">hpx::async</span></a>,
 which enhance and enrich these facilities.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id12">
-<caption><span class="caption-number">Table 10 </span><span class="caption-text">Facilities extending <code class="docutils literal notranslate"><span class="pre">std::future</span></code></span><a class="headerlink" href="#id12" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id13">
+<caption><span class="caption-number">Table 11 </span><span class="caption-text">Facilities extending <code class="docutils literal notranslate"><span class="pre">std::future</span></code></span><a class="headerlink" href="#id13" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -2557,8 +2609,8 @@ language. Not including these functions is synonymous to Boolean algebra without
 AND/OR.</p>
 <p>In addition to the extensions proposed by <a class="reference external" href="http://wg21.link/n4313">N4313</a>, <em>HPX</em> adds functions
 allowing users to compose several futures in a more flexible way.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id13">
-<caption><span class="caption-number">Table 11 </span><span class="caption-text">Facilities for composing <code class="docutils literal notranslate"><span class="pre">hpx::future</span></code>s</span><a class="headerlink" href="#id13" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id14">
+<caption><span class="caption-number">Table 12 </span><span class="caption-text">Facilities for composing <code class="docutils literal notranslate"><span class="pre">hpx::future</span></code>s</span><a class="headerlink" href="#id14" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td><p>Facility</p></td>
 <td><p>Description</p></td>
@@ -3059,8 +3111,8 @@ creating or adding elements to the <a class="reference internal" href="../libs/c
 <section id="id11">
 <h3>Parallel algorithms<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
 <p><em>HPX</em> provides implementations of the following parallel algorithms:</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id14">
-<caption><span class="caption-number">Table 12 </span><span class="caption-text">Non-modifying parallel algorithms of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id14" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id15">
+<caption><span class="caption-number">Table 13 </span><span class="caption-text">Non-modifying parallel algorithms of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id15" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 55.0%" />
@@ -3149,8 +3201,8 @@ creating or adding elements to the <a class="reference internal" href="../libs/c
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id15">
-<caption><span class="caption-number">Table 13 </span><span class="caption-text">Modifying parallel algorithms of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id15" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id16">
+<caption><span class="caption-number">Table 14 </span><span class="caption-text">Modifying parallel algorithms of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id16" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 55.0%" />
@@ -3279,8 +3331,8 @@ sequence <code class="docutils literal notranslate"><span class="pre">{1,1,1,2,3
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id16">
-<caption><span class="caption-number">Table 14 </span><span class="caption-text">Set operations on sorted sequences of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id16" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id17">
+<caption><span class="caption-number">Table 15 </span><span class="caption-text">Set operations on sorted sequences of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id17" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 55.0%" />
@@ -3325,8 +3377,8 @@ sequence <code class="docutils literal notranslate"><span class="pre">{1,1,1,2,3
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id17">
-<caption><span class="caption-number">Table 15 </span><span class="caption-text">Heap operations of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id17" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id18">
+<caption><span class="caption-number">Table 16 </span><span class="caption-text">Heap operations of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id18" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 55.0%" />
@@ -3368,8 +3420,8 @@ with the default comparator).</p></td>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id18">
-<caption><span class="caption-number">Table 16 </span><span class="caption-text">Minimum/maximum operations of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id18" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id19">
+<caption><span class="caption-number">Table 17 </span><span class="caption-text">Minimum/maximum operations of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id19" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 55.0%" />
@@ -3398,8 +3450,8 @@ with the default comparator).</p></td>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id19">
-<caption><span class="caption-number">Table 17 </span><span class="caption-text">Partitioning Operations of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id19" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id20">
+<caption><span class="caption-number">Table 18 </span><span class="caption-text">Partitioning Operations of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id20" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 55.0%" />
@@ -3436,8 +3488,8 @@ with the default comparator).</p></td>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id20">
-<caption><span class="caption-number">Table 18 </span><span class="caption-text">Sorting Operations of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id20" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id21">
+<caption><span class="caption-number">Table 19 </span><span class="caption-text">Sorting Operations of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id21" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 55.0%" />
@@ -3486,8 +3538,8 @@ with the default comparator).</p></td>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id21">
-<caption><span class="caption-number">Table 19 </span><span class="caption-text">Numeric Parallel Algorithms of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-numeric"><span class="std std-ref">hpx/numeric.hpp</span></a></span><a class="headerlink" href="#id21" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id22">
+<caption><span class="caption-number">Table 20 </span><span class="caption-text">Numeric Parallel Algorithms of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-numeric"><span class="std std-ref">hpx/numeric.hpp</span></a></span><a class="headerlink" href="#id22" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 55.0%" />
@@ -3532,8 +3584,8 @@ with the default comparator).</p></td>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id22">
-<caption><span class="caption-number">Table 20 </span><span class="caption-text">Dynamic Memory Management of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-memory"><span class="std std-ref">hpx/memory.hpp</span></a></span><a class="headerlink" href="#id22" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id23">
+<caption><span class="caption-number">Table 21 </span><span class="caption-text">Dynamic Memory Management of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-memory"><span class="std std-ref">hpx/memory.hpp</span></a></span><a class="headerlink" href="#id23" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 55.0%" />
@@ -3598,8 +3650,8 @@ with the default comparator).</p></td>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id23">
-<caption><span class="caption-number">Table 21 </span><span class="caption-text">Index-based for-loops of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id23" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id24">
+<caption><span class="caption-number">Table 22 </span><span class="caption-text">Index-based for-loops of header <a class="reference internal" href="../api/public_api.html#public-api-header-hpx-algorithm"><span class="std std-ref">hpx/algorithm.hpp</span></a></span><a class="headerlink" href="#id24" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td><p>Name</p></td>
 <td><p>Description</p></td>
@@ -3761,6 +3813,7 @@ parameters.</p></li>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-control">Execution control</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#futures">Futures</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#common-future-call-shapes">Common future call shapes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#common-pitfalls-with-futures">Common pitfalls with futures</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#extended-facilities-for-futures">Extended facilities for futures</a></li>
 </ul>
@@ -3818,7 +3871,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

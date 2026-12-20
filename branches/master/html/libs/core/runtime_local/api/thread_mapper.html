@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/runtime_local/termination_detection.hpp" href="termination_detection.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1801,7 +1801,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-runtime-local-thread-mapper-hpp">
+  <span class="target" id="thread-mapper-8hpp"></span><section id="hpx-runtime-local-thread-mapper-hpp">
 <span id="modules-hpx-runtime-local-thread-mapper-hpp-api"></span><h1>hpx/runtime_local/thread_mapper.hpp<a class="headerlink" href="#hpx-runtime-local-thread-mapper-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/runtime_local/thread_mapper.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1815,12 +1815,16 @@ document.write(`
 <dd><dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util13thread_mapperE">
 <span id="_CPPv3N3hpx4util13thread_mapperE"></span><span id="_CPPv2N3hpx4util13thread_mapperE"></span><span id="hpx::util::thread_mapper"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_mapper</span></span></span><a class="headerlink" href="#_CPPv4N3hpx4util13thread_mapperE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#thread-mapper-8hpp"><span class="std std-ref">thread_mapper.hpp</span></a>&gt;</em></div>
+<p>Tracks registered OS threads and their metadata. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util13thread_mapper13callback_typeE">
 <span id="_CPPv3N3hpx4util13thread_mapper13callback_typeE"></span><span id="_CPPv2N3hpx4util13thread_mapper13callback_typeE"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1ad971449520f007e461cdeb5e7e8e87c9"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">callback_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">thread_mapper_callback_type</span></span><a class="headerlink" href="#_CPPv4N3hpx4util13thread_mapper13callback_typeE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Callback invoked when a registered thread is unregistered. </p>
+</dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -1858,62 +1862,74 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util13thread_mapper15register_threadEPKcN13runtime_local14os_thread_typeE">
 <span id="_CPPv3N3hpx4util13thread_mapper15register_threadEPKcN13runtime_local14os_thread_typeE"></span><span id="_CPPv2N3hpx4util13thread_mapper15register_threadEPKcN13runtime_local14os_thread_typeE"></span><span id="hpx::util::thread_mapper::register_thread__cCP.runtime_local::os_thread_type"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1acda852a0a8bf715c4aa6c484d482e001"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">register_thread</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="n"><span class="pre">runtime_local</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">os_thread_type</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">type</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx4util13thread_mapper15register_threadEPKcN13runtime_local14os_thread_typeE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Registers the calling OS thread with a unique label. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util13thread_mapper17unregister_threadEv">
 <span id="_CPPv3N3hpx4util13thread_mapper17unregister_threadEv"></span><span id="_CPPv2N3hpx4util13thread_mapper17unregister_threadEv"></span><span id="hpx::util::thread_mapper::unregister_thread"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1a0cdd8fbd15b163aa00e740a75c8392f6"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unregister_thread</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx4util13thread_mapper17unregister_threadEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Unregisters the calling OS thread. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util13thread_mapper16get_thread_indexERKNSt6stringE">
 <span id="_CPPv3NK3hpx4util13thread_mapper16get_thread_indexERKNSt6stringE"></span><span id="_CPPv2NK3hpx4util13thread_mapper16get_thread_indexERKNSt6stringE"></span><span id="hpx::util::thread_mapper::get_thread_index__ssCRC"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1ac36f667c0cb7803505bf5c185111ee20"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_thread_index</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">label</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util13thread_mapper16get_thread_indexERKNSt6stringE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the unique index associated with a registered thread label. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util13thread_mapper16get_thread_countEv">
 <span id="_CPPv3NK3hpx4util13thread_mapper16get_thread_countEv"></span><span id="_CPPv2NK3hpx4util13thread_mapper16get_thread_countEv"></span><span id="hpx::util::thread_mapper::get_thread_countC"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1aacc0a8f7e4caaa755ea73de2caec35af"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_thread_count</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util13thread_mapper16get_thread_countEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the number of registered threads. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util13thread_mapper17register_callbackENSt8uint32_tERK13callback_type">
 <span id="_CPPv3N3hpx4util13thread_mapper17register_callbackENSt8uint32_tERK13callback_type"></span><span id="_CPPv2N3hpx4util13thread_mapper17register_callbackENSt8uint32_tERK13callback_type"></span><span id="hpx::util::thread_mapper::register_callback__std::uint32_t.callback_typeCR"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1a49af50808d03c5d6cd48370ad1bf7d4b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">register_callback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tix</span></span>, <a class="reference internal" href="#_CPPv4N3hpx4util13thread_mapper13callback_typeE" title="hpx::util::thread_mapper::callback_type"><span class="n"><span class="pre">callback_type</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx4util13thread_mapper17register_callbackENSt8uint32_tERK13callback_type" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Registers a callback invoked when the specified thread unregisters. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util13thread_mapper15revoke_callbackENSt8uint32_tE">
 <span id="_CPPv3N3hpx4util13thread_mapper15revoke_callbackENSt8uint32_tE"></span><span id="_CPPv2N3hpx4util13thread_mapper15revoke_callbackENSt8uint32_tE"></span><span id="hpx::util::thread_mapper::revoke_callback__std::uint32_t"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1a3d5f0480f75f40f0fa72b2df1e55d5d1"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">revoke_callback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tix</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx4util13thread_mapper15revoke_callbackENSt8uint32_tE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Removes the callback registered for the specified thread. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util13thread_mapper13get_thread_idENSt8uint32_tE">
 <span id="_CPPv3NK3hpx4util13thread_mapper13get_thread_idENSt8uint32_tE"></span><span id="_CPPv2NK3hpx4util13thread_mapper13get_thread_idENSt8uint32_tE"></span><span id="hpx::util::thread_mapper::get_thread_id__std::uint32_tC"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1aa94a962de01466dbf393135a1b862323"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">thread</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">id</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_thread_id</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tix</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util13thread_mapper13get_thread_idENSt8uint32_tE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the standard thread ID for the specified thread. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util13thread_mapper24get_thread_native_handleENSt8uint32_tE">
 <span id="_CPPv3NK3hpx4util13thread_mapper24get_thread_native_handleENSt8uint32_tE"></span><span id="_CPPv2NK3hpx4util13thread_mapper24get_thread_native_handleENSt8uint32_tE"></span><span id="hpx::util::thread_mapper::get_thread_native_handle__std::uint32_tC"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1ac16dbaf7672e0ed74746cac94fceceec"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_thread_native_handle</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tix</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util13thread_mapper24get_thread_native_handleENSt8uint32_tE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the low-level native handle for the specified thread. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util13thread_mapper16get_thread_labelENSt8uint32_tE">
 <span id="_CPPv3NK3hpx4util13thread_mapper16get_thread_labelENSt8uint32_tE"></span><span id="_CPPv2NK3hpx4util13thread_mapper16get_thread_labelENSt8uint32_tE"></span><span id="hpx::util::thread_mapper::get_thread_label__std::uint32_tC"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1a56a1572cbef7c403ea176f87ea7bee11"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_thread_label</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tix</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util13thread_mapper16get_thread_labelENSt8uint32_tE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the label of the specified registered thread. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util13thread_mapper15get_thread_typeENSt8uint32_tE">
 <span id="_CPPv3NK3hpx4util13thread_mapper15get_thread_typeENSt8uint32_tE"></span><span id="_CPPv2NK3hpx4util13thread_mapper15get_thread_typeENSt8uint32_tE"></span><span id="hpx::util::thread_mapper::get_thread_type__std::uint32_tC"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1a800274762d68ed9363478680d9c45e9d"></span><span class="n"><span class="pre">runtime_local</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">os_thread_type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_thread_type</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tix</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util13thread_mapper15get_thread_typeENSt8uint32_tE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the type of the specified registered thread. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util13thread_mapper20enumerate_os_threadsERKN3hpx8functionIFbRK14os_thread_dataEEE">
 <span id="_CPPv3NK3hpx4util13thread_mapper20enumerate_os_threadsERKN3hpx8functionIFbRK14os_thread_dataEEE"></span><span id="_CPPv2NK3hpx4util13thread_mapper20enumerate_os_threadsERKN3hpx8functionIFbRK14os_thread_dataEEE"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1a5a4b6a0dc2e5e2bd3eb1dc31ccfd7440"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enumerate_os_threads</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../functional/api/function_hpx_function.html#_CPPv4I0_bEN3hpx8functionE" title="hpx::function"><span class="n"><span class="pre">function</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">bool</span></span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">os_thread_data</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">f</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util13thread_mapper20enumerate_os_threadsERKN3hpx8functionIFbRK14os_thread_dataEEE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Enumerates OS thread entries using the supplied function. Entries for unregistered threads may remain; their native handle is <em>invalid_tid</em>. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util13thread_mapper18get_os_thread_dataERKNSt6stringE">
 <span id="_CPPv3NK3hpx4util13thread_mapper18get_os_thread_dataERKNSt6stringE"></span><span id="_CPPv2NK3hpx4util13thread_mapper18get_os_thread_dataERKNSt6stringE"></span><span id="hpx::util::thread_mapper::get_os_thread_data__ssCRC"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1a07c24b23da6e2f655ddbd1f6afe8a500"></span><span class="n"><span class="pre">os_thread_data</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_os_thread_data</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">label</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util13thread_mapper18get_os_thread_dataERKNSt6stringE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the data stored for the thread with the given label. </p>
+</dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -1921,12 +1937,14 @@ document.write(`
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util13thread_mapper13invalid_indexE">
 <span id="_CPPv3N3hpx4util13thread_mapper13invalid_indexE"></span><span id="_CPPv2N3hpx4util13thread_mapper13invalid_indexE"></span><span id="hpx::util::thread_mapper::invalid_index__std::uint32_t"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1a930d189386bfac14385a110e809f9275"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">invalid_index</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">static_cast</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">(</span></span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#_CPPv4N3hpx4util13thread_mapper13invalid_indexE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Sentinel indicating an invalid thread index. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util13thread_mapper11invalid_tidE">
 <span id="_CPPv3N3hpx4util13thread_mapper11invalid_tidE"></span><span id="_CPPv2N3hpx4util13thread_mapper11invalid_tidE"></span><span id="hpx::util::thread_mapper::invalid_tid__std::uint64_t"></span><span class="target" id="classhpx_1_1util_1_1thread__mapper_1a0d6b1c80f7c1d5ace432bb10bc65e6e5"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">invalid_tid</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">static_cast</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">(</span></span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#_CPPv4N3hpx4util13thread_mapper11invalid_tidE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Sentinel indicating an invalid low-level thread ID. </p>
+</dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -2087,7 +2105,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

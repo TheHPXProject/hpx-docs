@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx::threads::with_task_size" href="sized_function_hpx_threads_with_task_size.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1800,7 +1800,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-threading-base-thread-description-hpp">
+  <span class="target" id="thread-description-8hpp"></span><section id="hpx-threading-base-thread-description-hpp">
 <span id="modules-hpx-threading-base-thread-description-hpp-api"></span><h1>hpx/threading_base/thread_description.hpp<a class="headerlink" href="#hpx-threading-base-thread-description-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/threading_base/thread_description.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1863,12 +1863,16 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads18thread_descriptionE">
 <span id="_CPPv3N3hpx7threads18thread_descriptionE"></span><span id="_CPPv2N3hpx7threads18thread_descriptionE"></span><span id="hpx::threads::thread_description"></span><span class="target" id="structhpx_1_1threads_1_1thread__description"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_description</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads18thread_descriptionE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#thread-description-8hpp"><span class="std std-ref">thread_description.hpp</span></a>&gt;</em></div>
+<p>Placeholder thread description used when descriptions are disabled. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
 <dl class="cpp enum-class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads18thread_description9data_typeE">
 <span id="_CPPv3N3hpx7threads18thread_description9data_typeE"></span><span id="_CPPv2N3hpx7threads18thread_description9data_typeE"></span><span class="target" id="structhpx_1_1threads_1_1thread__description_1ae7187067d22c1d9edca0bf32429c3173"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">data_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads18thread_description9data_typeE" title="Link to this definition">#</a><br /></dt>
-<dd><p><em>Values:</em></p>
+<dd><p>Identifies whether a description contains text or an address. </p>
+<p><em>Values:</em></p>
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads18thread_description9data_type11descriptionE">
 <span id="_CPPv3N3hpx7threads18thread_description9data_type11descriptionE"></span><span id="_CPPv2N3hpx7threads18thread_description9data_type11descriptionE"></span><span class="target" id="structhpx_1_1threads_1_1thread__description_1ae7187067d22c1d9edca0bf32429c3173a67daf92c833c41c95db874e18fcb2786"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads18thread_description9data_type11descriptionE" title="Link to this definition">#</a><br /></dt>
@@ -1892,27 +1896,32 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads18thread_description18thread_descriptionEPKc">
 <span id="_CPPv3N3hpx7threads18thread_description18thread_descriptionEPKc"></span><span id="_CPPv2N3hpx7threads18thread_description18thread_descriptionEPKc"></span><span id="hpx::threads::thread_description::thread_description__cCPCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__description_1a4b04aaeff32e60dd81bf00d9b14caab0"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_description</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">*</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads18thread_description18thread_descriptionEPKc" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs a placeholder, ignoring the supplied description. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads18thread_description18thread_descriptionERKNSt6stringE">
 <span id="_CPPv3N3hpx7threads18thread_description18thread_descriptionERKNSt6stringE"></span><span id="_CPPv2N3hpx7threads18thread_description18thread_descriptionERKNSt6stringE"></span><span id="hpx::threads::thread_description::thread_description__ssCRCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__description_1a940422ac42030cfe77a9945507fae548"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_description</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads18thread_description18thread_descriptionERKNSt6stringE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs a placeholder, ignoring the supplied description. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4I00EN3hpx7threads18thread_description18thread_descriptionERK1FPKc">
 <span id="_CPPv3I00EN3hpx7threads18thread_description18thread_descriptionERK1FPKc"></span><span id="_CPPv2I00EN3hpx7threads18thread_description18thread_descriptionERK1FPKc"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">F</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">enable_if_t</span></span><span class="p"><span class="pre">&lt;</span></span><span class="o"><span class="pre">!</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">is_same_v</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hpx7threads18thread_description18thread_descriptionERK1FPKc" title="hpx::threads::thread_description::thread_description::F"><span class="n"><span class="pre">F</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN3hpx7threads18thread_description18thread_descriptionERK1FPKc" title="hpx::threads::thread_description::thread_description"><span class="n"><span class="pre">thread_description</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="o"><span class="pre">&amp;&amp;</span></span><span class="w"> </span><span class="o"><span class="pre">!</span></span><a class="reference internal" href="../../compute_local/api/vector.html#_CPPv4N3hpx6traitsE" title="hpx::traits"><span class="n"><span class="pre">traits</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">is_action_v</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hpx7threads18thread_description18thread_descriptionERK1FPKc" title="hpx::threads::thread_description::thread_description::F"><span class="n"><span class="pre">F</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhpx_1_1threads_1_1thread__description_1abab85a68fb435c76f4a954b6e42e4a38"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_description</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I00EN3hpx7threads18thread_description18thread_descriptionERK1FPKc" title="hpx::threads::thread_description::thread_description::F"><span class="n"><span class="pre">F</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I00EN3hpx7threads18thread_description18thread_descriptionERK1FPKc" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs a placeholder, ignoring the callable and alternate name. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4I00EN3hpx7threads18thread_description18thread_descriptionE6ActionPKc">
 <span id="_CPPv3I00EN3hpx7threads18thread_description18thread_descriptionE6ActionPKc"></span><span id="_CPPv2I00EN3hpx7threads18thread_description18thread_descriptionE6ActionPKc"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Action</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">enable_if_t</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../compute_local/api/vector.html#_CPPv4N3hpx6traitsE" title="hpx::traits"><span class="n"><span class="pre">traits</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">is_action_v</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hpx7threads18thread_description18thread_descriptionE6ActionPKc" title="hpx::threads::thread_description::thread_description::Action"><span class="n"><span class="pre">Action</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhpx_1_1threads_1_1thread__description_1acd49a97f9b8c57849a7c31f6d620e956"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_description</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I00EN3hpx7threads18thread_description18thread_descriptionE6ActionPKc" title="hpx::threads::thread_description::thread_description::Action"><span class="n"><span class="pre">Action</span></span></a>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I00EN3hpx7threads18thread_description18thread_descriptionE6ActionPKc" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs a placeholder, ignoring the action and alternative name. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx7threads18thread_descriptioncvbEv">
 <span id="_CPPv3NK3hpx7threads18thread_descriptioncvbEv"></span><span id="_CPPv2NK3hpx7threads18thread_descriptioncvbEv"></span><span id="hpx::threads::thread_description::castto-b-operatorCCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__description_1ab31eba2cc1353bddb0222c3c5b25ab11"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx7threads18thread_descriptioncvbEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns whether this placeholder is valid, which is always true. </p>
+</dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -1920,22 +1929,26 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads18thread_description4kindEv">
 <span id="_CPPv3N3hpx7threads18thread_description4kindEv"></span><span id="_CPPv2N3hpx7threads18thread_description4kindEv"></span><span id="hpx::threads::thread_description::kindCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__description_1aa7b1eec4346b9e692b377648fa538f9a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads18thread_description9data_typeE" title="hpx::threads::thread_description::data_type"><span class="n"><span class="pre">data_type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kind</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads18thread_description4kindEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the placeholder’s description kind. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads18thread_description15get_descriptionEv">
 <span id="_CPPv3N3hpx7threads18thread_description15get_descriptionEv"></span><span id="_CPPv2N3hpx7threads18thread_description15get_descriptionEv"></span><span id="hpx::threads::thread_description::get_descriptionCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__description_1aaa346cf47c7f37d2ff92a75e1026408e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_description</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads18thread_description15get_descriptionEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the placeholder description, “\&lt;unknown\&gt;”. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads18thread_description11get_addressEv">
 <span id="_CPPv3N3hpx7threads18thread_description11get_addressEv"></span><span id="_CPPv2N3hpx7threads18thread_description11get_addressEv"></span><span id="hpx::threads::thread_description::get_addressCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__description_1a1411c736471d5b9bc14915d8a65a6bc2"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_address</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads18thread_description11get_addressEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns zero because this placeholder stores no address. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads18thread_description5validEv">
 <span id="_CPPv3N3hpx7threads18thread_description5validEv"></span><span id="_CPPv2N3hpx7threads18thread_description5validEv"></span><span id="hpx::threads::thread_description::validCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__description_1ac5acbb486108b4a85012491fb9b32ed8"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">valid</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads18thread_description5validEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns true for the placeholder description. </p>
+</dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -2080,7 +2093,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/threading_base/print.hpp" href="print.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1846,7 +1846,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-threading-base-scheduler-tuning-hpp">
+  <span class="target" id="scheduler-tuning-8hpp"></span><section id="hpx-threading-base-scheduler-tuning-hpp">
 <span id="modules-hpx-threading-base-scheduler-tuning-hpp-api"></span><h1>hpx/threading_base/scheduler_tuning.hpp<a class="headerlink" href="#hpx-threading-base-scheduler-tuning-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/threading_base/scheduler_tuning.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1926,7 +1926,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8policies12tuning_valueE">
 <span id="_CPPv3N3hpx7threads8policies12tuning_valueE"></span><span id="_CPPv2N3hpx7threads8policies12tuning_valueE"></span><span id="hpx::threads::policies::tuning_value"></span><span class="target" id="classhpx_1_1threads_1_1policies_1_1tuning__value"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tuning_value</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads8policies12tuning_valueE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;scheduler_tuning.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#scheduler-tuning-8hpp"><span class="std std-ref">scheduler_tuning.hpp</span></a>&gt;</em></div>
 <p>A value of a setting of either type, in the one word a setting keeps its value in (see <a class="reference internal" href="#classhpx_1_1threads_1_1policies_1_1scheduler__tuning__parameters"><span class="std std-ref">scheduler_tuning_parameters</span></a>). </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -1966,7 +1966,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8policies21tuning_parameter_infoE">
 <span id="_CPPv3N3hpx7threads8policies21tuning_parameter_infoE"></span><span id="_CPPv2N3hpx7threads8policies21tuning_parameter_infoE"></span><span id="hpx::threads::policies::tuning_parameter_info"></span><span class="target" id="structhpx_1_1threads_1_1policies_1_1tuning__parameter__info"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tuning_parameter_info</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads8policies21tuning_parameter_infoE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;scheduler_tuning.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#scheduler-tuning-8hpp"><span class="std std-ref">scheduler_tuning.hpp</span></a>&gt;</em></div>
 <p>Describes a setting a scheduler reads where it makes a decision (for instance whether to wake up a sleeping worker) and that a tuner may change while the scheduler runs (see <a class="reference internal" href="#classhpx_1_1threads_1_1policies_1_1scheduler__tuning__parameters_1a189df95ff3a4771c90df6114ef3029e3"><span class="std std-ref">scheduler_tuning_parameters::add</span></a>). </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -2015,7 +2015,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8policies27scheduler_tuning_parametersE">
 <span id="_CPPv3N3hpx7threads8policies27scheduler_tuning_parametersE"></span><span id="_CPPv2N3hpx7threads8policies27scheduler_tuning_parametersE"></span><span id="hpx::threads::policies::scheduler_tuning_parameters"></span><span class="target" id="classhpx_1_1threads_1_1policies_1_1scheduler__tuning__parameters"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scheduler_tuning_parameters</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads8policies27scheduler_tuning_parametersE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;scheduler_tuning.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#scheduler-tuning-8hpp"><span class="std std-ref">scheduler_tuning.hpp</span></a>&gt;</em></div>
 <p>The current values of the tunable settings of a scheduler, one set per worker. A scheduler registers its settings while it is constructed (see add) and reads them where it makes its decisions (see get). A tuner (see <a class="reference internal" href="#classhpx_1_1threads_1_1policies_1_1scheduler__tuner"><span class="std std-ref">scheduler_tuner</span></a>) may change them (see set) at any time; the scheduler sees a change at its next decision. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -2149,7 +2149,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8policies15scheduler_tunerE">
 <span id="_CPPv3N3hpx7threads8policies15scheduler_tunerE"></span><span id="_CPPv2N3hpx7threads8policies15scheduler_tunerE"></span><span id="hpx::threads::policies::scheduler_tuner"></span><span class="target" id="classhpx_1_1threads_1_1policies_1_1scheduler__tuner"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scheduler_tuner</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads8policies15scheduler_tunerE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;scheduler_tuning.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#scheduler-tuning-8hpp"><span class="std std-ref">scheduler_tuning.hpp</span></a>&gt;</em></div>
 <p>A tuner decides the values of the tunable settings of a scheduler (see <a class="reference internal" href="#classhpx_1_1threads_1_1policies_1_1scheduler__tuning__parameters"><span class="std std-ref">scheduler_tuning_parameters</span></a>). It is selected per thread pool by name with the configuration entry hpx.scheduler_tuner (see register_scheduler_tuner). The default tuner, “static”, keeps the values the settings were configured with. </p>
 <p>Subclassed by <a class="reference internal" href="adaptive_spin_tuner.html#classhpx_1_1threads_1_1policies_1_1adaptive__spin__tuner"><span class="std std-ref">hpx::threads::policies::adaptive_spin_tuner</span></a>, <a class="reference internal" href="#classhpx_1_1threads_1_1policies_1_1static__tuner"><span class="std std-ref">hpx::threads::policies::static_tuner</span></a></p>
 <div class="breathe-sectiondef docutils container">
@@ -2215,7 +2215,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8policies12static_tunerE">
 <span id="_CPPv3N3hpx7threads8policies12static_tunerE"></span><span id="_CPPv2N3hpx7threads8policies12static_tunerE"></span><span id="hpx::threads::policies::static_tuner"></span><span class="target" id="classhpx_1_1threads_1_1policies_1_1static__tuner"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">static_tuner</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../schedulers/api/local_priority_tuned_scheduler.html#_CPPv4N3hpx7threads8policiesE" title="hpx::threads::policies"><span class="n"><span class="pre">policies</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hpx7threads8policies15scheduler_tunerE" title="hpx::threads::policies::scheduler_tuner"><span class="n"><span class="pre">scheduler_tuner</span></span></a><a class="headerlink" href="#_CPPv4N3hpx7threads8policies12static_tunerE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;scheduler_tuning.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#scheduler-tuning-8hpp"><span class="std std-ref">scheduler_tuning.hpp</span></a>&gt;</em></div>
 <p>The default tuner (“static”): keeps the values the settings were configured with, and has no update period. It can be the base of mixins that add to a tuner (see recorded). </p>
 <p>Subclassed by <a class="reference internal" href="recording_tuner.html#classhpx_1_1threads_1_1policies_1_1recorded"><span class="std std-ref">hpx::threads::policies::recorded&lt; static_tuner &gt;</span></a>, <a class="reference internal" href="recording_tuner.html#classhpx_1_1threads_1_1policies_1_1recorded"><span class="std std-ref">hpx::threads::policies::recorded&lt; Base &gt;</span></a></p>
 <div class="breathe-sectiondef docutils container">
@@ -2233,7 +2233,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8policies23scheduler_tuner_contextE">
 <span id="_CPPv3N3hpx7threads8policies23scheduler_tuner_contextE"></span><span id="_CPPv2N3hpx7threads8policies23scheduler_tuner_contextE"></span><span id="hpx::threads::policies::scheduler_tuner_context"></span><span class="target" id="structhpx_1_1threads_1_1policies_1_1scheduler__tuner__context"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scheduler_tuner_context</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads8policies23scheduler_tuner_contextE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;scheduler_tuning.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#scheduler-tuning-8hpp"><span class="std std-ref">scheduler_tuning.hpp</span></a>&gt;</em></div>
 <p>What a tuner can find out when it is created: the pool whose scheduler it tunes, and its own configuration entries. Whoever creates the scheduler fills it in; the thread manager does for the pools it creates (from the runtime configuration), code that creates a pool itself passes what it has. Valid only while the tuner is created: a tuner reads what it needs in its constructor. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -2428,7 +2428,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

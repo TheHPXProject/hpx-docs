@@ -52,7 +52,7 @@
     <link rel="prev" title="thread_support" href="full_api.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1783,7 +1783,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-thread-support-wrapped-function-traits-hpp">
+  <span class="target" id="wrapped-function-traits-8hpp"></span><section id="hpx-thread-support-wrapped-function-traits-hpp">
 <span id="modules-hpx-thread-support-wrapped-function-traits-hpp-api"></span><h1>hpx/thread_support/wrapped_function_traits.hpp<a class="headerlink" href="#hpx-thread-support-wrapped-function-traits-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/thread_support/wrapped_function_traits.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1844,7 +1844,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4I00EN3hpx6traits23wrapped_function_traitsE">
 <span id="_CPPv3I00EN3hpx6traits23wrapped_function_traitsE"></span><span id="_CPPv2I00EN3hpx6traits23wrapped_function_traitsE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">F</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Enable</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhpx_1_1traits_1_1wrapped__function__traits"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wrapped_function_traits</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hpx6traits23wrapped_function_traitsE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;wrapped_function_traits.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#wrapped-function-traits-8hpp"><span class="std std-ref">wrapped_function_traits.hpp</span></a>&gt;</em></div>
 <p>Tells HPX that the function objects of the type <em>F</em> wrap another function object and call it with their arguments unchanged, as the wrappers other libraries put around the functions users give them do. What HPX knows about the wrapped function (its task size and stack size, the operation it performs, see <a class="reference internal" href="task_size.html#structhpx_1_1traits_1_1is__typed__builtin__operation"><span class="std std-ref">is_typed_builtin_operation</span></a> and comparator_order) then holds for the wrapper too.</p>
 <p>A wrapper type declares this with the members <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">wrapped_function_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="n">the</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">wrapped</span><span class="w"> </span><span class="n">function</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="n">wrapped_function_type</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">wrapped_function</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
@@ -1883,7 +1883,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4I00EN3hpx6traits19underlying_functionE">
 <span id="_CPPv3I00EN3hpx6traits19underlying_functionE"></span><span id="_CPPv2I00EN3hpx6traits19underlying_functionE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">F</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Enable</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhpx_1_1traits_1_1underlying__function"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">underlying_function</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hpx6traits19underlying_functionE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;wrapped_function_traits.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#wrapped-function-traits-8hpp"><span class="std std-ref">wrapped_function_traits.hpp</span></a>&gt;</em></div>
 <p>The function object that does the work of a call of <em>F</em>, one wrapper further in. The traits that say what a function does (which operation or comparison it performs, whether it is an identity, see binary_operation_of, comparator_order and is_identity_projection) look through every wrapper this way.</p>
 <p>All wrappers that declare the function they wrap have one (see <a class="reference internal" href="#structhpx_1_1traits_1_1wrapped__function__traits"><span class="std std-ref">wrapped_function_traits</span></a>). The wrappers of HPX that give a function a task size or a name (nano_task, timed_task, annotated_function, …) specialize it instead of <a class="reference internal" href="#structhpx_1_1traits_1_1wrapped__function__traits"><span class="std std-ref">wrapped_function_traits</span></a>: they do what the function they wrap does, but its size or its name is for them to say. The traits that give those (<a class="reference internal" href="task_size.html#structhpx_1_1traits_1_1get__task__size"><span class="std std-ref">get_task_size</span></a>, <a class="reference internal" href="task_size.html#structhpx_1_1traits_1_1get__task__time"><span class="std std-ref">get_task_time</span></a>, get_function_annotation, …) look through wrapping_function only, so that what is given to a wrapper wins over what the function inside has.</p>
 <p>A specialization has the members <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="n">the</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">function</span><span class="w"> </span><span class="n">object</span><span class="o">&gt;</span><span class="p">;</span>
@@ -2000,7 +2000,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

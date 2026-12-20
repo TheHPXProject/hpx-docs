@@ -52,7 +52,7 @@
     <link rel="prev" title="coroutines" href="full_api.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1850,7 +1850,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-coroutines-thread-id-type-hpp">
+  <span class="target" id="thread-id-type-8hpp"></span><section id="hpx-coroutines-thread-id-type-hpp">
 <span id="modules-hpx-coroutines-thread-id-type-hpp-api"></span><h1>hpx/coroutines/thread_id_type.hpp<a class="headerlink" href="#hpx-coroutines-thread-id-type-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/coroutines/thread_id_type.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1901,12 +1901,14 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9thread_id9thread_idERK9thread_id">
 <span id="_CPPv3N3hpx7threads9thread_id9thread_idERK9thread_id"></span><span id="_CPPv2N3hpx7threads9thread_id9thread_idERK9thread_id"></span><span id="hpx::threads::thread_id::thread_id__thread_idCR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id_1af08e21dac27d1fd50a6931819b1c3d98"></span><span class="sig-name descname"><span class="n"><span class="pre">thread_id</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_id9thread_idERK9thread_id" title="hpx::threads::thread_id::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9thread_id9thread_idERK9thread_id" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Copies the non-owning thread identifier. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9thread_idaSERK9thread_id">
 <span id="_CPPv3N3hpx7threads9thread_idaSERK9thread_id"></span><span id="_CPPv2N3hpx7threads9thread_idaSERK9thread_id"></span><span id="hpx::threads::thread_id::assign-operator__thread_idCR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id_1a2ae8087f3d26371877f38abaa0df886f"></span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9thread_idaSERK9thread_id" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Assigns a copy of the non-owning thread identifier. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9thread_idD0Ev">
@@ -1916,37 +1918,44 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9thread_id9thread_idERR9thread_id">
 <span id="_CPPv3N3hpx7threads9thread_id9thread_idERR9thread_id"></span><span id="_CPPv2N3hpx7threads9thread_id9thread_idERR9thread_id"></span><span id="hpx::threads::thread_id::thread_id__thread_idRRCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id_1a43ced5f8313bc79bb4e3cebb1395ff8d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_id</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_id9thread_idERR9thread_id" title="hpx::threads::thread_id::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">rhs</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9thread_id9thread_idERR9thread_id" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Moves the identifier, clearing the source. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9thread_idaSERR9thread_id">
 <span id="_CPPv3N3hpx7threads9thread_idaSERR9thread_id"></span><span id="_CPPv2N3hpx7threads9thread_idaSERR9thread_id"></span><span id="hpx::threads::thread_id::assign-operator__thread_idRRCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id_1a342a3f03189d21033751336aa6a32319"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">rhs</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9thread_idaSERR9thread_id" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Moves the identifier, clearing the source. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9thread_id9thread_idEK14thread_id_repr">
 <span id="_CPPv3N3hpx7threads9thread_id9thread_idEK14thread_id_repr"></span><span id="_CPPv2N3hpx7threads9thread_id9thread_idEK14thread_id_repr"></span><span id="hpx::threads::thread_id::thread_id__thread_id_reprCCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id_1af1c9428e9d944ab26ca2b4bf54aa6947"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_id</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_id14thread_id_reprE" title="hpx::threads::thread_id::thread_id_repr"><span class="n"><span class="pre">thread_id_repr</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">thrd</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9thread_id9thread_idEK14thread_id_repr" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs a non-owning identifier from a thread pointer. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9thread_idaSEK14thread_id_repr">
 <span id="_CPPv3N3hpx7threads9thread_idaSEK14thread_id_repr"></span><span id="_CPPv2N3hpx7threads9thread_idaSEK14thread_id_repr"></span><span id="hpx::threads::thread_id::assign-operator__thread_id_reprCCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id_1a1d415fcb172b99b422d633b24e9da54d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_id14thread_id_reprE" title="hpx::threads::thread_id::thread_id_repr"><span class="n"><span class="pre">thread_id_repr</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">rhs</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9thread_idaSEK14thread_id_repr" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Assigns a thread pointer to the identifier. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx7threads9thread_idcvbEv">
 <span id="_CPPv3NK3hpx7threads9thread_idcvbEv"></span><span id="_CPPv2NK3hpx7threads9thread_idcvbEv"></span><span id="hpx::threads::thread_id::castto-b-operatorCCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id_1ad1800eebec3907aa719b36787beafdbf"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx7threads9thread_idcvbEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns whether this identifier contains a thread pointer. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx7threads9thread_id3getEv">
 <span id="_CPPv3NK3hpx7threads9thread_id3getEv"></span><span id="_CPPv2NK3hpx7threads9thread_id3getEv"></span><span id="hpx::threads::thread_id::getCCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id_1aa716d1d82af3ec17909af4bf9bff0593"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_id14thread_id_reprE" title="hpx::threads::thread_id::thread_id_repr"><span class="n"><span class="pre">thread_id_repr</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx7threads9thread_id3getEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the stored thread pointer. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9thread_id5resetEv">
 <span id="_CPPv3N3hpx7threads9thread_id5resetEv"></span><span id="_CPPv2N3hpx7threads9thread_id5resetEv"></span><span id="hpx::threads::thread_id::resetCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id_1a236d4992cea7b122bf28586498b1ff10"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads9thread_id5resetEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Clears the stored thread pointer. </p>
+</dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -1970,62 +1979,74 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp">
 <span class="target" id="structhpx_1_1threads_1_1thread__id_1a6b232256bbc566c87ee97c67d01ba431"></span><span class="sig-name descname"><span class="pre">inline</span> <span class="pre">friend</span> <span class="pre">constexpr</span> <span class="pre">friend</span> <span class="pre">bool</span> <span class="pre">operator==</span> <span class="pre">(std::nullptr_t,</span> <span class="pre">thread_id</span> <span class="pre">const</span> <span class="pre">&amp;rhs)</span> <span class="pre">noexcept</span></span></dt>
-<dd></dd></dl>
+<dd><p>Tests whether the identifier is empty. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp">
 <span class="target" id="structhpx_1_1threads_1_1thread__id_1a98c297da6f67604e566d7eb1cb314ef1"></span><span class="sig-name descname"><span class="pre">inline</span> <span class="pre">friend</span> <span class="pre">constexpr</span> <span class="pre">friend</span> <span class="pre">bool</span> <span class="pre">operator!=</span> <span class="pre">(std::nullptr_t,</span> <span class="pre">thread_id</span> <span class="pre">const</span> <span class="pre">&amp;rhs)</span> <span class="pre">noexcept</span></span></dt>
-<dd></dd></dl>
+<dd><p>Tests whether the identifier is non-empty. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp">
 <span class="target" id="structhpx_1_1threads_1_1thread__id_1af7921d487428442b2faa55500c64232b"></span><span class="sig-name descname"><span class="pre">inline</span> <span class="pre">friend</span> <span class="pre">constexpr</span> <span class="pre">friend</span> <span class="pre">bool</span> <span class="pre">operator==</span> <span class="pre">(thread_id</span> <span class="pre">const</span> <span class="pre">&amp;lhs,</span> <span class="pre">std::nullptr_t)</span> <span class="pre">noexcept</span></span></dt>
-<dd></dd></dl>
+<dd><p>Tests whether the identifier is empty. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp">
 <span class="target" id="structhpx_1_1threads_1_1thread__id_1a4094bb0b9195234d9054b020867dafdc"></span><span class="sig-name descname"><span class="pre">inline</span> <span class="pre">friend</span> <span class="pre">constexpr</span> <span class="pre">friend</span> <span class="pre">bool</span> <span class="pre">operator!=</span> <span class="pre">(thread_id</span> <span class="pre">const</span> <span class="pre">&amp;lhs,</span> <span class="pre">std::nullptr_t)</span> <span class="pre">noexcept</span></span></dt>
-<dd></dd></dl>
+<dd><p>Tests whether the identifier is non-empty. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp">
 <span class="target" id="structhpx_1_1threads_1_1thread__id_1aa2879d257682a20966dda4b4cb4e20f2"></span><span class="sig-name descname"><span class="pre">inline</span> <span class="pre">friend</span> <span class="pre">constexpr</span> <span class="pre">friend</span> <span class="pre">bool</span> <span class="pre">operator==</span> <span class="pre">(thread_id</span> <span class="pre">const</span> <span class="pre">&amp;lhs,</span> <span class="pre">thread_id</span> <span class="pre">const</span> <span class="pre">&amp;rhs)</span> <span class="pre">noexcept</span></span></dt>
-<dd></dd></dl>
+<dd><p>Compares two thread identifiers for equality. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp">
 <span class="target" id="structhpx_1_1threads_1_1thread__id_1a2eff929517c362cd1cd221b4409cd21c"></span><span class="sig-name descname"><span class="pre">inline</span> <span class="pre">friend</span> <span class="pre">constexpr</span> <span class="pre">friend</span> <span class="pre">bool</span> <span class="pre">operator!=</span> <span class="pre">(thread_id</span> <span class="pre">const</span> <span class="pre">&amp;lhs,</span> <span class="pre">thread_id</span> <span class="pre">const</span> <span class="pre">&amp;rhs)</span> <span class="pre">noexcept</span></span></dt>
-<dd></dd></dl>
+<dd><p>Compares two thread identifiers for inequality. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp">
 <span class="target" id="structhpx_1_1threads_1_1thread__id_1a350de795f293e962711fccd4a514cd5d"></span><span class="sig-name descname"><span class="pre">inline</span> <span class="pre">friend</span> <span class="pre">constexpr</span> <span class="pre">friend</span> <span class="pre">bool</span> <span class="pre">operator&lt;</span> <span class="pre">(thread_id</span> <span class="pre">const</span> <span class="pre">&amp;lhs,</span> <span class="pre">thread_id</span> <span class="pre">const</span> <span class="pre">&amp;rhs)</span> <span class="pre">noexcept</span></span></dt>
-<dd></dd></dl>
+<dd><p>Orders two thread identifiers by their stored pointers. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp">
 <span class="target" id="structhpx_1_1threads_1_1thread__id_1a1ca5907fdfea1b0e619d17df230ad0f4"></span><span class="sig-name descname"><span class="pre">inline</span> <span class="pre">friend</span> <span class="pre">constexpr</span> <span class="pre">friend</span> <span class="pre">bool</span> <span class="pre">operator&gt;</span> <span class="pre">(thread_id</span> <span class="pre">const</span> <span class="pre">&amp;lhs,</span> <span class="pre">thread_id</span> <span class="pre">const</span> <span class="pre">&amp;rhs)</span> <span class="pre">noexcept</span></span></dt>
-<dd></dd></dl>
+<dd><p>Compares two thread identifiers by their stored pointers. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp">
 <span class="target" id="structhpx_1_1threads_1_1thread__id_1aede9d1e1de2d4078325f7da8e158db2b"></span><span class="sig-name descname"><span class="pre">inline</span> <span class="pre">friend</span> <span class="pre">constexpr</span> <span class="pre">friend</span> <span class="pre">bool</span> <span class="pre">operator&lt;=</span> <span class="pre">(thread_id</span> <span class="pre">const</span> <span class="pre">&amp;lhs,</span> <span class="pre">thread_id</span> <span class="pre">const</span> <span class="pre">&amp;rhs)</span> <span class="pre">noexcept</span></span></dt>
-<dd></dd></dl>
+<dd><p>Compares two thread identifiers by their stored pointers. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp">
 <span class="target" id="structhpx_1_1threads_1_1thread__id_1a9309980bacf5d7569b14c50ebabfe4da"></span><span class="sig-name descname"><span class="pre">inline</span> <span class="pre">friend</span> <span class="pre">constexpr</span> <span class="pre">friend</span> <span class="pre">bool</span> <span class="pre">operator&gt;=</span> <span class="pre">(thread_id</span> <span class="pre">const</span> <span class="pre">&amp;lhs,</span> <span class="pre">thread_id</span> <span class="pre">const</span> <span class="pre">&amp;rhs)</span> <span class="pre">noexcept</span></span></dt>
-<dd></dd></dl>
+<dd><p>Compares two thread identifiers by their stored pointers. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9thread_idlsERNSt7ostreamERK9thread_id">
 <span id="_CPPv3N3hpx7threads9thread_idlsERNSt7ostreamERK9thread_id"></span><span id="_CPPv2N3hpx7threads9thread_idlsERNSt7ostreamERK9thread_id"></span><span id="hpx::threads::thread_id::lshift-operator__osR.thread_idCR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id_1a78bfdebfa1ce57b5da10cc26986e8711"></span><span class="k"><span class="pre">friend</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">&lt;&lt;</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">os</span></span>, <a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx7threads9thread_idlsERNSt7ostreamERK9thread_id" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Writes a thread identifier to the stream. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads9thread_id12format_valueERNSt7ostreamENSt11string_viewERK9thread_id">
 <span id="_CPPv3N3hpx7threads9thread_id12format_valueERNSt7ostreamENSt11string_viewERK9thread_id"></span><span id="_CPPv2N3hpx7threads9thread_id12format_valueERNSt7ostreamENSt11string_viewERK9thread_id"></span><span id="hpx::threads::thread_id::format_value__osR.std::string_view.thread_idCR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id_1a89f633cd20530d8fa74c59b897cdf978"></span><span class="k"><span class="pre">friend</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">format_value</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ostream</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">os</span></span>, <a class="reference internal" href="#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">spec</span></span>, <a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx7threads9thread_id12format_valueERNSt7ostreamENSt11string_viewERK9thread_id" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Formats a thread identifier using the given format specification. </p>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -2038,7 +2059,8 @@ document.write(`
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_ref11thread_reprE">
 <span id="_CPPv3N3hpx7threads13thread_id_ref11thread_reprE"></span><span id="_CPPv2N3hpx7threads13thread_id_ref11thread_reprE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1ac91ca53b3b145c63194dc17aa2c44bfc"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_repr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">thread_data_reference_counting</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_ref11thread_reprE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Reference-counted representation of an HPX thread. </p>
+</dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -2051,22 +2073,26 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERK13thread_id_ref">
 <span id="_CPPv3N3hpx7threads13thread_id_ref13thread_id_refERK13thread_id_ref"></span><span id="_CPPv2N3hpx7threads13thread_id_ref13thread_id_refERK13thread_id_ref"></span><span id="hpx::threads::thread_id_ref::thread_id_ref__thread_id_refCR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a0da3de75cb8d10a18d79cc3090de93f4"></span><span class="sig-name descname"><span class="n"><span class="pre">thread_id_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERK13thread_id_ref" title="hpx::threads::thread_id_ref::thread_id_ref"><span class="n"><span class="pre">thread_id_ref</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERK13thread_id_ref" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Copies the reference-counted thread identifier. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_refaSERK13thread_id_ref">
 <span id="_CPPv3N3hpx7threads13thread_id_refaSERK13thread_id_ref"></span><span id="_CPPv2N3hpx7threads13thread_id_refaSERK13thread_id_ref"></span><span id="hpx::threads::thread_id_ref::assign-operator__thread_id_refCR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1ae6bc66a53d2590249a363b46180e49f7"></span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_refE" title="hpx::threads::thread_id_ref"><span class="n"><span class="pre">thread_id_ref</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_refE" title="hpx::threads::thread_id_ref"><span class="n"><span class="pre">thread_id_ref</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_refaSERK13thread_id_ref" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Assigns a copy of a reference-counted identifier. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERR13thread_id_ref">
 <span id="_CPPv3N3hpx7threads13thread_id_ref13thread_id_refERR13thread_id_ref"></span><span id="_CPPv2N3hpx7threads13thread_id_ref13thread_id_refERR13thread_id_ref"></span><span id="hpx::threads::thread_id_ref::thread_id_ref__thread_id_refRR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a3831f43cff98dabb4a3b917bf72a849b"></span><span class="sig-name descname"><span class="n"><span class="pre">thread_id_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERR13thread_id_ref" title="hpx::threads::thread_id_ref::thread_id_ref"><span class="n"><span class="pre">thread_id_ref</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">rhs</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERR13thread_id_ref" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Moves a reference-counted identifier. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_refaSERR13thread_id_ref">
 <span id="_CPPv3N3hpx7threads13thread_id_refaSERR13thread_id_ref"></span><span id="_CPPv2N3hpx7threads13thread_id_refaSERR13thread_id_ref"></span><span id="hpx::threads::thread_id_ref::assign-operator__thread_id_refRR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1addda74ebfce248f6d80ad2181e526ba5"></span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_refE" title="hpx::threads::thread_id_ref"><span class="n"><span class="pre">thread_id_ref</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_refE" title="hpx::threads::thread_id_ref"><span class="n"><span class="pre">thread_id_ref</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">rhs</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_refaSERR13thread_id_ref" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Assigns a reference-counted identifier by moving it. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_refD0Ev">
@@ -2076,92 +2102,110 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERK14thread_id_repr">
 <span id="_CPPv3N3hpx7threads13thread_id_ref13thread_id_refERK14thread_id_repr"></span><span id="_CPPv2N3hpx7threads13thread_id_ref13thread_id_refERK14thread_id_repr"></span><span id="hpx::threads::thread_id_ref::thread_id_ref__thread_id_reprCR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a72aae442d47025bc90b44917d080e4c3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_id_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref14thread_id_reprE" title="hpx::threads::thread_id_ref::thread_id_repr"><span class="n"><span class="pre">thread_id_repr</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">thrd</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERK14thread_id_repr" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs an identifier by copying the thread reference. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERR14thread_id_repr">
 <span id="_CPPv3N3hpx7threads13thread_id_ref13thread_id_refERR14thread_id_repr"></span><span id="_CPPv2N3hpx7threads13thread_id_ref13thread_id_refERR14thread_id_repr"></span><span id="hpx::threads::thread_id_ref::thread_id_ref__thread_id_reprRR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1ad1b6a494bb4607ae4372683c6c365927"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_id_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref14thread_id_reprE" title="hpx::threads::thread_id_ref::thread_id_repr"><span class="n"><span class="pre">thread_id_repr</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">thrd</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERR14thread_id_repr" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs an identifier by moving the thread reference. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_refaSERK14thread_id_repr">
 <span id="_CPPv3N3hpx7threads13thread_id_refaSERK14thread_id_repr"></span><span id="_CPPv2N3hpx7threads13thread_id_refaSERK14thread_id_repr"></span><span id="hpx::threads::thread_id_ref::assign-operator__thread_id_reprCR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a5d822c243f8faa0179cd4ef3f4acbd23"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_refE" title="hpx::threads::thread_id_ref"><span class="n"><span class="pre">thread_id_ref</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref14thread_id_reprE" title="hpx::threads::thread_id_ref::thread_id_repr"><span class="n"><span class="pre">thread_id_repr</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">rhs</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_refaSERK14thread_id_repr" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Assigns a copy of the thread reference. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_refaSERR14thread_id_repr">
 <span id="_CPPv3N3hpx7threads13thread_id_refaSERR14thread_id_repr"></span><span id="_CPPv2N3hpx7threads13thread_id_refaSERR14thread_id_repr"></span><span id="hpx::threads::thread_id_ref::assign-operator__thread_id_reprRR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1abc5a558d5782ed4db90da64ff7b89d18"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_refE" title="hpx::threads::thread_id_ref"><span class="n"><span class="pre">thread_id_ref</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref14thread_id_reprE" title="hpx::threads::thread_id_ref::thread_id_repr"><span class="n"><span class="pre">thread_id_repr</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">rhs</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_refaSERR14thread_id_repr" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Assigns a thread reference by moving it. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_ref13thread_id_refEP11thread_reprK16thread_id_addref">
 <span id="_CPPv3N3hpx7threads13thread_id_ref13thread_id_refEP11thread_reprK16thread_id_addref"></span><span id="_CPPv2N3hpx7threads13thread_id_ref13thread_id_refEP11thread_reprK16thread_id_addref"></span><span id="hpx::threads::thread_id_ref::thread_id_ref__thread_reprP.thread_id_addrefC"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a8f15259e814496adfdbacdf1bdaa2070"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_id_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref11thread_reprE" title="hpx::threads::thread_id_ref::thread_repr"><span class="n"><span class="pre">thread_repr</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">thrd</span></span>, <a class="reference internal" href="#_CPPv4N3hpx7threads16thread_id_addrefE" title="hpx::threads::thread_id_addref"><span class="n"><span class="pre">thread_id_addref</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">addref</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads16thread_id_addrefE" title="hpx::threads::thread_id_addref"><span class="n"><span class="pre">thread_id_addref</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hpx7threads16thread_id_addref3yesE" title="hpx::threads::thread_id_addref::yes"><span class="n"><span class="pre">yes</span></span></a><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_ref13thread_id_refEP11thread_reprK16thread_id_addref" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs an identifier from a thread pointer, optionally adding a reference. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_refaSEP11thread_repr">
 <span id="_CPPv3N3hpx7threads13thread_id_refaSEP11thread_repr"></span><span id="_CPPv2N3hpx7threads13thread_id_refaSEP11thread_repr"></span><span id="hpx::threads::thread_id_ref::assign-operator__thread_reprP"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a1d784aaad9166ae285c9a04fa20e8185"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_refE" title="hpx::threads::thread_id_ref"><span class="n"><span class="pre">thread_id_ref</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref11thread_reprE" title="hpx::threads::thread_id_ref::thread_repr"><span class="n"><span class="pre">thread_repr</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">rhs</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_refaSEP11thread_repr" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Assigns a thread pointer, acquiring a reference to it. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERK9thread_id">
 <span id="_CPPv3N3hpx7threads13thread_id_ref13thread_id_refERK9thread_id"></span><span id="_CPPv2N3hpx7threads13thread_id_ref13thread_id_refERK9thread_id"></span><span id="hpx::threads::thread_id_ref::thread_id_ref__thread_idCR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a2a83a09b014ded91f49843a4fb0274f9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_id_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">noref</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERK9thread_id" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Acquires a reference to the thread identified by a non-owning ID. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERR9thread_idKb">
 <span id="_CPPv3N3hpx7threads13thread_id_ref13thread_id_refERR9thread_idKb"></span><span id="_CPPv2N3hpx7threads13thread_id_ref13thread_id_refERR9thread_idKb"></span><span id="hpx::threads::thread_id_ref::thread_id_ref__thread_idRR.bC"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a19af5e4a981100de8485556a44e96181"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_id_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">noref</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">add_ref</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">true</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_ref13thread_id_refERR9thread_idKb" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Constructs from a non-owning ID, optionally adding a reference. The source ID is cleared. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_refaSERK9thread_id">
 <span id="_CPPv3N3hpx7threads13thread_id_refaSERK9thread_id"></span><span id="_CPPv2N3hpx7threads13thread_id_refaSERK9thread_id"></span><span id="hpx::threads::thread_id_ref::assign-operator__thread_idCR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1aa2f740775516b920c17c55585cc56808"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_refE" title="hpx::threads::thread_id_ref"><span class="n"><span class="pre">thread_id_ref</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">noref</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_refaSERK9thread_id" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Acquires a reference to the thread identified by a non-owning ID. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_refaSERR9thread_id">
 <span id="_CPPv3N3hpx7threads13thread_id_refaSERR9thread_id"></span><span id="_CPPv2N3hpx7threads13thread_id_refaSERR9thread_id"></span><span id="hpx::threads::thread_id_ref::assign-operator__thread_idRR"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a1237c7e25144b8a29ed58ac047b3f2bc"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_refE" title="hpx::threads::thread_id_ref"><span class="n"><span class="pre">thread_id_ref</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">noref</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_refaSERR9thread_id" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Acquires a reference to the thread and clears the source ID. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx7threads13thread_id_refcvbEv">
 <span id="_CPPv3NK3hpx7threads13thread_id_refcvbEv"></span><span id="_CPPv2NK3hpx7threads13thread_id_refcvbEv"></span><span id="hpx::threads::thread_id_ref::castto-b-operatorCCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a0b41c83ecf0601bfc68403ce509d34a1"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx7threads13thread_id_refcvbEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns whether this identifier holds a thread reference. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx7threads13thread_id_ref5norefEv">
 <span id="_CPPv3NK3hpx7threads13thread_id_ref5norefEv"></span><span id="_CPPv2NK3hpx7threads13thread_id_ref5norefEv"></span><span id="hpx::threads::thread_id_ref::norefCCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a483903fbd2b78c743e5f763fc06b943d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads9thread_idE" title="hpx::threads::thread_id"><span class="n"><span class="pre">thread_id</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">noref</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx7threads13thread_id_ref5norefEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns a non-owning identifier for the referenced thread. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NR3hpx7threads13thread_id_ref3getEv">
 <span id="_CPPv3NR3hpx7threads13thread_id_ref3getEv"></span><span id="_CPPv2NR3hpx7threads13thread_id_ref3getEv"></span><span id="hpx::threads::thread_id_ref::getRCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a8d8786862002c386d2c8a2e166245fbb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref14thread_id_reprE" title="hpx::threads::thread_id_ref::thread_id_repr"><span class="n"><span class="pre">thread_id_repr</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NR3hpx7threads13thread_id_ref3getEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the stored thread reference. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NO3hpx7threads13thread_id_ref3getEv">
 <span id="_CPPv3NO3hpx7threads13thread_id_ref3getEv"></span><span id="_CPPv2NO3hpx7threads13thread_id_ref3getEv"></span><span id="hpx::threads::thread_id_ref::getO"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a9505a67fe08547ec6796e1582a8b6452"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref14thread_id_reprE" title="hpx::threads::thread_id_ref::thread_id_repr"><span class="n"><span class="pre">thread_id_repr</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">&amp;&amp;</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NO3hpx7threads13thread_id_ref3getEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the stored thread reference as an rvalue. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NKR3hpx7threads13thread_id_ref3getEv">
 <span id="_CPPv3NKR3hpx7threads13thread_id_ref3getEv"></span><span id="_CPPv2NKR3hpx7threads13thread_id_ref3getEv"></span><span id="hpx::threads::thread_id_ref::getCRCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a7b4451f7df71abef0a28f7631e90a66a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref14thread_id_reprE" title="hpx::threads::thread_id_ref::thread_id_repr"><span class="n"><span class="pre">thread_id_repr</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NKR3hpx7threads13thread_id_ref3getEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the stored thread reference. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_ref5resetEv">
 <span id="_CPPv3N3hpx7threads13thread_id_ref5resetEv"></span><span id="_CPPv2N3hpx7threads13thread_id_ref5resetEv"></span><span id="hpx::threads::thread_id_ref::reset"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a086257fd5327c74c8461e71c967876a3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_ref5resetEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Releases the stored thread reference. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_ref5resetEP11thread_reprKb">
 <span id="_CPPv3N3hpx7threads13thread_id_ref5resetEP11thread_reprKb"></span><span id="_CPPv2N3hpx7threads13thread_id_ref5resetEP11thread_reprKb"></span><span id="hpx::threads::thread_id_ref::reset__thread_reprP.bC"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1a2647b7f84e88548d15c6848cb0adf12b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref11thread_reprE" title="hpx::threads::thread_id_ref::thread_repr"><span class="n"><span class="pre">thread_repr</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">thrd</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">add_ref</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">true</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_ref5resetEP11thread_reprKb" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Replaces the stored pointer, optionally adding a reference. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads13thread_id_ref6detachEv">
 <span id="_CPPv3N3hpx7threads13thread_id_ref6detachEv"></span><span id="_CPPv2N3hpx7threads13thread_id_ref6detachEv"></span><span id="hpx::threads::thread_id_ref::detachCE"></span><span class="target" id="structhpx_1_1threads_1_1thread__id__ref_1aced853ce27004fd22d692cec63e3dfdd"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads13thread_id_ref11thread_reprE" title="hpx::threads::thread_id_ref::thread_repr"><span class="n"><span class="pre">thread_repr</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">detach</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads13thread_id_ref6detachEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Releases ownership of the pointer without decrementing its count. </p>
+</dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -2501,7 +2545,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

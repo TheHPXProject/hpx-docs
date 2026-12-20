@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx::supervision::discover_and_join" href="discovery_hpx_supervision_discover_and_join.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1820,7 +1820,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-supervision-dispatch-server-registry-hpp">
+  <span class="target" id="server-2registry-8hpp"></span><section id="hpx-supervision-dispatch-server-registry-hpp">
 <span id="modules-hpx-supervision-dispatch-server-registry-hpp-api"></span><h1>hpx/supervision_dispatch/server/registry.hpp<a class="headerlink" href="#hpx-supervision-dispatch-server-registry-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/supervision_dispatch/server/registry.hpp.</p>
 <p>See <a class="reference internal" href="../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1856,7 +1856,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision11joined_peerE">
 <span id="_CPPv3N3hpx11supervision11joined_peerE"></span><span id="_CPPv2N3hpx11supervision11joined_peerE"></span><span id="hpx::supervision::joined_peer"></span><span class="target" id="structhpx_1_1supervision_1_1joined__peer"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">joined_peer</span></span></span><a class="headerlink" href="#_CPPv4N3hpx11supervision11joined_peerE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;registry.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#server-2registry-8hpp"><span class="std std-ref">registry.hpp</span></a>&gt;</em></div>
 <p>Pairs the two values a caller obtains from a successful <code class="docutils literal notranslate"><span class="pre">registry::join()</span></code> and needs to perform a fenced dispatch. </p>
 <p><div class="admonition seealso">
 <p class="admonition-title">See also</p>
@@ -1893,7 +1893,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision6server13peer_snapshotE">
 <span id="_CPPv3N3hpx11supervision6server13peer_snapshotE"></span><span id="_CPPv2N3hpx11supervision6server13peer_snapshotE"></span><span id="hpx::supervision::server::peer_snapshot"></span><span class="target" id="structhpx_1_1supervision_1_1server_1_1peer__snapshot"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">peer_snapshot</span></span></span><a class="headerlink" href="#_CPPv4N3hpx11supervision6server13peer_snapshotE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;registry.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#server-2registry-8hpp"><span class="std std-ref">registry.hpp</span></a>&gt;</em></div>
 <p>Plain-data view of a single joined peer, safe to hand out to callers outside the registry (unlike peer_entry, does not expose the ready/evict_pending bookkeeping used internally to coordinate concurrent join()/evict_peer() calls). </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -1921,7 +1921,10 @@ document.write(`
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision6server8registryE">
 <span id="_CPPv3N3hpx11supervision6server8registryE"></span><span id="_CPPv2N3hpx11supervision6server8registryE"></span><span id="hpx::supervision::server::registry"></span><span class="target" id="classhpx_1_1supervision_1_1server_1_1registry"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">registry</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv4N3hpx10componentsE" title="hpx::components"><span class="n"><span class="pre">components</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../libs/full/components_base/api/components_base_fwd_hpx_components_component_base.html#_CPPv4I0EN3hpx10components14component_baseE" title="hpx::components::component_base"><span class="n"><span class="pre">component_base</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hpx11supervision6server8registryE" title="hpx::supervision::server::registry"><span class="n"><span class="pre">registry</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hpx11supervision6server8registryE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#server-2registry-8hpp"><span class="std std-ref">registry.hpp</span></a>&gt;</em></div>
+<p>Server component managing discovered supervision peers. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision6server8registry8registryEv">
@@ -2288,7 +2291,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

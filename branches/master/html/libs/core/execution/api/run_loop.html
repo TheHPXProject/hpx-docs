@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/execution/executors/default_parameters.hpp" href="default_parameters.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1843,7 +1843,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-execution-algorithms-run-loop-hpp">
+  <span class="target" id="run-loop-8hpp"></span><section id="hpx-execution-algorithms-run-loop-hpp">
 <span id="modules-hpx-execution-algorithms-run-loop-hpp-api"></span><h1>hpx/execution/algorithms/run_loop.hpp<a class="headerlink" href="#hpx-execution-algorithms-run-loop-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/execution/algorithms/run_loop.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1868,7 +1868,10 @@ document.write(`
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx9execution12experimental8run_loopE">
 <span id="_CPPv3N3hpx9execution12experimental8run_loopE"></span><span id="_CPPv2N3hpx9execution12experimental8run_loopE"></span><span id="hpx::execution::experimental::run_loop"></span><span class="target" id="classhpx_1_1execution_1_1experimental_1_1run__loop"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run_loop</span></span></span><a class="headerlink" href="#_CPPv4N3hpx9execution12experimental8run_loopE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#run-loop-8hpp"><span class="std std-ref">run_loop.hpp</span></a>&gt;</em></div>
+<p>Runs queued sender operations on the thread driving the loop. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx9execution12experimental8run_loop8run_loopEv">
@@ -2130,7 +2133,10 @@ document.write(`
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx9execution12experimental8run_loop18run_loop_schedulerE">
 <span id="_CPPv3N3hpx9execution12experimental8run_loop18run_loop_schedulerE"></span><span id="_CPPv2N3hpx9execution12experimental8run_loop18run_loop_schedulerE"></span><span id="hpx::execution::experimental::run_loop::run_loop_scheduler"></span><span class="target" id="classhpx_1_1execution_1_1experimental_1_1run__loop_1_1run__loop__scheduler"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run_loop_scheduler</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../async_cuda/api/cuda_executor.html#_CPPv4N3hpx9executionE" title="hpx::execution"><span class="n"><span class="pre">execution</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../async_cuda/api/cuda_executor.html#_CPPv4N3hpx9execution12experimentalE" title="hpx::execution::experimental"><span class="n"><span class="pre">experimental</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hpx9execution12experimental8run_loopE" title="hpx::execution::experimental::run_loop"><span class="n"><span class="pre">run_loop</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hpx9execution12experimental8run_loop5env_tE" title="hpx::execution::experimental::run_loop::env_t"><span class="n"><span class="pre">env_t</span></span></a><a class="headerlink" href="#_CPPv4N3hpx9execution12experimental8run_loop18run_loop_schedulerE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#run-loop-8hpp"><span class="std std-ref">run_loop.hpp</span></a>&gt;</em></div>
+<p>Scheduler that queues work on its associated run loop. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx9execution12experimental8run_loop18run_loop_scheduler18run_loop_schedulerEP8run_loop">
@@ -2185,7 +2191,10 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx9execution12experimental8run_loop18run_loop_scheduler15run_loop_senderE">
 <span id="_CPPv3N3hpx9execution12experimental8run_loop18run_loop_scheduler15run_loop_senderE"></span><span id="_CPPv2N3hpx9execution12experimental8run_loop18run_loop_scheduler15run_loop_senderE"></span><span id="hpx::execution::experimental::run_loop::run_loop_scheduler::run_loop_sender"></span><span class="target" id="structhpx_1_1execution_1_1experimental_1_1run__loop_1_1run__loop__scheduler_1_1run__loop__sender"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run_loop_sender</span></span></span><a class="headerlink" href="#_CPPv4N3hpx9execution12experimental8run_loop18run_loop_scheduler15run_loop_senderE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#run-loop-8hpp"><span class="std std-ref">run_loop.hpp</span></a>&gt;</em></div>
+<p>Sender representing work scheduled on the run loop. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx9execution12experimental8run_loop18run_loop_scheduler15run_loop_sender14sender_conceptE">
@@ -2405,7 +2414,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

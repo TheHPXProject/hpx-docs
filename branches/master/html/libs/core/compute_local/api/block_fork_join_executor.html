@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/compute_local/host/block_executor.hpp" href="block_executor.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1782,7 +1782,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-compute-local-host-block-fork-join-executor-hpp">
+  <span class="target" id="block-fork-join-executor-8hpp"></span><section id="hpx-compute-local-host-block-fork-join-executor-hpp">
 <span id="modules-hpx-compute-local-host-block-fork-join-executor-hpp-api"></span><h1>hpx/compute_local/host/block_fork_join_executor.hpp<a class="headerlink" href="#hpx-compute-local-host-block-fork-join-executor-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/compute_local/host/block_fork_join_executor.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1800,7 +1800,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx9execution12experimental24block_fork_join_executorE">
 <span id="_CPPv3N3hpx9execution12experimental24block_fork_join_executorE"></span><span id="_CPPv2N3hpx9execution12experimental24block_fork_join_executorE"></span><span id="hpx::execution::experimental::block_fork_join_executor"></span><span class="target" id="classhpx_1_1execution_1_1experimental_1_1block__fork__join__executor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">block_fork_join_executor</span></span></span><a class="headerlink" href="#_CPPv4N3hpx9execution12experimental24block_fork_join_executorE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;block_fork_join_executor.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#block-fork-join-executor-8hpp"><span class="std std-ref">block_fork_join_executor.hpp</span></a>&gt;</em></div>
 <p>An executor with fork-join (blocking) semantics. </p>
 <p>The <a class="reference internal" href="#classhpx_1_1execution_1_1experimental_1_1block__fork__join__executor"><span class="std std-ref">block_fork_join_executor</span></a> creates on construction a set of worker threads that are kept alive for the duration of the executor. Copying the executor has reference semantics, i.e. copies of a fork_join_executor hold a reference to the worker threads of the original instance. Scheduling work through the executor concurrently from different threads is undefined behaviour.</p>
 <p>The executor keeps a set of worker threads alive for the lifetime of the executor, meaning other work will not be executed while the executor is busy or waiting for work. The executor has a customizable delay after which it will yield to other work. Since starting and resuming the worker threads is a slow operation the executor should be reused whenever possible for multiple adjacent parallel algorithms or invocations of bulk_(a)sync_execute.</p>
@@ -1975,7 +1975,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

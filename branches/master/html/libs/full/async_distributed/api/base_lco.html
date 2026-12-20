@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/async_distributed/continuation.hpp" href="continuation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1797,7 +1797,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-async-distributed-base-lco-hpp">
+  <span class="target" id="base-lco-8hpp"></span><section id="hpx-async-distributed-base-lco-hpp">
 <span id="modules-hpx-async-distributed-base-lco-hpp-api"></span><h1>hpx/async_distributed/base_lco.hpp<a class="headerlink" href="#hpx-async-distributed-base-lco-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/async_distributed/base_lco.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1838,7 +1838,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4lcos8base_lcoE">
 <span id="_CPPv3N3hpx4lcos8base_lcoE"></span><span id="_CPPv2N3hpx4lcos8base_lcoE"></span><span id="hpx::lcos::base_lco"></span><span class="target" id="classhpx_1_1lcos_1_1base__lco"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">base_lco</span></span></span><a class="headerlink" href="#_CPPv4N3hpx4lcos8base_lcoE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;base_lco.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#base-lco-8hpp"><span class="std std-ref">base_lco.hpp</span></a>&gt;</em></div>
 <p>The <em><a class="reference internal" href="#classhpx_1_1lcos_1_1base__lco"><span class="std std-ref">base_lco</span></a></em> class is the common base class for all LCO’s implementing a simple set_event action </p>
 <p>Subclassed by <a class="reference internal" href="base_lco_with_value.html#classhpx_1_1lcos_1_1base__lco__with__value"><span class="std std-ref">hpx::lcos::base_lco_with_value&lt; Result, RemoteResult, ComponentTag &gt;</span></a>, <a class="reference internal" href="base_lco_with_value.html#classhpx_1_1lcos_1_1base__lco__with__value_3_01void_00_01void_00_01_component_tag_01_4"><span class="std std-ref">hpx::lcos::base_lco_with_value&lt; void, void, ComponentTag &gt;</span></a></p>
 <div class="breathe-sectiondef docutils container">
@@ -1846,12 +1846,14 @@ document.write(`
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4lcos8base_lco13wrapping_typeE">
 <span id="_CPPv3N3hpx4lcos8base_lco13wrapping_typeE"></span><span id="_CPPv2N3hpx4lcos8base_lco13wrapping_typeE"></span><span id="hpx::lcos::base_lco::wrapping_type"></span><span class="target" id="classhpx_1_1lcos_1_1base__lco_1a5af6b6c36b84bb8d594ca1de3473ca5a"></span><span class="k"><span class="pre">typedef</span></span><span class="w"> </span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv4N3hpx10componentsE" title="hpx::components"><span class="n"><span class="pre">components</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../components_base/api/managed_component_base.html#_CPPv4I00EN3hpx10components17managed_componentE" title="hpx::components::managed_component"><span class="n"><span class="pre">managed_component</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hpx4lcos8base_lcoE" title="hpx::lcos::base_lco"><span class="n"><span class="pre">base_lco</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wrapping_type</span></span></span><a class="headerlink" href="#_CPPv4N3hpx4lcos8base_lco13wrapping_typeE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Managed component wrapper for this LCO. </p>
+</dd></dl>
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4lcos8base_lco16base_type_holderE">
 <span id="_CPPv3N3hpx4lcos8base_lco16base_type_holderE"></span><span id="_CPPv2N3hpx4lcos8base_lco16base_type_holderE"></span><span id="hpx::lcos::base_lco::base_type_holder"></span><span class="target" id="classhpx_1_1lcos_1_1base__lco_1a378d096468c9ea7b95eea3a2c7673b0e"></span><span class="k"><span class="pre">typedef</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx4lcos8base_lcoE" title="hpx::lcos::base_lco"><span class="n"><span class="pre">base_lco</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">base_type_holder</span></span></span><a class="headerlink" href="#_CPPv4N3hpx4lcos8base_lco16base_type_holderE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Base component type used by derived LCOs. </p>
+</dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -1859,17 +1861,20 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4lcos8base_lco9set_eventEv">
 <span id="_CPPv3N3hpx4lcos8base_lco9set_eventEv"></span><span id="_CPPv2N3hpx4lcos8base_lco9set_eventEv"></span><span id="hpx::lcos::base_lco::set_event"></span><span class="target" id="classhpx_1_1lcos_1_1base__lco_1a25b04564719da83b7f7640490999db03"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_event</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx4lcos8base_lco9set_eventEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Signals an event on this LCO. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4lcos8base_lco13set_exceptionERKNSt13exception_ptrE">
 <span id="_CPPv3N3hpx4lcos8base_lco13set_exceptionERKNSt13exception_ptrE"></span><span id="_CPPv2N3hpx4lcos8base_lco13set_exceptionERKNSt13exception_ptrE"></span><span id="hpx::lcos::base_lco::set_exception__std::exception_ptrCR"></span><span class="target" id="classhpx_1_1lcos_1_1base__lco_1aac20ea5f71529fe2e572149cf0dbfa82"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_exception</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">exception_ptr</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">e</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx4lcos8base_lco13set_exceptionERKNSt13exception_ptrE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Reports an exception to this LCO. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4lcos8base_lco7connectERKN3hpx7id_typeE">
 <span id="_CPPv3N3hpx4lcos8base_lco7connectERKN3hpx7id_typeE"></span><span id="_CPPv2N3hpx4lcos8base_lco7connectERKN3hpx7id_typeE"></span><span id="hpx::lcos::base_lco::connect__hpx::id_typeCR"></span><span class="target" id="classhpx_1_1lcos_1_1base__lco_1a25b816a51c939bad69d8048637489f8e"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">connect</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../naming_base/api/id_type_hpx_id_type.html#_CPPv4N3hpx7id_typeE" title="hpx::id_type"><span class="n"><span class="pre">id_type</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx4lcos8base_lco7connectERKN3hpx7id_typeE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Connects this LCO to a target. The default does nothing. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4lcos8base_lco10disconnectERKN3hpx7id_typeE">
@@ -1880,7 +1885,8 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4lcos8base_lco18get_receive_deviceEv">
 <span id="_CPPv3NK3hpx4lcos8base_lco18get_receive_deviceEv"></span><span id="_CPPv2NK3hpx4lcos8base_lco18get_receive_deviceEv"></span><span id="hpx::lcos::base_lco::get_receive_deviceC"></span><span class="target" id="classhpx_1_1lcos_1_1base__lco_1afadb1626bd2fc7f48486e181d7170f68"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_receive_device</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx4lcos8base_lco18get_receive_deviceEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the GPU device on which data is received, or -1 if none. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4lcos8base_lcoD0Ev">
@@ -2071,7 +2077,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

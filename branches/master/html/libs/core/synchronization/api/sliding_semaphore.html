@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx::spinlock" href="spinlock_hpx_spinlock.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1785,7 +1785,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-synchronization-sliding-semaphore-hpp">
+  <span class="target" id="sliding-semaphore-8hpp"></span><section id="hpx-synchronization-sliding-semaphore-hpp">
 <span id="modules-hpx-synchronization-sliding-semaphore-hpp-api"></span><h1>hpx/synchronization/sliding_semaphore.hpp<a class="headerlink" href="#hpx-synchronization-sliding-semaphore-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/synchronization/sliding_semaphore.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1805,7 +1805,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4I0EN3hpx21sliding_semaphore_varE">
 <span id="_CPPv3I0EN3hpx21sliding_semaphore_varE"></span><span id="_CPPv2I0EN3hpx21sliding_semaphore_varE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Mutex</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="spinlock_hpx_spinlock.html#_CPPv4N3hpx8spinlockE" title="hpx::spinlock"><span class="n"><span class="pre">spinlock</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhpx_1_1sliding__semaphore__var"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sliding_semaphore_var</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hpx21sliding_semaphore_varE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;sliding_semaphore.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#sliding-semaphore-8hpp"><span class="std std-ref">sliding_semaphore.hpp</span></a>&gt;</em></div>
 <p>A semaphore is a protected variable (an entity storing a value) or abstract data type (an entity grouping several variables that may or may not be numerical) which constitutes the classic method for restricting access to shared resources, such as shared memory, in a multiprogramming environment. Semaphores exist in many variants, though usually the term refers to a counting semaphore, since a binary semaphore is better known as a mutex. A counting semaphore is a counter for a set of available resources, rather than a locked/unlocked flag of a single resource. It was invented by Edsger Dijkstra. Semaphores are the classic solution to preventing race conditions in the dining philosophers problem, although they do not prevent resource deadlocks.</p>
 <p>Sliding semaphores can be used for synchronizing multiple threads as well: one thread waiting for several other threads to touch (signal) the semaphore, or several threads waiting for one other thread to touch this semaphore. The difference to a counting semaphore is that a sliding semaphore will not limit the number of threads which are allowed to proceed, but will make sure that the difference between the (arbitrary) number passed to set and wait does not exceed a given threshold. </p>
 <div class="breathe-sectiondef docutils container">
@@ -2025,7 +2025,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

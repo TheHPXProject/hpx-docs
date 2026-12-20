@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/thread_support/thread_enums.hpp" href="thread_enums.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1778,7 +1778,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-thread-support-stack-size-hpp">
+  <span class="target" id="stack-size-8hpp"></span><section id="hpx-thread-support-stack-size-hpp">
 <span id="modules-hpx-thread-support-stack-size-hpp-api"></span><h1>hpx/thread_support/stack_size.hpp<a class="headerlink" href="#hpx-thread-support-stack-size-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/thread_support/stack_size.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1810,7 +1810,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4I0_N7threads16thread_stacksizeE0EN3hpx6traits14get_stack_sizeE">
 <span id="_CPPv3I0_N7threads16thread_stacksizeE0EN3hpx6traits14get_stack_sizeE"></span><span id="_CPPv2I0_N7threads16thread_stacksizeE0EN3hpx6traits14get_stack_sizeE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">F</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="thread_enums.html#_CPPv4N3hpx7threads16thread_stacksizeE" title="hpx::threads::thread_stacksize"><span class="n"><span class="pre">thread_stacksize</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Default</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="thread_enums.html#_CPPv4N3hpx7threads16thread_stacksizeE" title="hpx::threads::thread_stacksize"><span class="n"><span class="pre">thread_stacksize</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="thread_enums.html#_CPPv4N3hpx7threads16thread_stacksize7unknownE" title="hpx::threads::thread_stacksize::unknown"><span class="n"><span class="pre">unknown</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Enable</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhpx_1_1traits_1_1get__stack__size"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_stack_size</span></span></span><a class="headerlink" href="#_CPPv4I0_N7threads16thread_stacksizeE0EN3hpx6traits14get_stack_sizeE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;stack_size.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#stack-size-8hpp"><span class="std std-ref">stack_size.hpp</span></a>&gt;</em></div>
 <p>The stack size the thread that runs a function of type <em>F</em> needs. </p>
 <p>By default, it is not known which stack the function needs, and <em>Default</em> is reported. <em>Default</em> stays unknown for callers; it is an extension point for specializations, which pass it on to the function they wrap.</p>
 <p><em>value</em> is the stack size known from the type of <em>F</em>. <em>call</em> returns the stack size of a function object, which specializations for wrappers forward to the function they wrap, the same way as the ones of <em><a class="reference internal" href="task_size.html#structhpx_1_1traits_1_1get__task__size"><span class="std std-ref">get_task_size</span></a></em> do.</p>
@@ -1960,7 +1960,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

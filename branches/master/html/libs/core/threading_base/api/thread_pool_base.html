@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/threading_base/scheduling_policy.hpp" href="scheduling_policy.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1802,7 +1802,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-threading-base-thread-pool-base-hpp">
+  <span class="target" id="thread-pool-base-8hpp"></span><section id="hpx-threading-base-thread-pool-base-hpp">
 <span id="modules-hpx-threading-base-thread-pool-base-hpp-api"></span><h1>hpx/threading_base/thread_pool_base.hpp<a class="headerlink" href="#hpx-threading-base-thread-pool-base-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/threading_base/thread_pool_base.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1825,24 +1825,27 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads14fast_idle_runsE">
 <span id="_CPPv3N3hpx7threads14fast_idle_runsE"></span><span id="_CPPv2N3hpx7threads14fast_idle_runsE"></span><span id="hpx::threads::fast_idle_runs"></span><span class="target" id="structhpx_1_1threads_1_1fast__idle__runs"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fast_idle_runs</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads14fast_idle_runsE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;thread_pool_base.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#thread-pool-base-8hpp"><span class="std std-ref">thread_pool_base.hpp</span></a>&gt;</em></div>
 <p>The runs of fast idle rounds a worker thread measured: how many, their rounds and their total time in nanoseconds. A run is the rounds of the scheduling loop between two idle backoff steps without a thread run in between. They are measured in fast idle mode, where a run lasts about as long as the step after it, at most hpx.fast_idle_cap_time (see scheduler_base::idle_round_limit). rounds over time_ns is the worker’s rate of rounds, also where the cap cut the runs short. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads14fast_idle_runs5countE">
 <span id="_CPPv3N3hpx7threads14fast_idle_runs5countE"></span><span id="_CPPv2N3hpx7threads14fast_idle_runs5countE"></span><span id="hpx::threads::fast_idle_runs::count__std::int64_t"></span><span class="target" id="structhpx_1_1threads_1_1fast__idle__runs_1a274b728f8085f6501d6d8eb811273e5a"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">count</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads14fast_idle_runs5countE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Number of fast idle runs measured. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads14fast_idle_runs6roundsE">
 <span id="_CPPv3N3hpx7threads14fast_idle_runs6roundsE"></span><span id="_CPPv2N3hpx7threads14fast_idle_runs6roundsE"></span><span id="hpx::threads::fast_idle_runs::rounds__std::int64_t"></span><span class="target" id="structhpx_1_1threads_1_1fast__idle__runs_1af931ad0b2a881d769f350194493edb8c"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rounds</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads14fast_idle_runs6roundsE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Total scheduling rounds in those runs. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads14fast_idle_runs7time_nsE">
 <span id="_CPPv3N3hpx7threads14fast_idle_runs7time_nsE"></span><span id="_CPPv2N3hpx7threads14fast_idle_runs7time_nsE"></span><span id="hpx::threads::fast_idle_runs::time_ns__std::int64_t"></span><span class="target" id="structhpx_1_1threads_1_1fast__idle__runs_1a8445cbf73ca98d4f086157b7e0eb83d2"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">time_ns</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads14fast_idle_runs7time_nsE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Total duration of those runs in nanoseconds. </p>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -1850,12 +1853,16 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parametersE">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parametersE"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parametersE"></span><span id="hpx::threads::thread_pool_init_parameters"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_pool_init_parameters</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parametersE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#thread-pool-base-8hpp"><span class="std std-ref">thread_pool_base.hpp</span></a>&gt;</em></div>
+<p>Parameters used to initialize a thread pool. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters27thread_pool_init_parametersENSt6stringENSt6size_tEN8policies14scheduler_modeENSt6size_tENSt6size_tERN3hpx7threads8policies17callback_notifierERKN3hpx7threads8policies6detail13affinity_dataEN3hpx7threads6detail32network_background_callback_typeENSt6size_tENSt7int64_tENSt7int64_tENSt6size_tE">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters27thread_pool_init_parametersENSt6stringENSt6size_tEN8policies14scheduler_modeENSt6size_tENSt6size_tERN3hpx7threads8policies17callback_notifierERKN3hpx7threads8policies6detail13affinity_dataEN3hpx7threads6detail32network_background_callback_typeENSt6size_tENSt7int64_tENSt7int64_tENSt6size_tE"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters27thread_pool_init_parametersENSt6stringENSt6size_tEN8policies14scheduler_modeENSt6size_tENSt6size_tERN3hpx7threads8policies17callback_notifierERKN3hpx7threads8policies6detail13affinity_dataEN3hpx7threads6detail32network_background_callback_typeENSt6size_tENSt7int64_tENSt7int64_tENSt6size_tE"></span><span id="hpx::threads::thread_pool_init_parameters::thread_pool_init_parameters__ss.std::s.policies::scheduler_mode.std::s.std::s.hpx::threads::policies::callback_notifierR.hpx::threads::policies::detail::affinity_dataCR.hpx::threads::detail::network_background_callback_type.std::s.std::int64_t.std::int64_t.std::s"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1a70681e85693be8f5c6494be0947ca2ea"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_pool_init_parameters</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span>, <a class="reference internal" href="../../schedulers/api/local_priority_tuned_scheduler.html#_CPPv4N3hpx7threads8policiesE" title="hpx::threads::policies"><span class="n"><span class="pre">policies</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scheduler_mode</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">mode</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">num_threads</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">thread_offset</span></span>, <a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../schedulers/api/local_priority_tuned_scheduler.html#_CPPv4N3hpx7threads8policiesE" title="hpx::threads::policies"><span class="n"><span class="pre">policies</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">callback_notifier</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">notifier</span></span>, <a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../schedulers/api/local_priority_tuned_scheduler.html#_CPPv4N3hpx7threads8policiesE" title="hpx::threads::policies"><span class="n"><span class="pre">policies</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">affinity_data</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">affinity_data</span></span>, <a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">network_background_callback_type</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">network_background_callback</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">network_background_callback_type</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_background_threads</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">static_cast</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">(</span></span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">)</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_idle_loop_count</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">HPX_IDLE_LOOP_COUNT_MAX</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_busy_loop_count</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">HPX_BUSY_LOOP_COUNT_MAX</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">shutdown_check_count</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">10</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters27thread_pool_init_parametersENSt6stringENSt6size_tEN8policies14scheduler_modeENSt6size_tENSt6size_tERN3hpx7threads8policies17callback_notifierERKN3hpx7threads8policies6detail13affinity_dataEN3hpx7threads6detail32network_background_callback_typeENSt6size_tENSt7int64_tENSt7int64_tENSt6size_tE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Initializes the parameters used to construct a thread pool. </p>
+</dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -1863,67 +1870,80 @@ document.write(`
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters5name_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters5name_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters5name_E"></span><span id="hpx::threads::thread_pool_init_parameters::name___ss"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1a705168777dbe2737302b2f73d9c2e5c9"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters5name_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Name of the pool. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters6index_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters6index_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters6index_E"></span><span id="hpx::threads::thread_pool_init_parameters::index___std::s"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1a357d558b676a8d350b47415ecd03cd10"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">index_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters6index_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Index identifying the pool. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters5mode_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters5mode_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters5mode_E"></span><span id="hpx::threads::thread_pool_init_parameters::mode___policies::scheduler_mode"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1aaec3193814177f180256b3497eb4d0ac"></span><a class="reference internal" href="../../schedulers/api/local_priority_tuned_scheduler.html#_CPPv4N3hpx7threads8policiesE" title="hpx::threads::policies"><span class="n"><span class="pre">policies</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scheduler_mode</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mode_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters5mode_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Scheduler mode used by the pool. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters12num_threads_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters12num_threads_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters12num_threads_E"></span><span id="hpx::threads::thread_pool_init_parameters::num_threads___std::s"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1abd91f2cbb45a7dc1d5518243af5f895a"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">num_threads_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters12num_threads_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Number of worker threads in the pool. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters14thread_offset_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters14thread_offset_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters14thread_offset_E"></span><span id="hpx::threads::thread_pool_init_parameters::thread_offset___std::s"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1a06ac3294a843401d531d61c338ff5564"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_offset_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters14thread_offset_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Offset of the pool’s worker thread indices. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters9notifier_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters9notifier_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters9notifier_E"></span><span id="hpx::threads::thread_pool_init_parameters::notifier___hpx::threads::policies::callback_notifierR"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1a9e974d82dba89891f09bd121daca9779"></span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../schedulers/api/local_priority_tuned_scheduler.html#_CPPv4N3hpx7threads8policiesE" title="hpx::threads::policies"><span class="n"><span class="pre">policies</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">callback_notifier</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">notifier_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters9notifier_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Callback notifier used by the pool. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters14affinity_data_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters14affinity_data_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters14affinity_data_E"></span><span id="hpx::threads::thread_pool_init_parameters::affinity_data___hpx::threads::policies::detail::affinity_dataCR"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1a27d18562454598f13629a82704ca4ebf"></span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../schedulers/api/local_priority_tuned_scheduler.html#_CPPv4N3hpx7threads8policiesE" title="hpx::threads::policies"><span class="n"><span class="pre">policies</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">affinity_data</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">affinity_data_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters14affinity_data_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Affinity configuration for worker threads. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters28network_background_callback_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters28network_background_callback_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters28network_background_callback_E"></span><span id="hpx::threads::thread_pool_init_parameters::network_background_callback___hpx::threads::detail::network_background_callback_type"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1acd27c07fa52c3cc897e36d0c3c73eaff"></span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../coroutines/api/thread_enums.html#_CPPv4N3hpx7threadsE" title="hpx::threads"><span class="n"><span class="pre">threads</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">network_background_callback_type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">network_background_callback_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters28network_background_callback_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Callback used for network background work. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters23max_background_threads_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters23max_background_threads_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters23max_background_threads_E"></span><span id="hpx::threads::thread_pool_init_parameters::max_background_threads___std::s"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1a598679bc2d8674037c20e461b92e0065"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_background_threads_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters23max_background_threads_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Maximum number of background threads. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters20max_idle_loop_count_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters20max_idle_loop_count_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters20max_idle_loop_count_E"></span><span id="hpx::threads::thread_pool_init_parameters::max_idle_loop_count___std::int64_t"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1a45c8efdd64c33c1de721a1689ddad875"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_idle_loop_count_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters20max_idle_loop_count_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Limit on idle scheduling-loop iterations. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters20max_busy_loop_count_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters20max_busy_loop_count_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters20max_busy_loop_count_E"></span><span id="hpx::threads::thread_pool_init_parameters::max_busy_loop_count___std::int64_t"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1ad6b8cb4971532cf2837fd9eadb9a0e54"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_busy_loop_count_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters20max_busy_loop_count_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Limit on busy scheduling-loop iterations. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters21shutdown_check_count_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters21shutdown_check_count_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters21shutdown_check_count_E"></span><span id="hpx::threads::thread_pool_init_parameters::shutdown_check_count___std::s"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1ac33dbafe9548a5f7beb8bcea191bc633"></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">shutdown_check_count_</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters21shutdown_check_count_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Number of iterations between shutdown checks. </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads27thread_pool_init_parameters19fast_idle_cap_time_E">
 <span id="_CPPv3N3hpx7threads27thread_pool_init_parameters19fast_idle_cap_time_E"></span><span id="_CPPv2N3hpx7threads27thread_pool_init_parameters19fast_idle_cap_time_E"></span><span id="hpx::threads::thread_pool_init_parameters::fast_idle_cap_time___double"></span><span class="target" id="structhpx_1_1threads_1_1thread__pool__init__parameters_1a2a187f0e0e7e93b0a07e7de93bec05f2"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fast_idle_cap_time_</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.0</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads27thread_pool_init_parameters19fast_idle_cap_time_E" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Cap on fast idle rounds before backoff, in microseconds; zero means no cap. Set by the thread manager after construction. </p>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -1932,7 +1952,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads16thread_pool_baseE">
 <span id="_CPPv3N3hpx7threads16thread_pool_baseE"></span><span id="_CPPv2N3hpx7threads16thread_pool_baseE"></span><span id="hpx::threads::thread_pool_base"></span><span class="target" id="classhpx_1_1threads_1_1thread__pool__base"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">thread_pool_base</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7threads16thread_pool_baseE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;thread_pool_base.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#thread-pool-base-8hpp"><span class="std std-ref">thread_pool_base.hpp</span></a>&gt;</em></div>
 <p>The base class used to manage a pool of OS threads. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -2117,7 +2137,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

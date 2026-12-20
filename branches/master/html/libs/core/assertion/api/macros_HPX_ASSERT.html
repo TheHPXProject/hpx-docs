@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx::source_location" href="source_location_hpx_source_location.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1782,13 +1782,12 @@ document.write(`
 <span class="target" id="libs_2core_2assertion_2include_2hpx_2assertion_2macros_8hpp_1a8d1e72f13bfab6a86ea41d879f6ce8c1"></span><span class="sig-name descname"><span class="n"><span class="pre">HPX_ASSERT</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">expr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.HPX_ASSERT" title="Link to this definition">#</a><br /></dt>
 <dd><p>This macro asserts that <em>expr</em> evaluates to true. </p>
 <p>
-If <code class="docutils literal notranslate"><span class="pre">expr</span></code> evaluates to false, The source location and <code class="docutils literal notranslate"><span class="pre">msg</span></code> is being printed along with the expression and additional. Afterward, the program is being aborted. The assertion handler can be customized by calling hpx::assertion::set_assertion_handler().</p>
+On the host, if <code class="docutils literal notranslate"><span class="pre">expr</span></code> evaluates to false, the default handler prints the source location and expression and aborts the program. A custom handler, installed using hpx::assertion::set_assertion_handler(), controls the outcome instead. Device code uses <code class="docutils literal notranslate"><span class="pre">assert(expr)</span></code> and bypasses the handler.</p>
 <p>Asserts are enabled if <em>HPX_DEBUG</em> is set. This is the default for <code class="docutils literal notranslate"><span class="pre">CMAKE_BUILD_TYPE=Debug</span></code></p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>expr</strong> – The expression to assert on. This can either be an expression that’s convertible to bool or a callable which returns bool </p></li>
-<li><p><strong>msg</strong> – The optional message that is used to give further information if the assert fails. This should be convertible to a std::string</p></li>
+<li><p><strong>expr</strong> – The expression to assert on. This can either be an expression that’s convertible to bool or a callable which returns bool</p></li>
 </ul>
 </dd>
 </dl>
@@ -1875,7 +1874,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

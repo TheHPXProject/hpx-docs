@@ -52,7 +52,7 @@
     <link rel="prev" title="schedulers" href="full_api.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1807,7 +1807,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-schedulers-local-priority-tuned-scheduler-hpp">
+  <span class="target" id="local-priority-tuned-scheduler-8hpp"></span><section id="hpx-schedulers-local-priority-tuned-scheduler-hpp">
 <span id="modules-hpx-schedulers-local-priority-tuned-scheduler-hpp-api"></span><h1>hpx/schedulers/local_priority_tuned_scheduler.hpp<a class="headerlink" href="#hpx-schedulers-local-priority-tuned-scheduler-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/schedulers/local_priority_tuned_scheduler.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1826,7 +1826,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4I0000EN3hpx7threads8policies30local_priority_tuned_schedulerE">
 <span id="_CPPv3I0000EN3hpx7threads8policies30local_priority_tuned_schedulerE"></span><span id="_CPPv2I0000EN3hpx7threads8policies30local_priority_tuned_schedulerE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Mutex</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">mutex</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PendingQueuing</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">lockfree_fifo</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">StagedQueuing</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">concurrentqueue_fifo</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TerminatedQueuing</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">default_local_priority_queue_scheduler_terminated_queue</span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhpx_1_1threads_1_1policies_1_1local__priority__tuned__scheduler"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">local_priority_tuned_scheduler</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">local_priority_queue_scheduler</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">mutex</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">lockfree_fifo</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">concurrentqueue_fifo</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">default_local_priority_queue_scheduler_terminated_queue</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../threading_base/api/scheduling_policy.html#_CPPv4N3hpx7threads8policies22tuned_scheduling_rulesE" title="hpx::threads::policies::tuned_scheduling_rules"><span class="n"><span class="pre">tuned_scheduling_rules</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I0000EN3hpx7threads8policies30local_priority_tuned_schedulerE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;local_priority_tuned_scheduler.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#local-priority-tuned-scheduler-8hpp"><span class="std std-ref">local_priority_tuned_scheduler.hpp</span></a>&gt;</em></div>
 <p>The local priority queue scheduler with tunable rules (local-priority-tuned-fifo). It places, queues and steals threads as the local priority queue scheduler does, but takes the rules that decide whom to wake up for new threads and what an idle worker does from scheduling_policy. The numbers and switches of these rules are tunable settings (see scheduler_tuning_parameters), which the tuner selected with hpx.scheduler_tuner may change while the scheduler runs. With the default settings and tuner (“static”) it decides as the local priority queue scheduler does.</p>
 <p>The settings start with the values of <a class="reference internal" href="#structhpx_1_1threads_1_1policies_1_1local__priority__tuned__scheduler_1_1init__parameter"><span class="std std-ref">init_parameter</span></a>: those of the local priority queue scheduler and scheduling_policy_init_parameters, which only this scheduler reads. </p>
 <div class="breathe-sectiondef docutils container">
@@ -1983,7 +1983,10 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8policies30local_priority_tuned_scheduler14init_parameterE">
 <span id="_CPPv3N3hpx7threads8policies30local_priority_tuned_scheduler14init_parameterE"></span><span id="_CPPv2N3hpx7threads8policies30local_priority_tuned_scheduler14init_parameterE"></span><span id="hpx::threads::policies::local_priority_tuned_scheduler::init_parameter"></span><span class="target" id="structhpx_1_1threads_1_1policies_1_1local__priority__tuned__scheduler_1_1init__parameter"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">init_parameter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx7threads8policies30local_priority_tuned_scheduler9base_typeE" title="hpx::threads::policies::local_priority_tuned_scheduler::base_type"><span class="n"><span class="pre">base_type</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">init_parameter_type</span></span><a class="headerlink" href="#_CPPv4N3hpx7threads8policies30local_priority_tuned_scheduler14init_parameterE" title="Link to this definition">#</a><br /></dt>
-<dd><div class="breathe-sectiondef docutils container">
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#local-priority-tuned-scheduler-8hpp"><span class="std std-ref">local_priority_tuned_scheduler.hpp</span></a>&gt;</em></div>
+<p>Initial parameters for the tuned local priority scheduler. </p>
+<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7threads8policies30local_priority_tuned_scheduler14init_parameter14init_parameterERKN9base_type19init_parameter_typeERK33scheduling_policy_init_parameters">
@@ -2131,7 +2134,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

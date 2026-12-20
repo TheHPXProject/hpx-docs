@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/tuning/json.hpp" href="json.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1840,7 +1840,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-tuning-chunk-costs-hpp">
+  <span class="target" id="chunk-costs-8hpp"></span><section id="hpx-tuning-chunk-costs-hpp">
 <span id="modules-hpx-tuning-chunk-costs-hpp-api"></span><h1>hpx/tuning/chunk_costs.hpp<a class="headerlink" href="#hpx-tuning-chunk-costs-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/tuning/chunk_costs.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1984,7 +1984,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning11region_timeE">
 <span id="_CPPv3N3hpx6tuning11region_timeE"></span><span id="_CPPv2N3hpx6tuning11region_timeE"></span><span id="hpx::tuning::region_time"></span><span class="target" id="structhpx_1_1tuning_1_1region__time"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">region_time</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning11region_timeE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;chunk_costs.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#chunk-costs-8hpp"><span class="std std-ref">chunk_costs.hpp</span></a>&gt;</em></div>
 <p>The time of a parallel region of one executor on a pool of workers, for one number of indices: one parallel loop (for_loop) with a trivial body and a chunk per index, loops back to back, in microseconds per loop. The loop is what task_size_chunk_size chunks, so its time includes what the algorithm adds to the executor’s region. cores is the number of workers the loop runs on: the pool size, or fewer for a loop that task_size_chunk_size runs on fewer cores (the algorithm narrows the executor with with_processing_units_count; an executor without it runs such a loop’s indices on all its workers). </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -2020,7 +2020,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning18chunk_cost_optionsE">
 <span id="_CPPv3N3hpx6tuning18chunk_cost_optionsE"></span><span id="_CPPv2N3hpx6tuning18chunk_cost_optionsE"></span><span id="hpx::tuning::chunk_cost_options"></span><span class="target" id="structhpx_1_1tuning_1_1chunk__cost__options"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">chunk_cost_options</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning18chunk_cost_optionsE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;chunk_costs.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#chunk-costs-8hpp"><span class="std std-ref">chunk_costs.hpp</span></a>&gt;</em></div>
 <p>How the regions are measured. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -2055,7 +2055,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning10chunk_costE">
 <span id="_CPPv3N3hpx6tuning10chunk_costE"></span><span id="_CPPv2N3hpx6tuning10chunk_costE"></span><span id="hpx::tuning::chunk_cost"></span><span class="target" id="structhpx_1_1tuning_1_1chunk__cost"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">chunk_cost</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning10chunk_costE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;chunk_costs.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#chunk-costs-8hpp"><span class="std std-ref">chunk_costs.hpp</span></a>&gt;</em></div>
 <p>The costs of a region of one executor on a pool of workers, for the region’s number of workers (cores): a region of c chunks on that many workers takes about region_us + (c / cores) * chunk_us beyond its work, fitted by least squares to the medians of its region times. residual_us is the largest distance of a median from the fit, time_at_pool_size_us the median for as many indices as workers. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -2107,7 +2107,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning17continuation_timeE">
 <span id="_CPPv3N3hpx6tuning17continuation_timeE"></span><span id="_CPPv2N3hpx6tuning17continuation_timeE"></span><span id="hpx::tuning::continuation_time"></span><span class="target" id="structhpx_1_1tuning_1_1continuation__time"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">continuation_time</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning17continuation_timeE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;chunk_costs.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#chunk-costs-8hpp"><span class="std std-ref">chunk_costs.hpp</span></a>&gt;</em></div>
 <p>The time of a chain of continuations of one executor on a pool of workers, for one length of the chain: tasks with a trivial body, each a continuation of the one before it on the executor (future::then), so that only one of them is ready at any time and the other workers go idle meanwhile. The time runs from making the first task ready to the end of the last one, in microseconds per chain. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -2138,7 +2138,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning20continuation_optionsE">
 <span id="_CPPv3N3hpx6tuning20continuation_optionsE"></span><span id="_CPPv2N3hpx6tuning20continuation_optionsE"></span><span id="hpx::tuning::continuation_options"></span><span class="target" id="structhpx_1_1tuning_1_1continuation__options"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">continuation_options</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning20continuation_optionsE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;chunk_costs.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#chunk-costs-8hpp"><span class="std std-ref">chunk_costs.hpp</span></a>&gt;</em></div>
 <p>How the chains are measured. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -2167,7 +2167,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning17continuation_costE">
 <span id="_CPPv3N3hpx6tuning17continuation_costE"></span><span id="_CPPv2N3hpx6tuning17continuation_costE"></span><span id="hpx::tuning::continuation_cost"></span><span class="target" id="structhpx_1_1tuning_1_1continuation__cost"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">continuation_cost</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning17continuation_costE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;chunk_costs.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#chunk-costs-8hpp"><span class="std std-ref">chunk_costs.hpp</span></a>&gt;</em></div>
 <p>What a continuation costs on one executor and pool size: a chain of n tasks takes about chain_us + n * continuation_us, fitted by least squares to the medians of its chain times. residual_us is the largest distance of a median from the fit. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -2364,7 +2364,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

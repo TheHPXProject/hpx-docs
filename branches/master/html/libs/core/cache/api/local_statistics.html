@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/cache/entries/lru_entry.hpp" href="lru_entry.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1799,7 +1799,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-cache-statistics-local-statistics-hpp">
+  <span class="target" id="local-statistics-8hpp"></span><section id="hpx-cache-statistics-local-statistics-hpp">
 <span id="modules-hpx-cache-statistics-local-statistics-hpp-api"></span><h1>hpx/cache/statistics/local_statistics.hpp<a class="headerlink" href="#hpx-cache-statistics-local-statistics-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/cache/statistics/local_statistics.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1820,7 +1820,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util5cache10statistics16local_statisticsE">
 <span id="_CPPv3N3hpx4util5cache10statistics16local_statisticsE"></span><span id="_CPPv2N3hpx4util5cache10statistics16local_statisticsE"></span><span id="hpx::util::cache::statistics::local_statistics"></span><span class="target" id="classhpx_1_1util_1_1cache_1_1statistics_1_1local__statistics"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">local_statistics</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../allocator_support/api/page_allocator.html#_CPPv4N3hpx4utilE" title="hpx::util"><span class="n"><span class="pre">util</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="entry.html#_CPPv4N3hpx4util5cacheE" title="hpx::util::cache"><span class="n"><span class="pre">cache</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hpx4util5cache10statisticsE" title="hpx::util::cache::statistics"><span class="n"><span class="pre">statistics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="no_statistics.html#_CPPv4N3hpx4util5cache10statistics13no_statisticsE" title="hpx::util::cache::statistics::no_statistics"><span class="n"><span class="pre">no_statistics</span></span></a><a class="headerlink" href="#_CPPv4N3hpx4util5cache10statistics16local_statisticsE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;local_statistics.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#local-statistics-8hpp"><span class="std std-ref">local_statistics.hpp</span></a>&gt;</em></div>
 <p>Collects cache statistics locally. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -1832,42 +1832,50 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util5cache10statistics16local_statistics4hitsEv">
 <span id="_CPPv3NK3hpx4util5cache10statistics16local_statistics4hitsEv"></span><span id="_CPPv2NK3hpx4util5cache10statistics16local_statistics4hitsEv"></span><span id="hpx::util::cache::statistics::local_statistics::hitsCCE"></span><span class="target" id="classhpx_1_1util_1_1cache_1_1statistics_1_1local__statistics_1adda7734ec07620ca2f8f24faf4479655"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hits</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util5cache10statistics16local_statistics4hitsEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the number of cache hits. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util5cache10statistics16local_statistics6missesEv">
 <span id="_CPPv3NK3hpx4util5cache10statistics16local_statistics6missesEv"></span><span id="_CPPv2NK3hpx4util5cache10statistics16local_statistics6missesEv"></span><span id="hpx::util::cache::statistics::local_statistics::missesCCE"></span><span class="target" id="classhpx_1_1util_1_1cache_1_1statistics_1_1local__statistics_1aa1c6a52b6907df73655a93946f546f41"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">misses</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util5cache10statistics16local_statistics6missesEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the number of cache misses. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util5cache10statistics16local_statistics10insertionsEv">
 <span id="_CPPv3NK3hpx4util5cache10statistics16local_statistics10insertionsEv"></span><span id="_CPPv2NK3hpx4util5cache10statistics16local_statistics10insertionsEv"></span><span id="hpx::util::cache::statistics::local_statistics::insertionsCCE"></span><span class="target" id="classhpx_1_1util_1_1cache_1_1statistics_1_1local__statistics_1a149948282b23295346b67c583e18f598"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">insertions</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util5cache10statistics16local_statistics10insertionsEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the number of cache insertions. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx4util5cache10statistics16local_statistics9evictionsEv">
 <span id="_CPPv3NK3hpx4util5cache10statistics16local_statistics9evictionsEv"></span><span id="_CPPv2NK3hpx4util5cache10statistics16local_statistics9evictionsEv"></span><span id="hpx::util::cache::statistics::local_statistics::evictionsCCE"></span><span class="target" id="classhpx_1_1util_1_1cache_1_1statistics_1_1local__statistics_1a635c279c1ed657d657bd06742efb8536"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">evictions</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hpx4util5cache10statistics16local_statistics9evictionsEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the number of cache evictions. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util5cache10statistics16local_statistics4hitsEKb">
 <span id="_CPPv3N3hpx4util5cache10statistics16local_statistics4hitsEKb"></span><span id="_CPPv2N3hpx4util5cache10statistics16local_statistics4hitsEKb"></span><span id="hpx::util::cache::statistics::local_statistics::hits__bC"></span><span class="target" id="classhpx_1_1util_1_1cache_1_1statistics_1_1local__statistics_1a8a170d8faca3bcef092143c094a72e32"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hits</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">reset</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx4util5cache10statistics16local_statistics4hitsEKb" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the hit count, resetting it if requested. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util5cache10statistics16local_statistics6missesEKb">
 <span id="_CPPv3N3hpx4util5cache10statistics16local_statistics6missesEKb"></span><span id="_CPPv2N3hpx4util5cache10statistics16local_statistics6missesEKb"></span><span id="hpx::util::cache::statistics::local_statistics::misses__bC"></span><span class="target" id="classhpx_1_1util_1_1cache_1_1statistics_1_1local__statistics_1a776fd9139a3115de2964756c3c95a3f5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">misses</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">reset</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx4util5cache10statistics16local_statistics6missesEKb" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the miss count, resetting it if requested. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util5cache10statistics16local_statistics10insertionsEKb">
 <span id="_CPPv3N3hpx4util5cache10statistics16local_statistics10insertionsEKb"></span><span id="_CPPv2N3hpx4util5cache10statistics16local_statistics10insertionsEKb"></span><span id="hpx::util::cache::statistics::local_statistics::insertions__bC"></span><span class="target" id="classhpx_1_1util_1_1cache_1_1statistics_1_1local__statistics_1ae523102887a78a830184b76657a0635a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">insertions</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">reset</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx4util5cache10statistics16local_statistics10insertionsEKb" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the insertion count, resetting it if requested. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util5cache10statistics16local_statistics9evictionsEKb">
 <span id="_CPPv3N3hpx4util5cache10statistics16local_statistics9evictionsEKb"></span><span id="_CPPv2N3hpx4util5cache10statistics16local_statistics9evictionsEKb"></span><span id="hpx::util::cache::statistics::local_statistics::evictions__bC"></span><span class="target" id="classhpx_1_1util_1_1cache_1_1statistics_1_1local__statistics_1ae6d0e27470e3313ec8ed0cb43e776946"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">evictions</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">reset</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx4util5cache10statistics16local_statistics9evictionsEKb" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Returns the eviction count, resetting it if requested. </p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util5cache10statistics16local_statistics7got_hitEv">
@@ -2055,7 +2063,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>

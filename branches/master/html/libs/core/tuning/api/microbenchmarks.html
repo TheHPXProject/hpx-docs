@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/tuning/fast_idle_runs.hpp" href="fast_idle_runs.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 19, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 20, 2026"/>
   </head>
   
   
@@ -1805,7 +1805,7 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hpx-tuning-microbenchmarks-hpp">
+  <span class="target" id="microbenchmarks-8hpp"></span><section id="hpx-tuning-microbenchmarks-hpp">
 <span id="modules-hpx-tuning-microbenchmarks-hpp-api"></span><h1>hpx/tuning/microbenchmarks.hpp<a class="headerlink" href="#hpx-tuning-microbenchmarks-hpp" title="Link to this heading">#</a></h1>
 <p>Defined in header hpx/tuning/microbenchmarks.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
@@ -1860,7 +1860,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning22microbenchmark_optionsE">
 <span id="_CPPv3N3hpx6tuning22microbenchmark_optionsE"></span><span id="_CPPv2N3hpx6tuning22microbenchmark_optionsE"></span><span id="hpx::tuning::microbenchmark_options"></span><span class="target" id="structhpx_1_1tuning_1_1microbenchmark__options"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">microbenchmark_options</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning22microbenchmark_optionsE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;microbenchmarks.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#microbenchmarks-8hpp"><span class="std std-ref">microbenchmarks.hpp</span></a>&gt;</em></div>
 <p>How many times each measurement is repeated (the summaries are over these repeats). </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -1876,7 +1876,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning10timed_waitE">
 <span id="_CPPv3N3hpx6tuning10timed_waitE"></span><span id="_CPPv2N3hpx6tuning10timed_waitE"></span><span id="hpx::tuning::timed_wait"></span><span class="target" id="structhpx_1_1tuning_1_1timed__wait"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timed_wait</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning10timed_waitE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;microbenchmarks.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#microbenchmarks-8hpp"><span class="std std-ref">microbenchmarks.hpp</span></a>&gt;</em></div>
 <p>The actual length of a timed wait of a condition variable that nobody notifies, for one requested length. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -1897,7 +1897,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9wake_costE">
 <span id="_CPPv3N3hpx6tuning9wake_costE"></span><span id="_CPPv2N3hpx6tuning9wake_costE"></span><span id="hpx::tuning::wake_cost"></span><span class="target" id="structhpx_1_1tuning_1_1wake__cost"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wake_cost</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9wake_costE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;microbenchmarks.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#microbenchmarks-8hpp"><span class="std std-ref">microbenchmarks.hpp</span></a>&gt;</em></div>
 <p>The time from a notification to the notified thread running, in microseconds, for a thread that sleeps on a condition variable and for one that spins on a flag; their difference is the cost of a wake up outside the scheduler. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -1918,7 +1918,7 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx6tuning9spin_costE">
 <span id="_CPPv3N3hpx6tuning9spin_costE"></span><span id="_CPPv2N3hpx6tuning9spin_costE"></span><span id="hpx::tuning::spin_cost"></span><span class="target" id="structhpx_1_1tuning_1_1spin__cost"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spin_cost</span></span></span><a class="headerlink" href="#_CPPv4N3hpx6tuning9spin_costE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
-<em>#include &lt;microbenchmarks.hpp&gt;</em></div>
+<em>#include &lt;<a class="reference internal" href="#microbenchmarks-8hpp"><span class="std std-ref">microbenchmarks.hpp</span></a>&gt;</em></div>
 <p>How much idle workers that spin slow down a busy one: the time of a fixed compute kernel on the first processing unit of core 0 (where HPX puts its first worker thread) with nothing else running, and with threads spinning as an idle worker spins (rounds of scheduling_policy::calibration_pauses_per_round pauses and a relaxed load) on the first processing unit of other cores, as HPX places its worker threads (one per core): one neighbouring core, and all other cores. On the kernel’s SMT sibling as well, for information (HPX leaves the siblings free by default). A slowdown is the ratio of the medians less 1, at least 0; -1 where it wasn’t measured (a machine of one core, a core without a sibling). Its p is that of the one-sided rank test that the kernel is slower with the spinning threads than alone (rank_test_larger_p), 1 where it wasn’t measured: the kernel’s time varies between repeats (the clock of the core, the operating system), often by more than spinning neighbours take. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -2105,7 +2105,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 19, 2026.
+  Last updated on Dec 20, 2026.
   <br/>
 </p>
   </div>
