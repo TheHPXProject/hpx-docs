@@ -1212,7 +1212,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/process_local/api/full_api.html">process_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit.html">hpx::process::wait_for_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit_for.html">hpx::process::wait_for_exit_for</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/child_hpx_process_child.html">hpx::process::child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/child.html">hpx/process_local/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_remote_launcher.html">hpx::process::remote_launcher</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_ssh.html">hpx::process::ssh</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_srun.html">hpx::process::srun</a></li>
@@ -1226,6 +1226,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/initializers_hpx_process_set_env.html">hpx::process::set_env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/read_pipe_hpx_process_read_pipe.html">hpx::process::read_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/time_limit_hpx_process_time_limit.html">hpx::process::time_limit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_handle_hpx_process_process_handle.html">hpx::process::process_handle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_pipe.html">hpx::process::pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_make_pipe.html">hpx::process::make_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_group_hpx_process_process_group.html">hpx::process::process_group</a></li>
@@ -1465,7 +1466,9 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../components/process/api/full_api.html">process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../components/process/api/child.html">hpx/components/process/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/process/api/redirect_streams.html">hpx/components/process/redirect_streams.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/process/api/wait_on_latch.html">hpx/components/process/wait_on_latch.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/process/api/process.html">hpx/components/process/process.hpp</a></li>
 </ul>
 </details></li>
@@ -1847,7 +1850,11 @@ dispatch-specific types and functions this component introduces -
 <li><p>Publication of <code class="docutils literal notranslate"><span class="pre">event::started</span></code> on the locality - <em>before</em> the
 component’s symbol name is registered with AGAS, so that no peer can
 discover and join a not-yet-started locality.</p></li>
-<li><p>Registration of the symbol name.</p></li>
+<li><p>Registration of the symbol name,
+<code class="docutils literal notranslate"><span class="pre">/0/supervision_dispatch/registry/&lt;locality</span> <span class="pre">id&gt;</span></code> (see
+<a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision13registry_nameENSt8uint32_tE" title="hpx::supervision::registry_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry_name()</span></code></a>). All registry names are kept by locality 0,
+which hosts the AGAS root, rather than by the locality the registry lives
+on, so the names of lost localities stay resolvable and can be removed.</p></li>
 <li><p>A single <a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html#modules-discovery-hpx-supervision-discover-and-join-api"><span class="std std-ref">hpx::supervision::discover_and_join</span></a> pass that joins
 every peer registry discovered and joined within <code class="docutils literal notranslate"><span class="pre">discovery_timeout</span></code>.
 Its result is a list of <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision15discovered_peerE" title="hpx::supervision::discovered_peer"><code class="xref cpp cpp-struct docutils literal notranslate"><span class="pre">discovered_peer</span></code></a> (the peer’s locality paired
@@ -2096,6 +2103,15 @@ background tasks are started together, immediately after the one-shot
 <a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html#modules-discovery-hpx-supervision-discover-and-join-api"><span class="std std-ref">discover_and_join()</span></a> pass inside <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a>, and both are signaled to
 stop and joined together during <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a>, before <code class="docutils literal notranslate"><span class="pre">event::completed</span></code>
 is published and either symbol name is unregistered.</p></li>
+<li><p><strong>Repairs the registry name.</strong> Each heartbeat also looks up this
+locality’s own registry name (one AGAS lookup, answered by locality 0) and
+binds it to the registry again if a locality that fenced this one removed
+it (see “Ongoing synchronization” below). The lookup runs on a thread of
+its own, so it never delays the heartbeat itself, and a heartbeat skips it
+while the previous one is still running. A name bound to anything else is
+left alone, and <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a> waits
+for a running lookup before it unregisters the name, so the name is never
+bound again after that.</p></li>
 <li><p><strong>Entirely internal.</strong> Applications do not start, stop, or configure the
 heartbeat directly, and do not need to publish any events themselves to
 keep it running – it is a side effect of calling <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a>, and requires
@@ -2229,7 +2245,35 @@ state and admit dispatch again. Monitoring the peer is a different matter: the
 removed observers are gone, so the registry follows the peer again only once
 the peer is joined again.
 The failure-detection loop does not wait for the eviction to unregister the
-observers on the peer’s locality, since that locality may be gone.</p>
+observers on the peer’s locality, since that locality may be gone.
+The eviction of a peer whose shadow latched <code class="docutils literal notranslate"><span class="pre">event::failed</span></code> also
+unregisters the peer’s registry name, which the lost peer can’t do itself
+anymore, so that later discovery passes, on any locality, don’t find a dead
+registry. The fence is the judgment of one locality only, though, and the name
+is seen by all of them, so this is done only if the peer doesn’t answer the
+unregistration of the observers either: a fenced peer that answers is alive
+and keeps its name. A failed unregistration doesn’t prove that the peer is
+lost, though: it also fails if only the connection between the evicting
+locality and the peer broke, and the name of a live peer is removed then. The
+peer repairs that itself: with each heartbeat (see “Operational properties”
+above), a locality checks that its own registry name is still bound, and binds
+it to its registry again if it is missing. It never rebinds a name that is
+bound to something else, and a locality that is finalizing (or has finalized)
+doesn’t rebind it at all. A lost peer has no heartbeat, so its name stays
+removed, while a live one is discoverable again within about one heartbeat
+interval. The same repair
+covers a removal that arrives late, after the peer finalized and initialized
+again. Every locality that evicts a lost peer tries this, all but
+one attempt fail harmlessly, and nothing waits for the outcome. Locality 0,
+which keeps the name, would be the natural single owner of this cleanup, but it
+only learns about the loss if it supervises the peer itself. A peer that completed
+removed its name itself in <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a>, its name is left alone.
+Discovery also skips localities whose shadow latched <code class="docutils literal notranslate"><span class="pre">event::failed</span></code> and
+whose registry name is not registered, so it doesn’t wait for the registry
+name of a locality known to be lost. A locality whose shadow latched
+<code class="docutils literal notranslate"><span class="pre">event::failed</span></code> but whose name is registered (it was fenced while still
+alive, or initialized again since) is looked up and joined as any other, which
+clears the latched shadow.</p>
 <p>A fenced peer can come back with a new epoch while the failure-detection loop
 evicts it. The eviction checks whether a lifecycle event of the peer was
 mirrored between its check of the shadow and the removal of the peer, and if

@@ -22,7 +22,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 
    /libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit.rst
    /libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit_for.rst
-   /libs/core/process_local/api/child_hpx_process_child.rst
+   /libs/core/process_local/api/child.rst
    /libs/core/process_local/api/remote_launcher_hpx_process_remote_launcher.rst
    /libs/core/process_local/api/remote_launcher_hpx_process_ssh.rst
    /libs/core/process_local/api/remote_launcher_hpx_process_srun.rst
@@ -36,6 +36,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /libs/core/process_local/api/initializers_hpx_process_set_env.rst
    /libs/core/process_local/api/read_pipe_hpx_process_read_pipe.rst
    /libs/core/process_local/api/time_limit_hpx_process_time_limit.rst
+   /libs/core/process_local/api/process_handle_hpx_process_process_handle.rst
    /libs/core/process_local/api/pipe_hpx_process_pipe.rst
    /libs/core/process_local/api/pipe_hpx_process_make_pipe.rst
    /libs/core/process_local/api/process_group_hpx_process_process_group.rst

@@ -1212,7 +1212,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/process_local/api/full_api.html">process_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit.html">hpx::process::wait_for_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit_for.html">hpx::process::wait_for_exit_for</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/child_hpx_process_child.html">hpx::process::child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/child.html">hpx/process_local/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_remote_launcher.html">hpx::process::remote_launcher</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_ssh.html">hpx::process::ssh</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_srun.html">hpx::process::srun</a></li>
@@ -1226,6 +1226,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/initializers_hpx_process_set_env.html">hpx::process::set_env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/read_pipe_hpx_process_read_pipe.html">hpx::process::read_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/time_limit_hpx_process_time_limit.html">hpx::process::time_limit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_handle_hpx_process_process_handle.html">hpx::process::process_handle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_pipe.html">hpx::process::pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_make_pipe.html">hpx::process::make_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_group_hpx_process_process_group.html">hpx::process::process_group</a></li>
@@ -1465,7 +1466,9 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../components/process/api/full_api.html">process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../components/process/api/child.html">hpx/components/process/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/process/api/redirect_streams.html">hpx/components/process/redirect_streams.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/process/api/wait_on_latch.html">hpx/components/process/wait_on_latch.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/process/api/process.html">hpx/components/process/process.hpp</a></li>
 </ul>
 </details></li>
@@ -1807,7 +1810,7 @@ list of header files, classes and functions for various distributed computing fe
 provided by <em>HPX</em>.</p>
 <section id="hpx-barrier-hpp">
 <span id="public-distr-api-header-barrier"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/barrier.hpp</span></code><a class="headerlink" href="#hpx-barrier-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ae44dd4794c965923dd86d9be2ea47b2ab7d3dfc/libs/full/include/include/hpx/barrier.hpp">hpx/barrier.hpp</a> includes
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d48fad54993a843d8ee4a057235fc125aa54cadf/libs/full/include/include/hpx/barrier.hpp">hpx/barrier.hpp</a> includes
 a distributed barrier implementation. For information regarding the C++ standard
 library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/barrier">barrier</a>, see <a class="reference internal" href="public_api.html#public-api"><span class="std std-ref">Public API</span></a>.</p>
 <section id="classes">
@@ -1845,7 +1848,7 @@ library header <a class="reference external" href="http://en.cppreference.com/w/
 </section>
 <section id="hpx-collectives-hpp">
 <span id="public-distr-api-header-collectives"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/collectives.hpp</span></code><a class="headerlink" href="#hpx-collectives-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ae44dd4794c965923dd86d9be2ea47b2ab7d3dfc/libs/full/include/include/hpx/collectives.hpp">hpx/collectives.hpp</a>
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d48fad54993a843d8ee4a057235fc125aa54cadf/libs/full/include/include/hpx/collectives.hpp">hpx/collectives.hpp</a>
 contains definitions and implementations related to the collectives operations.</p>
 <section id="id3">
 <h3>Classes<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
@@ -1942,7 +1945,7 @@ contains definitions and implementations related to the collectives operations.<
 </section>
 <section id="hpx-latch-hpp">
 <span id="public-distr-api-header-latch"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/latch.hpp</span></code><a class="headerlink" href="#hpx-latch-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ae44dd4794c965923dd86d9be2ea47b2ab7d3dfc/libs/full/include/include/hpx/latch.hpp">hpx/latch.hpp</a> includes
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d48fad54993a843d8ee4a057235fc125aa54cadf/libs/full/include/include/hpx/latch.hpp">hpx/latch.hpp</a> includes
 a distributed latch implementation. For information regarding the C++ standard
 library header <a class="reference external" href="http://en.cppreference.com/w/cpp/header/latch">latch</a>, see <a class="reference internal" href="public_api.html#public-api"><span class="std std-ref">Public API</span></a>.</p>
 <section id="id5">
@@ -1988,7 +1991,7 @@ library header <a class="reference external" href="http://en.cppreference.com/w/
 </section>
 <section id="hpx-async-hpp">
 <span id="public-distr-api-header-async"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/async.hpp</span></code><a class="headerlink" href="#hpx-async-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ae44dd4794c965923dd86d9be2ea47b2ab7d3dfc/libs/full/async_distributed/include/hpx/async.hpp">hpx/async.hpp</a>
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d48fad54993a843d8ee4a057235fc125aa54cadf/libs/full/async_distributed/include/hpx/async.hpp">hpx/async.hpp</a>
 includes distributed implementations of
 <a class="reference internal" href="../libs/full/async_distributed/api/async_hpx_async_distributed.html#modules-async-hpx-async-distributed-api"><span class="std std-ref">hpx::async</span></a>,
 <a class="reference internal" href="../libs/full/async_distributed/api/post_hpx_post_distributed.html#modules-post-hpx-post-distributed-api"><span class="std std-ref">hpx::post</span></a>,
@@ -2019,7 +2022,7 @@ For information regarding the C++ standard library header, see <a class="referen
 </section>
 <section id="hpx-components-hpp">
 <span id="public-distr-api-header-components"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/components.hpp</span></code><a class="headerlink" href="#hpx-components-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ae44dd4794c965923dd86d9be2ea47b2ab7d3dfc/libs/full/include/include/hpx/include/components.hpp">hpx/include/components.hpp</a>
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d48fad54993a843d8ee4a057235fc125aa54cadf/libs/full/include/include/hpx/include/components.hpp">hpx/include/components.hpp</a>
 includes the components implementation. A component in <cite>hpx</cite> is a C++ class
 which can be created remotely and for which its member functions can be invoked
 remotely as well. More information about how components can be defined,
@@ -2094,7 +2097,7 @@ accumulator.</p>
 </section>
 <section id="hpx-supervision-dispatch-hpp">
 <span id="public-distr-api-header-supervision-dispatch"></span><h2><code class="docutils literal notranslate"><span class="pre">hpx/supervision_dispatch.hpp</span></code><a class="headerlink" href="#hpx-supervision-dispatch-hpp" title="Link to this heading">#</a></h2>
-<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ae44dd4794c965923dd86d9be2ea47b2ab7d3dfc/components/supervision_dispatch/include/hpx/supervision_dispatch.hpp">hpx/supervision_dispatch.hpp</a>
+<p>The header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d48fad54993a843d8ee4a057235fc125aa54cadf/components/supervision_dispatch/include/hpx/supervision_dispatch.hpp">hpx/supervision_dispatch.hpp</a>
 provides peer discovery, cooperative lifecycle management, failure detection,
 and fenced action dispatch across localities. See
 <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#modules-supervision-dispatch"><span class="std std-ref">Supervision dispatch module</span></a> for the full API reference and

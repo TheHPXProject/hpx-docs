@@ -20,5 +20,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 .. toctree::
    :maxdepth: 1
 
+   /components/process/api/child.rst
    /components/process/api/redirect_streams.rst
+   /components/process/api/wait_on_latch.rst
    /components/process/api/process.rst

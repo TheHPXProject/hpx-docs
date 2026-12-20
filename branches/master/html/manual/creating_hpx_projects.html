@@ -1212,7 +1212,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/process_local/api/full_api.html">process_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit.html">hpx::process::wait_for_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit_for.html">hpx::process::wait_for_exit_for</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/child_hpx_process_child.html">hpx::process::child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/child.html">hpx/process_local/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_remote_launcher.html">hpx::process::remote_launcher</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_ssh.html">hpx::process::ssh</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_srun.html">hpx::process::srun</a></li>
@@ -1226,6 +1226,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/initializers_hpx_process_set_env.html">hpx::process::set_env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/read_pipe_hpx_process_read_pipe.html">hpx::process::read_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/time_limit_hpx_process_time_limit.html">hpx::process::time_limit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_handle_hpx_process_process_handle.html">hpx::process::process_handle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_pipe.html">hpx::process::pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_make_pipe.html">hpx::process::make_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_group_hpx_process_process_group.html">hpx::process::process_group</a></li>
@@ -1465,7 +1466,9 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../components/process/api/full_api.html">process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../components/process/api/child.html">hpx/components/process/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/process/api/redirect_streams.html">hpx/components/process/redirect_streams.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/process/api/wait_on_latch.html">hpx/components/process/wait_on_latch.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/process/api/process.html">hpx/components/process/process.hpp</a></li>
 </ul>
 </details></li>
@@ -2084,14 +2087,14 @@ CMake target <code class="docutils literal notranslate"><span class="pre">HPX::w
 executables if you are using the macros described below
 (<a class="reference internal" href="#using-hpx-cmake-macros"><span class="std std-ref">Using macros to create new targets</span></a>). See <a class="reference internal" href="starting_the_hpx_runtime.html#minimal"><span class="std std-ref">Re-use the main() function as the main HPX entry point</span></a> for more information on
 implicitly using <code class="docutils literal notranslate"><span class="pre">main()</span></code> as the entry point. If you want the same wrapping
-behavior without including <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ae44dd4794c965923dd86d9be2ea47b2ab7d3dfc/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>, link to
+behavior without including <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d48fad54993a843d8ee4a057235fc125aa54cadf/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>, link to
 the <code class="docutils literal notranslate"><span class="pre">HPX::auto_wrap_main</span></code> target instead. This enables the runtime
 initialization around <code class="docutils literal notranslate"><span class="pre">main()</span></code> unconditionally and is useful for codebases
 where adding the header to <code class="docutils literal notranslate"><span class="pre">main.cpp</span></code> is impractical</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When using the native Windows MSVC toolchain, <code class="docutils literal notranslate"><span class="pre">HPX::auto_wrap_main</span></code>
-force-includes <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ae44dd4794c965923dd86d9be2ea47b2ab7d3dfc/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a> into all C++
+force-includes <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d48fad54993a843d8ee4a057235fc125aa54cadf/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a> into all C++
 source files of the executable (using <code class="docutils literal notranslate"><span class="pre">/FI</span></code>), as MSVC does not support
 the weak symbols the wrapping relies on elsewhere.</p>
 </div>
@@ -2248,7 +2251,7 @@ Please also consult the CMake documentation <a class="reference external" href="
 <section id="using-hpx-with-makefile">
 <span id="makefile"></span><h2>Using <em>HPX</em> with Makefile<a class="headerlink" href="#using-hpx-with-makefile" title="Link to this heading">#</a></h2>
 <p>A basic project building with <em>HPX</em> is through creating makefiles. On Linux and
-macOS, applications that include <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/ae44dd4794c965923dd86d9be2ea47b2ab7d3dfc/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>
+macOS, applications that include <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/d48fad54993a843d8ee4a057235fc125aa54cadf/wrap/include/hpx/hpx_main.hpp">hpx/hpx_main.hpp</a>
 have to link <code class="docutils literal notranslate"><span class="pre">libhpx_wrap.a</span></code> and redirect the program’s entry point when
 linking.</p>
 <section id="how-to-build-hpx-applications-with-makefile">

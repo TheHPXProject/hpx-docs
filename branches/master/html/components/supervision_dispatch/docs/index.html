@@ -1212,7 +1212,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../libs/core/process_local/api/full_api.html">process_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit.html">hpx::process::wait_for_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit_for.html">hpx::process::wait_for_exit_for</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/child_hpx_process_child.html">hpx::process::child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/child.html">hpx/process_local/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/remote_launcher_hpx_process_remote_launcher.html">hpx::process::remote_launcher</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/remote_launcher_hpx_process_ssh.html">hpx::process::ssh</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/remote_launcher_hpx_process_srun.html">hpx::process::srun</a></li>
@@ -1226,6 +1226,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/initializers_hpx_process_set_env.html">hpx::process::set_env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/read_pipe_hpx_process_read_pipe.html">hpx::process::read_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/time_limit_hpx_process_time_limit.html">hpx::process::time_limit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/process_handle_hpx_process_process_handle.html">hpx::process::process_handle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/pipe_hpx_process_pipe.html">hpx::process::pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/pipe_hpx_process_make_pipe.html">hpx::process::make_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/core/process_local/api/process_group_hpx_process_process_group.html">hpx::process::process_group</a></li>
@@ -1465,7 +1466,9 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../process/api/full_api.html">process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../process/api/child.html">hpx/components/process/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../process/api/redirect_streams.html">hpx/components/process/redirect_streams.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../process/api/wait_on_latch.html">hpx/components/process/wait_on_latch.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../process/api/process.html">hpx/components/process/process.hpp</a></li>
 </ul>
 </details></li>
@@ -1805,6 +1808,7 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx11supervision8registry12get_localityEv"><code class="docutils literal notranslate"><span class="pre">registry::get_locality</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision13registry_nameENSt8uint32_tE"><code class="docutils literal notranslate"><span class="pre">registry_name</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision11joined_peerE"><code class="docutils literal notranslate"><span class="pre">joined_peer</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server13peer_snapshotE"><code class="docutils literal notranslate"><span class="pre">peer_snapshot</span></code></a></li>
 </ul>
@@ -1891,10 +1895,13 @@ client-side filtering versus fenced-dispatch admission, see
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/discovery_hpx_supervision_discover_and_join.html#modules-discovery-hpx-supervision-discover-and-join-api"><span class="std std-ref">hpx::supervision::discover_and_join</span></a></p></td>
 <td><p><a class="reference internal" href="#supervision-dispatch-peer-discovery"><span class="std std-ref">Composed discovery-and-join pass.</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#_CPPv4N3hpx11supervision13current_epochERKN3hpx7id_typeE" title="hpx::supervision::current_epoch"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::supervision::current_epoch</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#_CPPv4N3hpx11supervision13registry_nameENSt8uint32_tE" title="hpx::supervision::registry_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::supervision::registry_name</span></code></a></p></td>
+<td><p><a class="reference internal" href="#supervision-dispatch-registry-client"><span class="std std-ref">AGAS symbol name of a locality’s registry.</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#_CPPv4N3hpx11supervision13current_epochERKN3hpx7id_typeE" title="hpx::supervision::current_epoch"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::supervision::current_epoch</span></code></a></p></td>
 <td><p><a class="reference internal" href="#supervision-dispatch-state-query"><span class="std std-ref">Dispatch-cycle epoch of a locality’s runtime.</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">hpx::supervision::dispatch_work</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">hpx::supervision::dispatch_work</span></a></p></td>
 <td><p><a class="reference internal" href="#supervision-dispatch-fenced-dispatch"><span class="std std-ref">Dispatch an action under supervision fencing.</span></a></p></td>
 </tr>
 </tbody>
@@ -2008,10 +2015,16 @@ exactly one registry exists per locality.</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision14discover_peersERKN3hpx6chrono15steady_durationE">
 <span id="_CPPv3N3hpx11supervision14discover_peersERKN3hpx6chrono15steady_durationE"></span><span id="_CPPv2N3hpx11supervision14discover_peersERKN3hpx6chrono15steady_durationE"></span><span id="hpx::supervision::discover_peers__hpx::chrono::steady_durationCR"></span><a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hpx11supervision15discovered_peerE" title="hpx::supervision::discovered_peer"><span class="n"><span class="pre">discovered_peer</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">discover_peers</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">chrono</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../libs/core/timing/api/steady_clock_hpx_chrono_steady_duration.html#_CPPv4N3hpx6chrono15steady_durationE" title="hpx::chrono::steady_duration"><span class="n"><span class="pre">steady_duration</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">timeout</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hpx11supervision25default_discovery_timeoutE" title="hpx::supervision::default_discovery_timeout"><span class="n"><span class="pre">default_discovery_timeout</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx11supervision14discover_peersERKN3hpx6chrono15steady_durationE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Performs a one-time discovery pull: concurrently resolves the pinned
-registry name of every remote locality, bounded by a single wait for
-<code class="docutils literal notranslate"><span class="pre">timeout</span></code>. Localities that have not yet called <a class="reference internal" href="../api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> are
-silently excluded rather than causing a hang or failure.</p>
+<dd><p>Performs a one-time discovery pull: concurrently resolves the registry
+name (see <a class="reference internal" href="#_CPPv4N3hpx11supervision13registry_nameENSt8uint32_tE" title="hpx::supervision::registry_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry_name()</span></code></a>) of every remote locality, bounded by
+a single wait for <code class="docutils literal notranslate"><span class="pre">timeout</span></code>. Localities that have not yet called
+<a class="reference internal" href="../api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> are silently excluded rather than causing a hang or failure.
+Localities whose local supervision state latched <code class="docutils literal notranslate"><span class="pre">event::failed</span></code> and
+whose registry name is not registered, i.e. that this locality knows to
+be lost, are skipped without being looked up. A locality whose state
+latched <code class="docutils literal notranslate"><span class="pre">event::failed</span></code> while its name is registered (it was fenced
+while still alive, or initialized again since) is looked up as any
+other.</p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2205,7 +2218,12 @@ instance one a registry that joined its own locality published
 directly, keeps the peer even if it was not mirrored yet. A new epoch
 that changes the state after that check, and is not being mirrored
 yet, ends as if it started right after the removal: it is not
-mirrored, and the peer has to be joined again, see the manual.</p>
+mirrored, and the peer has to be joined again, see the manual.
+If the terminal state is <code class="docutils literal notranslate"><span class="pre">event::failed</span></code> and the peer doesn’t
+answer the unregistration of the observers either (the peer was
+lost), the call also unregisters the peer’s registry name,
+fire-and-forget, since the lost peer cannot do that itself anymore.
+A fenced peer that answers is alive and keeps its name.</p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2216,7 +2234,9 @@ mirrored, and the peer has to be joined again, see the manual.</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision8registry13register_nameEN3hpx6launch11sync_policyERN3hpx10error_codeE">
 <span id="_CPPv3N3hpx11supervision8registry13register_nameEN3hpx6launch11sync_policyERN3hpx10error_codeE"></span><span id="_CPPv2N3hpx11supervision8registry13register_nameEN3hpx6launch11sync_policyERN3hpx10error_codeE"></span><span id="hpx::supervision::registry::register_name__hpx::launch::sync_policy.hpx::error_codeR"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">register_name</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../libs/core/async_base/api/launch_policy_hpx_launch.html#_CPPv4N3hpx6launchE" title="hpx::launch"><span class="n"><span class="pre">launch</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">sync_policy</span></span>, <a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../libs/core/errors/api/error_code_hpx_error_code.html#_CPPv4N3hpx10error_codeE" title="hpx::error_code"><span class="n"><span class="pre">error_code</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">ec</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../libs/core/errors/api/exception_fwd.html#_CPPv4N3hpx6throwsE" title="hpx::throws"><span class="n"><span class="pre">throws</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx11supervision8registry13register_nameEN3hpx6launch11sync_policyERN3hpx10error_codeE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Registers this registry under <a class="reference internal" href="#_CPPv4N3hpx11supervision13registry_nameENSt8uint32_tE" title="hpx::supervision::registry_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry_name()</span></code></a> for the
+locality hosting its component.</p>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hpx11supervision8registry15unregister_nameEv">
@@ -2234,6 +2254,17 @@ mirrored, and the peer has to be joined again, see the manual.</p>
 <dd><p>Returns the locality hosting this registry’s component.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision13registry_nameENSt8uint32_tE">
+<span id="_CPPv3N3hpx11supervision13registry_nameENSt8uint32_tE"></span><span id="_CPPv2N3hpx11supervision13registry_nameENSt8uint32_tE"></span><span id="hpx::supervision::registry_name__std::uint32_t"></span><a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">registry_name</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">locality_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx11supervision13registry_nameENSt8uint32_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the AGAS symbol name the registry of the locality
+<code class="docutils literal notranslate"><span class="pre">locality_id</span></code> is registered under:
+<code class="docutils literal notranslate"><span class="pre">/0/supervision_dispatch/registry/&lt;locality_id&gt;</span></code>. The leading <code class="docutils literal notranslate"><span class="pre">/0/</span></code>
+makes AGAS keep all registry names on locality 0 instead of on the
+locality each registry lives on, so a name stays resolvable, and
+removable, after its locality was lost.</p>
 </dd></dl>
 
 <dl class="cpp struct">
@@ -2559,6 +2590,7 @@ builds on.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx11supervision8registry12get_localityEv"><code class="docutils literal notranslate"><span class="pre">registry::get_locality</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision13registry_nameENSt8uint32_tE"><code class="docutils literal notranslate"><span class="pre">registry_name</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision11joined_peerE"><code class="docutils literal notranslate"><span class="pre">joined_peer</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server13peer_snapshotE"><code class="docutils literal notranslate"><span class="pre">peer_snapshot</span></code></a></li>
 </ul>

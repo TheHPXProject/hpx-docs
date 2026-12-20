@@ -1212,7 +1212,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/process_local/api/full_api.html">process_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit.html">hpx::process::wait_for_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/wait_for_exit_hpx_process_wait_for_exit_for.html">hpx::process::wait_for_exit_for</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/child_hpx_process_child.html">hpx::process::child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/child.html">hpx/process_local/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_remote_launcher.html">hpx::process::remote_launcher</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_ssh.html">hpx::process::ssh</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/remote_launcher_hpx_process_srun.html">hpx::process::srun</a></li>
@@ -1226,6 +1226,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/initializers_hpx_process_set_env.html">hpx::process::set_env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/read_pipe_hpx_process_read_pipe.html">hpx::process::read_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/time_limit_hpx_process_time_limit.html">hpx::process::time_limit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_handle_hpx_process_process_handle.html">hpx::process::process_handle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_pipe.html">hpx::process::pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/pipe_hpx_process_make_pipe.html">hpx::process::make_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/process_local/api/process_group_hpx_process_process_group.html">hpx::process::process_group</a></li>
@@ -1465,7 +1466,9 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../components/process/api/full_api.html">process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../components/process/api/child.html">hpx/components/process/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/process/api/redirect_streams.html">hpx/components/process/redirect_streams.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/process/api/wait_on_latch.html">hpx/components/process/wait_on_latch.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/process/api/process.html">hpx/components/process/process.hpp</a></li>
 </ul>
 </details></li>
@@ -1934,6 +1937,34 @@ as its first argument. The new locality then runs on that host and connects
 back to this application via TCP.</p></li>
 <li><p>The new function <code class="docutils literal notranslate"><span class="pre">hpx::string_util::shell_quote</span></code> quotes a string for a POSIX
 shell.</p></li>
+<li><p>The handle of a process started by <code class="docutils literal notranslate"><span class="pre">hpx::process::execute</span></code> is now called
+<code class="docutils literal notranslate"><span class="pre">hpx::process::process_handle</span></code> (declared in
+<code class="docutils literal notranslate"><span class="pre">hpx/process_local/process_handle.hpp</span></code>), to tell it apart from the client
+of the process component, <code class="docutils literal notranslate"><span class="pre">hpx::components::process::child</span></code>. The old name
+<code class="docutils literal notranslate"><span class="pre">hpx::process::child</span></code> is deprecated; it stays the name of the class during
+the deprecation period (<code class="docutils literal notranslate"><span class="pre">hpx::process::process_handle</span></code> is an alias of it),
+so that code that declares it with <code class="docutils literal notranslate"><span class="pre">struct</span></code> or <code class="docutils literal notranslate"><span class="pre">class</span></code> still compiles. On
+Windows the member function that returns the handle of the process is now
+called <code class="docutils literal notranslate"><span class="pre">native_handle()</span></code>; its old name <code class="docutils literal notranslate"><span class="pre">process_handle()</span></code> is deprecated.
+If a launch fails after the process was started (an initializer threw from
+its <code class="docutils literal notranslate"><span class="pre">on_fork_success</span></code>, on Windows <code class="docutils literal notranslate"><span class="pre">on_CreateProcess_success</span></code>),
+<code class="docutils literal notranslate"><span class="pre">hpx::process::execute</span></code> now ends the process before it throws, instead of
+leaving it running without a handle.</p></li>
+<li><p>The new member function <code class="docutils literal notranslate"><span class="pre">hpx::components::process::child::locality()</span></code>
+returns a future of the id of the locality a child process runs if it was
+launched as a new locality of the application (by
+<code class="docutils literal notranslate"><span class="pre">hpx::components::process::launch_connecting_locality</span></code> or with the
+initializer <code class="docutils literal notranslate"><span class="pre">hpx::components::process::wait_on_latch</span></code>), and of
+<code class="docutils literal notranslate"><span class="pre">hpx::invalid_id</span></code> otherwise. As these wait until the new locality has
+connected, the future is ready once they have returned the child: the id is
+<code class="docutils literal notranslate"><span class="pre">child.locality().get()</span></code>, or <code class="docutils literal notranslate"><span class="pre">child.locality(hpx::launch::sync)</span></code>. The
+new locality now sends its id to a promise the launcher registers under the
+name given in <code class="docutils literal notranslate"><span class="pre">HPX_ON_STARTUP_WAIT_ON_LATCH</span></code>
+(<code class="docutils literal notranslate"><span class="pre">hpx.on_startup.wait_on_latch</span></code>), instead of arriving at a latch
+registered under it. The launching and the launched locality therefore have
+to use the same version of <em>HPX</em>. The name is registered before the process
+is started, so a launch under a name that another launch holds fails without
+starting a process, and it is unregistered once the id has arrived.</p></li>
 </ul>
 </section>
 <section id="supervision-module">

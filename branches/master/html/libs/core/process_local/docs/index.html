@@ -1212,7 +1212,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/full_api.html">process_local</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/wait_for_exit_hpx_process_wait_for_exit.html">hpx::process::wait_for_exit</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/wait_for_exit_hpx_process_wait_for_exit_for.html">hpx::process::wait_for_exit_for</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/child_hpx_process_child.html">hpx::process::child</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/child.html">hpx/process_local/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/remote_launcher_hpx_process_remote_launcher.html">hpx::process::remote_launcher</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/remote_launcher_hpx_process_ssh.html">hpx::process::ssh</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/remote_launcher_hpx_process_srun.html">hpx::process::srun</a></li>
@@ -1226,6 +1226,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../api/initializers_hpx_process_set_env.html">hpx::process::set_env</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/read_pipe_hpx_process_read_pipe.html">hpx::process::read_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/time_limit_hpx_process_time_limit.html">hpx::process::time_limit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/process_handle_hpx_process_process_handle.html">hpx::process::process_handle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/pipe_hpx_process_pipe.html">hpx::process::pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/pipe_hpx_process_make_pipe.html">hpx::process::make_pipe</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/process_group_hpx_process_process_group.html">hpx::process::process_group</a></li>
@@ -1465,7 +1466,9 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../components/process/api/full_api.html">process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/process/api/child.html">hpx/components/process/child.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/process/api/redirect_streams.html">hpx/components/process/redirect_streams.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/process/api/wait_on_latch.html">hpx/components/process/wait_on_latch.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/process/api/process.html">hpx/components/process/process.hpp</a></li>
 </ul>
 </details></li>
@@ -1763,8 +1766,10 @@ document.write(`
 <p>This module starts and controls child processes on the local machine, on
 Windows and on POSIX systems alike. It needs neither the <em>HPX</em> runtime nor the
 distributed runtime.</p>
-<p><code class="docutils literal notranslate"><span class="pre">hpx::process::execute</span></code> starts a program and returns a <code class="docutils literal notranslate"><span class="pre">hpx::process::child</span></code>.
-What it starts and how is given by initializers, for instance
+<p><code class="docutils literal notranslate"><span class="pre">hpx::process::execute</span></code> starts a program and returns its
+<code class="docutils literal notranslate"><span class="pre">hpx::process::process_handle</span></code> (the process id on POSIX systems). This type
+was called <code class="docutils literal notranslate"><span class="pre">hpx::process::child</span></code> before; that name is deprecated, but still
+available. What it starts and how is given by initializers, for instance
 <code class="docutils literal notranslate"><span class="pre">hpx::process::run_exe</span></code> (the program), <code class="docutils literal notranslate"><span class="pre">hpx::process::set_args</span></code> (its
 command line), <code class="docutils literal notranslate"><span class="pre">hpx::process::set_env</span></code> (its environment),
 <code class="docutils literal notranslate"><span class="pre">hpx::process::start_in_dir</span></code> (its working directory) and
@@ -1794,7 +1799,7 @@ default), <code class="docutils literal notranslate"><span class="pre">hpx::proc
 on that host:</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">hpx</span><span class="o">::</span><span class="nn">process</span><span class="p">;</span>
 
-<span class="n">child</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">execute</span><span class="p">(</span><span class="n">on_host</span><span class="p">(</span><span class="s">&quot;node07&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ssh</span><span class="p">(</span><span class="s">&quot;-p 2222&quot;</span><span class="p">)),</span>
+<span class="n">process_handle</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">execute</span><span class="p">(</span><span class="n">on_host</span><span class="p">(</span><span class="s">&quot;node07&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ssh</span><span class="p">(</span><span class="s">&quot;-p 2222&quot;</span><span class="p">)),</span>
 <span class="w">    </span><span class="n">run_exe</span><span class="p">(</span><span class="s">&quot;/opt/app/bin/solver&quot;</span><span class="p">),</span>
 <span class="w">    </span><span class="n">set_args</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">{</span><span class="s">&quot;solver&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;--steps=10&quot;</span><span class="p">}),</span>
 <span class="w">    </span><span class="n">set_env</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">{</span><span class="s">&quot;APP_LOG=1&quot;</span><span class="p">}),</span>
@@ -1809,7 +1814,12 @@ host that belongs to the Slurm allocation of this process.</p>
 child processes on any locality, with the same initializers. Its function
 <code class="docutils literal notranslate"><span class="pre">hpx::components::process::launch_connecting_locality</span></code> launches a program as a
 new locality of the running application, on another host if its first argument
-is <code class="docutils literal notranslate"><span class="pre">on_host</span></code>.</p>
+is <code class="docutils literal notranslate"><span class="pre">on_host</span></code>. The function returns once the new locality has connected, so
+its id is known then. The <code class="docutils literal notranslate"><span class="pre">locality()</span></code> of the child it returns is a future of
+that id. It asks the child component for the id, which doesn’t wait for the
+locality, but the future may still be pending until that component has
+answered: <code class="docutils literal notranslate"><span class="pre">locality().get()</span></code> or <code class="docutils literal notranslate"><span class="pre">locality(hpx::launch::sync)</span></code> waits for it
+and is the id.</p>
 <p>See the <a class="reference internal" href="../api/full_api.html#modules-process-local-api"><span class="std std-ref">API reference</span></a> of this module for more
 details.</p>
 </section>
