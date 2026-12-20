@@ -1871,7 +1871,8 @@ connected (see <a class="reference internal" href="#tracy-capturing"><span class
 <li><p><code class="docutils literal notranslate"><span class="pre">TRACY_STATIC</span></code>: the Tracy client is a static library that is linked into
 the <em>HPX</em> core library, also when <em>HPX</em> is built as shared libraries.</p></li>
 </ul>
-<p>In Debug builds the Tracy client also prints extra diagnostic messages
+<p>The Tracy client stays quiet in Debug builds by default. Set
+<a class="reference internal" href="building_hpx.html#cmdoption-arg-HPX_WITH_TRACY_VERBOSE"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_TRACY_VERBOSE</span></code></a> to enable its extra diagnostic messages
 (<code class="docutils literal notranslate"><span class="pre">TRACY_VERBOSE</span></code>). If your project already defines a <code class="docutils literal notranslate"><span class="pre">tracy::tracy</span></code> target
 before <em>HPX</em> is configured, <em>HPX</em> uses that target and does not apply the
 settings above.</p>
