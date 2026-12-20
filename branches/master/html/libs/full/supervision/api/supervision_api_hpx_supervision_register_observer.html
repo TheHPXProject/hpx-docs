@@ -1487,6 +1487,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_lifecycle_observer_hook_for_testing.html">hpx::supervision::testing::set_lifecycle_observer_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_evict_peer_wait_hook_for_testing.html">hpx::supervision::testing::set_evict_peer_wait_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_evict_peers_waiting_for_mirrors_for_testing.html">hpx::supervision::testing::evict_peers_waiting_for_mirrors_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.html">hpx::supervision::testing::set_finalize_hook_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_init_hook_for_testing.html">hpx::supervision::testing::set_init_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html">hpx::supervision::init</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html">hpx::supervision::finalize</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/dispatch_api_hpx_supervision_is_initialized.html">hpx::supervision::is_initialized</a></li>
@@ -1810,6 +1812,14 @@ document.write(`
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>A failed send is told apart from an exception thrown by the callback by the locality the error was raised on. A callback that rethrows a <code class="docutils literal notranslate"><span class="pre">hpx::error::locality_was_disconnected</span></code> error raised on <em>locality</em> (e.g. by a call it made back to <em>locality</em>) is therefore taken for a failed send, and the observer is unregistered although it is still reachable. </p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If <em>target</em> already has a lifecycle state, the callback is invoked with it (see <em><a class="reference internal" href="supervision_api_hpx_supervision_query_state.html#namespacehpx_1_1supervision_1a09f18d5f81d5079b72a376d398dd4e73"><span class="std std-ref">query_state()</span></a></em>). Registration does not wait for that: the callback may be invoked after the returned future became ready. It is invoked with the current state before it is invoked for any event published later: when invoked with the current state, it must not publish an event for <em>target</em> with <em><a class="reference internal" href="supervision_api_hpx_supervision_publish_event.html#namespacehpx_1_1supervision_1a72d9c50942e86a2aa07a98d30d98b4f2"><span class="std std-ref">publish_event()</span></a></em>, which would wait for this invocation to return (use <em>publish_event_no_notify()</em>). </p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A locality that is leaving (see <em><a class="reference internal" href="../../../../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#namespacehpx_1_1supervision_1a0017d3d0f141187b75a6c7ea75019617"><span class="std std-ref">hpx::supervision::finalize()</span></a></em>) refuses new observers with <code class="docutils literal notranslate"><span class="pre">hpx::error::service_unavailable</span></code>. </p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
