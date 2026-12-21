@@ -4077,6 +4077,8 @@ document.write(`
 </li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support8finalizeEv">hpx::components::server::runtime_support::finalize (C++ function)</a>
 </li>
+      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support19force_disconnected_E">hpx::components::server::runtime_support::force_disconnected_ (C++ member)</a>
+</li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support15garbage_collectEv">hpx::components::server::runtime_support::garbage_collect (C++ function)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support18get_component_typeEv">hpx::components::server::runtime_support::get_component_type (C++ function)</a>
@@ -4155,6 +4157,8 @@ document.write(`
 </li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support45remove_locality_from_console_connection_cacheERKN3hpx6naming8gid_typeERKN9parcelset14endpoints_typeEb">hpx::components::server::runtime_support::remove_locality_from_console_connection_cache (C++ function)</a>
 </li>
+      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support18run_shutdown_phaseEb">hpx::components::server::runtime_support::run_shutdown_phase (C++ function)</a>
+</li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support15runtime_supportERN3hpx4util21runtime_configurationE">hpx::components::server::runtime_support::runtime_support (C++ function)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support18set_component_typeE14component_type">hpx::components::server::runtime_support::set_component_type (C++ function)</a>
@@ -4166,6 +4170,20 @@ document.write(`
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support21shutdown_all_invoked_E">hpx::components::server::runtime_support::shutdown_all_invoked_ (C++ member)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support19shutdown_functions_E">hpx::components::server::runtime_support::shutdown_functions_ (C++ member)</a>
+</li>
+      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support18shutdown_sequence_E">hpx::components::server::runtime_support::shutdown_sequence_ (C++ member)</a>
+</li>
+      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support23shutdown_sequence_stateE">hpx::components::server::runtime_support::shutdown_sequence_state (C++ enum)</a>
+</li>
+      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support23shutdown_sequence_state4noneE">hpx::components::server::runtime_support::shutdown_sequence_state::none (C++ enumerator)</a>
+</li>
+      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support23shutdown_sequence_state17pre_shutdown_doneE">hpx::components::server::runtime_support::shutdown_sequence_state::pre_shutdown_done (C++ enumerator)</a>
+</li>
+      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support23shutdown_sequence_state20pre_shutdown_runningE">hpx::components::server::runtime_support::shutdown_sequence_state::pre_shutdown_running (C++ enumerator)</a>
+</li>
+      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support23shutdown_sequence_state13shutdown_doneE">hpx::components::server::runtime_support::shutdown_sequence_state::shutdown_done (C++ enumerator)</a>
+</li>
+      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support23shutdown_sequence_state16shutdown_runningE">hpx::components::server::runtime_support::shutdown_sequence_state::shutdown_running (C++ enumerator)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support18startup_functions_E">hpx::components::server::runtime_support::startup_functions_ (C++ member)</a>
 </li>
@@ -7931,12 +7949,12 @@ document.write(`
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager15armed_deadline_E">hpx::supervision::server::supervision_manager::armed_deadline_ (C++ member)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager14await_terminalERKN3hpx7id_typeENSt8uint64_tENSt6chrono12steady_clock8durationE">hpx::supervision::server::supervision_manager::await_terminal (C++ function)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager9base_typeE">hpx::supervision::server::supervision_manager::base_type (C++ type)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager20callbacks_in_flight_E">hpx::supervision::server::supervision_manager::callbacks_in_flight_ (C++ member)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager18cancel_all_waitersEv">hpx::supervision::server::supervision_manager::cancel_all_waiters (C++ function)</a>
@@ -7991,6 +8009,8 @@ document.write(`
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager24invalidate_stale_waitersERKN3hpx7id_typeENSt8uint64_tER15stale_waiters_t">hpx::supervision::server::supervision_manager::invalidate_stale_waiters (C++ function)</a>
 </li>
+      <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4NK3hpx11supervision6server19supervision_manager16is_shutting_downEv">hpx::supervision::server::supervision_manager::is_shutting_down (C++ function)</a>
+</li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager4mtx_E">hpx::supervision::server::supervision_manager::mtx_ (C++ member)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager17next_delivery_id_E">hpx::supervision::server::supervision_manager::next_delivery_id_ (C++ member)</a>
@@ -8037,15 +8057,21 @@ document.write(`
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager32remove_target_from_agents_lockedERNSt11unique_lockIN3hpx8spinlockEEERKN3hpx7id_typeERKN3hpx7id_typeE">hpx::supervision::server::supervision_manager::remove_target_from_agents_locked (C++ function)</a>
 </li>
+      <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager8removed_E">hpx::supervision::server::supervision_manager::removed_ (C++ member)</a>
+</li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager36reserve_activity_notification_lockedERNSt11unique_lockIN3hpx8spinlockEEERKN3hpx7id_typeEb">hpx::supervision::server::supervision_manager::reserve_activity_notification_locked (C++ function)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager24resolve_terminal_waitersERK28lifecycle_event_notificationR9waiters_t">hpx::supervision::server::supervision_manager::resolve_terminal_waiters (C++ function)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager12shutdown_cv_E">hpx::supervision::server::supervision_manager::shutdown_cv_ (C++ member)</a>
 </li>
+      <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager17shutdown_started_E">hpx::supervision::server::supervision_manager::shutdown_started_ (C++ member)</a>
+</li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager14shutting_down_E">hpx::supervision::server::supervision_manager::shutting_down_ (C++ member)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager15stale_waiters_tE">hpx::supervision::server::supervision_manager::stale_waiters_t (C++ type)</a>
+</li>
+      <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager14start_shutdownEb">hpx::supervision::server::supervision_manager::start_shutdown (C++ function)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager7states_E">hpx::supervision::server::supervision_manager::states_ (C++ member)</a>
 </li>
@@ -8080,6 +8106,8 @@ document.write(`
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager15waiters_closed_E">hpx::supervision::server::supervision_manager::waiters_closed_ (C++ member)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager9waiters_tE">hpx::supervision::server::supervision_manager::waiters_t (C++ type)</a>
+</li>
+      <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4NK3hpx11supervision6server19supervision_manager11was_removedEv">hpx::supervision::server::supervision_manager::was_removed (C++ function)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_managerD0Ev">hpx::supervision::server::supervision_manager::~supervision_manager (C++ function)</a>
 </li>

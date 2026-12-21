@@ -2096,7 +2096,19 @@ promptly even while a failure detection sweep is still waiting on
 unresponsive peers, and <code class="docutils literal notranslate"><span class="pre">hpx::disconnect()</span></code> or <code class="docutils literal notranslate"><span class="pre">hpx::stop()</span></code> may
 follow right away: the sweep’s outstanding waits are resolved at the
 latest during runtime shutdown and do no further work once the
-supervision runtime has been finalized.</p>
+supervision runtime has been finalized. A locality doesn’t have to call
+<a class="reference internal" href="../api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a> for the application
+to shut down: its failure detection and heartbeat loops end on their own
+as soon as the locality learns that the application is shutting down
+(with <code class="docutils literal notranslate"><span class="pre">hpx::finalize()</span></code> on the root locality, or when it disconnects,
+also if another locality removes it with <code class="docutils literal notranslate"><span class="pre">hpx::force_disconnect()</span></code>),
+which matters for connecting localities that can’t know when the
+application ends. The dispatcher of such a locality is reset when its
+runtime shuts down, without publishing <code class="docutils literal notranslate"><span class="pre">event::completed</span></code>, so that a
+runtime started later in the same process can call
+<a class="reference internal" href="../api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> again. Its registry ends with
+the runtime, so its name is unregistered then, as by
+<a class="reference internal" href="../api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a>.</p>
 </dd></dl>
 
 <dl class="cpp function">
