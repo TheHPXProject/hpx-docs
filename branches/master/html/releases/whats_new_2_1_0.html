@@ -1965,6 +1965,12 @@ registered under it. The launching and the launched locality therefore have
 to use the same version of <em>HPX</em>. The name is registered before the process
 is started, so a launch under a name that another launch holds fails without
 starting a process, and it is unregistered once the id has arrived.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx::components::process::launch_connecting_locality</span></code> with
+<code class="docutils literal notranslate"><span class="pre">hpx::launch::async</span></code> as its first argument returns the child as soon as the
+process has started, without waiting for it to connect. Its <code class="docutils literal notranslate"><span class="pre">locality()</span></code>
+becomes ready once the new locality has connected, and fails with
+<code class="docutils literal notranslate"><span class="pre">hpx::error::network_error</span></code> if the process ended before, so a caller can
+bound the wait and end the process if it doesn’t connect in time.</p></li>
 </ul>
 </section>
 <section id="supervision-module">

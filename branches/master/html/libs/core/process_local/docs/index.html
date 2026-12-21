@@ -1813,13 +1813,20 @@ host that belongs to the Slurm allocation of this process.</p>
 <p>The process component (<code class="docutils literal notranslate"><span class="pre">hpx::components::process</span></code>) uses this module to start
 child processes on any locality, with the same initializers. Its function
 <code class="docutils literal notranslate"><span class="pre">hpx::components::process::launch_connecting_locality</span></code> launches a program as a
-new locality of the running application, on another host if its first argument
-is <code class="docutils literal notranslate"><span class="pre">on_host</span></code>. The function returns once the new locality has connected, so
-its id is known then. The <code class="docutils literal notranslate"><span class="pre">locality()</span></code> of the child it returns is a future of
-that id. It asks the child component for the id, which doesn’t wait for the
-locality, but the future may still be pending until that component has
-answered: <code class="docutils literal notranslate"><span class="pre">locality().get()</span></code> or <code class="docutils literal notranslate"><span class="pre">locality(hpx::launch::sync)</span></code> waits for it
-and is the id.</p>
+new locality of the running application, on another host if <code class="docutils literal notranslate"><span class="pre">on_host</span></code>
+precedes the program. Without a launch policy, the function returns once the
+new locality has connected, so its id is known then. The <code class="docutils literal notranslate"><span class="pre">locality()</span></code> of the
+child it returns is a future of that id. It asks the child component for the
+id, which doesn’t wait for the locality, but the future may still be pending
+until that component has answered: <code class="docutils literal notranslate"><span class="pre">locality().get()</span></code> or
+<code class="docutils literal notranslate"><span class="pre">locality(hpx::launch::sync)</span></code> waits for it and is the id.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">hpx::launch::async</span></code> as its first argument, the function returns as soon
+as the process has started, before the locality has connected. The future
+<code class="docutils literal notranslate"><span class="pre">locality()</span></code> returns then becomes ready once the locality has connected, and
+fails with <code class="docutils literal notranslate"><span class="pre">hpx::error::network_error</span></code> if the process (or the launcher that
+started it on another host) ends before. A caller that doesn’t want to wait
+indefinitely bounds the wait with <code class="docutils literal notranslate"><span class="pre">wait_for()</span></code> on that future, and ends the
+process with <code class="docutils literal notranslate"><span class="pre">terminate()</span></code> if the locality hasn’t connected in time.</p>
 <p>See the <a class="reference internal" href="../api/full_api.html#modules-process-local-api"><span class="std std-ref">API reference</span></a> of this module for more
 details.</p>
 </section>
