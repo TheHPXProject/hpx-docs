@@ -1492,6 +1492,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../api/testing_hpx_supervision_testing_evict_peers_waiting_for_mirrors_for_testing.html">hpx::supervision::testing::evict_peers_waiting_for_mirrors_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.html">hpx::supervision::testing::set_finalize_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/testing_hpx_supervision_testing_set_init_hook_for_testing.html">hpx::supervision::testing::set_init_hook_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/root_locality_hpx_supervision_root_locality_failed_exit_code.html">hpx::supervision::root_locality_failed_exit_code</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/root_locality_hpx_supervision_root_locality_failed_handler_type.html">hpx::supervision::root_locality_failed_handler_type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/root_locality_hpx_supervision_set_root_locality_failed_handler.html">hpx::supervision::set_root_locality_failed_handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/root_locality_hpx_supervision_default_root_locality_failed_handler.html">hpx::supervision::default_root_locality_failed_handler</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/dispatch_api_hpx_supervision_init.html">hpx::supervision::init</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/dispatch_api_hpx_supervision_finalize.html">hpx::supervision::finalize</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/dispatch_api_hpx_supervision_is_initialized.html">hpx::supervision::is_initialized</a></li>
@@ -1762,11 +1766,19 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#types">Types</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#root-locality">Root locality</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lifecycle-initialization-and-shutdown">Lifecycle initialization and shutdown</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision4initERKN3hpx6chrono15steady_durationE"><code class="docutils literal notranslate"><span class="pre">init</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision4initEN3hpx6launch11sync_policyERKN3hpx6chrono15steady_durationE"><code class="docutils literal notranslate"><span class="pre">init</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision8finalizeEv"><code class="docutils literal notranslate"><span class="pre">finalize</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14is_initializedEv"><code class="docutils literal notranslate"><span class="pre">is_initialized</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#losing-the-root-locality">Losing the root locality</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision30root_locality_failed_exit_codeE"><code class="docutils literal notranslate"><span class="pre">root_locality_failed_exit_code</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision33root_locality_failed_handler_typeE"><code class="docutils literal notranslate"><span class="pre">root_locality_failed_handler_type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision32set_root_locality_failed_handlerEN3hpx11supervision33root_locality_failed_handler_typeE"><code class="docutils literal notranslate"><span class="pre">set_root_locality_failed_handler</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision36default_root_locality_failed_handlerERKN3hpx11supervision15lifecycle_stateE"><code class="docutils literal notranslate"><span class="pre">default_root_locality_failed_handler</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#peer-discovery">Peer discovery</a><ul class="nav section-nav flex-column">
@@ -1940,6 +1952,32 @@ client-side filtering versus fenced-dispatch admission, see
 </table>
 </div>
 </section>
+<section id="root-locality">
+<h3>Root locality<a class="headerlink" href="#root-locality" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id4">
+<caption><span class="caption-number">Table 202 </span><span class="caption-text"><cite>hpx::supervision</cite> root locality functions and types</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Function or type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/root_locality_hpx_supervision_set_root_locality_failed_handler.html#modules-root-locality-hpx-supervision-set-root-locality-failed-handler-api"><span class="std std-ref">hpx::supervision::set_root_locality_failed_handler</span></a></p></td>
+<td><p><a class="reference internal" href="#supervision-dispatch-root-locality"><span class="std std-ref">Set what happens once locality 0 was found failed.</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/root_locality_hpx_supervision_default_root_locality_failed_handler.html#modules-root-locality-hpx-supervision-default-root-locality-failed-handler-api"><span class="std std-ref">hpx::supervision::default_root_locality_failed_handler</span></a></p></td>
+<td><p><a class="reference internal" href="#supervision-dispatch-root-locality"><span class="std std-ref">End the process, the default reaction.</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/root_locality_hpx_supervision_root_locality_failed_handler_type.html#modules-root-locality-hpx-supervision-root-locality-failed-handler-type-api"><span class="std std-ref">hpx::supervision::root_locality_failed_handler_type</span></a></p></td>
+<td><p><a class="reference internal" href="#supervision-dispatch-root-locality"><span class="std std-ref">The type of the handler.</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/root_locality_hpx_supervision_root_locality_failed_exit_code.html#modules-root-locality-hpx-supervision-root-locality-failed-exit-code-api"><span class="std std-ref">hpx::supervision::root_locality_failed_exit_code</span></a></p></td>
+<td><p><a class="reference internal" href="#supervision-dispatch-root-locality"><span class="std std-ref">The exit code of the default reaction (69).</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="lifecycle-initialization-and-shutdown">
 <span id="supervision-dispatch-init"></span><h3>Lifecycle initialization and shutdown<a class="headerlink" href="#lifecycle-initialization-and-shutdown" title="Link to this heading">#</a></h3>
 <dl class="cpp function">
@@ -1978,6 +2016,97 @@ supervision runtime has been finalized.</p>
 <dd><p>Returns whether the runtime is currently <code class="docutils literal notranslate"><span class="pre">active</span></code>. Never blocks; safe
 to call from any thread, including while <a class="reference internal" href="../api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a>/<a class="reference internal" href="../api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a> is in
 flight.</p>
+</dd></dl>
+
+</section>
+<section id="losing-the-root-locality">
+<span id="supervision-dispatch-root-locality"></span><h3>Losing the root locality<a class="headerlink" href="#losing-the-root-locality" title="Link to this heading">#</a></h3>
+<p>Without locality 0, and AGAS there, no other locality can do anything useful
+anymore, but nothing in the runtime tells it that locality 0 is gone, and its
+shutdown would only wait for locality 0. A locality other than locality 0
+that has joined locality 0 under supervision (<a class="reference internal" href="../api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> with discovery
+reaching locality 0, or an explicit <a class="reference internal" href="#_CPPv4NK3hpx11supervision8registry4joinERKN3hpx7id_typeE" title="hpx::supervision::registry::join"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry::join()</span></code></a>) therefore
+watches it with its failure detection, as every other peer, and reacts once
+it fences it: by calling the handler the application has set, or, without
+one, by ending the process.</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision30root_locality_failed_exit_codeE">
+<span id="_CPPv3N3hpx11supervision30root_locality_failed_exit_codeE"></span><span id="_CPPv2N3hpx11supervision30root_locality_failed_exit_codeE"></span><span id="hpx::supervision::root_locality_failed_exit_code__i"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">root_locality_failed_exit_code</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">69</span></span><br /></dt>
+<dd><p>The exit code of a process ended by the default handler. 69 is
+<code class="docutils literal notranslate"><span class="pre">EX_UNAVAILABLE</span></code> of the BSD <code class="docutils literal notranslate"><span class="pre">sysexits.h</span></code> (“a service is
+unavailable”), distinct from the codes an HPX application ends with
+otherwise.</p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision33root_locality_failed_handler_typeE">
+<span id="_CPPv3N3hpx11supervision33root_locality_failed_handler_typeE"></span><span id="_CPPv2N3hpx11supervision33root_locality_failed_handler_typeE"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">root_locality_failed_handler_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../libs/core/functional/api/function_hpx_function.html#_CPPv4I0_bEN3hpx8functionE" title="hpx::function"><span class="n"><span class="pre">function</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">lifecycle_state</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><br /></dt>
+<dd><p>The type of the handler. It is called with the lifecycle state this
+locality recorded for locality 0: <code class="docutils literal notranslate"><span class="pre">actor</span></code> is locality 0,
+<code class="docutils literal notranslate"><span class="pre">last_event</span></code> is <code class="docutils literal notranslate"><span class="pre">event::failed</span></code>, and <code class="docutils literal notranslate"><span class="pre">epoch</span></code> is the epoch of
+locality 0 that was found to have failed.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision32set_root_locality_failed_handlerEN3hpx11supervision33root_locality_failed_handler_typeE">
+<span id="_CPPv3N3hpx11supervision32set_root_locality_failed_handlerEN3hpx11supervision33root_locality_failed_handler_typeE"></span><span id="_CPPv2N3hpx11supervision32set_root_locality_failed_handlerEN3hpx11supervision33root_locality_failed_handler_typeE"></span><span id="hpx::supervision::set_root_locality_failed_handler__hpx::supervision::root_locality_failed_handler_type"></span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/root_locality_hpx_supervision_root_locality_failed_handler_type.html#_CPPv4N3hpx11supervision33root_locality_failed_handler_typeE" title="hpx::supervision::root_locality_failed_handler_type"><span class="n"><span class="pre">root_locality_failed_handler_type</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">set_root_locality_failed_handler</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/root_locality_hpx_supervision_root_locality_failed_handler_type.html#_CPPv4N3hpx11supervision33root_locality_failed_handler_typeE" title="hpx::supervision::root_locality_failed_handler_type"><span class="n"><span class="pre">root_locality_failed_handler_type</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">f</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx11supervision32set_root_locality_failed_handlerEN3hpx11supervision33root_locality_failed_handler_typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sets the handler that is called once supervision on this locality finds
+locality 0 failed, and returns the one set before (empty if none was
+set). An empty function restores the default handler. Like
+<code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::set_parcel_write_handler</span></code>, it may be called at any time,
+also before the runtime is started or before <a class="reference internal" href="../api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a>: the handler is
+looked up only right before it is called, shortly after locality 0 was
+found failed: the one set then is called. Thread safe.</p>
+<ul class="simple">
+<li><p>The handler is called at most once in the lifetime of the process, on
+an HPX thread of its own (on the thread of failure detection if no HPX
+thread can be created anymore), with no lock of supervision held,
+after the calls still waiting for a reply from locality 0 were made to
+fail with <code class="docutils literal notranslate"><span class="pre">hpx::error::locality_was_disconnected</span></code>. These calls are
+completed on HPX threads of their own, some possibly only while the
+handler runs; the handler can wait for them. This covers only the
+calls the runtime tracks as waiting for locality 0: the future of an
+<code class="docutils literal notranslate"><span class="pre">hpx::async_continue</span></code>, or of a call to an object that supports
+migration made while the caller didn’t know the object’s current
+locality, may still wait forever, so the handler must not wait for
+these. It may use HPX, but
+nothing that needs locality 0 (AGAS, <code class="docutils literal notranslate"><span class="pre">hpx::finalize()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hpx::disconnect()</span></code>, calls to locality 0), as that would wait
+forever.</p></li>
+<li><p>It is meant to save what the application needs and to end the
+process, for instance with <a class="reference internal" href="../api/root_locality_hpx_supervision_default_root_locality_failed_handler.html#modules-root-locality-hpx-supervision-default-root-locality-failed-handler-api"><span class="std std-ref">default_root_locality_failed_handler()</span></a>.
+If it returns, supervision does nothing more: the process keeps
+running, locality 0 stays fenced and is no longer watched, and ending
+the process is up to the application. An exception that escapes the
+handler ends the process like the default handler.</p></li>
+<li><p>It is never called on locality 0 itself, nor if this locality leaves
+supervision (<a class="reference internal" href="../api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a> has started) or its runtime is not running
+anymore (<code class="docutils literal notranslate"><span class="pre">hpx::finalize()</span></code> of the application or
+<code class="docutils literal notranslate"><span class="pre">hpx::disconnect()</span></code> of this locality have started) by the time it
+would be called, also if the failure was found before. A handler that
+has started is not stopped by these. Whether the handler starts or
+<a class="reference internal" href="../api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a> leaves first is
+decided once, under a lock both take; a failure whose handler didn’t
+start is dropped then, and a failure found once supervision is
+initialized again is reported anew.
+A failure that locality 0 reports for itself, as opposed to one this
+locality found, doesn’t call it either.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision36default_root_locality_failed_handlerERKN3hpx11supervision15lifecycle_stateE">
+<span id="_CPPv3N3hpx11supervision36default_root_locality_failed_handlerERKN3hpx11supervision15lifecycle_stateE"></span><span id="_CPPv2N3hpx11supervision36default_root_locality_failed_handlerERKN3hpx11supervision15lifecycle_stateE"></span><span id="hpx::supervision::default_root_locality_failed_handler__hpx::supervision::lifecycle_stateCR"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">default_root_locality_failed_handler</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">lifecycle_state</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">state</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx11supervision36default_root_locality_failed_handlerERKN3hpx11supervision15lifecycle_stateE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The default handler: writes a message to <code class="docutils literal notranslate"><span class="pre">std::cerr</span></code> and the HPX log,
+flushes the standard streams of C and C++, and ends the process with
+<code class="docutils literal notranslate"><span class="pre">std::quick_exit(root_locality_failed_exit_code)</span></code> (<code class="docutils literal notranslate"><span class="pre">std::_Exit()</span></code>
+where <code class="docutils literal notranslate"><span class="pre">std::quick_exit()</span></code> isn’t available), without shutting down the
+runtime, which would only wait for locality 0. Functions registered
+with <code class="docutils literal notranslate"><span class="pre">std::at_quick_exit()</span></code> are called (only by <code class="docutils literal notranslate"><span class="pre">std::quick_exit()</span></code>,
+not by the <code class="docutils literal notranslate"><span class="pre">std::_Exit()</span></code> fallback), those registered with
+<code class="docutils literal notranslate"><span class="pre">std::atexit()</span></code> or <code class="docutils literal notranslate"><span class="pre">hpx::register_shutdown_function()</span></code> aren’t, and
+static objects aren’t destroyed. Log messages still queued for the
+console (locality 0) are lost. Never returns.</p>
 </dd></dl>
 
 </section>
@@ -2544,11 +2673,19 @@ builds on.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#types">Types</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#root-locality">Root locality</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lifecycle-initialization-and-shutdown">Lifecycle initialization and shutdown</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision4initERKN3hpx6chrono15steady_durationE"><code class="docutils literal notranslate"><span class="pre">init</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision4initEN3hpx6launch11sync_policyERKN3hpx6chrono15steady_durationE"><code class="docutils literal notranslate"><span class="pre">init</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision8finalizeEv"><code class="docutils literal notranslate"><span class="pre">finalize</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14is_initializedEv"><code class="docutils literal notranslate"><span class="pre">is_initialized</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#losing-the-root-locality">Losing the root locality</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision30root_locality_failed_exit_codeE"><code class="docutils literal notranslate"><span class="pre">root_locality_failed_exit_code</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision33root_locality_failed_handler_typeE"><code class="docutils literal notranslate"><span class="pre">root_locality_failed_handler_type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision32set_root_locality_failed_handlerEN3hpx11supervision33root_locality_failed_handler_typeE"><code class="docutils literal notranslate"><span class="pre">set_root_locality_failed_handler</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision36default_root_locality_failed_handlerERKN3hpx11supervision15lifecycle_stateE"><code class="docutils literal notranslate"><span class="pre">default_root_locality_failed_handler</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#peer-discovery">Peer discovery</a><ul class="nav section-nav flex-column">

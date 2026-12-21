@@ -1492,6 +1492,10 @@
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_evict_peers_waiting_for_mirrors_for_testing.html">hpx::supervision::testing::evict_peers_waiting_for_mirrors_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.html">hpx::supervision::testing::set_finalize_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_init_hook_for_testing.html">hpx::supervision::testing::set_init_hook_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_exit_code.html">hpx::supervision::root_locality_failed_exit_code</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_handler_type.html">hpx::supervision::root_locality_failed_handler_type</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_set_root_locality_failed_handler.html">hpx::supervision::set_root_locality_failed_handler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_default_root_locality_failed_handler.html">hpx::supervision::default_root_locality_failed_handler</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html">hpx::supervision::init</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html">hpx::supervision::finalize</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_is_initialized.html">hpx::supervision::is_initialized</a></li>
@@ -1775,6 +1779,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operational-properties">Operational properties</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#losing-the-root-locality">Losing the root locality</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-shot-discovery-and-staleness">One-shot discovery and staleness</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shadow-state-versus-the-authoritative-registry">Shadow state versus the authoritative registry</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-registries-stay-synchronized">How registries stay synchronized</a><ul class="nav section-nav flex-column">
@@ -2136,6 +2141,72 @@ an internal detail of failure detection - it is what makes the fencing
 decisions applications rely on throughout this page trustworthy in the first
 place.</p>
 </section>
+</section>
+<section id="losing-the-root-locality">
+<h2>Losing the root locality<a class="headerlink" href="#losing-the-root-locality" title="Link to this heading">#</a></h2>
+<p>Locality 0 is special: it hosts the AGAS root (and usually the console), so
+no other locality can do anything useful once it is gone. Yet nothing in the
+runtime tells the other localities that it is gone, and their shutdown
+(<code class="docutils literal notranslate"><span class="pre">hpx::finalize()</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx::disconnect()</span></code>) would only wait for it. Without
+help, a locality whose locality 0 died just hangs, or has to call
+locality 0 every so often and end itself if no answer comes.</p>
+<p>Supervision notices it instead, with the heartbeats and time limits it has
+anyway. A locality other than locality 0 that has joined locality 0 (with
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> while locality 0 is supervised, or an explicit <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry4joinERKN3hpx7id_typeE" title="hpx::supervision::registry::join"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry::join()</span></code></a>)
+watches it with its failure detection as every other peer. Once it fences
+locality 0 (locality 0’s heartbeats stopped arriving, or it could not be
+reached several times in a row), it makes the calls still waiting for a
+reply from there fail with <code class="docutils literal notranslate"><span class="pre">hpx::error::locality_was_disconnected</span></code> (they
+complete on HPX threads of their own, possibly while the handler below
+already runs; as for every other fenced peer, this doesn’t cover
+<code class="docutils literal notranslate"><span class="pre">hpx::async_continue</span></code>, nor calls to an object that supports migration
+whose current locality the caller didn’t know, which may still wait
+forever), and then:</p>
+<ul class="simple">
+<li><p>calls the handler the application has set with
+<a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_set_root_locality_failed_handler.html#modules-root-locality-hpx-supervision-set-root-locality-failed-handler-api"><span class="std std-ref">set_root_locality_failed_handler()</span></a>, on an HPX thread of its own, or</p></li>
+<li><p>without a handler, ends the process with
+<a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_exit_code.html#modules-root-locality-hpx-supervision-root-locality-failed-exit-code-api"><span class="std std-ref">root_locality_failed_exit_code</span></a> (69) through
+<a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_default_root_locality_failed_handler.html#modules-root-locality-hpx-supervision-default-root-locality-failed-handler-api"><span class="std std-ref">default_root_locality_failed_handler()</span></a>: it writes a message,
+flushes the standard streams and calls <code class="docutils literal notranslate"><span class="pre">std::quick_exit()</span></code>, without
+the runtime’s shutdown, which would only wait for locality 0.</p></li>
+</ul>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// on a locality started by locality 0 (hpx::launch_connecting_locality)</span>
+<span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">set_root_locality_failed_handler</span><span class="p">(</span>
+<span class="w">    </span><span class="p">[](</span><span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">lifecycle_state</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">save_checkpoint</span><span class="p">();</span><span class="w">    </span><span class="c1">// nothing that needs locality 0</span>
+<span class="w">        </span><span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">default_root_locality_failed_handler</span><span class="p">(</span><span class="n">state</span><span class="p">);</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">registry</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">handle</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">launch</span><span class="o">::</span><span class="n">sync</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The handler runs at most once per process. If it returns, supervision does
+nothing more: the process keeps running, and ending it is up to the
+application. A handler may be set at any time, also before the runtime is
+started.</p>
+<p>Locality 0 itself does nothing of this. Neither does a locality that leaves
+normally: once <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a> has started on it, or its runtime is shutting
+down (<code class="docutils literal notranslate"><span class="pre">hpx::disconnect()</span></code> of the locality, or <code class="docutils literal notranslate"><span class="pre">hpx::finalize()</span></code> of the
+application, which locality 0 starts and which makes every locality run its
+shutdown functions before locality 0 ends last), a failure of locality 0 is
+ignored, also one that was found before but whose handler hasn’t started
+yet. If locality 0 leaves supervision first, it publishes
+<code class="docutils literal notranslate"><span class="pre">event::completed</span></code>, and the other localities stop watching it without
+taking it for a failure.</p>
+<p>How fast a failure is found depends on the failure detection’s poll
+timeout: locality 0 is fenced about two poll timeouts after its last
+heartbeat. A locality that sends to locality 0 itself meanwhile (calls
+actions there, for instance) should also set <code class="docutils literal notranslate"><span class="pre">hpx.enable_fault_tolerance</span></code>
+(or <code class="docutils literal notranslate"><span class="pre">hpx::get_config().tolerate_node_faults(true)</span></code>), so that failing to
+send to locality 0 doesn’t end it before supervision finds the failure.</p>
+<p>Every locality has to leave supervision (<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a>) before the application ends: the
+termination detection <code class="docutils literal notranslate"><span class="pre">hpx::finalize()</span></code> runs on locality 0 before anything
+else waits for all localities to run out of work, and the background loops
+of supervision never do. Leaving supervision in a pre-shutdown or shutdown
+function is too late for that. The order in which the localities leave
+doesn’t matter for the handler: neither a locality 0 that left before the
+others nor one that left after them is taken for a failure.</p>
 </section>
 <section id="one-shot-discovery-and-staleness">
 <h2>One-shot discovery and staleness<a class="headerlink" href="#one-shot-discovery-and-staleness" title="Link to this heading">#</a></h2>
@@ -2813,6 +2884,7 @@ and <a class="reference internal" href="../components/supervision_dispatch/api/d
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operational-properties">Operational properties</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#losing-the-root-locality">Losing the root locality</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-shot-discovery-and-staleness">One-shot discovery and staleness</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shadow-state-versus-the-authoritative-registry">Shadow state versus the authoritative registry</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-registries-stay-synchronized">How registries stay synchronized</a><ul class="nav section-nav flex-column">
