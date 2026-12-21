@@ -1800,7 +1800,6 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision15discovered_peerE"><code class="docutils literal notranslate"><span class="pre">discovered_peer</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14discovery_modeE"><code class="docutils literal notranslate"><span class="pre">discovery_mode</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision16discovery_policyE"><code class="docutils literal notranslate"><span class="pre">discovery_policy</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision16discovery_policy16discovery_policyEv"><code class="docutils literal notranslate"><span class="pre">discovery_policy::discovery_policy</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision16discovery_policy3allEv"><code class="docutils literal notranslate"><span class="pre">discovery_policy::all</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision16discovery_policy4noneEv"><code class="docutils literal notranslate"><span class="pre">discovery_policy::none</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision16discovery_policy4onlyENSt6vectorIN3hpx7id_typeEEE"><code class="docutils literal notranslate"><span class="pre">discovery_policy::only</span></code></a></li>
@@ -2244,11 +2243,6 @@ selection, a pass never looks at its own locality, and skips the
 localities known to be lost: those whose local supervision state latched
 <code class="docutils literal notranslate"><span class="pre">event::failed</span></code> and whose registry name is not registered.</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision16discovery_policy16discovery_policyEv">
-<span id="_CPPv3N3hpx11supervision16discovery_policy16discovery_policyEv"></span><span id="_CPPv2N3hpx11supervision16discovery_policy16discovery_policyEv"></span><span id="hpx::supervision::discovery_policy::discovery_policy"></span><span class="sig-name descname"><span class="n"><span class="pre">discovery_policy</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx11supervision16discovery_policy16discovery_policyEv" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
-
-<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision16discovery_policy3allEv">
 <span id="_CPPv3N3hpx11supervision16discovery_policy3allEv"></span><span id="_CPPv2N3hpx11supervision16discovery_policy3allEv"></span><span id="hpx::supervision::discovery_policy::all"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../api/discovery_hpx_supervision_discovery_policy.html#_CPPv4N3hpx11supervision16discovery_policyE" title="hpx::supervision::discovery_policy"><span class="n"><span class="pre">discovery_policy</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">all</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx11supervision16discovery_policy3allEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Every remote locality (the default).</p>
@@ -2343,7 +2337,10 @@ so one slow or dead locality doesn’t delay the joins of the others
 (whose lifecycle events are mirrored from then on). It does delay this
 call, and so the failure detection and heartbeat loops
 <a class="reference internal" href="../api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> starts after its discovery
-pass returned. Then polls
+pass returned. While that pass runs, <code class="docutils literal notranslate"><span class="pre">init()</span></code> republishes
+<code class="docutils literal notranslate"><span class="pre">event::started</span></code> at the heartbeat interval instead, so that peers
+which joined the locality meanwhile don’t take the pass for silence and
+fence it, however long <code class="docutils literal notranslate"><span class="pre">timeout</span></code> is. Then polls
 <code class="docutils literal notranslate"><span class="pre">local_registry.snapshot_peers()</span></code> shortly until every joined peer is
 visible there. <code class="docutils literal notranslate"><span class="pre">timeout</span></code> is a single budget for all of that; a
 locality whose name has not resolved within its first half is given up.
@@ -2876,7 +2873,6 @@ builds on.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision15discovered_peerE"><code class="docutils literal notranslate"><span class="pre">discovered_peer</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14discovery_modeE"><code class="docutils literal notranslate"><span class="pre">discovery_mode</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision16discovery_policyE"><code class="docutils literal notranslate"><span class="pre">discovery_policy</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision16discovery_policy16discovery_policyEv"><code class="docutils literal notranslate"><span class="pre">discovery_policy::discovery_policy</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision16discovery_policy3allEv"><code class="docutils literal notranslate"><span class="pre">discovery_policy::all</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision16discovery_policy4noneEv"><code class="docutils literal notranslate"><span class="pre">discovery_policy::none</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision16discovery_policy4onlyENSt6vectorIN3hpx7id_typeEEE"><code class="docutils literal notranslate"><span class="pre">discovery_policy::only</span></code></a></li>
