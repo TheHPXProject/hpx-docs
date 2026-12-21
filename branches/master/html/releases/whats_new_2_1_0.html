@@ -1450,6 +1450,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/type_support/api/full_api.html">type_support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/type_support/api/qualified_name_of.html">hpx/type_support/qualified_name_of.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/type_support/api/atomic_thread_fence.html">hpx/type_support/atomic_thread_fence.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/type_support/api/identity_hpx_identity.html">hpx::identity</a></li>
 </ul>
@@ -1880,7 +1881,24 @@ libraries of those releases still find the new core library under its
 unversioned name: remove an earlier installation before installing this
 release into the same location, and rebuild the binaries built against it.
 Defining <code class="docutils literal notranslate"><span class="pre">HPX_NO_VERSION_CHECK</span></code> before including any <em>HPX</em> header leaves
-out the reference to the symbol.</p></li>
+out the reference to the symbol and Boost’s version header, for code that
+uses <em>HPX</em> headers without linking with its libraries.</p></li>
+<li><p>In builds with C++26 reflection (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_CXX26_REFLECTION</span></code>), the names
+that serialization and actions derive from types and functions are the same
+for every compiler and platform now, with the exceptions below
+(<code class="docutils literal notranslate"><span class="pre">hpx::util::qualified_name_of</span></code>, moved to the type_support module):
+integer types are named by their size, for instance <code class="docutils literal notranslate"><span class="pre">std::uint32_t</span></code>,
+template arguments that aren’t types are part of the name, and functions
+are named with their parameter types, for instance
+<code class="docutils literal notranslate"><span class="pre">app::scale(std::int32_t)</span></code>, which changes the names of actions made with
+<code class="docutils literal notranslate"><span class="pre">hpx::actions::reflect_action</span></code>. Names that still depend on the compiler
+are those of template arguments that are floating point numbers, class type
+values, pointers or templates, and those of types without a name of their
+own, such as closure types. These names differ from those of earlier
+releases, so archives written by an earlier release can’t be read with
+types that are named automatically. Registering two types under the same
+serialization name now throws a <code class="docutils literal notranslate"><span class="pre">serialization_error</span></code>; give one of them
+another name with <code class="docutils literal notranslate"><span class="pre">HPX_SERIALIZATION_REGISTER_CLASS_NAME</span></code>.</p></li>
 <li><p>The deprecated Vc backend of the data-parallel algorithms has been removed
 (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=VC</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_VC_NO_LIBRARY</span></code>,
 <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_DATAPAR_VC</span></code>). Use <code class="docutils literal notranslate"><span class="pre">EVE</span></code>, which supports MSVC now, or

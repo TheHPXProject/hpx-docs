@@ -20,5 +20,6 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 .. toctree::
    :maxdepth: 1
 
+   /libs/core/type_support/api/qualified_name_of.rst
    /libs/core/type_support/api/atomic_thread_fence.rst
    /libs/core/type_support/api/identity_hpx_identity.rst
