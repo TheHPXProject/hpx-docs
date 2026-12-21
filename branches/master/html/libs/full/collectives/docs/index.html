@@ -511,6 +511,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../distribution_policies/api/full_api.html">distribution_policies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../distribution_policies/api/target_distribution_policy.html">hpx/distribution_policies/target_distribution_policy.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../distribution_policies/api/default_distribution_policy.html">hpx/distribution_policies/default_distribution_policy.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../distribution_policies/api/named_target_distribution_policy.html">hpx/distribution_policies/named_target_distribution_policy.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../distribution_policies/api/binpacking_distribution_policy.html">hpx/distribution_policies/binpacking_distribution_policy.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../distribution_policies/api/colocating_distribution_policy.html">hpx/distribution_policies/colocating_distribution_policy.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../distribution_policies/api/unwrapping_result_policy.html">hpx/distribution_policies/unwrapping_result_policy.hpp</a></li>
@@ -579,6 +580,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../runtime_components/api/full_api.html">runtime_components</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../runtime_components/api/create_component_helpers.html">hpx/runtime_components/create_component_helpers.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../runtime_components/api/reflect_client.html">hpx/runtime_components/reflect_client.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../runtime_components/api/macros.html">hpx/runtime_components/macros.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../runtime_components/api/components_fwd.html">hpx/runtime_components/components_fwd.hpp</a></li>
@@ -1464,6 +1466,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../components/component_storage/api/full_api.html">component_storage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/component_storage/api/migrate_to_storage.html">hpx/components/component_storage/migrate_to_storage.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html">hpx/components/component_storage/migrate_from_storage.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/component_storage/api/stored_distribution_policy.html">hpx/components/component_storage/stored_distribution_policy.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/component_storage/api/server_migrate_to_storage.html">hpx/components/component_storage/server/migrate_to_storage.hpp</a></li>
 </ul>
 </details></li>
@@ -1910,7 +1913,7 @@ call, whatever the operation, as described in the next section:</p>
 </pre></div>
 </div>
 <p>The complete program is
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/b043d482c27d8541ec4021ee5cc194a64f94d9e1/libs/full/collectives/examples/hierarchical_collectives.cpp">hierarchical_collectives.cpp</a>. It
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/5e05b80781278b343ee5309986084b9d68ca62ae/libs/full/collectives/examples/hierarchical_collectives.cpp">hierarchical_collectives.cpp</a>. It
 runs <code class="docutils literal notranslate"><span class="pre">hpx_main</span></code> on all localities, so start it on several localities, for
 example with <code class="docutils literal notranslate"><span class="pre">hpxrun.py</span> <span class="pre">-l</span> <span class="pre">4</span> <span class="pre">-t</span> <span class="pre">1</span> <span class="pre">bin/hierarchical_collectives</span> <span class="pre">--</span> <span class="pre">--arity=2</span></code>.</p>
 <p>A few rules apply to all hierarchical collectives:</p>
