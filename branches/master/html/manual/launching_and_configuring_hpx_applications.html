@@ -1789,6 +1789,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-parcel-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.parcel</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#localities-on-several-networks">Localities on several networks</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-agas-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.agas</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-termination-detection-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.termination_detection</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-commandline-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.commandline</span></code> configuration section</a></li>
 </ul>
 </li>
@@ -3886,6 +3887,50 @@ runtime via the atomic setter <code class="docutils literal notranslate"><span c
 </table>
 </div>
 </section>
+<section id="the-hpx-termination-detection-configuration-section">
+<h4>The <code class="docutils literal notranslate"><span class="pre">hpx.termination_detection</span></code> configuration section<a class="headerlink" href="#the-hpx-termination-detection-configuration-section" title="Link to this heading">#</a></h4>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.termination_detection]</span>
+<span class="na">send_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_TERMINATION_DETECTION_SEND_TIMEOUT:}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="ini-hpx-termination-detection">
+<tbody>
+<tr class="row-odd"><td><p>Property</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.termination_detection.send_timeout</span></code></p></td>
+<td><p>This property specifies the time limit (in milliseconds) the
+distributed termination detection, which runs when the runtime shuts
+down, starts with for handing its token to another locality. A send
+that doesn’t complete in time counts as failed, and the token is
+handed to the next locality instead. Not all parcelports report a
+failed send, so without a limit the termination detection could wait
+for a locality that is gone. As the locality may only be slow, such a
+probe is unsuccessful, and termination detection asks the locality
+again in its next probe. The same holds for a send that fails for any
+reason other than the locality being gone (disconnected, or no longer
+known to <a class="reference internal" href="../terminology.html#term-AGAS"><span class="xref std std-term">AGAS</span></a>). After every probe in which a send timed out,
+the limit doubles for the next probe, up to the value of
+<code class="docutils literal notranslate"><span class="pre">hpx.agas.rpc_timeout</span></code> (a starting value above that is kept as it
+is), so that termination detection completes also over links that
+are consistently slower than the starting value. After two probes in
+a row without a timed-out send, the limit goes back to its starting
+value.
+The time the locality that started termination detection waits for its
+token to come back is derived from the current limit as well. Valid
+values are <code class="docutils literal notranslate"><span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">86400000</span></code>, other values are rejected. By
+default, the property is not set (empty), and the limit starts at the
+value of <code class="docutils literal notranslate"><span class="pre">hpx.agas.rpc_timeout</span></code> divided by <code class="docutils literal notranslate"><span class="pre">16</span></code> (<code class="docutils literal notranslate"><span class="pre">3750</span></code> ms with
+the default of <code class="docutils literal notranslate"><span class="pre">hpx.agas.rpc_timeout</span></code>). This property can be
+configured at startup (e.g.,
+<code class="docutils literal notranslate"><span class="pre">--hpx:ini=hpx.termination_detection.send_timeout=val</span></code>) or set
+through the <code class="docutils literal notranslate"><span class="pre">HPX_TERMINATION_DETECTION_SEND_TIMEOUT</span></code> environment
+variable.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="the-hpx-commandline-configuration-section">
 <h4>The <code class="docutils literal notranslate"><span class="pre">hpx.commandline</span></code> configuration section<a class="headerlink" href="#the-hpx-commandline-configuration-section" title="Link to this heading">#</a></h4>
 <p>The following table lists the definition of all pre-defined command line option
@@ -5356,6 +5401,7 @@ activated.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-parcel-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.parcel</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#localities-on-several-networks">Localities on several networks</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-agas-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.agas</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-termination-detection-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.termination_detection</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-commandline-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.commandline</span></code> configuration section</a></li>
 </ul>
 </li>
