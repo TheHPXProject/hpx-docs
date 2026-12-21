@@ -563,6 +563,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/parcelset_base/api/parcelport.html">hpx/parcelset_base/parcelport.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/parcelset_base/api/set_parcel_write_handler.html">hpx/parcelset_base/set_parcel_write_handler.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/parcelset_base/api/parcelset_base_fwd.html">hpx/parcelset_base/parcelset_base_fwd.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/parcelset_base/api/locality_lost_error_hpx_parcelset_is_locality_lost_error.html">hpx::parcelset::is_locality_lost_error</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/full/plugin_factories/api/full_api.html">plugin_factories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1491,6 +1492,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_lifecycle_observer_hook_for_testing.html">hpx::supervision::testing::set_lifecycle_observer_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_evict_peer_wait_hook_for_testing.html">hpx::supervision::testing::set_evict_peer_wait_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_evict_peers_waiting_for_mirrors_for_testing.html">hpx::supervision::testing::evict_peers_waiting_for_mirrors_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_announce_for_testing.html">hpx::supervision::testing::announce_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.html">hpx::supervision::testing::set_finalize_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_init_hook_for_testing.html">hpx::supervision::testing::set_init_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_exit_code.html">hpx::supervision::root_locality_failed_exit_code</a></li>
@@ -1500,6 +1502,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html">hpx::supervision::init</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html">hpx::supervision::finalize</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_is_initialized.html">hpx::supervision::is_initialized</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init_params.html">hpx::supervision::init_params</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discovery_policy.html">hpx::supervision::discovery_policy</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discover_peers.html">hpx::supervision::discover_peers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_fan_out_join.html">hpx::supervision::fan_out_join</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html">hpx::supervision::discover_and_join</a></li>
@@ -1764,7 +1768,11 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#initialization-and-shutdown-ordering">Initialization and shutdown ordering</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#initialization-and-shutdown-ordering">Initialization and shutdown ordering</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-localities-to-discover">Choosing the localities to discover</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#joining-localities-that-show-up-later">Joining localities that show up later</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-target-and-how-is-it-introduced">What is a target, and how is it introduced</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-a-target">Removing a target</a></li>
 </ul>
@@ -1860,15 +1868,24 @@ discover and join a not-yet-started locality.</p></li>
 <code class="docutils literal notranslate"><span class="pre">/0/supervision_dispatch/registry/&lt;locality</span> <span class="pre">id&gt;</span></code> (see
 <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision13registry_nameENSt8uint32_tE" title="hpx::supervision::registry_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry_name()</span></code></a>). All registry names are kept by locality 0,
 which hosts the AGAS root, rather than by the locality the registry lives
-on, so the names of lost localities stay resolvable and can be removed.</p></li>
+on, so the names of lost localities stay resolvable and can be removed.
+A name still bound to the registry of an earlier cycle, whose
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a> couldn’t unregister it
+(e.g. because locality 0 couldn’t be reached then), is stale: it is
+replaced by the new registry.</p></li>
 <li><p>A single <a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html#modules-discovery-hpx-supervision-discover-and-join-api"><span class="std std-ref">hpx::supervision::discover_and_join</span></a> pass that joins
-every peer registry discovered and joined within <code class="docutils literal notranslate"><span class="pre">discovery_timeout</span></code>.
+every peer registry discovered and joined within <code class="docutils literal notranslate"><span class="pre">discovery_timeout</span></code>,
+on the localities its discovery policy selects (all remote localities by
+default, see <a class="reference internal" href="#supervision-dispatch-discovery-policy"><span class="std std-ref">Choosing the localities to discover</span></a>).
 Its result is a list of <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision15discovered_peerE" title="hpx::supervision::discovered_peer"><code class="xref cpp cpp-struct docutils literal notranslate"><span class="pre">discovered_peer</span></code></a> (the peer’s locality paired
 with the <code class="docutils literal notranslate"><span class="pre">join_epoch</span></code> its <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry4joinERKN3hpx7id_typeE" title="hpx::supervision::registry::join"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">join()</span></code></a> call returned); peers that time out
 during discovery or during their <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry4joinERKN3hpx7id_typeE" title="hpx::supervision::registry::join"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">join()</span></code></a> call are omitted from that
 list entirely rather than leaving a gap in it. Peers that did join stay in
 the result even if the final visibility poll runs out of time before
 <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry14snapshot_peersEv" title="hpx::supervision::registry::snapshot_peers"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">snapshot_peers()</span></code></a> reflects them.</p></li>
+<li><p>Once the runtime is active, an announcement to every peer the
+discovery pass joined, so that those asking for it join this locality in
+turn (see <a class="reference internal" href="#supervision-dispatch-auto-join"><span class="std std-ref">Joining localities that show up later</span></a>).</p></li>
 </ol>
 <p><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> is idempotent: calling it while already active is a no-op, and
 concurrent callers attach to a single in-flight initialization rather than
@@ -1882,17 +1899,140 @@ the portion of the program that performs supervised, fenced dispatch, and
 should not assume any lifecycle event is visible to peers before <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a>’s
 future (or synchronous call) has completed.</p>
 <p>Calling <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> again after it has already succeeded is a documented
-no-op: it returns an already-ready future without repeating any of the four
+no-op: it returns an already-ready future without repeating any of the
 steps above, and in particular does <strong>not</strong> re-run <a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html#modules-discovery-hpx-supervision-discover-and-join-api"><span class="std std-ref">discover_and_join()</span></a>.
 Peers that started, or otherwise became discoverable, after the first
 <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> call completed are <em>not</em> retroactively added to the registry by a
 second call – the one-shot discovery behavior described below applies
 equally to repeated <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> calls, not just the first one. To pick up such
-a peer, join it explicitly via <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry4joinERKN3hpx7id_typeE" title="hpx::supervision::registry::join"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry::join()</span></code></a>. Calling <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> while
+a peer, join it explicitly via <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry4joinERKN3hpx7id_typeE" title="hpx::supervision::registry::join"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry::join()</span></code></a>, or let <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> join such peers
+automatically (see <a class="reference internal" href="#supervision-dispatch-auto-join"><span class="std std-ref">Joining localities that show up later</span></a>). Calling <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> while
 a previous call is still in progress attaches to that same in-flight
 initialization rather than starting a second one; calling it while
 <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a> is concurrently in progress fails immediately with
 <code class="docutils literal notranslate"><span class="pre">hpx::error::invalid_status</span></code> rather than queuing behind it.</p>
+<section id="choosing-the-localities-to-discover">
+<span id="supervision-dispatch-discovery-policy"></span><h3>Choosing the localities to discover<a class="headerlink" href="#choosing-the-localities-to-discover" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> takes its parameters as an
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init_params.html#modules-dispatch-api-hpx-supervision-init-params-api"><span class="std std-ref">init_params</span></a>, modeled after
+<code class="docutils literal notranslate"><span class="pre">hpx::init_params</span></code>: every member has a default, so a caller names only the
+ones it changes. <code class="docutils literal notranslate"><span class="pre">init_params::discovery</span></code> is a
+<a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discovery_policy.html#modules-discovery-hpx-supervision-discovery-policy-api"><span class="std std-ref">discovery_policy</span></a> selecting
+the localities the discovery pass looks at:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">discovery_policy::all()</span></code> (the default): every remote locality, which is
+what <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> always did.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">discovery_policy::none()</span></code>: no locality: the discovery pass looks up
+nobody and doesn’t wait for any peer (<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> still creates and registers its own registry).
+With <code class="docutils literal notranslate"><span class="pre">init_params::auto_join</span></code>, the peers that announce themselves while
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> runs are still joined, see
+below.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">discovery_policy::only(localities)</span></code>: only the given localities.</p></li>
+</ul>
+<p>A locality started while the application runs (e.g. with
+<code class="docutils literal notranslate"><span class="pre">hpx::components::process::launch_connecting_locality()</span></code>) usually needs to
+supervise only the locality that started it. Discovering just that one, its
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> neither waits for nor joins the registries of the other localities:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// on a locality started later</span>
+<span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">launch</span><span class="o">::</span><span class="n">sync</span><span class="p">,</span>
+<span class="w">    </span><span class="p">{.</span><span class="n">discovery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">discovery_policy</span><span class="o">::</span><span class="n">only</span><span class="p">(</span>
+<span class="w">         </span><span class="p">{</span><span class="n">hpx</span><span class="o">::</span><span class="n">find_root_locality</span><span class="p">()})});</span>
+</pre></div>
+</div>
+<p>The overloads taking just a <code class="docutils literal notranslate"><span class="pre">discovery_timeout</span></code> stay as they were; they
+discover all remote localities. The policy can be passed to
+<a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discover_peers.html#modules-discovery-hpx-supervision-discover-peers-api"><span class="std std-ref">discover_peers()</span></a> and
+<a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html#modules-discovery-hpx-supervision-discover-and-join-api"><span class="std std-ref">discover_and_join()</span></a> as
+well.</p>
+<p>Whatever the policy, a discovery pass never looks at its own locality, and
+skips the localities known to be lost: those whose local supervision state
+latched <code class="docutils literal notranslate"><span class="pre">event::failed</span></code>, because failure detection fenced them, or because
+they reported the failure themselves, and whose registry name is not
+registered. A lost locality never registers its registry name again, so waiting
+for it would only hold the pass for its whole timeout. A locality whose state
+latched <code class="docutils literal notranslate"><span class="pre">event::failed</span></code>, but whose name is registered (it was fenced while
+still alive, or it was initialized again since), is looked at as any other. A
+join that creates the locality’s entry in the registry seeds its state anew,
+which clears the latched state. A join that finds the entry still in place
+(the locality was fenced, but not evicted yet) reuses it: it returns that
+entry’s join epoch and leaves the latched state as it is, until the eviction
+removed the entry and a later join creates a new one.</p>
+<p><a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html#modules-discovery-hpx-supervision-discover-and-join-api"><span class="std std-ref">discover_and_join()</span></a> looks up every selected locality’s registry and joins it
+as soon as its own name resolved, it doesn’t wait for the names of the others
+first. A slow locality (one that runs <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> late, or never) or one that died
+but isn’t known to be lost yet therefore doesn’t delay the joins of the
+others: a joined locality’s lifecycle events are mirrored as soon as its join
+completed. It holds the pass itself, which returns once all localities are
+joined or its timeout is used up, and with it everything that waits for the
+pass: the failure detection and heartbeat loops of
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> start only once its discovery
+pass returned. A locality whose name has not resolved within the first half
+of the timeout is given up, so that the joins of the others still have the
+second half.</p>
+</section>
+<section id="joining-localities-that-show-up-later">
+<span id="supervision-dispatch-auto-join"></span><h3>Joining localities that show up later<a class="headerlink" href="#joining-localities-that-show-up-later" title="Link to this heading">#</a></h3>
+<p>Every locality announces itself once its <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> succeeded, to the peers its
+discovery pass joined: its registry is registered then, and its supervision
+runtime is active. A locality whose <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> set <code class="docutils literal notranslate"><span class="pre">init_params::auto_join</span></code>
+joins the peers announcing themselves to it, until <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a>. So
+a locality started while the application runs, and discovering locality 0,
+is joined by locality 0 right after its <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a>, if locality 0 asked for it,
+without locality 0 waiting for its registry name:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// on locality 0: supervise the localities started later as well</span>
+<span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">launch</span><span class="o">::</span><span class="n">sync</span><span class="p">,</span><span class="w"> </span><span class="p">{.</span><span class="n">auto_join</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">});</span>
+
+<span class="c1">// start a locality, which then runs init(), discovering only locality 0</span>
+<span class="c1">// (see above); locality 0 joins it once that init() succeeded</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">worker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">components</span><span class="o">::</span><span class="n">process</span><span class="o">::</span><span class="n">launch_connecting_locality</span><span class="p">(</span><span class="n">exe</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The same holds for a locality whose registry the discovery pass of
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> did not find in time, as long as that locality’s own discovery pass
+finds this one. Announcements arriving while a locality is still initializing
+are joined once its <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> succeeded. Each automatic join belongs to the
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a>/<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a> cycle that accepted the announcement: a join still in
+flight when that cycle ends is withdrawn from the registry that issued it,
+also if a new cycle started meanwhile, and the new cycle never joins a peer
+that announced itself to the old one. A locality that discovers nobody
+(<code class="docutils literal notranslate"><span class="pre">discovery_policy::none()</span></code>) announces itself to nobody.</p>
+<p>HPX has no notification for a locality that connects to the application. The
+alternative to the announcements, polling the list of localities
+(<code class="docutils literal notranslate"><span class="pre">hpx::find_remote_localities()</span></code>) and looking up the registry name of every
+new one, would send requests to a locality that may still be starting up. The
+announcements come from the new locality itself, once it is up, and only go
+to localities known to be up: their registries were just joined.</p>
+<p>The join happens in the background. To learn when it has happened, for
+instance to report a new locality as supervised only once it is, call
+<a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry4joinERKN3hpx7id_typeE" title="hpx::supervision::registry::join"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry::join()</span></code></a> for that locality. A locality that is joined
+already, or is being joined, is not joined again: the call returns the
+<code class="docutils literal notranslate"><span class="pre">joined_peer</span></code> of that join, with the join epoch an observer needs:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// the registry returned by init() on locality 0, and the id of the</span>
+<span class="c1">// locality that was started</span>
+<span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">joined_peer</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">joined</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">registry</span><span class="p">.</span><span class="n">join</span><span class="p">(</span><span class="n">new_locality</span><span class="p">).</span><span class="n">get</span><span class="p">();</span>
+<span class="c1">// registered on new_locality itself, where its lifecycle events are</span>
+<span class="c1">// published; blocks until it is registered</span>
+<span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">register_observer</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">launch</span><span class="o">::</span><span class="n">sync</span><span class="p">,</span><span class="w"> </span><span class="n">new_locality</span><span class="p">,</span>
+<span class="w">    </span><span class="n">new_locality</span><span class="p">,</span><span class="w"> </span><span class="n">callback</span><span class="p">,</span><span class="w"> </span><span class="n">joined</span><span class="p">.</span><span class="n">join_epoch</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Each <code class="docutils literal notranslate"><span class="pre">join()</span></code> holds a reference to the locality’s entry in the registry, and
+each <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry5leaveERKN3hpx7id_typeERRN3hpx6futureIN3hpx11supervision11joined_peerEEE" title="hpx::supervision::registry::leave"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry::leave()</span></code></a>, given
+what its <code class="docutils literal notranslate"><span class="pre">join()</span></code> returned, releases one. The locality is left once the last
+reference is released, so a <code class="docutils literal notranslate"><span class="pre">leave()</span></code> by one party never removes a join of
+another. A <code class="docutils literal notranslate"><span class="pre">leave()</span></code> finds the entry by the generation the <code class="docutils literal notranslate"><span class="pre">join()</span></code>
+returned, so it releases the reference also after the locality started a new
+lifecycle, at a newer epoch:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// once the application is done with the locality</span>
+<span class="n">registry</span><span class="p">.</span><span class="n">leave</span><span class="p">(</span><span class="n">new_locality</span><span class="p">,</span><span class="w"> </span><span class="n">joined</span><span class="p">).</span><span class="n">get</span><span class="p">();</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">auto_join</span></code> is off by default: it makes a locality supervise, and so
+possibly fence, localities it did not supervise before, which existing
+applications may not expect. The announcements are always sent; a locality
+that did not set <code class="docutils literal notranslate"><span class="pre">auto_join</span></code> ignores them.</p>
+</section>
 </section>
 <section id="what-is-a-target-and-how-is-it-introduced">
 <h2>What is a target, and how is it introduced<a class="headerlink" href="#what-is-a-target-and-how-is-it-introduced" title="Link to this heading">#</a></h2>
@@ -2215,7 +2355,9 @@ others nor one that left after them is taken for a failure.</p>
 finds whichever peer registries are reachable <em>at that moment</em> and
 joins them; it does not re-run periodically, and peers that join the system
 later are not automatically discovered by localities that have already
-initialized. This has two practical implications:</p>
+initialized, unless those asked for it with <code class="docutils literal notranslate"><span class="pre">init_params::auto_join</span></code> (see
+<a class="reference internal" href="#supervision-dispatch-auto-join"><span class="std std-ref">Joining localities that show up later</span></a>). Without it, this has two practical
+implications:</p>
 <ul class="simple">
 <li><p>A locality’s set of known peers is fixed at <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> time (plus any peers
 joined explicitly afterwards via <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry4joinERKN3hpx7id_typeE" title="hpx::supervision::registry::join"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry::join()</span></code></a>). It does not grow on
@@ -2344,8 +2486,11 @@ Discovery also skips localities whose shadow latched <code class="docutils liter
 whose registry name is not registered, so it doesn’t wait for the registry
 name of a locality known to be lost. A locality whose shadow latched
 <code class="docutils literal notranslate"><span class="pre">event::failed</span></code> but whose name is registered (it was fenced while still
-alive, or initialized again since) is looked up and joined as any other, which
-clears the latched shadow.</p>
+alive, or initialized again since) is looked up and joined as any other. A
+join that creates a new entry for it reseeds the shadow, which clears the
+latch; a join that reuses the entry still in place (fenced, not evicted yet)
+returns that entry’s join epoch and leaves the shadow failed until the
+eviction removed the entry and a later join creates a new one.</p>
 <p>A fenced peer can come back with a new epoch while the failure-detection loop
 evicts it. The eviction checks whether a lifecycle event of the peer was
 mirrored between its check of the shadow and the removal of the peer, and if
@@ -2382,12 +2527,12 @@ mechanisms.</p>
 <p>The reverse case matters as well: the observers a joining locality
 registered live on the <em>peer’s</em> locality, so they outlive the joining
 locality if it dies. When the peer next sends a notification to such an
-observer and the send fails with <code class="docutils literal notranslate"><span class="pre">hpx::error::locality_was_disconnected</span></code>
-(or the joining locality was disconnected from the peer), the observer is
-unregistered on the peer, and the peer’s own state is left alone, so it
-keeps admitting dispatch as before. A send that fails with any other error
-(for instance, a refused connection when the peer has to reconnect to the
-dead locality) is still recorded as the peer having failed, and fences it.</p>
+observer and the send fails because the joining locality is lost (see
+<code class="docutils literal notranslate"><span class="pre">hpx::parcelset::is_locality_lost_error</span></code>; a refused connection to the dead
+locality counts as well), or the joining locality was disconnected from the
+peer, the observer is unregistered on the peer. A failed delivery never
+changes the peer’s own state, whatever the error, so it keeps admitting
+dispatch as before.</p>
 <p>The joining locality is not told that its observer was dropped. A single
 failed send is enough to drop it, so this can also happen to a joining
 locality that is still alive, for instance after a connection reset. Its
@@ -2869,7 +3014,11 @@ and <a class="reference internal" href="../components/supervision_dispatch/api/d
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#initialization-and-shutdown-ordering">Initialization and shutdown ordering</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#initialization-and-shutdown-ordering">Initialization and shutdown ordering</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-localities-to-discover">Choosing the localities to discover</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#joining-localities-that-show-up-later">Joining localities that show up later</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-target-and-how-is-it-introduced">What is a target, and how is it introduced</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-a-target">Removing a target</a></li>
 </ul>

@@ -21,8 +21,11 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 
 See also:
 
+   - :ref:`hpx::supervision::discovery_policy <modules_discovery_hpx_supervision_discovery_policy_api>`
    - :ref:`hpx::supervision::fan_out_join <modules_discovery_hpx_supervision_fan_out_join_api>`
    - :ref:`hpx::supervision::discover_and_join <modules_discovery_hpx_supervision_discover_and_join_api>`
 
-.. doxygenfunction:: hpx::supervision::discover_peers
+.. doxygenfunction:: hpx::supervision::discover_peers(discovery_policy const & policy, chrono::steady_duration const & timeout)
+   :project: hpx
+.. doxygenfunction:: hpx::supervision::discover_peers(chrono::steady_duration const & timeout)
    :project: hpx

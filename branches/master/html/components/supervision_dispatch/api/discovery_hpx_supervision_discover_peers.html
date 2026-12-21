@@ -49,7 +49,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="hpx::supervision::fan_out_join" href="discovery_hpx_supervision_fan_out_join.html" />
-    <link rel="prev" title="hpx::supervision::is_initialized" href="dispatch_api_hpx_supervision_is_initialized.html" />
+    <link rel="prev" title="hpx::supervision::discovery_policy" href="discovery_hpx_supervision_discovery_policy.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
     <meta name="docbuild:last-update" content="Dec 21, 2026"/>
@@ -563,6 +563,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/full/parcelset_base/api/parcelport.html">hpx/parcelset_base/parcelport.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/full/parcelset_base/api/set_parcel_write_handler.html">hpx/parcelset_base/set_parcel_write_handler.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../libs/full/parcelset_base/api/parcelset_base_fwd.html">hpx/parcelset_base/parcelset_base_fwd.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../libs/full/parcelset_base/api/locality_lost_error_hpx_parcelset_is_locality_lost_error.html">hpx::parcelset::is_locality_lost_error</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../libs/full/plugin_factories/api/full_api.html">plugin_factories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1491,6 +1492,7 @@
 <li class="toctree-l4"><a class="reference internal" href="testing_hpx_supervision_testing_set_lifecycle_observer_hook_for_testing.html">hpx::supervision::testing::set_lifecycle_observer_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="testing_hpx_supervision_testing_set_evict_peer_wait_hook_for_testing.html">hpx::supervision::testing::set_evict_peer_wait_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="testing_hpx_supervision_testing_evict_peers_waiting_for_mirrors_for_testing.html">hpx::supervision::testing::evict_peers_waiting_for_mirrors_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="testing_hpx_supervision_testing_announce_for_testing.html">hpx::supervision::testing::announce_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="testing_hpx_supervision_testing_set_finalize_hook_for_testing.html">hpx::supervision::testing::set_finalize_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="testing_hpx_supervision_testing_set_init_hook_for_testing.html">hpx::supervision::testing::set_init_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="root_locality_hpx_supervision_root_locality_failed_exit_code.html">hpx::supervision::root_locality_failed_exit_code</a></li>
@@ -1500,6 +1502,8 @@
 <li class="toctree-l4"><a class="reference internal" href="dispatch_api_hpx_supervision_init.html">hpx::supervision::init</a></li>
 <li class="toctree-l4"><a class="reference internal" href="dispatch_api_hpx_supervision_finalize.html">hpx::supervision::finalize</a></li>
 <li class="toctree-l4"><a class="reference internal" href="dispatch_api_hpx_supervision_is_initialized.html">hpx::supervision::is_initialized</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dispatch_api_hpx_supervision_init_params.html">hpx::supervision::init_params</a></li>
+<li class="toctree-l4"><a class="reference internal" href="discovery_hpx_supervision_discovery_policy.html">hpx::supervision::discovery_policy</a></li>
 <li class="toctree-l4 current active"><a class="current reference internal" href="#">hpx::supervision::discover_peers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="discovery_hpx_supervision_fan_out_join.html">hpx::supervision::fan_out_join</a></li>
 <li class="toctree-l4"><a class="reference internal" href="discovery_hpx_supervision_discover_and_join.html">hpx::supervision::discover_and_join</a></li>
@@ -1764,6 +1768,7 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14discover_peersERK16discovery_policyRKN6chrono15steady_durationE"><code class="docutils literal notranslate"><span class="pre">discover_peers()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14discover_peersERKN6chrono15steady_durationE"><code class="docutils literal notranslate"><span class="pre">discover_peers()</span></code></a></li>
 </ul>
             </nav>
@@ -1784,22 +1789,40 @@ document.write(`
 <p>See also:</p>
 <blockquote>
 <div><ul class="simple">
+<li><p><a class="reference internal" href="discovery_hpx_supervision_discovery_policy.html#modules-discovery-hpx-supervision-discovery-policy-api"><span class="std std-ref">hpx::supervision::discovery_policy</span></a></p></li>
 <li><p><a class="reference internal" href="discovery_hpx_supervision_fan_out_join.html#modules-discovery-hpx-supervision-fan-out-join-api"><span class="std std-ref">hpx::supervision::fan_out_join</span></a></p></li>
 <li><p><a class="reference internal" href="discovery_hpx_supervision_discover_and_join.html#modules-discovery-hpx-supervision-discover-and-join-api"><span class="std std-ref">hpx::supervision::discover_and_join</span></a></p></li>
 </ul>
 </div></blockquote>
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision14discover_peersERK16discovery_policyRKN6chrono15steady_durationE">
+<span id="_CPPv3N3hpx11supervision14discover_peersERK16discovery_policyRKN6chrono15steady_durationE"></span><span id="_CPPv2N3hpx11supervision14discover_peersERK16discovery_policyRKN6chrono15steady_durationE"></span><span id="hpx::supervision::discover_peers__discovery_policyCR.chrono::steady_durationCR"></span><span class="target" id="namespacehpx_1_1supervision_1a468ebe31a20dba8de857e663aa0cd67a"></span><a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../docs/index.html#_CPPv4N3hpx11supervision15discovered_peerE" title="hpx::supervision::discovered_peer"><span class="n"><span class="pre">discovered_peer</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">discover_peers</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="discovery_hpx_supervision_discovery_policy.html#_CPPv4N3hpx11supervision16discovery_policyE" title="hpx::supervision::discovery_policy"><span class="n"><span class="pre">discovery_policy</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">policy</span></span>, <span class="n"><span class="pre">chrono</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../libs/core/timing/api/steady_clock_hpx_chrono_steady_duration.html#_CPPv4N3hpx6chrono15steady_durationE" title="hpx::chrono::steady_duration"><span class="n"><span class="pre">steady_duration</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">timeout</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../docs/index.html#_CPPv4N3hpx11supervision25default_discovery_timeoutE" title="hpx::supervision::default_discovery_timeout"><span class="n"><span class="pre">default_discovery_timeout</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx11supervision14discover_peersERK16discovery_policyRKN6chrono15steady_durationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Performs a one-time discovery pull for supervision_dispatch peers: concurrently resolves the registry name (see registry_name() and register_name()) of every locality <em>policy</em> selects (see discovery_policy::candidates(), which never includes this locality), bounded by a single wait for <em>timeout</em> across all candidates.</p>
+<p>All registry names are kept by locality 0, so resolving one never waits for a reply from the locality it belongs to. Localities whose local supervision state (see <a class="reference internal" href="../../../libs/full/supervision/api/supervision_api_hpx_supervision_query_state.html#namespacehpx_1_1supervision_1a09f18d5f81d5079b72a376d398dd4e73"><span class="std std-ref">query_state()</span></a>) latched event::failed and whose registry name is not registered, i.e. ones this locality knows to be lost, are skipped up front: a lost locality never registers its name again, so they would only hold this call for its whole <em>timeout</em>. A locality whose state latched event::failed, but whose name is registered (it was fenced here while still alive, or it was initialized again since), is looked up as any other: a join that creates its registry entry anew clears the latched state (one that reuses an entry still in place, fenced but not evicted yet, leaves it, see registry::join()).</p>
+<p>Because constructing a registry client from a symbolic name (see client_base’s symbolic-name constructor) waits/resolves once the symbol is bound rather than failing fast on one that is not (yet) registered, localities that never called register_name() (e.g. because they have not run init_supervision() yet) would otherwise hang this call indefinitely. Instead, once <em>timeout</em> elapses, only the candidates whose registry client was resolved by then (checked via the non-blocking is_ready()) are returned; every other candidate is simply excluded as not currently participating in supervision - <a class="reference internal" href="#namespacehpx_1_1supervision_1a468ebe31a20dba8de857e663aa0cd67a"><span class="std std-ref">discover_peers()</span></a> itself never fails or throws on their account.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>policy</strong> – Selects the localities to look at. </p></li>
+<li><p><strong>timeout</strong> – The maximum duration to wait, across all candidates combined, for their registry names to resolve.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The peers whose registry client was resolved within <em>timeout</em>, as discovered_peer values carrying the <a class="reference internal" href="../../../libs/full/naming_base/api/id_type_hpx_id_type.html#structhpx_1_1id__type"><span class="std std-ref">hpx::id_type</span></a> locality it is pinned to. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision14discover_peersERKN6chrono15steady_durationE">
 <span id="_CPPv3N3hpx11supervision14discover_peersERKN6chrono15steady_durationE"></span><span id="_CPPv2N3hpx11supervision14discover_peersERKN6chrono15steady_durationE"></span><span id="hpx::supervision::discover_peers__chrono::steady_durationCR"></span><span class="target" id="namespacehpx_1_1supervision_1a7196bac9f61054057bbaf21d728998e5"></span><a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../docs/index.html#_CPPv4N3hpx11supervision15discovered_peerE" title="hpx::supervision::discovered_peer"><span class="n"><span class="pre">discovered_peer</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">discover_peers</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">chrono</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../libs/core/timing/api/steady_clock_hpx_chrono_steady_duration.html#_CPPv4N3hpx6chrono15steady_durationE" title="hpx::chrono::steady_duration"><span class="n"><span class="pre">steady_duration</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">timeout</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../docs/index.html#_CPPv4N3hpx11supervision25default_discovery_timeoutE" title="hpx::supervision::default_discovery_timeout"><span class="n"><span class="pre">default_discovery_timeout</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx11supervision14discover_peersERKN6chrono15steady_durationE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Performs a one-time discovery pull for supervision_dispatch peers: concurrently resolves the registry name (see registry_name() and register_name()) of every remote locality (<a class="reference internal" href="../../../libs/full/runtime_distributed/api/find_all_localities_hpx_find_remote_localities.html#namespacehpx_1a87f5a84910b225ab443887ee77990256"><span class="std std-ref">hpx::find_remote_localities()</span></a>, which already excludes this locality), bounded by a single wait for <em>timeout</em> across all candidates.</p>
-<p>All registry names are kept by locality 0, so resolving one never waits for a reply from the locality it belongs to. Localities whose local supervision state (see <a class="reference internal" href="../../../libs/full/supervision/api/supervision_api_hpx_supervision_query_state.html#namespacehpx_1_1supervision_1a09f18d5f81d5079b72a376d398dd4e73"><span class="std std-ref">query_state()</span></a>) latched event::failed and whose registry name is not registered, i.e. ones this locality knows to be lost, are skipped up front: a lost locality never registers its name again, so they would only hold this call for its whole <em>timeout</em>. A locality whose state latched event::failed, but whose name is registered (it was fenced here while still alive, or it was initialized again since), is looked up as any other: joining it clears the latched state.</p>
-<p>Because constructing a registry client from a symbolic name (see client_base’s symbolic-name constructor) waits/resolves once the symbol is bound rather than failing fast on one that is not (yet) registered, localities that never called register_name() (e.g. because they have not run init_supervision() yet) would otherwise hang this call indefinitely. Instead, once <em>timeout</em> elapses, only the candidates whose registry client was resolved by then (checked via the non-blocking is_ready()) are returned; every other candidate is simply excluded as not currently participating in supervision - <a class="reference internal" href="#namespacehpx_1_1supervision_1a7196bac9f61054057bbaf21d728998e5"><span class="std std-ref">discover_peers()</span></a> itself never fails or throws on their account.</p>
+<dd><p>Performs a one-time discovery pull for supervision_dispatch peers on every remote locality, the same as discover_peers(discovery_policy::all(), timeout).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>timeout</strong> – The maximum duration to wait, across all candidates combined, for their registry names to resolve.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The peers whose registry client was resolved within <em>timeout</em>, as discovered_peer values carrying the <a class="reference internal" href="../../../libs/full/naming_base/api/id_type_hpx_id_type.html#structhpx_1_1id__type"><span class="std std-ref">hpx::id_type</span></a> locality it is pinned to. </p>
+<dd class="field-even"><p>The peers whose registry client was resolved within <em>timeout</em>. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1818,12 +1841,12 @@ document.write(`
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="dispatch_api_hpx_supervision_is_initialized.html"
+       href="discovery_hpx_supervision_discovery_policy.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">hpx::supervision::is_initialized</p>
+        <p class="prev-next-title">hpx::supervision::discovery_policy</p>
       </div>
     </a>
     <a class="right-next"
@@ -1851,6 +1874,7 @@ document.write(`
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14discover_peersERK16discovery_policyRKN6chrono15steady_durationE"><code class="docutils literal notranslate"><span class="pre">discover_peers()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14discover_peersERKN6chrono15steady_durationE"><code class="docutils literal notranslate"><span class="pre">discover_peers()</span></code></a></li>
 </ul>
   </nav></div>

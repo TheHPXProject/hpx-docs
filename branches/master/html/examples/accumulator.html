@@ -563,6 +563,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/parcelset_base/api/parcelport.html">hpx/parcelset_base/parcelport.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/parcelset_base/api/set_parcel_write_handler.html">hpx/parcelset_base/set_parcel_write_handler.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/parcelset_base/api/parcelset_base_fwd.html">hpx/parcelset_base/parcelset_base_fwd.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/parcelset_base/api/locality_lost_error_hpx_parcelset_is_locality_lost_error.html">hpx::parcelset::is_locality_lost_error</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/full/plugin_factories/api/full_api.html">plugin_factories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1491,6 +1492,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_lifecycle_observer_hook_for_testing.html">hpx::supervision::testing::set_lifecycle_observer_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_evict_peer_wait_hook_for_testing.html">hpx::supervision::testing::set_evict_peer_wait_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_evict_peers_waiting_for_mirrors_for_testing.html">hpx::supervision::testing::evict_peers_waiting_for_mirrors_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_announce_for_testing.html">hpx::supervision::testing::announce_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.html">hpx::supervision::testing::set_finalize_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_init_hook_for_testing.html">hpx::supervision::testing::set_init_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_exit_code.html">hpx::supervision::root_locality_failed_exit_code</a></li>
@@ -1500,6 +1502,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html">hpx::supervision::init</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html">hpx::supervision::finalize</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_is_initialized.html">hpx::supervision::is_initialized</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init_params.html">hpx::supervision::init_params</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discovery_policy.html">hpx::supervision::discovery_policy</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discover_peers.html">hpx::supervision::discover_peers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_fan_out_join.html">hpx::supervision::fan_out_join</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html">hpx::supervision::discover_and_join</a></li>
@@ -1885,7 +1889,7 @@ names of the two classes in accumulator are:</p>
 <section id="the-server-class">
 <h4>The server class<a class="headerlink" href="#the-server-class" title="Link to this heading">#</a></h4>
 <p>The following code is from
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/adc48e397cd541ff90807a1886bcd4922d985987/examples/accumulators/server/accumulator.hpp">server/accumulator.hpp</a>.</p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/65d200cf21c7180d7afb3c5cfc4db6d108fb5187/examples/accumulators/server/accumulator.hpp">server/accumulator.hpp</a>.</p>
 <p>All <em>HPX</em> component server classes must inherit publicly from the <em>HPX</em>
 component base class: <a class="reference internal" href="../libs/full/components_base/api/components_base_fwd_hpx_components_component_base.html#modules-components-base-fwd-hpx-components-component-base-api"><span class="std std-ref">hpx::components::component_base</span></a></p>
 <p>The accumulator component inherits from
@@ -1941,7 +1945,7 @@ action type registration code:</p>
 <p>The code above must be placed in the global namespace.</p>
 </div>
 <p>The rest of the registration code is in
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/adc48e397cd541ff90807a1886bcd4922d985987/examples/accumulators/accumulator.cpp">accumulator.cpp</a></p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/65d200cf21c7180d7afb3c5cfc4db6d108fb5187/examples/accumulators/accumulator.cpp">accumulator.cpp</a></p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">///////////////////////////////////////////////////////////////////////////////</span>
 <span class="c1">// Add factory registration functionality.</span>
 <span class="n">HPX_REGISTER_COMPONENT_MODULE</span><span class="p">()</span>
@@ -1970,7 +1974,7 @@ action type registration code:</p>
 <section id="the-client-class">
 <h4>The client class<a class="headerlink" href="#the-client-class" title="Link to this heading">#</a></h4>
 <p>The following code is from
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/adc48e397cd541ff90807a1886bcd4922d985987/examples/accumulators/accumulator.hpp">accumulator.hpp</a></p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/65d200cf21c7180d7afb3c5cfc4db6d108fb5187/examples/accumulators/accumulator.hpp">accumulator.hpp</a></p>
 <p>The client class is the primary interface to a component instance. Client classes
 are used to create components:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Create a component on this locality.</span>
@@ -2058,7 +2062,7 @@ returned by <a class="reference internal" href="../libs/full/runtime_distributed
 <section id="id3">
 <h4>The server class<a class="headerlink" href="#id3" title="Link to this heading">#</a></h4>
 <p>The following code is from
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/adc48e397cd541ff90807a1886bcd4922d985987/examples/accumulators/server/template_accumulator.hpp">server/template_accumulator.hpp</a>.</p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/65d200cf21c7180d7afb3c5cfc4db6d108fb5187/examples/accumulators/server/template_accumulator.hpp">server/template_accumulator.hpp</a>.</p>
 <p>Similarly to the accumulator example, the component server class
 inherits publicly from <a class="reference internal" href="../libs/full/components_base/api/components_base_fwd_hpx_components_component_base.html#modules-components-base-fwd-hpx-components-component-base-api"><span class="std std-ref">hpx::components::component_base</span></a> and from
 <code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">hpx::components::locking_hook</span></code> ensuring thread-safe method invocations.</p>
@@ -2153,13 +2157,13 @@ actions and the component for the specified type, using macros to handle boilerp
 <p>The code above must be placed in the global namespace.</p>
 </div>
 <p>Finally, <cite>HPX_REGISTER_COMPONENT_MODULE()</cite> in file
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/adc48e397cd541ff90807a1886bcd4922d985987/examples/accumulators/server/template_accumulator.cpp">server/template_accumulator.cpp</a>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/65d200cf21c7180d7afb3c5cfc4db6d108fb5187/examples/accumulators/server/template_accumulator.cpp">server/template_accumulator.cpp</a>
 adds the factory registration functionality.</p>
 </section>
 <section id="id4">
 <h4>The client class<a class="headerlink" href="#id4" title="Link to this heading">#</a></h4>
 <p>The client class of the template accumulator can be found in
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/adc48e397cd541ff90807a1886bcd4922d985987/examples/accumulators/template_accumulator.hpp">template_accumulator.hpp</a> and is very similar to
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/65d200cf21c7180d7afb3c5cfc4db6d108fb5187/examples/accumulators/template_accumulator.hpp">template_accumulator.hpp</a> and is very similar to
 the client class of the accumulator with the only difference that it uses templates
 and hence can work with different types.</p>
 </section>
@@ -2172,7 +2176,7 @@ and hence can work with different types.</p>
 <section id="id6">
 <h4>The server class<a class="headerlink" href="#id6" title="Link to this heading">#</a></h4>
 <p>The following code is from
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/adc48e397cd541ff90807a1886bcd4922d985987/examples/accumulators/server/template_function_accumulator.hpp">server/template_function_accumulator.hpp</a>.</p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/65d200cf21c7180d7afb3c5cfc4db6d108fb5187/examples/accumulators/server/template_function_accumulator.hpp">server/template_function_accumulator.hpp</a>.</p>
 <p>The component server class inherits publicly from <a class="reference internal" href="../libs/full/components_base/api/components_base_fwd_hpx_components_component_base.html#modules-components-base-fwd-hpx-components-component-base-api"><span class="std std-ref">hpx::components::component_base</span></a>.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">template_function_accumulator</span>
 <span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">components</span><span class="o">::</span><span class="n">component_base</span><span class="o">&lt;</span><span class="n">template_function_accumulator</span><span class="o">&gt;</span>
@@ -2254,7 +2258,7 @@ However, actions with template arguments require special type definitions. There
 <p>The code above must be placed in the global namespace.</p>
 </div>
 <p>The rest of the registration code is in
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/adc48e397cd541ff90807a1886bcd4922d985987/examples/accumulators/accumulator.cpp">accumulator.cpp</a></p>
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/65d200cf21c7180d7afb3c5cfc4db6d108fb5187/examples/accumulators/accumulator.cpp">accumulator.cpp</a></p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">///////////////////////////////////////////////////////////////////////////////</span>
 <span class="c1">// Add factory registration functionality.</span>
 <span class="n">HPX_REGISTER_COMPONENT_MODULE</span><span class="p">()</span>
@@ -2282,7 +2286,7 @@ However, actions with template arguments require special type definitions. There
 <section id="id7">
 <h4>The client class<a class="headerlink" href="#id7" title="Link to this heading">#</a></h4>
 <p>The client class of the template accumulator can be found in
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/adc48e397cd541ff90807a1886bcd4922d985987/examples/accumulators/template_function_accumulator.hpp">template_function_accumulator.hpp</a> and is very similar
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/65d200cf21c7180d7afb3c5cfc4db6d108fb5187/examples/accumulators/template_function_accumulator.hpp">template_function_accumulator.hpp</a> and is very similar
 to the client class of the accumulator with the only difference that it uses templates
 and hence can work with different types.</p>
 </section>

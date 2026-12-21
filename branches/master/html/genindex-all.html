@@ -562,6 +562,7 @@
 <li class="toctree-l4"><a class="reference internal" href="libs/full/parcelset_base/api/parcelport.html">hpx/parcelset_base/parcelport.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/full/parcelset_base/api/set_parcel_write_handler.html">hpx/parcelset_base/set_parcel_write_handler.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/full/parcelset_base/api/parcelset_base_fwd.html">hpx/parcelset_base/parcelset_base_fwd.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="libs/full/parcelset_base/api/locality_lost_error_hpx_parcelset_is_locality_lost_error.html">hpx::parcelset::is_locality_lost_error</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="libs/full/plugin_factories/api/full_api.html">plugin_factories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1490,6 +1491,7 @@
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/testing_hpx_supervision_testing_set_lifecycle_observer_hook_for_testing.html">hpx::supervision::testing::set_lifecycle_observer_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/testing_hpx_supervision_testing_set_evict_peer_wait_hook_for_testing.html">hpx::supervision::testing::set_evict_peer_wait_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/testing_hpx_supervision_testing_evict_peers_waiting_for_mirrors_for_testing.html">hpx::supervision::testing::evict_peers_waiting_for_mirrors_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/testing_hpx_supervision_testing_announce_for_testing.html">hpx::supervision::testing::announce_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.html">hpx::supervision::testing::set_finalize_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/testing_hpx_supervision_testing_set_init_hook_for_testing.html">hpx::supervision::testing::set_init_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_exit_code.html">hpx::supervision::root_locality_failed_exit_code</a></li>
@@ -1499,6 +1501,8 @@
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html">hpx::supervision::init</a></li>
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html">hpx::supervision::finalize</a></li>
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_is_initialized.html">hpx::supervision::is_initialized</a></li>
+<li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_init_params.html">hpx::supervision::init_params</a></li>
+<li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/discovery_hpx_supervision_discovery_policy.html">hpx::supervision::discovery_policy</a></li>
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/discovery_hpx_supervision_discover_peers.html">hpx::supervision::discover_peers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/discovery_hpx_supervision_fan_out_join.html">hpx::supervision::fan_out_join</a></li>
 <li class="toctree-l4"><a class="reference internal" href="components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html">hpx::supervision::discover_and_join</a></li>
@@ -2996,7 +3000,7 @@ document.write(`
 </li>
       <li><a href="libs/full/agas/api/addressing_service.html#_CPPv4NK3hpx4agas25on_symbol_namespace_eventERKNSt6stringEb">hpx::agas::on_symbol_namespace_event (C++ function)</a>, <a href="libs/full/components_base/api/agas_interface.html#_CPPv4N3hpx4agas25on_symbol_namespace_eventERKNSt6stringEb">[1]</a>
 </li>
-      <li><a href="libs/full/agas/api/addressing_service.html#_CPPv4N3hpx4agas19pre_cache_endpointsERKNSt6vectorIN9parcelset14endpoints_typeEEE">hpx::agas::pre_cache_endpoints (C++ function)</a>
+      <li><a href="libs/full/agas/api/addressing_service.html#_CPPv4N3hpx4agas19pre_cache_endpointsENSt6vectorIN9parcelset14endpoints_typeEEE">hpx::agas::pre_cache_endpoints (C++ function)</a>
 </li>
       <li><a href="libs/full/agas_base/api/agas_fwd.html#_CPPv4N3hpx4agas14primary_ns_lsbE">hpx::agas::primary_ns_lsb (C++ member)</a>
 </li>
@@ -6446,6 +6450,8 @@ document.write(`
 </li>
       <li><a href="libs/full/parcelset_base/api/parcelset_base_fwd.html#_CPPv4N3hpx9parcelset35get_parcelport_background_mode_nameE26parcelport_background_mode">hpx::parcelset::get_parcelport_background_mode_name (C++ function)</a>
 </li>
+      <li><a href="libs/full/parcelset_base/api/locality_lost_error_hpx_parcelset_is_locality_lost_error.html#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKN3hpx9exceptionE">hpx::parcelset::is_locality_lost_error (C++ function)</a>, <a href="libs/full/parcelset_base/api/locality_lost_error_hpx_parcelset_is_locality_lost_error.html#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKNSt10error_codeE">[1]</a>, <a href="libs/full/parcelset_base/api/locality_lost_error_hpx_parcelset_is_locality_lost_error.html#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKNSt13exception_ptrE">[2]</a>
+</li>
       <li><a href="libs/full/parcelset_base/api/parcelset_base_fwd.html#_CPPv4N3hpx9parcelsetanE26parcelport_background_mode26parcelport_background_mode">hpx::parcelset::operator&amp; (C++ function)</a>
 </li>
       <li><a href="libs/full/parcelset_base/api/parcelset_base_fwd.html#_CPPv4N3hpx9parcelset25parcel_write_handler_typeE">hpx::parcelset::parcel_write_handler_type (C++ type)</a>
@@ -7630,11 +7636,29 @@ document.write(`
 </li>
       <li><a href="components/supervision_dispatch/api/root_locality_hpx_supervision_default_root_locality_failed_handler.html#_CPPv4N3hpx11supervision36default_root_locality_failed_handlerERK15lifecycle_state">hpx::supervision::default_root_locality_failed_handler (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision36default_root_locality_failed_handlerERKN3hpx11supervision15lifecycle_stateE">[1]</a>
 </li>
-      <li><a href="components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html#_CPPv4N3hpx11supervision17discover_and_joinERK8registryRKN6chrono15steady_durationE">hpx::supervision::discover_and_join (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision17discover_and_joinERKN3hpx11supervision8registryERKN3hpx6chrono15steady_durationE">[1]</a>
+      <li><a href="components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html#_CPPv4N3hpx11supervision17discover_and_joinERK8registryRK16discovery_policyRKN6chrono15steady_durationE">hpx::supervision::discover_and_join (C++ function)</a>, <a href="components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html#_CPPv4N3hpx11supervision17discover_and_joinERK8registryRKN6chrono15steady_durationE">[1]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision17discover_and_joinERKN3hpx11supervision8registryERKN3hpx11supervision16discovery_policyERKN3hpx6chrono15steady_durationE">[2]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision17discover_and_joinERKN3hpx11supervision8registryERKN3hpx6chrono15steady_durationE">[3]</a>
 </li>
-      <li><a href="components/supervision_dispatch/api/discovery_hpx_supervision_discover_peers.html#_CPPv4N3hpx11supervision14discover_peersERKN6chrono15steady_durationE">hpx::supervision::discover_peers (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision14discover_peersERKN3hpx6chrono15steady_durationE">[1]</a>
+      <li><a href="components/supervision_dispatch/api/discovery_hpx_supervision_discover_peers.html#_CPPv4N3hpx11supervision14discover_peersERK16discovery_policyRKN6chrono15steady_durationE">hpx::supervision::discover_peers (C++ function)</a>, <a href="components/supervision_dispatch/api/discovery_hpx_supervision_discover_peers.html#_CPPv4N3hpx11supervision14discover_peersERKN6chrono15steady_durationE">[1]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision14discover_peersERKN3hpx11supervision16discovery_policyERKN3hpx6chrono15steady_durationE">[2]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision14discover_peersERKN3hpx6chrono15steady_durationE">[3]</a>
 </li>
       <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision15discovered_peerE">hpx::supervision::discovered_peer (C++ struct)</a>
+</li>
+      <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision14discovery_modeE">hpx::supervision::discovery_mode (C++ enum)</a>
+</li>
+      <li><a href="components/supervision_dispatch/api/discovery_hpx_supervision_discovery_policy.html#_CPPv4N3hpx11supervision16discovery_policyE">hpx::supervision::discovery_policy (C++ class)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision16discovery_policyE">[1]</a>
+</li>
+      <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision16discovery_policy3allEv">hpx::supervision::discovery_policy::all (C++ function)</a>
+</li>
+      <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision16discovery_policy10candidatesEv">hpx::supervision::discovery_policy::candidates (C++ function)</a>
+</li>
+      <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision16discovery_policy16discovery_policyEv">hpx::supervision::discovery_policy::discovery_policy (C++ function)</a>
+</li>
+      <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision16discovery_policy10localitiesEv">hpx::supervision::discovery_policy::localities (C++ function)</a>
+</li>
+      <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision16discovery_policy4modeEv">hpx::supervision::discovery_policy::mode (C++ function)</a>
+</li>
+      <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision16discovery_policy4noneEv">hpx::supervision::discovery_policy::none (C++ function)</a>
+</li>
+      <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision16discovery_policy4onlyENSt6vectorIN3hpx7id_typeEEE">hpx::supervision::discovery_policy::only (C++ function)</a>
 </li>
       <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4I0DpEN3hpx11supervision13dispatch_workEDc6ActionRKN3hpx11supervision15discovered_peerEDpRR2Ts">hpx::supervision::dispatch_work (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4I0DpEN3hpx11supervision13dispatch_workEDc6ActionRKN3hpx7id_typeENSt8uint64_tEDpRR2Ts">[1]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4I0DpEN3hpx11supervision13dispatch_workEDcRKN3hpx7id_typeENSt8uint64_tEDpRR2Ts">[2]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4I_NSt4meta4infoEDpEN3hpx11supervision13dispatch_workEDcRKN3hpx11supervision15discovered_peerEDpRR2Ts">[3]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4I_NSt4meta4infoEDpEN3hpx11supervision13dispatch_workEDcRKN3hpx7id_typeENSt8uint64_tEDpRR2Ts">[4]</a>
 </li>
@@ -7644,7 +7668,15 @@ document.write(`
 </li>
       <li><a href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#_CPPv4N3hpx11supervision8finalizeEv">hpx::supervision::finalize (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision8finalizeEv">[1]</a>
 </li>
-      <li><a href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#_CPPv4N3hpx11supervision4initEN3hpx6launch11sync_policyERKN3hpx6chrono15steady_durationE">hpx::supervision::init (C++ function)</a>, <a href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#_CPPv4N3hpx11supervision4initERKN3hpx6chrono15steady_durationE">[1]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision4initEN3hpx6launch11sync_policyERKN3hpx6chrono15steady_durationE">[2]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision4initERKN3hpx6chrono15steady_durationE">[3]</a>
+      <li><a href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#_CPPv4N3hpx11supervision4initEN3hpx6launch11sync_policyERK11init_params">hpx::supervision::init (C++ function)</a>, <a href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#_CPPv4N3hpx11supervision4initEN3hpx6launch11sync_policyERKN3hpx6chrono15steady_durationE">[1]</a>, <a href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#_CPPv4N3hpx11supervision4initERK11init_params">[2]</a>, <a href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#_CPPv4N3hpx11supervision4initERKN3hpx6chrono15steady_durationE">[3]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision4initEN3hpx6launch11sync_policyERKN3hpx11supervision11init_paramsE">[4]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision4initEN3hpx6launch11sync_policyERKN3hpx6chrono15steady_durationE">[5]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision4initERKN3hpx11supervision11init_paramsE">[6]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision4initERKN3hpx6chrono15steady_durationE">[7]</a>
+</li>
+      <li><a href="components/supervision_dispatch/api/dispatch_api_hpx_supervision_init_params.html#_CPPv4N3hpx11supervision11init_paramsE">hpx::supervision::init_params (C++ struct)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision11init_paramsE">[1]</a>
+</li>
+      <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision11init_params9auto_joinE">hpx::supervision::init_params::auto_join (C++ member)</a>
+</li>
+      <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision11init_params9discoveryE">hpx::supervision::init_params::discovery (C++ member)</a>
+</li>
+      <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision11init_params17discovery_timeoutE">hpx::supervision::init_params::discovery_timeout (C++ member)</a>
 </li>
       <li><a href="components/supervision_dispatch/api/dispatch_work_hpx_supervision_invoke_fenced_action.html#_CPPv4I000DpEN3hpx11supervision20invoke_fenced_actionEDc6Action6IdTypeK5EpochDp2Ts">hpx::supervision::invoke_fenced_action (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4I000DpEN3hpx11supervision20invoke_fenced_actionEDc6Action6IdTypeK5EpochDp2Ts">[1]</a>
 </li>
@@ -7653,6 +7685,8 @@ document.write(`
       <li><a href="libs/full/supervision/api/supervision_api_hpx_supervision_is_valid_transition.html#_CPPv4N3hpx11supervision19is_valid_transitionE5event5event">hpx::supervision::is_valid_transition (C++ function)</a>
 </li>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision11joined_peerE">hpx::supervision::joined_peer (C++ struct)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision11joined_peerE">[1]</a>
+</li>
+      <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision11joined_peer10generationE">hpx::supervision::joined_peer::generation (C++ member)</a>
 </li>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision11joined_peer10join_epochE">hpx::supervision::joined_peer::join_epoch (C++ member)</a>
 </li>
@@ -7718,8 +7752,6 @@ document.write(`
 </li>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registryE">hpx::supervision::server::registry (C++ class)</a>
 </li>
-      <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry14any_generationE">hpx::supervision::server::registry::any_generation (C++ member)</a>
-</li>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry19cleanup_failed_peerERKN3hpx7id_typeERKN3hpx7id_typeERKN3hpx7id_typeE">hpx::supervision::server::registry::cleanup_failed_peer (C++ function)</a>
 </li>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry12cleanup_peerERKN3hpx7id_typeERKN3hpx7id_typeERKN3hpx7id_typeEb">hpx::supervision::server::registry::cleanup_peer (C++ function)</a>
@@ -7728,7 +7760,7 @@ document.write(`
 </li>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry12evict_fencedERKN3hpx7id_typeENSt8uint64_tE">hpx::supervision::server::registry::evict_fenced (C++ function)</a>
 </li>
-      <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry10evict_peerERKN3hpx7id_typeENSt8uint64_tENSt8uint64_tEN3hpx7id_typeEb">hpx::supervision::server::registry::evict_peer (C++ function)</a>
+      <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry10evict_peerERKN3hpx7id_typeENSt8optionalINSt8uint64_tEEENSt8uint64_tEN3hpx7id_typeEb">hpx::supervision::server::registry::evict_peer (C++ function)</a>
 </li>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry4joinERKN3hpx7id_typeE">hpx::supervision::server::registry::join (C++ function)</a>
 </li>
@@ -7751,6 +7783,8 @@ document.write(`
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry10peer_entry10generationE">hpx::supervision::server::registry::peer_entry::generation (C++ member)</a>
 </li>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry10peer_entry10join_epochE">hpx::supervision::server::registry::peer_entry::join_epoch (C++ member)</a>
+</li>
+      <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry10peer_entry5joinsE">hpx::supervision::server::registry::peer_entry::joins (C++ member)</a>
 </li>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry10peer_entry18lifecycle_observerE">hpx::supervision::server::registry::peer_entry::lifecycle_observer (C++ member)</a>
 </li>
@@ -7854,6 +7888,8 @@ document.write(`
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager14expired_waiter5epochE">hpx::supervision::server::supervision_manager::expired_waiter::epoch (C++ member)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager14expired_waiter7promiseE">hpx::supervision::server::supervision_manager::expired_waiter::promise (C++ member)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager14expired_waiter6targetE">hpx::supervision::server::supervision_manager::expired_waiter::target (C++ member)</a>
@@ -7868,8 +7904,6 @@ document.write(`
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager14instance_name_E">hpx::supervision::server::supervision_manager::instance_name_ (C++ member)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager26invalidate_expired_waitersER17expired_waiters_t">hpx::supervision::server::supervision_manager::invalidate_expired_waiters (C++ function)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager24invalidate_stale_waitersERKN3hpx7id_typeENSt8uint64_tER15stale_waiters_t">hpx::supervision::server::supervision_manager::invalidate_stale_waiters (C++ function)</a>
@@ -7895,8 +7929,6 @@ document.write(`
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager11query_stateERKN3hpx7id_typeE">hpx::supervision::server::supervision_manager::query_state (C++ function)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager34recompute_earliest_deadline_lockedERNSt11unique_lockIN3hpx8spinlockEEE">hpx::supervision::server::supervision_manager::recompute_earliest_deadline_locked (C++ function)</a>
-</li>
-      <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager12record_errorERKN3hpx7id_typeENSt8uint64_tENSt8uint64_tERKN3hpx10error_codeE">hpx::supervision::server::supervision_manager::record_error (C++ function)</a>
 </li>
       <li><a href="libs/full/supervision/api/server_supervision_manager.html#_CPPv4N3hpx11supervision6server19supervision_manager20refuse_new_observersEb">hpx::supervision::server::supervision_manager::refuse_new_observers (C++ function)</a>
 </li>
@@ -7979,6 +8011,8 @@ document.write(`
       <li><a href="components/supervision_dispatch/api/root_locality_hpx_supervision_set_root_locality_failed_handler.html#_CPPv4N3hpx11supervision32set_root_locality_failed_handlerE33root_locality_failed_handler_type">hpx::supervision::set_root_locality_failed_handler (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision32set_root_locality_failed_handlerEN3hpx11supervision33root_locality_failed_handler_typeE">[1]</a>
 </li>
       <li><a href="libs/full/supervision/api/supervision_manager_hpx_supervision_supervision_manager.html#_CPPv4N3hpx11supervision19supervision_managerE">hpx::supervision::supervision_manager (C++ class)</a>
+</li>
+      <li><a href="components/supervision_dispatch/api/testing_hpx_supervision_testing_announce_for_testing.html#_CPPv4N3hpx11supervision7testing20announce_for_testingERKN3hpx7id_typeERKN3hpx7id_typeERKN3hpx6naming8gid_typeE">hpx::supervision::testing::announce_for_testing (C++ function)</a>
 </li>
       <li><a href="components/supervision_dispatch/api/testing_hpx_supervision_testing_evict_peers_waiting_for_mirrors_for_testing.html#_CPPv4N3hpx11supervision7testing43evict_peers_waiting_for_mirrors_for_testingEv">hpx::supervision::testing::evict_peers_waiting_for_mirrors_for_testing (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision7testing43evict_peers_waiting_for_mirrors_for_testingEv">[1]</a>
 </li>

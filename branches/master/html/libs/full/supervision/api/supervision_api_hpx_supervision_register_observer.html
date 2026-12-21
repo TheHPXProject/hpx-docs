@@ -563,6 +563,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../parcelset_base/api/parcelport.html">hpx/parcelset_base/parcelport.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../parcelset_base/api/set_parcel_write_handler.html">hpx/parcelset_base/set_parcel_write_handler.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../parcelset_base/api/parcelset_base_fwd.html">hpx/parcelset_base/parcelset_base_fwd.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parcelset_base/api/locality_lost_error_hpx_parcelset_is_locality_lost_error.html">hpx::parcelset::is_locality_lost_error</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../plugin_factories/api/full_api.html">plugin_factories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1491,6 +1492,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_lifecycle_observer_hook_for_testing.html">hpx::supervision::testing::set_lifecycle_observer_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_evict_peer_wait_hook_for_testing.html">hpx::supervision::testing::set_evict_peer_wait_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_evict_peers_waiting_for_mirrors_for_testing.html">hpx::supervision::testing::evict_peers_waiting_for_mirrors_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_announce_for_testing.html">hpx::supervision::testing::announce_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.html">hpx::supervision::testing::set_finalize_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_init_hook_for_testing.html">hpx::supervision::testing::set_init_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_exit_code.html">hpx::supervision::root_locality_failed_exit_code</a></li>
@@ -1500,6 +1502,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html">hpx::supervision::init</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html">hpx::supervision::finalize</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/dispatch_api_hpx_supervision_is_initialized.html">hpx::supervision::is_initialized</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init_params.html">hpx::supervision::init_params</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/discovery_hpx_supervision_discovery_policy.html">hpx::supervision::discovery_policy</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/discovery_hpx_supervision_discover_peers.html">hpx::supervision::discover_peers</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/discovery_hpx_supervision_fan_out_join.html">hpx::supervision::fan_out_join</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.html">hpx::supervision::discover_and_join</a></li>
@@ -1811,11 +1815,11 @@ document.write(`
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The callback must not throw. An exception thrown from it does not unregister the observer, but it is recorded as <em>target</em> having failed (see below). </p>
+<p>The callback must not throw. An exception thrown from it does not unregister the observer, and is logged (see below). </p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If <em>locality</em> differs from the locality the callback lives on, and sending a notification to the callback fails with <code class="docutils literal notranslate"><span class="pre">hpx::error::locality_was_disconnected</span></code> (e.g. its locality was killed), the observer is unregistered. Such a failure does not change the lifecycle state recorded for <em>target</em>. Any other delivery failure, including an exception thrown by the callback itself, is recorded as <em>target</em> having failed. </p>
+<p>Events are published on the locality that tracks <em>target</em>, and only redistributed to the observers through their callbacks, so a failed delivery never changes the lifecycle state recorded for <em>target</em>. If <em>locality</em> differs from the locality the callback lives on, and sending a notification to the callback fails because the callback’s locality is lost (see <code class="docutils literal notranslate"><a class="reference internal" href="../../parcelset_base/api/locality_lost_error_hpx_parcelset_is_locality_lost_error.html#locality__lost__error_8hpp_1adfb070e9658d1550e3b86813513c77b6"><span class="std std-ref"><span class="pre">hpx::parcelset::is_locality_lost_error()</span></span></a></code>; e.g. it was killed), the observer is unregistered. Any other delivery failure, including an exception thrown by the callback itself, is logged. </p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1877,7 +1881,7 @@ document.write(`
 <dd><p>Register a callback to observe lifecycle events published by a target actor on the local locality. </p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The callback is invoked synchronously from within the publish call (best effort; the callback must not block indefinitely) and must not throw. An exception thrown from it does not unregister the observer, but it is recorded as <em>target</em> having failed. </p>
+<p>The callback is invoked synchronously from within the publish call (best effort; the callback must not block indefinitely) and must not throw. An exception thrown from it does not unregister the observer, and doesn’t change the state of <em>target:</em> it is logged. </p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

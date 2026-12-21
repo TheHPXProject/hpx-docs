@@ -21,6 +21,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 
 See also:
 
+   - :ref:`hpx::supervision::discovery_policy <modules_discovery_hpx_supervision_discovery_policy_api>`
    - :ref:`hpx::supervision::discover_peers <modules_discovery_hpx_supervision_discover_peers_api>`
    - :ref:`hpx::supervision::discover_and_join <modules_discovery_hpx_supervision_discover_and_join_api>`
 

@@ -23,6 +23,7 @@ See also:
 
    - :ref:`hpx::supervision::init <modules_dispatch_api_hpx_supervision_init_api>`
    - :ref:`hpx::supervision::is_initialized <modules_dispatch_api_hpx_supervision_is_initialized_api>`
+   - :ref:`hpx::supervision::init_params <modules_dispatch_api_hpx_supervision_init_params_api>`
 
 .. doxygenfunction:: hpx::supervision::finalize
    :project: hpx

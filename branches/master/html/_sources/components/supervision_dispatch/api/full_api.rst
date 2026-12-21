@@ -37,6 +37,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /components/supervision_dispatch/api/testing_hpx_supervision_testing_set_lifecycle_observer_hook_for_testing.rst
    /components/supervision_dispatch/api/testing_hpx_supervision_testing_set_evict_peer_wait_hook_for_testing.rst
    /components/supervision_dispatch/api/testing_hpx_supervision_testing_evict_peers_waiting_for_mirrors_for_testing.rst
+   /components/supervision_dispatch/api/testing_hpx_supervision_testing_announce_for_testing.rst
    /components/supervision_dispatch/api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.rst
    /components/supervision_dispatch/api/testing_hpx_supervision_testing_set_init_hook_for_testing.rst
    /components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_exit_code.rst
@@ -46,6 +47,8 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.rst
    /components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.rst
    /components/supervision_dispatch/api/dispatch_api_hpx_supervision_is_initialized.rst
+   /components/supervision_dispatch/api/dispatch_api_hpx_supervision_init_params.rst
+   /components/supervision_dispatch/api/discovery_hpx_supervision_discovery_policy.rst
    /components/supervision_dispatch/api/discovery_hpx_supervision_discover_peers.rst
    /components/supervision_dispatch/api/discovery_hpx_supervision_fan_out_join.rst
    /components/supervision_dispatch/api/discovery_hpx_supervision_discover_and_join.rst
