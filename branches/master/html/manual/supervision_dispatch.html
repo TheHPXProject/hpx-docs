@@ -2251,7 +2251,7 @@ locality when it made the call: these may still wait forever.</p></li>
 <li><p><strong>Best-effort.</strong> A failed heartbeat publication attempt does not stop or
 crash the loop; it is simply retried on the next interval.</p></li>
 <li><p><strong>Fixed interval, tied to detection timing.</strong> The heartbeat republishes at
-roughly a third of the failure-detection poll timeout, so that under
+a fourth of the failure-detection poll timeout, so that under
 normal conditions several heartbeats land within any single detection
 window – making a missed heartbeat a meaningful signal rather than noise
 from timing jitter.</p></li>
@@ -2348,7 +2348,12 @@ yet. If locality 0 leaves supervision first, it publishes
 taking it for a failure.</p>
 <p>How fast a failure is found depends on the failure detection’s poll
 timeout: locality 0 is fenced about two poll timeouts after its last
-heartbeat. A locality that sends to locality 0 itself meanwhile (calls
+heartbeat. The poll timeout is the supervision module’s failure-detection
+timeout, 60 s unless the configuration entry
+<code class="docutils literal notranslate"><span class="pre">hpx.supervision.failure_detection_timeout</span></code> (in milliseconds) or
+<a class="reference internal" href="../libs/full/supervision/docs/index.html#_CPPv4N3hpx11supervision29set_failure_detection_timeoutENSt6chrono12millisecondsE" title="hpx::supervision::set_failure_detection_timeout"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::supervision::set_failure_detection_timeout()</span></code></a> sets another one (see
+<a class="reference internal" href="../libs/full/supervision/docs/index.html#supervision-failure-detection-timeout"><span class="std std-ref">The failure-detection timeout</span></a>); set the same one on all
+localities. A locality that sends to locality 0 itself meanwhile (calls
 actions there, for instance) should also set <code class="docutils literal notranslate"><span class="pre">hpx.enable_fault_tolerance</span></code>
 (or <code class="docutils literal notranslate"><span class="pre">hpx::get_config().tolerate_node_faults(true)</span></code>), so that failing to
 send to locality 0 doesn’t end it before supervision finds the failure.</p>
@@ -2635,8 +2640,26 @@ epoch <code class="docutils literal notranslate"><span class="pre">0</span></cod
 <a class="reference internal" href="../libs/full/supervision/api/supervision_api_hpx_supervision_remove_target.html#modules-supervision-api-hpx-supervision-remove-target-api"><span class="std std-ref">remove_target()</span></a> erased it, epoch <code class="docutils literal notranslate"><span class="pre">0</span></code> is admitted again until the
 next <code class="docutils literal notranslate"><span class="pre">started</span></code> event). A <code class="docutils literal notranslate"><span class="pre">join_epoch</span></code> is the epoch last observed for the
 peer; calling <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry4joinERKN3hpx7id_typeE" title="hpx::supervision::registry::join"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry::join()</span></code></a> again for a peer that is already joined
-returns that same value rather than asking the peer.
-<code class="docutils literal notranslate"><span class="pre">query_state(locality,</span> <span class="pre">locality)</span></code> asks the locality itself for its current
+returns that same value rather than asking the peer.</p>
+<p>The locality <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">dispatch_work()</span></a>’s local check uses is the one
+<code class="docutils literal notranslate"><span class="pre">target</span></code>’s id names. For a component that supports migration, that is the
+locality managing it - the one that created it, or the home given to
+<code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::named_target()</span></code> - not the one it lives on, so the local check is left
+out for such a target. The remote re-check still runs where the component
+lives, as <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::colocated()</span></code> resolves it there; pass the epoch of that
+locality, for a peer its <code class="docutils literal notranslate"><span class="pre">join_epoch</span></code>. If that locality is lost, the re-check
+can’t run, and nothing fences the call: the returned future gets another error
+once the loss is noticed, or may not become ready at all. Wait for it with a
+timeout, for instance with <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::wait_or_handle_timeout()</span></code>, which throws
+<code class="docutils literal notranslate"><span class="pre">hpx::error::future_wait_timed_out</span></code> once it has passed:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// throws hpx::error::target_fenced, the error of a lost locality, or</span>
+<span class="c1">// hpx::error::future_wait_timed_out after 60 s</span>
+<span class="kt">int</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">wait_or_handle_timeout</span><span class="p">(</span>
+<span class="w">    </span><span class="n">hpx</span><span class="o">::</span><span class="n">supervision</span><span class="o">::</span><span class="n">dispatch_work</span><span class="o">&lt;</span><span class="n">worker</span><span class="o">::</span><span class="n">work_action</span><span class="o">&gt;</span><span class="p">(</span><span class="n">worker</span><span class="p">,</span><span class="w"> </span><span class="n">epoch</span><span class="p">),</span>
+<span class="w">    </span><span class="s">&quot;work&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">seconds</span><span class="p">(</span><span class="mi">60</span><span class="p">));</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">query_state(locality,</span> <span class="pre">locality)</span></code> asks the locality itself for its current
 epoch, and even that epoch can be superseded before the dispatch arrives, in
 which case the dispatch is fenced. This is why both checks take an explicit
 <code class="docutils literal notranslate"><span class="pre">epoch</span></code> argument rather than operating on “the” state of the target.</p>
@@ -2678,8 +2701,10 @@ is the entry point callers use. It performs two distinct steps, on two different
 encoded in the GID of <code class="docutils literal notranslate"><span class="pre">target</span></code>
 (<code class="docutils literal notranslate"><span class="pre">check_admission(get_locality_from_id(target),</span> <span class="pre">epoch)</span></code>) against the
 caller’s own locally cached shadow state of that locality. For a component
-that was migrated, this is the locality that created it, not necessarily
-the one hosting it now. If this reports
+that supports migration, that id names the locality managing it, not
+necessarily the one hosting it, so this check is left out for such a
+target (see “Epochs and when to change them” above), and only the
+re-check described next is made. If this reports
 <code class="docutils literal notranslate"><span class="pre">dispatch_outcome::rejected_fenced</span></code>, <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_work_hpx_supervision_dispatch_work.html#modules-dispatch-work-hpx-supervision-dispatch-work-api"><span class="std std-ref">dispatch_work()</span></a> returns an
 already-exceptional future carrying <code class="docutils literal notranslate"><span class="pre">hpx::error::target_fenced</span></code>
 immediately - no parcel is ever sent, and the wrapped action is never
@@ -2727,7 +2752,7 @@ handle a single error regardless of which side detected the fence:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>caller locality                          target locality
 ----------------                         ---------------
 dispatch_work(action, target, epoch, args...)
-  check_admission(locality of target, epoch)
+  check_admission(locality of target, epoch)   (not if migratable)
                                    &lt;-- reads local shadow (non-authoritative)
     rejected -&gt; exceptional future, done (no dispatch sent)
     admitted -&gt; hpx::async(fenced_action, hpx::colocated(target), ...)

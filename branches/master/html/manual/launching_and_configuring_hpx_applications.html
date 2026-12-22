@@ -1792,6 +1792,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-parcel-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.parcel</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#localities-on-several-networks">Localities on several networks</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-agas-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.agas</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-supervision-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.supervision</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-termination-detection-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.termination_detection</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-commandline-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.commandline</span></code> configuration section</a></li>
 </ul>
@@ -3890,6 +3891,40 @@ runtime via the atomic setter <code class="docutils literal notranslate"><span c
 </table>
 </div>
 </section>
+<section id="the-hpx-supervision-configuration-section">
+<h4>The <code class="docutils literal notranslate"><span class="pre">hpx.supervision</span></code> configuration section<a class="headerlink" href="#the-hpx-supervision-configuration-section" title="Link to this heading">#</a></h4>
+<p>This section exists only if <em>HPX</em> was built with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_SUPERVISION=ON</span></code>.</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.supervision]</span>
+<span class="na">failure_detection_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SUPERVISION_FAILURE_DETECTION_TIMEOUT:60000}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="ini-hpx-supervision">
+<tbody>
+<tr class="row-odd"><td><p>Property</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.supervision.failure_detection_timeout</span></code></p></td>
+<td><p>This property specifies the poll timeout (in milliseconds) of the
+supervision failure detector. A locality sends a heartbeat every fourth
+of it, and a peer that stays silent is fenced after about twice the
+timeout. It is also the default timeout of
+<code class="docutils literal notranslate"><span class="pre">hpx::supervision::await_terminal()</span></code>. All localities should use the
+same value. Raise it if a locality can be busy for longer than the
+default, for instance with long computations on <em>HPX</em> threads that
+don’t yield. Values that aren’t positive integers are ignored, and the
+default is used instead, and values above a day (<code class="docutils literal notranslate"><span class="pre">86400000</span></code> ms) are
+used as a day. Defaults to <code class="docutils literal notranslate"><span class="pre">60000</span></code> ms. This property can be
+configured at startup (e.g.,
+<code class="docutils literal notranslate"><span class="pre">--hpx:ini=hpx.supervision.failure_detection_timeout=val</span></code>), set
+through the <code class="docutils literal notranslate"><span class="pre">HPX_SUPERVISION_FAILURE_DETECTION_TIMEOUT</span></code> environment
+variable, or changed at runtime on the calling locality with
+<code class="docutils literal notranslate"><span class="pre">hpx::supervision::set_failure_detection_timeout()</span></code>. See
+<a class="reference internal" href="../libs/full/supervision/docs/index.html#supervision-failure-detection-timeout"><span class="std std-ref">The failure-detection timeout</span></a> for details.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="the-hpx-termination-detection-configuration-section">
 <h4>The <code class="docutils literal notranslate"><span class="pre">hpx.termination_detection</span></code> configuration section<a class="headerlink" href="#the-hpx-termination-detection-configuration-section" title="Link to this heading">#</a></h4>
 <div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[hpx.termination_detection]</span>
@@ -5404,6 +5439,7 @@ activated.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-parcel-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.parcel</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#localities-on-several-networks">Localities on several networks</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-agas-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.agas</span></code> configuration section</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-supervision-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.supervision</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-termination-detection-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.termination_detection</span></code> configuration section</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hpx-commandline-configuration-section">The <code class="docutils literal notranslate"><span class="pre">hpx.commandline</span></code> configuration section</a></li>
 </ul>

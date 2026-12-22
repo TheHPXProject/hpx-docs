@@ -1809,6 +1809,13 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14await_terminalERKN3hpx7id_typeENSt8uint64_tENSt6chrono12steady_clock8durationE"><code class="docutils literal notranslate"><span class="pre">await_terminal</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-failure-detection-timeout">The failure-detection timeout</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision33default_failure_detection_timeoutE"><code class="docutils literal notranslate"><span class="pre">default_failure_detection_timeout</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision29max_failure_detection_timeoutE"><code class="docutils literal notranslate"><span class="pre">max_failure_detection_timeout</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision29get_failure_detection_timeoutEv"><code class="docutils literal notranslate"><span class="pre">get_failure_detection_timeout</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision29set_failure_detection_timeoutENSt6chrono12millisecondsE"><code class="docutils literal notranslate"><span class="pre">set_failure_detection_timeout</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-dispatch-admission">Checking dispatch admission</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision15check_admissionERKN3hpx7id_typeENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">check_admission</span></code></a></li>
 </ul>
@@ -1882,6 +1889,12 @@ call:</p>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/supervision_api_hpx_supervision_check_admission.html#modules-supervision-api-hpx-supervision-check-admission-api"><span class="std std-ref">hpx::supervision::check_admission</span></a></p></td>
 <td><p><a class="reference internal" href="#supervision-check-admission"><span class="std std-ref">Check whether a target currently admits new dispatch.</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#_CPPv4N3hpx11supervision29get_failure_detection_timeoutEv" title="hpx::supervision::get_failure_detection_timeout"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::supervision::get_failure_detection_timeout</span></code></a></p></td>
+<td><p><a class="reference internal" href="#supervision-failure-detection-timeout"><span class="std std-ref">Get this locality’s failure-detection timeout.</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#_CPPv4N3hpx11supervision29set_failure_detection_timeoutENSt6chrono12millisecondsE" title="hpx::supervision::set_failure_detection_timeout"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::supervision::set_failure_detection_timeout</span></code></a></p></td>
+<td><p><a class="reference internal" href="#supervision-failure-detection-timeout"><span class="std std-ref">Set this locality’s failure-detection timeout.</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/supervision_api_hpx_supervision_register_activity_observer.html#modules-supervision-api-hpx-supervision-register-activity-observer-api"><span class="std std-ref">hpx::supervision::register_activity_observer</span></a></p></td>
 <td><p><a class="reference internal" href="#supervision-register-activity-observer"><span class="std std-ref">Register an observer for activity-state transitions of all targets.</span></a></p></td>
@@ -2079,15 +2092,68 @@ If a terminal event has already been recorded for
 with that state. Waits are scoped to a single epoch: if <code class="docutils literal notranslate"><span class="pre">target</span></code>’s
 epoch advances past <code class="docutils literal notranslate"><span class="pre">epoch</span></code> before a terminal event occurs, any
 outstanding waiter for the stale epoch is invalidated. A waiter that
-reaches neither of these outcomes is bounded by <code class="docutils literal notranslate"><span class="pre">timeout</span></code> (or a
-built-in default if <code class="docutils literal notranslate"><span class="pre">timeout</span></code> is left at its sentinel value
-<code class="docutils literal notranslate"><span class="pre">std::chrono::steady_clock::duration::max()</span></code>), after which it is
+reaches neither of these outcomes is bounded by <code class="docutils literal notranslate"><span class="pre">timeout</span></code> (or, if
+<code class="docutils literal notranslate"><span class="pre">timeout</span></code> is left at its sentinel value
+<code class="docutils literal notranslate"><span class="pre">std::chrono::steady_clock::duration::max()</span></code>, by the failure-detection
+timeout of the locality the waiter is registered on, see
+<a class="reference internal" href="#supervision-failure-detection-timeout"><span class="std std-ref">The failure-detection timeout</span></a>), after which it is
 swept and invalidated. Waiters still pending when the runtime starts
 shutting down are invalidated with <code class="docutils literal notranslate"><span class="pre">hpx::error::invalid_status</span></code> as a
 pre-shutdown step, while the runtime is still active, and any later call
 that would have to wait is rejected the same way. Dispatch is routed
 locally when <code class="docutils literal notranslate"><span class="pre">target</span></code>’s supervision manager lives on the calling
 locality, and remotely (via a registered distributed action) otherwise.</p>
+</dd></dl>
+
+</section>
+<section id="the-failure-detection-timeout">
+<span id="supervision-failure-detection-timeout"></span><h3>The failure-detection timeout<a class="headerlink" href="#the-failure-detection-timeout" title="Link to this heading">#</a></h3>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision33default_failure_detection_timeoutE">
+<span id="_CPPv3N3hpx11supervision33default_failure_detection_timeoutE"></span><span id="_CPPv2N3hpx11supervision33default_failure_detection_timeoutE"></span><span id="hpx::supervision::default_failure_detection_timeout__std::chrono::milliseconds"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">chrono</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">milliseconds</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../../components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">default_failure_detection_timeout</span></span></span><a class="headerlink" href="#_CPPv4N3hpx11supervision33default_failure_detection_timeoutE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision29max_failure_detection_timeoutE">
+<span id="_CPPv3N3hpx11supervision29max_failure_detection_timeoutE"></span><span id="_CPPv2N3hpx11supervision29max_failure_detection_timeoutE"></span><span id="hpx::supervision::max_failure_detection_timeout__std::chrono::milliseconds"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">chrono</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">milliseconds</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../../components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">max_failure_detection_timeout</span></span></span><a class="headerlink" href="#_CPPv4N3hpx11supervision29max_failure_detection_timeoutE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision29get_failure_detection_timeoutEv">
+<span id="_CPPv3N3hpx11supervision29get_failure_detection_timeoutEv"></span><span id="_CPPv2N3hpx11supervision29get_failure_detection_timeoutEv"></span><span id="hpx::supervision::get_failure_detection_timeout"></span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">chrono</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">milliseconds</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../../components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">get_failure_detection_timeout</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx11supervision29get_failure_detection_timeoutEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision29set_failure_detection_timeoutENSt6chrono12millisecondsE">
+<span id="_CPPv3N3hpx11supervision29set_failure_detection_timeoutENSt6chrono12millisecondsE"></span><span id="_CPPv2N3hpx11supervision29set_failure_detection_timeoutENSt6chrono12millisecondsE"></span><span id="hpx::supervision::set_failure_detection_timeout__std::chrono::milliseconds"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../../components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervisionE" title="hpx::supervision"><span class="n"><span class="pre">supervision</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">set_failure_detection_timeout</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">chrono</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">milliseconds</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeout</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx11supervision29set_failure_detection_timeoutENSt6chrono12millisecondsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The failure-detection timeout sets supervision’s timing on a locality:
+how long failure detection waits for a sign of life of a peer before it
+suspects it (a peer is fenced about two timeouts after its last
+heartbeat), how often the locality sends its own heartbeat (a fourth of
+the timeout), and how long <a class="reference internal" href="../api/supervision_api_hpx_supervision_await_terminal.html#modules-supervision-api-hpx-supervision-await-terminal-api"><span class="std std-ref">await_terminal()</span></a> waits if no timeout is given.</p>
+<p>It is read from the configuration entry
+<code class="docutils literal notranslate"><span class="pre">hpx.supervision.failure_detection_timeout</span></code> (in milliseconds, 60000 by
+default, or the environment variable
+<code class="docutils literal notranslate"><span class="pre">HPX_SUPERVISION_FAILURE_DETECTION_TIMEOUT</span></code>) each time it is needed,
+unless <code class="docutils literal notranslate"><span class="pre">set_failure_detection_timeout()</span></code> has set it. Set it on
+the command line of all localities, for instance
+<code class="docutils literal notranslate"><span class="pre">--hpx:ini=hpx.supervision.failure_detection_timeout=120000</span></code>: each
+locality judges its peers by its own timeout, but sends heartbeats at the
+rate its own timeout sets. <code class="docutils literal notranslate"><span class="pre">set_failure_detection_timeout()</span></code> changes it
+on the calling locality only, and takes precedence over the
+configuration from then on; call it before
+<a class="reference internal" href="../../../../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#_CPPv4N3hpx11supervision4initERKN3hpx6chrono15steady_durationE" title="hpx::supervision::init"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hpx::supervision::init</span></code></a> so that the heartbeat uses it from
+the start. A timeout that isn’t positive is ignored. A timeout longer
+than <code class="docutils literal notranslate"><span class="pre">max_failure_detection_timeout</span></code> (a day) is used as that one, so
+that the deadlines supervision computes from it can be represented.</p>
+<p>An application whose calls to supervised localities may take long (a
+long computation, for instance) waits for their results with a timeout
+that is clearly longer than the time failure detection needs (about two
+failure-detection timeouts), so that a lost locality is found by failure
+detection first, and the application’s timeout only catches what failure
+detection can’t. Long computations on HPX threads should yield from time
+to time (<code class="docutils literal notranslate"><span class="pre">hpx::this_thread::yield()</span></code>), so that the heartbeat finds a
+worker thread to run on, and a busy locality isn’t taken for a lost one.</p>
 </dd></dl>
 
 </section>
@@ -2275,6 +2341,13 @@ more details.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14await_terminalERKN3hpx7id_typeERKN3hpx7id_typeENSt8uint64_tENSt6chrono12steady_clock8durationE"><code class="docutils literal notranslate"><span class="pre">await_terminal</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14await_terminalEN3hpx6launch11sync_policyERKN3hpx7id_typeERKN3hpx7id_typeENSt8uint64_tENSt6chrono12steady_clock8durationERN3hpx10error_codeE"><code class="docutils literal notranslate"><span class="pre">await_terminal</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision14await_terminalERKN3hpx7id_typeENSt8uint64_tENSt6chrono12steady_clock8durationE"><code class="docutils literal notranslate"><span class="pre">await_terminal</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-failure-detection-timeout">The failure-detection timeout</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision33default_failure_detection_timeoutE"><code class="docutils literal notranslate"><span class="pre">default_failure_detection_timeout</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision29max_failure_detection_timeoutE"><code class="docutils literal notranslate"><span class="pre">max_failure_detection_timeout</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision29get_failure_detection_timeoutEv"><code class="docutils literal notranslate"><span class="pre">get_failure_detection_timeout</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision29set_failure_detection_timeoutENSt6chrono12millisecondsE"><code class="docutils literal notranslate"><span class="pre">set_failure_detection_timeout</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-dispatch-admission">Checking dispatch admission</a><ul class="nav section-nav flex-column">

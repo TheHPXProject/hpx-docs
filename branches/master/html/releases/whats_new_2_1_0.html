@@ -2033,6 +2033,15 @@ epoch as stale, and <code class="docutils literal notranslate"><span class="pre"
 <code class="docutils literal notranslate"><span class="pre">hpx::error::stale_state</span></code>. An epoch newer than the current one, and a
 target that is unknown locally, are still admitted (<a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7834">Issue #7834</a>,
 <a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8439">PR #8439</a>).</p></li>
+<li><p>The poll timeout of the failure detector can be configured with the new
+setting <code class="docutils literal notranslate"><span class="pre">hpx.supervision.failure_detection_timeout</span></code> (in milliseconds,
+default <code class="docutils literal notranslate"><span class="pre">60000</span></code>, also through the environment variable
+<code class="docutils literal notranslate"><span class="pre">HPX_SUPERVISION_FAILURE_DETECTION_TIMEOUT</span></code>) and changed at runtime with
+<code class="docutils literal notranslate"><span class="pre">hpx::supervision::set_failure_detection_timeout()</span></code>. The default timeout
+of <code class="docutils literal notranslate"><span class="pre">hpx::supervision::await_terminal()</span></code> follows it, instead of a fixed
+60 s. <code class="docutils literal notranslate"><span class="pre">await_terminal()</span></code> waiters are now completed each on a thread of
+their own, so a continuation that blocks no longer holds up the other
+waiters, among them the failure detector’s (<a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8875">PR #8875</a>).</p></li>
 </ul>
 </section>
 </section>
