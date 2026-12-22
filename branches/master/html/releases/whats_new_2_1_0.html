@@ -1841,6 +1841,12 @@ module to the <code class="docutils literal notranslate"><span class="pre">threa
 <code class="docutils literal notranslate"><span class="pre">hpx::threads::thread_state</span></code> stays in <code class="docutils literal notranslate"><span class="pre">coroutines</span></code>. Code that included
 <code class="docutils literal notranslate"><span class="pre">hpx/coroutines/thread_enums.hpp</span></code> directly for the enumerations has to
 include <code class="docutils literal notranslate"><span class="pre">hpx/modules/thread_support.hpp</span></code> instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx::optional</span></code> and <code class="docutils literal notranslate"><span class="pre">hpx::variant</span></code> are now always <code class="docutils literal notranslate"><span class="pre">std::optional</span></code> and
+<code class="docutils literal notranslate"><span class="pre">std::variant</span></code>. <em>HPX</em> doesn’t have its own implementations anymore. The
+configuration tests <code class="docutils literal notranslate"><span class="pre">HPX_WITH_CXX17_COPY_ELISION</span></code> and
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_CXX17_OPTIONAL_COPY_ELISION</span></code> and the CMake option
+<code class="docutils literal notranslate"><span class="pre">HPX_DATASTRUCTURES_WITH_ADAPT_STD_VARIANT</span></code> were removed. Code that used
+<code class="docutils literal notranslate"><span class="pre">hpx::optional_ns</span></code> or <code class="docutils literal notranslate"><span class="pre">hpx::variant_ns</span></code> has to use <code class="docutils literal notranslate"><span class="pre">std</span></code> instead.</p></li>
 <li><p>The CMake option <code class="docutils literal notranslate"><span class="pre">HPX_COROUTINES_WITH_THREAD_SCHEDULE_HINT_RUNS_AS_CHILD</span></code>
 is now <code class="docutils literal notranslate"><span class="pre">HPX_THREAD_SUPPORT_WITH_THREAD_SCHEDULE_HINT_RUNS_AS_CHILD</span></code>, and the
 macro it defines is now
