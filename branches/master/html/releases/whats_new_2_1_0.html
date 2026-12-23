@@ -428,6 +428,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/full/checkpoint/api/full_api.html">checkpoint</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/checkpoint/api/checkpoint_file_hpx_util_save_checkpoint_to_file.html">hpx::util::save_checkpoint_to_file</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/checkpoint/api/checkpoint.html">hpx/checkpoint/checkpoint.hpp</a></li>
 </ul>
 </details></li>
@@ -1773,6 +1774,7 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heap-algorithms">Heap algorithms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-in-other-repositories">Modules in other repositories</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supervision-module">Supervision Module</a></li>
@@ -1804,9 +1806,49 @@ repositories with additional modules that are built as a part of <em>HPX</em>, i
 parcelports. The script <code class="docutils literal notranslate"><span class="pre">libs/create_external_module_skeleton.py</span></code> generates the
 skeleton of such a module. See <a class="reference internal" href="../contributing/modules.html#external-modules"><span class="std std-ref">Modules in other repositories</span></a>.</p>
 </section>
+<section id="checkpoints-of-a-component-storage">
+<h2>Checkpoints of a component storage<a class="headerlink" href="#checkpoints-of-a-component-storage" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">hpx::components::component_storage</span></code> can be saved with
+<code class="docutils literal notranslate"><span class="pre">hpx::util::save_checkpoint</span></code> and restored with
+<code class="docutils literal notranslate"><span class="pre">hpx::util::restore_checkpoint</span></code>, also in a new run of the application
+(<a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8858">Issue #8858</a>). Components that the stored ones refer to are saved with
+it and go on living, if they can be saved: migratable components with a
+serialization function that don’t opt out (another <code class="docutils literal notranslate"><span class="pre">component_storage</span></code> does,
+see <code class="docutils literal notranslate"><span class="pre">traits::component_supports_checkpoint</span></code>). Other references, including
+those to localities other than the console, are listed in the checkpoint;
+<code class="docutils literal notranslate"><span class="pre">bind_restored</span></code> needs a translation for each of them.
+<code class="docutils literal notranslate"><span class="pre">component_storage::bind_restored</span></code> gives the restored components new ids and
+makes them refer to each other as before. A storage can be migrated itself,
+with the components stored in it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">hpx::util::save_checkpoint</span></code> saves the component of a client from any
+locality: its state is taken on the locality where it lives (<code class="docutils literal notranslate"><span class="pre">get_ptr</span></code> works
+only there) and sent back if that’s another one, which needs the component to
+be default constructible and serializable. Components customize what
+<code class="docutils literal notranslate"><span class="pre">save_checkpoint</span></code> and <code class="docutils literal notranslate"><span class="pre">hpx::util::restore_checkpoint</span></code> write for their
+clients with the customization points <code class="docutils literal notranslate"><span class="pre">hpx::util::save_component_state</span></code> and
+<code class="docutils literal notranslate"><span class="pre">hpx::util::restore_component_state</span></code>; <code class="docutils literal notranslate"><span class="pre">component_storage</span></code> uses an action
+of its own there, so a storage is saved from any locality as well.
+<code class="docutils literal notranslate"><span class="pre">save_checkpoint</span></code> now fails if the state of a client’s component can’t be
+taken, instead of writing the error to the checkpoint.
+<code class="docutils literal notranslate"><span class="pre">hpx::util::save_checkpoint_to_file</span></code> writes the checkpoint of a client’s
+component to a file on the locality where the component lives, and
+<code class="docutils literal notranslate"><span class="pre">hpx::util::restore_checkpoint_from_file</span></code> restores it from a file on a given
+locality, which creates the component there: the checkpoint’s bytes don’t
+travel between the localities.
+The checkpoint documentation describes all of this, and the example
+<code class="docutils literal notranslate"><span class="pre">checkpoint_storage</span></code> saves a storage to a file on another locality and
+restores it.</p>
+</section>
 <section id="breaking-changes">
 <h2>Breaking changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">#</a></h2>
 <ul>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">hpx::components::component_storage</span></code> client created from the id of a
+storage refers to that storage, like any other client. Before, it created a
+new storage, also where <em>HPX</em> creates clients from ids (<code class="docutils literal notranslate"><span class="pre">hpx::new_</span></code> for
+several storages, <code class="docutils literal notranslate"><span class="pre">hpx::local_new</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx::util::restore_checkpoint</span></code>).
+Created from the id of a locality, it still creates a new storage there, but
+this is deprecated: use <code class="docutils literal notranslate"><span class="pre">hpx::new_&lt;hpx::components::component_storage&gt;</span></code>
+instead.</p></li>
 <li><p>The execution-policy overloads of <code class="docutils literal notranslate"><span class="pre">hpx::ranges::all_of</span></code>, <code class="docutils literal notranslate"><span class="pre">any_of</span></code>,
 <code class="docutils literal notranslate"><span class="pre">none_of</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code>, <code class="docutils literal notranslate"><span class="pre">count_if</span></code>, <code class="docutils literal notranslate"><span class="pre">contains</span></code>, <code class="docutils literal notranslate"><span class="pre">equal</span></code>,
 <code class="docutils literal notranslate"><span class="pre">starts_with</span></code>, <code class="docutils literal notranslate"><span class="pre">ends_with</span></code>, <code class="docutils literal notranslate"><span class="pre">contains_subrange</span></code>, <code class="docutils literal notranslate"><span class="pre">is_partitioned</span></code>,
@@ -2101,6 +2143,7 @@ waiters, among them the failure detector’s (<a class="reference external" href
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heap-algorithms">Heap algorithms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-in-other-repositories">Modules in other repositories</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supervision-module">Supervision Module</a></li>

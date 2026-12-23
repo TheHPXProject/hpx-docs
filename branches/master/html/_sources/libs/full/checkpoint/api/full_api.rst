@@ -20,4 +20,5 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 .. toctree::
    :maxdepth: 1
 
+   /libs/full/checkpoint/api/checkpoint_file_hpx_util_save_checkpoint_to_file.rst
    /libs/full/checkpoint/api/checkpoint.rst

@@ -428,6 +428,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../checkpoint/api/full_api.html">checkpoint</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../checkpoint/api/checkpoint_file_hpx_util_save_checkpoint_to_file.html">hpx::util::save_checkpoint_to_file</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../checkpoint/api/checkpoint.html">hpx/checkpoint/checkpoint.hpp</a></li>
 </ul>
 </details></li>
@@ -1776,6 +1777,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv43hpx"><code class="docutils literal notranslate"><span class="pre">hpx</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10componentsE"><code class="docutils literal notranslate"><span class="pre">hpx::components</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components22component_deleter_typeE"><code class="docutils literal notranslate"><span class="pre">component_deleter_type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20component_saver_typeE"><code class="docutils literal notranslate"><span class="pre">component_saver_type</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components19component_enum_typeE"><code class="docutils literal notranslate"><span class="pre">component_enum_type</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components19component_enum_type7invalidE"><code class="docutils literal notranslate"><span class="pre">invalid</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components19component_enum_type15runtime_supportE"><code class="docutils literal notranslate"><span class="pre">runtime_support</span></code></a></li>
@@ -1807,6 +1809,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components7enabledE14component_type"><code class="docutils literal notranslate"><span class="pre">enabled()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components14instance_countE14component_type"><code class="docutils literal notranslate"><span class="pre">instance_count()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components7deleterE14component_type"><code class="docutils literal notranslate"><span class="pre">deleter()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components5saverE14component_type"><code class="docutils literal notranslate"><span class="pre">saver()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components25enumerate_instance_countsERKN3hpx18move_only_functionIFb14component_typeEEE"><code class="docutils literal notranslate"><span class="pre">enumerate_instance_counts()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components23get_component_type_nameE14component_type"><code class="docutils literal notranslate"><span class="pre">get_component_type_name()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components13get_base_typeE14component_type"><code class="docutils literal notranslate"><span class="pre">get_base_type()</span></code></a></li>
@@ -1838,6 +1841,12 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components13factory_checkE"><code class="docutils literal notranslate"><span class="pre">factory_check</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components19component_type_maskE"><code class="docutils literal notranslate"><span class="pre">component_type_mask</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20component_type_shiftE"><code class="docutils literal notranslate"><span class="pre">component_type_shift</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20serialized_componentE"><code class="docutils literal notranslate"><span class="pre">hpx::components::serialized_component</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20serialized_component4dataE"><code class="docutils literal notranslate"><span class="pre">data</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20serialized_component7creditsE"><code class="docutils literal notranslate"><span class="pre">credits</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20serialized_component12id_positionsE"><code class="docutils literal notranslate"><span class="pre">id_positions</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -1882,6 +1891,11 @@ document.write(`
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx10components22component_deleter_typeE">
 <span id="_CPPv3N3hpx10components22component_deleter_typeE"></span><span id="_CPPv2N3hpx10components22component_deleter_typeE"></span><span class="target" id="component__type_8hpp_1ad0e7659164d4483fd1b69e033a1bb06a"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">component_deleter_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../naming_base/api/unmanaged.html#_CPPv4N3hpx6namingE" title="hpx::naming"><span class="n"><span class="pre">naming</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../naming_base/api/gid_type_hpx_naming_gid_type.html#_CPPv4N3hpx6naming8gid_typeE" title="hpx::naming::gid_type"><span class="n"><span class="pre">gid_type</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../naming_base/api/unmanaged.html#_CPPv4N3hpx6namingE" title="hpx::naming"><span class="n"><span class="pre">naming</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../naming_base/api/address_hpx_naming_address.html#_CPPv4N3hpx6naming7addressE" title="hpx::naming::address"><span class="n"><span class="pre">address</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#_CPPv4N3hpx10components22component_deleter_typeE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx10components20component_saver_typeE">
+<span id="_CPPv3N3hpx10components20component_saver_typeE"></span><span id="_CPPv2N3hpx10components20component_saver_typeE"></span><span class="target" id="component__type_8hpp_1a952b2d04f4427df5ee0e472e5d95b09c"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">component_saver_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hpx10components20serialized_componentE" title="hpx::components::serialized_component"><span class="n"><span class="pre">serialized_component</span></span></a><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../naming_base/api/id_type_hpx_id_type.html#_CPPv4N3hpx7id_typeE" title="hpx::id_type"><span class="n"><span class="pre">id_type</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#_CPPv4N3hpx10components20component_saver_typeE" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 </div>
@@ -2025,6 +2039,11 @@ document.write(`
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx10components7deleterE14component_type">
 <span id="_CPPv3N3hpx10components7deleterE14component_type"></span><span id="_CPPv2N3hpx10components7deleterE14component_type"></span><span id="hpx::components::deleter__component_type"></span><span class="target" id="component__type_8hpp_1afe3572af425434fcbca017b982075f07"></span><a class="reference internal" href="#_CPPv4N3hpx10components22component_deleter_typeE" title="hpx::components::component_deleter_type"><span class="n"><span class="pre">component_deleter_type</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">deleter</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../agas_base/api/agas_fwd.html#_CPPv4N3hpx10components14component_typeE" title="hpx::components::component_type"><span class="n"><span class="pre">component_type</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">type</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx10components7deleterE14component_type" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx10components5saverE14component_type">
+<span id="_CPPv3N3hpx10components5saverE14component_type"></span><span id="_CPPv2N3hpx10components5saverE14component_type"></span><span id="hpx::components::saver__component_type"></span><span class="target" id="component__type_8hpp_1a7e0795126c774201ee9924f6c595d980"></span><a class="reference internal" href="#_CPPv4N3hpx10components20component_saver_typeE" title="hpx::components::component_saver_type"><span class="n"><span class="pre">component_saver_type</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">saver</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../agas_base/api/agas_fwd.html#_CPPv4N3hpx10components14component_typeE" title="hpx::components::component_type"><span class="n"><span class="pre">component_type</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">type</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx10components5saverE14component_type" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
@@ -2191,6 +2210,29 @@ document.write(`
 <dd></dd></dl>
 
 </div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx10components20serialized_componentE">
+<span id="_CPPv3N3hpx10components20serialized_componentE"></span><span id="_CPPv2N3hpx10components20serialized_componentE"></span><span id="hpx::components::serialized_component"></span><span class="target" id="structhpx_1_1components_1_1serialized__component"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">serialized_component</span></span></span><a class="headerlink" href="#_CPPv4N3hpx10components20serialized_componentE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx10components20serialized_component4dataE">
+<span id="_CPPv3N3hpx10components20serialized_component4dataE"></span><span id="_CPPv2N3hpx10components20serialized_component4dataE"></span><span id="hpx::components::serialized_component::data__std::vector:c:"></span><span class="target" id="structhpx_1_1components_1_1serialized__component_1a8b40cd9cf0176fb0d96bc93af51a483c"></span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">char</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">data</span></span></span><a class="headerlink" href="#_CPPv4N3hpx10components20serialized_component4dataE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx10components20serialized_component7creditsE">
+<span id="_CPPv3N3hpx10components20serialized_component7creditsE"></span><span id="_CPPv2N3hpx10components20serialized_component7creditsE"></span><span id="hpx::components::serialized_component::credits__std::vector:naming::gid_type:"></span><span class="target" id="structhpx_1_1components_1_1serialized__component_1a31b9ddcc30c9489ba7efa5f9f18a4f10"></span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../naming_base/api/unmanaged.html#_CPPv4N3hpx6namingE" title="hpx::naming"><span class="n"><span class="pre">naming</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../naming_base/api/gid_type_hpx_naming_gid_type.html#_CPPv4N3hpx6naming8gid_typeE" title="hpx::naming::gid_type"><span class="n"><span class="pre">gid_type</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">credits</span></span></span><a class="headerlink" href="#_CPPv4N3hpx10components20serialized_component7creditsE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx10components20serialized_component12id_positionsE">
+<span id="_CPPv3N3hpx10components20serialized_component12id_positionsE"></span><span id="_CPPv2N3hpx10components20serialized_component12id_positionsE"></span><span id="hpx::components::serialized_component::id_positions__std::vector:std::uint64_t:"></span><span class="target" id="structhpx_1_1components_1_1serialized__component_1a4daa754a7bf8a07031b0b40f5350e96b"></span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id_positions</span></span></span><a class="headerlink" href="#_CPPv4N3hpx10components20serialized_component12id_positionsE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
 </dd></dl>
 
 </dd></dl>
@@ -2247,6 +2289,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv43hpx"><code class="docutils literal notranslate"><span class="pre">hpx</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10componentsE"><code class="docutils literal notranslate"><span class="pre">hpx::components</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components22component_deleter_typeE"><code class="docutils literal notranslate"><span class="pre">component_deleter_type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20component_saver_typeE"><code class="docutils literal notranslate"><span class="pre">component_saver_type</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components19component_enum_typeE"><code class="docutils literal notranslate"><span class="pre">component_enum_type</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components19component_enum_type7invalidE"><code class="docutils literal notranslate"><span class="pre">invalid</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components19component_enum_type15runtime_supportE"><code class="docutils literal notranslate"><span class="pre">runtime_support</span></code></a></li>
@@ -2278,6 +2321,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components7enabledE14component_type"><code class="docutils literal notranslate"><span class="pre">enabled()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components14instance_countE14component_type"><code class="docutils literal notranslate"><span class="pre">instance_count()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components7deleterE14component_type"><code class="docutils literal notranslate"><span class="pre">deleter()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components5saverE14component_type"><code class="docutils literal notranslate"><span class="pre">saver()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components25enumerate_instance_countsERKN3hpx18move_only_functionIFb14component_typeEEE"><code class="docutils literal notranslate"><span class="pre">enumerate_instance_counts()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components23get_component_type_nameE14component_type"><code class="docutils literal notranslate"><span class="pre">get_component_type_name()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components13get_base_typeE14component_type"><code class="docutils literal notranslate"><span class="pre">get_base_type()</span></code></a></li>
@@ -2309,6 +2353,12 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components13factory_checkE"><code class="docutils literal notranslate"><span class="pre">factory_check</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components19component_type_maskE"><code class="docutils literal notranslate"><span class="pre">component_type_mask</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20component_type_shiftE"><code class="docutils literal notranslate"><span class="pre">component_type_shift</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20serialized_componentE"><code class="docutils literal notranslate"><span class="pre">hpx::components::serialized_component</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20serialized_component4dataE"><code class="docutils literal notranslate"><span class="pre">data</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20serialized_component7creditsE"><code class="docutils literal notranslate"><span class="pre">credits</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx10components20serialized_component12id_positionsE"><code class="docutils literal notranslate"><span class="pre">id_positions</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

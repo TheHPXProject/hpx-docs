@@ -428,6 +428,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="libs/full/checkpoint/api/full_api.html">checkpoint</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="libs/full/checkpoint/api/checkpoint_file_hpx_util_save_checkpoint_to_file.html">hpx::util::save_checkpoint_to_file</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/full/checkpoint/api/checkpoint.html">hpx/checkpoint/checkpoint.hpp</a></li>
 </ul>
 </details></li>
@@ -2460,6 +2461,10 @@ document.write(`
 </li>
       <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4N3hpx10components14component_host16base_type_holderE">hpx::components::component_host::base_type_holder (C++ type)</a>
 </li>
+      <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4I0EN3hpx10components14component_host15decorate_actionEN7threads20thread_function_typeEN6naming12address_typeERR1F">hpx::components::component_host::decorate_action (C++ function)</a>
+</li>
+      <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4N3hpx10components14component_host16decorates_actionE">hpx::components::component_host::decorates_action (C++ type)</a>
+</li>
       <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4N3hpx10components14component_host17destroy_componentERKN6naming8gid_typeERKN6naming7addressE">hpx::components::component_host::destroy_component (C++ function)</a>
 </li>
       <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4N3hpx10components14component_host25destroy_component_nonvirtERKN6naming8gid_typeERKN6naming7addressE">hpx::components::component_host::destroy_component_nonvirt (C++ function)</a>
@@ -2468,7 +2473,17 @@ document.write(`
 </li>
       <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4N3hpx10components14component_host15is_target_validERKN3hpx7id_typeE">hpx::components::component_host::is_target_valid (C++ function)</a>
 </li>
+      <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4N3hpx10components14component_host3pinEv">hpx::components::component_host::pin (C++ function)</a>
+</li>
+      <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4NK3hpx10components14component_host9pin_countEv">hpx::components::component_host::pin_count (C++ function)</a>
+</li>
       <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4N3hpx10components14component_host18set_component_typeEN10components14component_typeE">hpx::components::component_host::set_component_type (C++ function)</a>
+</li>
+      <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4N3hpx10components14component_host18supports_migrationEv">hpx::components::component_host::supports_migration (C++ function)</a>
+</li>
+      <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4N3hpx10components14component_host5unpinEv">hpx::components::component_host::unpin (C++ function)</a>
+</li>
+      <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4N3hpx10components14component_host19was_object_migratedERKN6naming8gid_typeEN6naming12address_typeE">hpx::components::component_host::was_object_migrated (C++ function)</a>
 </li>
       <li><a href="libs/full/async_distributed/api/component_host.html#_CPPv4N3hpx10components14component_host13wrapping_typeE">hpx::components::component_host::wrapping_type (C++ type)</a>
 </li>
@@ -2499,6 +2514,8 @@ document.write(`
       <li><a href="libs/core/runtime_configuration/api/component_registry_base.html#_CPPv4N3hpx10components23component_registry_baseD0Ev">hpx::components::component_registry_base::~component_registry_base (C++ function)</a>
 </li>
       <li><a href="libs/full/components_base/api/component_type.html#_CPPv4N3hpx10components25component_runtime_supportE">hpx::components::component_runtime_support (C++ member)</a>
+</li>
+      <li><a href="libs/full/components_base/api/component_type.html#_CPPv4N3hpx10components20component_saver_typeE">hpx::components::component_saver_type (C++ type)</a>
 </li>
       <li><a href="libs/core/runtime_local/api/component_startup_shutdown_base.html#_CPPv4N3hpx10components31component_startup_shutdown_baseE">hpx::components::component_startup_shutdown_base (C++ struct)</a>
 </li>
@@ -2812,6 +2829,8 @@ document.write(`
 </li>
       <li><a href="libs/full/components_base/api/migration_support.html#_CPPv4N3hpx10components17migration_support25was_marked_for_migration_E">hpx::components::migration_support::was_marked_for_migration_ (C++ member)</a>
 </li>
+      <li><a href="libs/full/components_base/api/migration_support.html#_CPPv4NK3hpx10components17migration_support12was_migratedEv">hpx::components::migration_support::was_migrated (C++ function)</a>
+</li>
       <li><a href="libs/full/components_base/api/migration_support.html#_CPPv4N3hpx10components17migration_support19was_object_migratedERKN3hpx6naming8gid_typeEN6naming12address_typeE">hpx::components::migration_support::was_object_migrated (C++ function)</a>
 </li>
       <li><a href="libs/full/components_base/api/migration_support.html#_CPPv4N3hpx10components17migration_supportD0Ev">hpx::components::migration_support::~migration_support (C++ function)</a>
@@ -2915,6 +2934,16 @@ document.write(`
       <li><a href="libs/full/runtime_distributed/api/runtime_support.html#_CPPv4NK3hpx10components15runtime_support13terminate_allEv">hpx::components::runtime_support::terminate_all (C++ function)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/runtime_support.html#_CPPv4NK3hpx10components15runtime_support15terminate_asyncEv">hpx::components::runtime_support::terminate_async (C++ function)</a>
+</li>
+      <li><a href="libs/full/components_base/api/component_type.html#_CPPv4N3hpx10components5saverE14component_type">hpx::components::saver (C++ function)</a>
+</li>
+      <li><a href="libs/full/components_base/api/component_type.html#_CPPv4N3hpx10components20serialized_componentE">hpx::components::serialized_component (C++ struct)</a>
+</li>
+      <li><a href="libs/full/components_base/api/component_type.html#_CPPv4N3hpx10components20serialized_component7creditsE">hpx::components::serialized_component::credits (C++ member)</a>
+</li>
+      <li><a href="libs/full/components_base/api/component_type.html#_CPPv4N3hpx10components20serialized_component4dataE">hpx::components::serialized_component::data (C++ member)</a>
+</li>
+      <li><a href="libs/full/components_base/api/component_type.html#_CPPv4N3hpx10components20serialized_component12id_positionsE">hpx::components::serialized_component::id_positions (C++ member)</a>
 </li>
       <li><a href="components/component_storage/api/server_migrate_to_storage.html#_CPPv4N3hpx10components6serverE">hpx::components::server (C++ type)</a>, <a href="libs/full/runtime_components/api/components_fwd.html#_CPPv4N3hpx10components6serverE">[1]</a>, <a href="libs/full/runtime_components/api/create_component_helpers.html#_CPPv4N3hpx10components6serverE">[2]</a>, <a href="libs/full/runtime_distributed/api/server_copy_component.html#_CPPv4N3hpx10components6serverE">[3]</a>, <a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6serverE">[4]</a>
 </li>
@@ -6652,14 +6681,14 @@ document.write(`
 </li>
       <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision16discovery_policy4modeEv">hpx::supervision::discovery_policy::mode (C++ function)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision16discovery_policy4noneEv">hpx::supervision::discovery_policy::none (C++ function)</a>
 </li>
       <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision16discovery_policy4onlyENSt6vectorIN3hpx7id_typeEEE">hpx::supervision::discovery_policy::only (C++ function)</a>
 </li>
       <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4I0DpEN3hpx11supervision13dispatch_workEDc6ActionRKN3hpx11supervision15discovered_peerEDpRR2Ts">hpx::supervision::dispatch_work (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4I0DpEN3hpx11supervision13dispatch_workEDc6ActionRKN3hpx7id_typeENSt8uint64_tEDpRR2Ts">[1]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4I0DpEN3hpx11supervision13dispatch_workEDcRKN3hpx7id_typeENSt8uint64_tEDpRR2Ts">[2]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4I_NSt4meta4infoEDpEN3hpx11supervision13dispatch_workEDcRKN3hpx11supervision15discovered_peerEDpRR2Ts">[3]</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4I_NSt4meta4infoEDpEN3hpx11supervision13dispatch_workEDcRKN3hpx7id_typeENSt8uint64_tEDpRR2Ts">[4]</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="components/supervision_dispatch/api/discovery_hpx_supervision_fan_out_join.html#_CPPv4N3hpx11supervision12fan_out_joinERK8registryRKNSt6vectorI15discovered_peerEERKN6chrono15steady_durationE">hpx::supervision::fan_out_join (C++ function)</a>, <a href="components/supervision_dispatch/docs/index.html#_CPPv4N3hpx11supervision12fan_out_joinERKN3hpx11supervision8registryERKNSt6vectorIN3hpx11supervision15discovered_peerEEERKN3hpx6chrono15steady_durationE">[1]</a>
 </li>
       <li><a href="components/supervision_dispatch/docs/index.html#_CPPv4I000DpEN3hpx11supervision13fenced_actionE">hpx::supervision::fenced_action (C++ struct)</a>
@@ -10480,6 +10509,12 @@ document.write(`
 </li>
       <li><a href="libs/core/checkpoint_base/api/checkpoint_data.html#_CPPv4I0DpEN3hpx4util23restore_checkpoint_dataEvRK9ContainerDpR2Ts">hpx::util::restore_checkpoint_data (C++ function)</a>
 </li>
+      <li><a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4N3hpx4util23restore_component_stateE">hpx::util::restore_component_state (C++ member)</a>
+</li>
+      <li><a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4N3hpx4util25restore_component_state_tE">hpx::util::restore_component_state_t (C++ struct)</a>
+</li>
+      <li><a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4I0EN3hpx4util25restore_component_state_t19tag_fallback_invokeE6Client25restore_component_state_tNSt13type_identityI6ClientEERRNSt10shared_ptrIN6Client21server_component_typeEEERKN3hpx7id_typeE">hpx::util::restore_component_state_t::tag_fallback_invoke (C++ function)</a>
+</li>
       <li><a href="libs/core/runtime_local/api/runtime_local.html#_CPPv4N3hpx4util30retrieve_commandline_argumentsERKN3hpx15program_options19options_descriptionERN3hpx15program_options13variables_mapE">hpx::util::retrieve_commandline_arguments (C++ function)</a>, <a href="libs/core/runtime_local/api/runtime_local.html#_CPPv4N3hpx4util30retrieve_commandline_argumentsERKNSt6stringERN3hpx15program_options13variables_mapE">[1]</a>
 </li>
       <li><a href="libs/core/runtime_configuration/api/runtime_configuration.html#_CPPv4N3hpx4util21runtime_configurationE">hpx::util::runtime_configuration (C++ class)</a>
@@ -10613,6 +10648,14 @@ document.write(`
       <li><a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4I0DpEN3hpx4util15save_checkpointE10checkpointN3hpx6launch11sync_policyERR10checkpointRR1TDpRR2Ts">hpx::util::save_checkpoint (C++ function)</a>, <a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4I0DpEN3hpx4util15save_checkpointE10checkpointN3hpx6launch11sync_policyERR1TDpRR2Ts">[1]</a>, <a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4I0DpEN3hpx4util15save_checkpointEN3hpx6futureI10checkpointEEN3hpx6launchERR10checkpointRR1TDpRR2Ts">[2]</a>, <a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4I0DpEN3hpx4util15save_checkpointEN3hpx6futureI10checkpointEEN3hpx6launchERR1TDpRR2Ts">[3]</a>, <a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4I0DpEN3hpx4util15save_checkpointEN3hpx6futureI10checkpointEERR10checkpointRR1TDpRR2Ts">[4]</a>, <a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4I0DpEN3hpx4util15save_checkpointEN3hpx6futureI10checkpointEERR1TDpRR2Ts">[5]</a>
 </li>
       <li><a href="libs/core/checkpoint_base/api/checkpoint_data.html#_CPPv4I0DpEN3hpx4util20save_checkpoint_dataEvR9ContainerDpRR2Ts">hpx::util::save_checkpoint_data (C++ function)</a>
+</li>
+      <li><a href="libs/full/checkpoint/api/checkpoint_file_hpx_util_save_checkpoint_to_file.html#_CPPv4I0EN3hpx4util23save_checkpoint_to_fileEN3hpx6futureIvEERK6ClientNSt6stringE">hpx::util::save_checkpoint_to_file (C++ function)</a>
+</li>
+      <li><a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4N3hpx4util20save_component_stateE">hpx::util::save_component_state (C++ member)</a>
+</li>
+      <li><a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4N3hpx4util22save_component_state_tE">hpx::util::save_component_state_t (C++ struct)</a>
+</li>
+      <li><a href="libs/full/checkpoint/api/checkpoint.html#_CPPv4I0EN3hpx4util22save_component_state_t19tag_fallback_invokeEN3hpx6futureINSt10shared_ptrIN6Client21server_component_typeEEEEE22save_component_state_tRK6Client">hpx::util::save_component_state_t::tag_fallback_invoke (C++ function)</a>
 </li>
       <li><a href="libs/core/util/api/sed_transform.html#_CPPv4N3hpx4util13sed_transformE">hpx::util::sed_transform (C++ struct)</a>
 </li>

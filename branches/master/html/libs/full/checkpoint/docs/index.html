@@ -428,6 +428,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/full_api.html">checkpoint</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/checkpoint_file_hpx_util_save_checkpoint_to_file.html">hpx::util::save_checkpoint_to_file</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/checkpoint.html">hpx/checkpoint/checkpoint.hpp</a></li>
 </ul>
 </details></li>
@@ -1772,6 +1773,9 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpointing-components">Checkpointing components</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#components-on-other-localities">Components on other localities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#customizing-what-is-saved-for-a-component">Customizing what is saved for a component</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpointing-a-component-storage">Checkpointing a component storage</a></li>
 </ul>
             </nav>
         </div>
@@ -1983,6 +1987,97 @@ instance to <code class="docutils literal notranslate"><span class="pre">restore
 </pre></div>
 </div>
 </section>
+<section id="components-on-other-localities">
+<h2>Components on other localities<a class="headerlink" href="#components-on-other-localities" title="Link to this heading">#</a></h2>
+<p>A client can be passed to <code class="docutils literal notranslate"><span class="pre">save_checkpoint</span></code> on any locality. The state of
+its component is taken on the locality where the component lives, as
+<code class="docutils literal notranslate"><span class="pre">hpx::get_ptr</span></code> can resolve it only there, and sent back if that is another
+locality. This needs the component to be default constructible and
+serializable. <code class="docutils literal notranslate"><span class="pre">restore_checkpoint</span></code> creates the component on the locality it
+is called on. If the state of a client’s component can’t be taken,
+<code class="docutils literal notranslate"><span class="pre">save_checkpoint</span></code> fails.</p>
+<p>To write the checkpoint of a component where it lives, without its bytes
+traveling, use <code class="docutils literal notranslate"><span class="pre">hpx::util::save_checkpoint_to_file</span></code>. It takes the checkpoint
+on the component’s locality and writes it to a file there.
+<code class="docutils literal notranslate"><span class="pre">hpx::util::restore_checkpoint_from_file</span></code> reads such a file on a given
+locality and creates the component there:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// written on the locality where the component of c lives</span>
+<span class="n">hpx</span><span class="o">::</span><span class="n">util</span><span class="o">::</span><span class="n">save_checkpoint_to_file</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;data.ckp&quot;</span><span class="p">).</span><span class="n">get</span><span class="p">();</span>
+
+<span class="c1">// read on the locality `where`, the component is created there</span>
+<span class="n">data_client</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">hpx</span><span class="o">::</span><span class="n">util</span><span class="o">::</span><span class="n">restore_checkpoint_from_file</span><span class="o">&lt;</span><span class="n">data_client</span><span class="o">&gt;</span><span class="p">(</span><span class="n">where</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;data.ckp&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">get</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>A path that isn’t absolute is relative to the working directory of the
+locality that writes or reads the file. A file that can’t be written or read
+is reported as <code class="docutils literal notranslate"><span class="pre">hpx::error::filesystem_error</span></code>. The file is written with
+<code class="docutils literal notranslate"><span class="pre">operator&lt;&lt;</span></code> of <code class="docutils literal notranslate"><span class="pre">checkpoint</span></code>, so <code class="docutils literal notranslate"><span class="pre">operator&gt;&gt;</span></code> reads it as well.</p>
+</section>
+<section id="customizing-what-is-saved-for-a-component">
+<h2>Customizing what is saved for a component<a class="headerlink" href="#customizing-what-is-saved-for-a-component" title="Link to this heading">#</a></h2>
+<p>What <code class="docutils literal notranslate"><span class="pre">save_checkpoint</span></code> writes for a client and how <code class="docutils literal notranslate"><span class="pre">restore_checkpoint</span></code>
+creates the component again are customization points:
+<code class="docutils literal notranslate"><span class="pre">hpx::util::save_component_state(client)</span></code> returns a future of what is
+written, by default a <code class="docutils literal notranslate"><span class="pre">shared_ptr</span></code> to the component (see above), and
+<code class="docutils literal notranslate"><span class="pre">hpx::util::restore_component_state(std::type_identity&lt;Client&gt;,</span> <span class="pre">state,</span>
+<span class="pre">where)</span></code> creates the component on the given locality from it and returns a
+client of it. A component customizes both together, as <code class="docutils literal notranslate"><span class="pre">tag_invoke</span></code>
+overloads for its client type:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">my_client</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">components</span><span class="o">::</span><span class="n">client_base</span><span class="o">&lt;</span><span class="n">my_client</span><span class="p">,</span><span class="w"> </span><span class="n">my_server</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// ...</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="c1">// what is saved, wherever save_checkpoint is called</span>
+<span class="w">    </span><span class="k">friend</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">future</span><span class="o">&lt;</span><span class="n">my_state</span><span class="o">&gt;</span><span class="w"> </span><span class="n">tag_invoke</span><span class="p">(</span>
+<span class="w">        </span><span class="n">hpx</span><span class="o">::</span><span class="n">util</span><span class="o">::</span><span class="n">save_component_state_t</span><span class="p">,</span><span class="w"> </span><span class="n">my_client</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// creates the component on `where` from what was saved</span>
+<span class="w">    </span><span class="k">friend</span><span class="w"> </span><span class="n">my_client</span><span class="w"> </span><span class="nf">tag_invoke</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">util</span><span class="o">::</span><span class="n">restore_component_state_t</span><span class="p">,</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">type_identity</span><span class="o">&lt;</span><span class="n">my_client</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">my_state</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">state</span><span class="p">,</span>
+<span class="w">        </span><span class="n">hpx</span><span class="o">::</span><span class="n">id_type</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">where</span><span class="p">);</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">save_component_state</span></code> has to return the same wherever it is called, so
+that the checkpoint is the same. <code class="docutils literal notranslate"><span class="pre">save_checkpoint_to_file</span></code> and
+<code class="docutils literal notranslate"><span class="pre">restore_checkpoint_from_file</span></code> use the customization as well.</p>
+</section>
+<section id="checkpointing-a-component-storage">
+<h2>Checkpointing a component storage<a class="headerlink" href="#checkpointing-a-component-storage" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">hpx::components::component_storage</span></code> holds components that were moved
+into it with <code class="docutils literal notranslate"><span class="pre">hpx::components::migrate_to_storage</span></code>. It customizes the above:
+its checkpoint is taken on its locality, and holds the components it stores
+and the living components they refer to (those go on living). Only
+migratable components with a serialization function are saved.</p>
+<p>Restoring creates a new storage that holds the saved components, none of them
+with an id yet. <code class="docutils literal notranslate"><span class="pre">bind_restored</span></code> gives each of them a new id and replaces the
+ids in their data, so they refer to each other as the saved ones did. It
+returns a <code class="docutils literal notranslate"><span class="pre">restored_ids</span></code>: <code class="docutils literal notranslate"><span class="pre">find(saved)</span></code> gives the new id of the component
+saved under the given id, and iterating over it gives all of them. Anything
+else the components refer to has to be given its id in this run, except the
+console: <code class="docutils literal notranslate"><span class="pre">bind_restored</span></code> takes a <code class="docutils literal notranslate"><span class="pre">restored_ids</span></code> as well, filled with
+<code class="docutils literal notranslate"><span class="pre">add(saved,</span> <span class="pre">now)</span></code>. Locality ids are numbered the same way in every run, so
+a saved reference to locality 1 can be given the id of locality 1 of this
+run:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hpx</span><span class="o">::</span><span class="n">components</span><span class="o">::</span><span class="n">server</span><span class="o">::</span><span class="n">restored_ids</span><span class="w"> </span><span class="n">translations</span><span class="p">;</span>
+<span class="n">translations</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">naming</span><span class="o">::</span><span class="n">get_id_from_locality_id</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+<span class="w">    </span><span class="n">hpx</span><span class="o">::</span><span class="n">find_all_localities</span><span class="p">()[</span><span class="mi">1</span><span class="p">]);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">restored</span><span class="p">.</span><span class="n">bind_restored</span><span class="p">(</span><span class="n">translations</span><span class="p">).</span><span class="n">get</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>The components can then be created again with
+<code class="docutils literal notranslate"><span class="pre">hpx::components::migrate_from_storage</span></code>. A checkpoint can be restored by
+another run of the application as well.</p>
+<p>The example below saves a storage on another locality to a file there:</p>
+<p>and restores it from that file:</p>
+<p>Several storages whose components refer to each other are restored together
+with the free function <code class="docutils literal notranslate"><span class="pre">hpx::components::bind_restored(storages,</span>
+<span class="pre">translations)</span></code>.</p>
+</section>
 </section>
 
 
@@ -2031,6 +2126,9 @@ instance to <code class="docutils literal notranslate"><span class="pre">restore
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpointing-components">Checkpointing components</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#components-on-other-localities">Components on other localities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#customizing-what-is-saved-for-a-component">Customizing what is saved for a component</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpointing-a-component-storage">Checkpointing a component storage</a></li>
 </ul>
   </nav></div>
 
