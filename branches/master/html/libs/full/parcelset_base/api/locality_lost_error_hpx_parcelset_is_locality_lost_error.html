@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/parcelset_base/parcelset_base_fwd.hpp" href="parcelset_base_fwd.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 23, 2026"/>
   </head>
   
   
@@ -1775,6 +1775,8 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKNSt10error_codeE"><code class="docutils literal notranslate"><span class="pre">is_locality_lost_error()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKN3hpx9exceptionE"><code class="docutils literal notranslate"><span class="pre">is_locality_lost_error()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKNSt13exception_ptrE"><code class="docutils literal notranslate"><span class="pre">is_locality_lost_error()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKNSt13exception_ptrENSt8uint32_tE"><code class="docutils literal notranslate"><span class="pre">is_locality_lost_error()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKN3hpx9exceptionENSt8uint32_tE"><code class="docutils literal notranslate"><span class="pre">is_locality_lost_error()</span></code></a></li>
 </ul>
             </nav>
         </div>
@@ -1827,6 +1829,29 @@ document.write(`
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx9parcelset22is_locality_lost_errorERKNSt13exception_ptrENSt8uint32_tE">
+<span id="_CPPv3N3hpx9parcelset22is_locality_lost_errorERKNSt13exception_ptrENSt8uint32_tE"></span><span id="_CPPv2N3hpx9parcelset22is_locality_lost_errorERKNSt13exception_ptrENSt8uint32_tE"></span><span id="hpx::parcelset::is_locality_lost_error__std::exception_ptrCR.std::uint32_t"></span><span class="target" id="locality__lost__error_8hpp_1a64d0a7c46f7b7433cd4a389bfe2e0457"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="parcelset_base_fwd.html#_CPPv4N3hpx9parcelsetE" title="hpx::parcelset"><span class="n"><span class="pre">parcelset</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">is_locality_lost_error</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">exception_ptr</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">e</span></span>, <a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">locality_id</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKNSt13exception_ptrENSt8uint32_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns whether an error means that a given locality is lost: it is the error of a lost locality (see is_locality_lost_error( std::exception_ptr const&amp;)) that this locality made for a call to <em>locality_id</em> (see with_lost_locality()).</p>
+<p>A caller that gathers results from several localities can tell with this whether the locality it asked is gone, or whether that locality’s answer failed because of another one that is lost: an error that came back from the locality it asked is never the loss of <em>locality_id</em>, even if it is the error of a lost locality.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>e</strong> – The exception to check, e.g. as held by a future that became ready with an error. </p></li>
+<li><p><strong>locality_id</strong> – The id of the locality that was called.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>true if <em>e</em> reports that <em>locality_id</em> is lost. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx9parcelset22is_locality_lost_errorERKN3hpx9exceptionENSt8uint32_tE">
+<span id="_CPPv3N3hpx9parcelset22is_locality_lost_errorERKN3hpx9exceptionENSt8uint32_tE"></span><span id="_CPPv2N3hpx9parcelset22is_locality_lost_errorERKN3hpx9exceptionENSt8uint32_tE"></span><span id="hpx::parcelset::is_locality_lost_error__hpx::exceptionCR.std::uint32_t"></span><span class="target" id="locality__lost__error_8hpp_1a0f86a5ef0992be1eddbcc16e7140ff08"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="parcelset_base_fwd.html#_CPPv4N3hpx9parcelsetE" title="hpx::parcelset"><span class="n"><span class="pre">parcelset</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">is_locality_lost_error</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../core/errors/api/exception_hpx_exception.html#_CPPv4N3hpx9exceptionE" title="hpx::exception"><span class="n"><span class="pre">exception</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">e</span></span>, <a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">locality_id</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKN3hpx9exceptionENSt8uint32_tE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
 </section>
 
 
@@ -1877,6 +1902,8 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKNSt10error_codeE"><code class="docutils literal notranslate"><span class="pre">is_locality_lost_error()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKN3hpx9exceptionE"><code class="docutils literal notranslate"><span class="pre">is_locality_lost_error()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKNSt13exception_ptrE"><code class="docutils literal notranslate"><span class="pre">is_locality_lost_error()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKNSt13exception_ptrENSt8uint32_tE"><code class="docutils literal notranslate"><span class="pre">is_locality_lost_error()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx9parcelset22is_locality_lost_errorERKN3hpx9exceptionENSt8uint32_tE"><code class="docutils literal notranslate"><span class="pre">is_locality_lost_error()</span></code></a></li>
 </ul>
   </nav></div>
 
@@ -1910,7 +1937,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 22, 2026.
+  Last updated on Dec 23, 2026.
   <br/>
 </p>
   </div>

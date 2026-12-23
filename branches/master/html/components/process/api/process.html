@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/components/process/wait_on_latch.hpp" href="wait_on_latch.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 23, 2026"/>
   </head>
   
   
@@ -1844,7 +1844,7 @@ document.write(`
 </ul>
 </dd>
 <dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n">hpx</span></a><span class="p">::</span><a class="reference internal" href="../../../libs/core/errors/api/exception_hpx_exception.html#_CPPv4N3hpx9exceptionE" title="hpx::exception"><span class="n">exception</span></a></span></span> – (or a derived type) if the child process could not be started (<code class="docutils literal notranslate"><span class="pre">process::throw_on_error()</span></code> is used), and with <em>hpx::error::bad_parameter</em>, without starting it, if another launch waits for a locality under the same name (the same <code class="docutils literal notranslate"><span class="pre">spawn_id</span></code>), or if <code class="docutils literal notranslate"><span class="pre">outer_args</span></code> set <code class="docutils literal notranslate"><span class="pre">hpx.on_startup.wait_on_latch</span></code> (the name under which the new locality reports its id belongs to the launch).</p>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n">hpx</span></a><span class="p">::</span><a class="reference internal" href="../../../libs/core/errors/api/exception_hpx_exception.html#_CPPv4N3hpx9exceptionE" title="hpx::exception"><span class="n">exception</span></a></span></span> – (or a derived type) if the child process could not be started (<code class="docutils literal notranslate"><span class="pre">process::throw_on_error()</span></code> is used), and with <em>hpx::error::bad_parameter</em>, without starting it, if another launch waits for a locality under the same name (the same <code class="docutils literal notranslate"><span class="pre">spawn_id</span></code>), or if <code class="docutils literal notranslate"><span class="pre">outer_args</span></code> set <code class="docutils literal notranslate"><span class="pre">hpx.on_startup.wait_on_latch</span></code> (the name under which the new locality reports its id belongs to the launch). Throws <em>hpx::error::network_error</em> if the process ends before the new locality has connected (e.g. as its startup fails), instead of waiting for it forever.</p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>A <code class="docutils literal notranslate"><span class="pre">child</span></code> object representing the launched connecting-locality process, once it has signaled startup completion. The id of the new locality is known then: <em><a class="reference internal" href="child.html#classhpx_1_1components_1_1process_1_1child_1a59473c8561f5b67322d1b877fa7e19e6"><span class="std std-ref">child::locality()</span></a></em> is a future of it, which becomes ready once the child component has answered (<code class="docutils literal notranslate"><span class="pre">locality(hpx::launch::sync)</span></code> is the id).</p>
@@ -1918,8 +1918,11 @@ document.write(`
 <li><p><strong>initializers</strong> – The others.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A <code class="docutils literal notranslate"><span class="pre">child</span></code> object representing the launched connecting-locality process, once it has signaled startup completion. The id of the new locality is known then: <em><a class="reference internal" href="child.html#classhpx_1_1components_1_1process_1_1child_1a59473c8561f5b67322d1b877fa7e19e6"><span class="std std-ref">child::locality()</span></a></em> is a future of it, which becomes ready once the child component has answered (<code class="docutils literal notranslate"><span class="pre">locality(hpx::launch::sync)</span></code> is the id). </p>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n">hpx</span></a><span class="p">::</span><a class="reference internal" href="../../../libs/core/errors/api/exception_hpx_exception.html#_CPPv4N3hpx9exceptionE" title="hpx::exception"><span class="n">exception</span></a></span></span> – as the overload above, also <em>hpx::error::network_error</em> if the process ends before the new locality has connected. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A <code class="docutils literal notranslate"><span class="pre">child</span></code> object representing the launched connecting-locality process, once it has signaled startup completion. The id of the new locality is known then: <em><a class="reference internal" href="child.html#classhpx_1_1components_1_1process_1_1child_1a59473c8561f5b67322d1b877fa7e19e6"><span class="std std-ref">child::locality()</span></a></em> is a future of it, which becomes ready once the child component has answered (<code class="docutils literal notranslate"><span class="pre">locality(hpx::launch::sync)</span></code> is the id).</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2083,7 +2086,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 22, 2026.
+  Last updated on Dec 23, 2026.
   <br/>
 </p>
   </div>

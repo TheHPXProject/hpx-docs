@@ -52,7 +52,7 @@
     <link rel="prev" title="Releases" href="../releases.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 23, 2026"/>
   </head>
   
   
@@ -1777,6 +1777,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agas">AGAS</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supervision-module">Supervision Module</a></li>
 </ul>
             </nav>
@@ -2058,6 +2059,21 @@ becomes ready once the new locality has connected, and fails with
 bound the wait and end the process if it doesn’t connect in time.</p></li>
 </ul>
 </section>
+<section id="agas">
+<h2>AGAS<a class="headerlink" href="#agas" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx::agas::find_symbols</span></code> returns the names held by the remaining
+localities while a locality is being lost, instead of failing with
+<code class="docutils literal notranslate"><span class="pre">hpx::error::locality_was_disconnected</span></code> (<a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8883">PR #8883</a>).</p></li>
+<li><p>The error HPX reports for a call to a lost locality names that locality:
+<code class="docutils literal notranslate"><span class="pre">hpx::parcelset::is_locality_lost_error(e,</span> <span class="pre">locality_id)</span></code> tells whether
+<code class="docutils literal notranslate"><span class="pre">e</span></code> reports the loss of <code class="docutils literal notranslate"><span class="pre">locality_id</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">hpx::parcelset::with_lost_locality</span></code> adds the locality to such an error.
+An error that came back from another locality names none, so a caller that
+gathers results from several localities can tell a lost locality from one
+whose answer failed because of another (<a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8883">PR #8883</a>).</p></li>
+</ul>
+</section>
 <section id="supervision-module">
 <h2>Supervision Module<a class="headerlink" href="#supervision-module" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -2146,6 +2162,7 @@ waiters, among them the failure detector’s (<a class="reference external" href
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agas">AGAS</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supervision-module">Supervision Module</a></li>
 </ul>
   </nav></div>
@@ -2180,7 +2197,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 22, 2026.
+  Last updated on Dec 23, 2026.
   <br/>
 </p>
   </div>

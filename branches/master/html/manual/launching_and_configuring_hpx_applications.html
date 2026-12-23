@@ -52,7 +52,7 @@
     <link rel="prev" title="Starting the HPX runtime" href="starting_the_hpx_runtime.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 23, 2026"/>
   </head>
   
   
@@ -3190,7 +3190,12 @@ of the suspending fork-join executors wait for the next loop, so
 starting them costs less than starting the tasks of
 <code class="docutils literal notranslate"><span class="pre">parallel_executor</span></code>. With one of these entries
 (as <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> writes them), the general properties and their
-defaults apply to the values it doesn’t set.</p></td>
+defaults apply to the values it doesn’t set. Executors of modules
+outside the core library may register defaults of their own (with
+<code class="docutils literal notranslate"><span class="pre">register_executor_kind_defaults</span></code>), which apply in the same way.
+Those of an executor that runs its chunks on a device (an
+accelerator) apply instead of the general properties, which describe
+the host, each where no entry of the executor sets the value.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;.core_cost_ns</span></code>,
 <code class="docutils literal notranslate"><span class="pre">hpx.task_size_chunk_size.&lt;executor&gt;.&lt;pool</span> <span class="pre">size&gt;.start_cost_ns</span></code>,
@@ -5506,7 +5511,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 22, 2026.
+  Last updated on Dec 23, 2026.
   <br/>
 </p>
   </div>

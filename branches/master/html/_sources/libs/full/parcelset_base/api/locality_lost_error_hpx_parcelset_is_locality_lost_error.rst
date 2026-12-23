@@ -25,3 +25,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    :project: hpx
 .. doxygenfunction:: hpx::parcelset::is_locality_lost_error(std::exception_ptr const & e)
    :project: hpx
+.. doxygenfunction:: hpx::parcelset::is_locality_lost_error(std::exception_ptr const & e, std::uint32_t locality_id)
+   :project: hpx
+.. doxygenfunction:: hpx::parcelset::is_locality_lost_error(hpx::exception const & e, std::uint32_t locality_id)
+   :project: hpx
