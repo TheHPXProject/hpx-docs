@@ -1778,6 +1778,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agas">AGAS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parcel-transport">Parcel transport</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supervision-module">Supervision Module</a></li>
 </ul>
             </nav>
@@ -1847,9 +1848,9 @@ restores it.</p>
 storage refers to that storage, like any other client. Before, it created a
 new storage, also where <em>HPX</em> creates clients from ids (<code class="docutils literal notranslate"><span class="pre">hpx::new_</span></code> for
 several storages, <code class="docutils literal notranslate"><span class="pre">hpx::local_new</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx::util::restore_checkpoint</span></code>).
-Created from the id of a locality, it still creates a new storage there, but
-this is deprecated: use <code class="docutils literal notranslate"><span class="pre">hpx::new_&lt;hpx::components::component_storage&gt;</span></code>
-instead.</p></li>
+Created from the id of a locality, it throws <code class="docutils literal notranslate"><span class="pre">hpx::exception</span></code> with
+<code class="docutils literal notranslate"><span class="pre">hpx::error::bad_parameter</span></code> and creates nothing: create a storage with
+<code class="docutils literal notranslate"><span class="pre">hpx::new_&lt;hpx::components::component_storage&gt;(locality)</span></code> instead.</p></li>
 <li><p>The execution-policy overloads of <code class="docutils literal notranslate"><span class="pre">hpx::ranges::all_of</span></code>, <code class="docutils literal notranslate"><span class="pre">any_of</span></code>,
 <code class="docutils literal notranslate"><span class="pre">none_of</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code>, <code class="docutils literal notranslate"><span class="pre">count_if</span></code>, <code class="docutils literal notranslate"><span class="pre">contains</span></code>, <code class="docutils literal notranslate"><span class="pre">equal</span></code>,
 <code class="docutils literal notranslate"><span class="pre">starts_with</span></code>, <code class="docutils literal notranslate"><span class="pre">ends_with</span></code>, <code class="docutils literal notranslate"><span class="pre">contains_subrange</span></code>, <code class="docutils literal notranslate"><span class="pre">is_partitioned</span></code>,
@@ -1915,6 +1916,16 @@ that is visible to their users only (not while compiling the library
 itself), which turns a second registration of these components into a
 compile time error as well.</p>
 </li>
+<li><p>A locality id is no longer given out again once its locality has left
+(<a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8892">Issue #8892</a>). A locality that asks for an id (<code class="docutils literal notranslate"><span class="pre">hpx.locality</span></code>, for
+instance from <code class="docutils literal notranslate"><span class="pre">--hpx:node</span></code>) gets it only if no locality had it before,
+a new one otherwise, as it did already if the id was in use. A locality
+that connects again therefore gets a new id; give it an explicit name
+(<code class="docutils literal notranslate"><span class="pre">hpx.locality_name</span></code>, see <a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8859">Issue #8859</a>) to find it again with
+<code class="docutils literal notranslate"><span class="pre">hpx::find_locality(name)</span></code>. State
+that is kept per locality id and released asynchronously, such as the
+record of a lost locality or an explicit locality name, can’t be taken for
+the state of a later locality this way.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DYNAMIC_HPX_MAIN</span></code> CMake option has been removed
 (<a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8071">Issue #8071</a>, <a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8081">PR #8081</a>). On Linux and macOS the program’s entry
 point is now always redirected at link time, all other platforms keep
@@ -2074,6 +2085,16 @@ gathers results from several localities can tell a lost locality from one
 whose answer failed because of another (<a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8883">PR #8883</a>).</p></li>
 </ul>
 </section>
+<section id="parcel-transport">
+<h2>Parcel transport<a class="headerlink" href="#parcel-transport" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The TCP parcelport gives up on a refused connect to a locality that went
+away after a few attempts once the runtime runs, on any thread. On threads
+other than <em>HPX</em> threads (an I/O thread, for instance) it used to retry for
+up to 100 seconds, as for the connects at startup, which kept that thread
+busy and stalled the parcel layer meanwhile (<a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8882">PR #8882</a>).</p></li>
+</ul>
+</section>
 <section id="supervision-module">
 <h2>Supervision Module<a class="headerlink" href="#supervision-module" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -2163,6 +2184,7 @@ waiters, among them the failure detector’s (<a class="reference external" href
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agas">AGAS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parcel-transport">Parcel transport</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supervision-module">Supervision Module</a></li>
 </ul>
   </nav></div>
