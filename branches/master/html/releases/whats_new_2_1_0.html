@@ -570,6 +570,7 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/full/plugin_factories/api/full_api.html">plugin_factories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/plugin_factories/api/binary_filter_factory.html">hpx/plugin_factories/binary_filter_factory.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/plugin_factories/api/plugin_factory_base.html">hpx/plugin_factories/plugin_factory_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/plugin_factories/api/plugin_registry.html">hpx/plugin_factories/plugin_registry.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/plugin_factories/api/message_handler_factory.html">hpx/plugin_factories/message_handler_factory.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/plugin_factories/api/parcelport_factory.html">hpx/plugin_factories/parcelport_factory.hpp</a></li>
@@ -1775,6 +1776,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heap-algorithms">Heap algorithms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-in-other-repositories">Modules in other repositories</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plugins-of-an-application-s-own-kinds">Plugins of an application’s own kinds</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agas">AGAS</a></li>
@@ -1841,6 +1843,19 @@ The checkpoint documentation describes all of this, and the example
 <code class="docutils literal notranslate"><span class="pre">checkpoint_storage</span></code> saves a storage to a file on another locality and
 restores it.</p>
 </section>
+<section id="plugins-of-an-application-s-own-kinds">
+<h2>Plugins of an application’s own kinds<a class="headerlink" href="#plugins-of-an-application-s-own-kinds" title="Link to this heading">#</a></h2>
+<p>The new function <code class="docutils literal notranslate"><span class="pre">hpx::get_plugin_factory&lt;Factory&gt;(name)</span></code> returns the factory
+of any plugin loaded on this locality (the plugins named in the sections
+<code class="docutils literal notranslate"><span class="pre">hpx.plugins.&lt;name&gt;</span></code> of the configuration), cast to <code class="docutils literal notranslate"><span class="pre">Factory</span></code>. An
+application can define kinds of plugins of its own: their factory base class
+derives from <code class="docutils literal notranslate"><span class="pre">hpx::plugins::plugin_factory_base</span></code> and declares the functions
+that create the plugins, with whatever arguments they need. The plugins are
+registered with the same macros as the kinds of plugins <em>HPX</em> knows, such as
+binary filters. <code class="docutils literal notranslate"><span class="pre">Factory</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">hpx::plugins::plugin_factory_base</span></code>;
+a plugin that isn’t loaded, is disabled, or whose factory isn’t a <code class="docutils literal notranslate"><span class="pre">Factory</span></code>
+is reported as <code class="docutils literal notranslate"><span class="pre">hpx::error::bad_plugin_type</span></code>.</p>
+</section>
 <section id="breaking-changes">
 <h2>Breaking changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">#</a></h2>
 <ul>
@@ -1851,6 +1866,10 @@ several storages, <code class="docutils literal notranslate"><span class="pre">h
 Created from the id of a locality, it throws <code class="docutils literal notranslate"><span class="pre">hpx::exception</span></code> with
 <code class="docutils literal notranslate"><span class="pre">hpx::error::bad_parameter</span></code> and creates nothing: create a storage with
 <code class="docutils literal notranslate"><span class="pre">hpx::new_&lt;hpx::components::component_storage&gt;(locality)</span></code> instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx::util::thread_mapper::get_thread_label</span></code> now returns an owning
+<code class="docutils literal notranslate"><span class="pre">std::string</span></code> so unregistration cannot invalidate the result. Store the
+string before taking a <code class="docutils literal notranslate"><span class="pre">std::string_view</span></code> of it, and update explicitly
+typed member-function pointers to use the new return type.</p></li>
 <li><p>The execution-policy overloads of <code class="docutils literal notranslate"><span class="pre">hpx::ranges::all_of</span></code>, <code class="docutils literal notranslate"><span class="pre">any_of</span></code>,
 <code class="docutils literal notranslate"><span class="pre">none_of</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code>, <code class="docutils literal notranslate"><span class="pre">count_if</span></code>, <code class="docutils literal notranslate"><span class="pre">contains</span></code>, <code class="docutils literal notranslate"><span class="pre">equal</span></code>,
 <code class="docutils literal notranslate"><span class="pre">starts_with</span></code>, <code class="docutils literal notranslate"><span class="pre">ends_with</span></code>, <code class="docutils literal notranslate"><span class="pre">contains_subrange</span></code>, <code class="docutils literal notranslate"><span class="pre">is_partitioned</span></code>,
@@ -2181,6 +2200,7 @@ waiters, among them the failure detector’s (<a class="reference external" href
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heap-algorithms">Heap algorithms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-in-other-repositories">Modules in other repositories</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plugins-of-an-application-s-own-kinds">Plugins of an application’s own kinds</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agas">AGAS</a></li>

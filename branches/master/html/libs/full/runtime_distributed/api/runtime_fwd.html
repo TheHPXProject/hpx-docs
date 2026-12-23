@@ -570,6 +570,7 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../plugin_factories/api/full_api.html">plugin_factories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../plugin_factories/api/binary_filter_factory.html">hpx/plugin_factories/binary_filter_factory.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../plugin_factories/api/plugin_factory_base.html">hpx/plugin_factories/plugin_factory_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../plugin_factories/api/plugin_registry.html">hpx/plugin_factories/plugin_registry.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../plugin_factories/api/message_handler_factory.html">hpx/plugin_factories/message_handler_factory.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../plugin_factories/api/parcelport_factory.html">hpx/plugin_factories/parcelport_factory.hpp</a></li>
@@ -1782,6 +1783,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx20stop_active_countersER10error_code"><code class="docutils literal notranslate"><span class="pre">stop_active_counters()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx24evaluate_active_countersEbPKcR10error_code"><code class="docutils literal notranslate"><span class="pre">evaluate_active_counters()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx20create_binary_filterEPKcbPN13serialization13binary_filterER10error_code"><code class="docutils literal notranslate"><span class="pre">create_binary_filter()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hpx18get_plugin_factoryENSt10shared_ptrI7FactoryEERKNSt6stringER10error_code"><code class="docutils literal notranslate"><span class="pre">get_plugin_factory()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1947,6 +1949,42 @@ document.write(`
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hpx18get_plugin_factoryENSt10shared_ptrI7FactoryEERKNSt6stringER10error_code">
+<span id="_CPPv3I0EN3hpx18get_plugin_factoryERKNSt6stringER10error_code"></span><span id="_CPPv2I0EN3hpx18get_plugin_factoryERKNSt6stringER10error_code"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Factory</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../core/runtime_configuration/api/plugin_registry_base.html#_CPPv4N3hpx7pluginsE" title="hpx::plugins"><span class="n"><span class="pre">plugins</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../plugin_factories/api/plugin_factory_base.html#_CPPv4N3hpx7plugins19plugin_factory_baseE" title="hpx::plugins::plugin_factory_base"><span class="n"><span class="pre">plugin_factory_base</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="runtime__fwd_8hpp_1af61984d5663ff459d014ffe9e5796d43"></span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">shared_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hpx18get_plugin_factoryENSt10shared_ptrI7FactoryEERKNSt6stringER10error_code" title="hpx::get_plugin_factory::Factory"><span class="n"><span class="pre">Factory</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_plugin_factory</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">name</span></span>, <a class="reference internal" href="../../../core/errors/api/error_code_hpx_error_code.html#_CPPv4N3hpx10error_codeE" title="hpx::error_code"><span class="n"><span class="pre">error_code</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">ec</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../core/errors/api/exception_fwd.html#_CPPv4N3hpx6throwsE" title="hpx::throws"><span class="n"><span class="pre">throws</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN3hpx18get_plugin_factoryENSt10shared_ptrI7FactoryEERKNSt6stringER10error_code" title="Link to this definition">#</a><br /></dt>
+<dd><p>Return the factory of a plugin loaded on this locality. </p>
+<p>The runtime loads the plugins named in the configuration (the sections hpx.plugins.&lt;name&gt;) at startup. The kinds of plugins HPX knows are created through functions of their own, for instance <em>create_binary_filter</em>. This function gives the factory of any loaded plugin, so that an application can define kinds of plugins of its own: their factory base class derives from <em>hpx::plugins::plugin_factory_base</em>, and this function casts the factory to it. For instance, with a factory base class</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">my_factory_base</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">plugins</span><span class="o">::</span><span class="n">plugin_factory_base</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">my_plugin</span><span class="o">*</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">get_plugin_factory</span><span class="o">&lt;</span><span class="n">my_factory_base</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;my_plugin&quot;</span><span class="p">);</span>
+<span class="n">my_plugin</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="o">-&gt;</span><span class="n">create</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The cast is a dynamic_cast across shared libraries: the type information of <em>Factory</em> has to be the same in the application and in the plugin’s library, which means that <em>Factory</em> has to be exported from the library that defines it.</p>
+<p>The returned pointer keeps the plugin’s library loaded, also after the runtime has stopped. The objects the factory creates are code of that library as well, but nothing keeps it loaded for them: whoever keeps such an object longer than the factory keeps a copy of <em>plugin_factory_base::get_module()</em> with it, and releases the object first.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As long as <em>ec</em> is not pre-initialized to <em>hpx::throws</em> this function doesn’t throw but returns the result code using the parameter <em>ec</em>. Otherwise it throws an instance of hpx::exception. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Factory</strong> – The factory base class of the kind of plugins, derived from <em>hpx::plugins::plugin_factory_base</em>. Without it, the factory is returned as <em>hpx::plugins::plugin_factory_base</em>.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>name</strong> – [in] The name of the plugin: the &lt;name&gt; of its section hpx.plugins.&lt;name&gt; in the configuration. </p></li>
+<li><p><strong>ec</strong> – [in,out] this represents the error status on exit, if this is pre-initialized to <em>hpx::throws</em> the function will throw on error instead.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The factory of the plugin, or an empty pointer (and the error <em>hpx::error::bad_plugin_type</em>) if no plugin with this name is loaded and enabled on this locality, or if its factory isn’t a <em>Factory</em>.</p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 </dd></dl>
 
@@ -2007,6 +2045,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx20stop_active_countersER10error_code"><code class="docutils literal notranslate"><span class="pre">stop_active_counters()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx24evaluate_active_countersEbPKcR10error_code"><code class="docutils literal notranslate"><span class="pre">evaluate_active_counters()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx20create_binary_filterEPKcbPN13serialization13binary_filterER10error_code"><code class="docutils literal notranslate"><span class="pre">create_binary_filter()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hpx18get_plugin_factoryENSt10shared_ptrI7FactoryEERKNSt6stringER10error_code"><code class="docutils literal notranslate"><span class="pre">get_plugin_factory()</span></code></a></li>
 </ul>
 </li>
 </ul>

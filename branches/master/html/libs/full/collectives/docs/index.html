@@ -570,6 +570,7 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../plugin_factories/api/full_api.html">plugin_factories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../plugin_factories/api/binary_filter_factory.html">hpx/plugin_factories/binary_filter_factory.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../plugin_factories/api/plugin_factory_base.html">hpx/plugin_factories/plugin_factory_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../plugin_factories/api/plugin_registry.html">hpx/plugin_factories/plugin_registry.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../plugin_factories/api/message_handler_factory.html">hpx/plugin_factories/message_handler_factory.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../plugin_factories/api/parcelport_factory.html">hpx/plugin_factories/parcelport_factory.hpp</a></li>
@@ -1914,7 +1915,7 @@ call, whatever the operation, as described in the next section:</p>
 </pre></div>
 </div>
 <p>The complete program is
-<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/0c60489f555cf467eca7f89b33fb6b7c2e7473ad/libs/full/collectives/examples/hierarchical_collectives.cpp">hierarchical_collectives.cpp</a>. It
+<a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/a4492a092e34c17382ae22b23961ef3289adec05/libs/full/collectives/examples/hierarchical_collectives.cpp">hierarchical_collectives.cpp</a>. It
 runs <code class="docutils literal notranslate"><span class="pre">hpx_main</span></code> on all localities, so start it on several localities, for
 example with <code class="docutils literal notranslate"><span class="pre">hpxrun.py</span> <span class="pre">-l</span> <span class="pre">4</span> <span class="pre">-t</span> <span class="pre">1</span> <span class="pre">bin/hierarchical_collectives</span> <span class="pre">--</span> <span class="pre">--arity=2</span></code>.</p>
 <p>A few rules apply to all hierarchical collectives:</p>
