@@ -1940,6 +1940,14 @@ target. Such builds had no data-parallel support before unless a backend was
 chosen. Where none of them is available, the configuration says so and the
 backend stays <code class="docutils literal notranslate"><span class="pre">NONE</span></code>. Set <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=NONE</span></code> to keep the
 earlier behavior without the message.</p></li>
+<li><p><em>HPX</em> can be built with several backends of the data-parallel algorithms:
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKENDS</span></code> lists those to use in addition to the default
+one (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND</span></code>), and a policy names the one to use, for
+instance <code class="docutils literal notranslate"><span class="pre">par_simd.with(hpx::execution::datapar_backend::eve)</span></code>. The macros
+<code class="docutils literal notranslate"><span class="pre">HPX_HAVE_DATAPAR_EVE</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_DATAPAR_STD_SIMD</span></code> etc. now say that
+<em>HPX</em> was built with that backend, more than one of them can be defined. The
+default backend is given by <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_DATAPAR_DEFAULT_EVE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPX_HAVE_DATAPAR_DEFAULT_STD_SIMD</span></code> etc.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">hpx::supervision::check_admission()</span></code> now rejects an epoch older than the
 target’s current one (see “Supervision Module” below). In particular,
 <code class="docutils literal notranslate"><span class="pre">check_admission(target)</span></code> with the default epoch <code class="docutils literal notranslate"><span class="pre">0</span></code> now returns

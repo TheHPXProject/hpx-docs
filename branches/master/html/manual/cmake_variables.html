@@ -1830,6 +1830,7 @@ includes the comprehensive list.</p>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_CXX_STANDARD-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_CXX_STANDARD:STRING</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DATAPAR-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND:STRING</span></code></a></p></li>
+<li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKENDS-STRING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKENDS:STRING</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DEPRECATION_WARNINGS-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DEPRECATION_WARNINGS:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_DISABLED_SIGNAL_EXCEPTION_HANDLERS-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DISABLED_SIGNAL_EXCEPTION_HANDLERS:BOOL</span></code></a></p></li>
 <li><p><a class="reference internal" href="#cmdoption-arg-HPX_WITH_FAULT_TOLERANCE-BOOL"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_FAULT_TOLERANCE:BOOL</span></code></a></p></li>
@@ -1941,13 +1942,19 @@ includes the comprehensive list.</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR-BOOL">
 <span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR:BOOL</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR-BOOL" title="Link to this definition">#</a></dt>
-<dd><p>Enable data parallel algorithm support using std experimental/simd (default: ON)</p>
+<dd><p>Enable data parallel algorithm support (default: ON)</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING">
 <span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_BACKEND:STRING</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND-STRING" title="Link to this definition">#</a></dt>
 <dd><p>Define which vectorization library should be used. Options are: EVE, STD_SIMD (C++26 std::simd), STD_EXPERIMENTAL_SIMD, SVE, RVV, EMULATE, NONE (default: the first one supported of STD_SIMD (with C++26 only), RVV (on RISC-V, if it is found or fetched and the vector length is known), STD_EXPERIMENTAL_SIMD, EVE (if it is found or fetched), NONE)</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_BACKENDS-STRING">
+<span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_BACKENDS:STRING</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKENDS-STRING" title="Link to this definition">#</a></dt>
+<dd><p>Vectorization libraries to build the data-parallel algorithms for in addition to HPX_WITH_DATAPAR_BACKEND, a list of EVE, STD_SIMD, STD_EXPERIMENTAL_SIMD, SVE, RVV, EMULATE; only one of the last four can be used in a build, HPX_WITH_DATAPAR_BACKEND included (default: “”)</p>
 </dd></dl>
 
 <dl class="std option">

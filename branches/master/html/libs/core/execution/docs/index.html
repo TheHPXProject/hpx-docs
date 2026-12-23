@@ -1772,6 +1772,7 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describing-execution-policies-with-policy-traits">Describing execution policies with <code class="docutils literal notranslate"><span class="pre">policy_traits</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-datapar-backend-of-an-execution-policy">Choosing the datapar backend of an execution policy</a></li>
 </ul>
             </nav>
         </div>
@@ -1815,6 +1816,41 @@ from <code class="docutils literal notranslate"><span class="pre">hpx::execution
 </div>
 <p>Fixed-size SIMD policies (for example <code class="docutils literal notranslate"><span class="pre">simd_fixed_size&lt;N&gt;</span></code>) set
 <code class="docutils literal notranslate"><span class="pre">num_lanes</span> <span class="pre">=</span> <span class="pre">N</span></code>. A value of <code class="docutils literal notranslate"><span class="pre">0</span></code> selects the native pack width.</p>
+</section>
+<section id="choosing-the-datapar-backend-of-an-execution-policy">
+<span id="policy-datapar-backend"></span><h2>Choosing the datapar backend of an execution policy<a class="headerlink" href="#choosing-the-datapar-backend-of-an-execution-policy" title="Link to this heading">#</a></h2>
+<p>With datapar enabled, an execution policy runs its vector kernels on a datapar
+backend. Each backend has a tag, <code class="docutils literal notranslate"><span class="pre">hpx::execution::datapar_backend::eve</span></code>,
+<code class="docutils literal notranslate"><span class="pre">std_simd</span></code>, <code class="docutils literal notranslate"><span class="pre">std_experimental_simd</span></code>, <code class="docutils literal notranslate"><span class="pre">sve</span></code>, <code class="docutils literal notranslate"><span class="pre">rvv</span></code> or <code class="docutils literal notranslate"><span class="pre">emulate</span></code>; only
+the tags of the backends a build enables exist.
+<code class="docutils literal notranslate"><span class="pre">hpx::parallel::traits::policy_datapar_backend_t&lt;Policy&gt;</span></code> names the backend
+of a policy, the first that applies:</p>
+<ul class="simple">
+<li><p>the tag passed to <code class="docutils literal notranslate"><span class="pre">with()</span></code>: the tags are executor parameters, so
+<code class="docutils literal notranslate"><span class="pre">par_simd.with(datapar_backend::eve)</span></code> chooses EVE, and they combine with
+other parameters, joined (<code class="docutils literal notranslate"><span class="pre">par_simd.with(datapar_backend::eve,</span>
+<span class="pre">num_cores(4))</span></code>) or rebound onto the policy’s parameters
+(<code class="docutils literal notranslate"><span class="pre">rebind_executor_parameters(policy.parameters(),</span> <span class="pre">datapar_backend::eve)</span></code>);</p></li>
+<li><p>the backend the policy’s executor declares, a member type
+<code class="docutils literal notranslate"><span class="pre">datapar_backend</span></code> (an executor whose work runs on other hardware);</p></li>
+<li><p>the configured backend (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND</span></code>).</p></li>
+</ul>
+<p>The backend is part of the policy type: the mappings of a policy (to its task
+version, <code class="docutils literal notranslate"><span class="pre">to_simd</span></code>, <code class="docutils literal notranslate"><span class="pre">to_non_simd</span></code> and the others) keep it. On the policies
+other than the vectorpack ones (<code class="docutils literal notranslate"><span class="pre">seq</span></code>, <code class="docutils literal notranslate"><span class="pre">par</span></code>, …) it decides whether the
+algorithms may take their vector kernels: only where the backend’s pack
+operations are fast
+(<code class="docutils literal notranslate"><span class="pre">datapar_backend_traits&lt;Backend&gt;::has_fast_pack_operations</span></code>), and only for
+the operations, iterators and value types an algorithm has a kernel for.</p>
+<p>The algorithms use the packs of the policy’s backend
+(<code class="docutils literal notranslate"><span class="pre">hpx::parallel::traits::policy_datapar_packs_t&lt;Policy&gt;</span></code>), in their loops as
+well as in the kernels of the individual algorithms, such as the searches,
+reductions and sorts. Which value types and iterators they can use packs for is
+the backend’s decision, too.</p>
+<p>A backend from outside HPX gives its tag a specialization of
+<code class="docutils literal notranslate"><span class="pre">hpx::parallel::traits::is_datapar_backend</span></code>, of
+<code class="docutils literal notranslate"><span class="pre">hpx::parallel::traits::datapar_backend_traits</span></code> and of
+<code class="docutils literal notranslate"><span class="pre">hpx::parallel::traits::backend_vector_pack_type</span></code>, which names its packs.</p>
 </section>
 </section>
 
@@ -1864,6 +1900,7 @@ from <code class="docutils literal notranslate"><span class="pre">hpx::execution
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describing-execution-policies-with-policy-traits">Describing execution policies with <code class="docutils literal notranslate"><span class="pre">policy_traits</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-datapar-backend-of-an-execution-policy">Choosing the datapar backend of an execution policy</a></li>
 </ul>
   </nav></div>
 

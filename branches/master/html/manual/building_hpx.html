@@ -2084,6 +2084,24 @@ algorithms are usually slower with it than with the <code class="docutils litera
 </dd></dl>
 
 <dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_BACKENDS">
+<span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_BACKENDS</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKENDS" title="Link to this definition">#</a></dt>
+<dd><p>A list of vectorization libraries to build the data-parallel algorithms for in addition to
+<a class="reference internal" href="#cmdoption-arg-HPX_WITH_DATAPAR_BACKEND"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND</span></code></a>, for instance
+<code class="docutils literal notranslate"><span class="pre">-DHPX_WITH_DATAPAR_BACKEND=STD_EXPERIMENTAL_SIMD</span> <span class="pre">&quot;-DHPX_WITH_DATAPAR_BACKENDS=EVE&quot;</span></code>. The default
+is empty. The policies use <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND</span></code> unless they name another backend:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">namespace</span><span class="w"> </span><span class="nn">ex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">hpx</span><span class="o">::</span><span class="nn">execution</span><span class="p">;</span>
+<span class="n">hpx</span><span class="o">::</span><span class="n">transform</span><span class="p">(</span><span class="n">ex</span><span class="o">::</span><span class="n">par_simd</span><span class="p">.</span><span class="n">with</span><span class="p">(</span><span class="n">ex</span><span class="o">::</span><span class="n">datapar_backend</span><span class="o">::</span><span class="n">eve</span><span class="p">),</span><span class="w"> </span><span class="p">...);</span>
+</pre></div>
+</div>
+<p>The names are <code class="docutils literal notranslate"><span class="pre">eve</span></code>, <code class="docutils literal notranslate"><span class="pre">std_simd</span></code>, <code class="docutils literal notranslate"><span class="pre">std_experimental_simd</span></code>, <code class="docutils literal notranslate"><span class="pre">sve</span></code>, <code class="docutils literal notranslate"><span class="pre">rvv</span></code> and <code class="docutils literal notranslate"><span class="pre">emulate</span></code>.
+Naming a backend <em>HPX</em> wasn’t built with is a compile error. Only one of
+<code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code>, <code class="docutils literal notranslate"><span class="pre">SVE</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV</span></code> and <code class="docutils literal notranslate"><span class="pre">EMULATE</span></code> can be used in a build,
+<code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND</span></code> included; <code class="docutils literal notranslate"><span class="pre">EVE</span></code> and <code class="docutils literal notranslate"><span class="pre">STD_SIMD</span></code> can be combined with each of them and
+with each other. <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND</span></code> can’t be <code class="docutils literal notranslate"><span class="pre">NONE</span></code> when this option is set.</p>
+</dd></dl>
+
+<dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_DATAPAR_ARCH">
 <span class="sig-name descname"><span class="pre">HPX_WITH_DATAPAR_ARCH</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH" title="Link to this definition">#</a></dt>
 <dd><p>Select the instruction set <em>HPX</em> and the code using it are compiled for, and with it the width
