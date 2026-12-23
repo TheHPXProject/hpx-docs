@@ -1969,6 +1969,14 @@ With <code class="docutils literal notranslate"><span class="pre">--report</span
 </section>
 <section id="the-areas">
 <span id="hpx-tune-areas"></span><h2>The areas<a class="headerlink" href="#the-areas" title="Link to this heading">#</a></h2>
+<p>The areas below are those of <em>HPX</em> itself. A module of another repository
+built with <em>HPX</em> can add an area of its own with the CMake function
+<code class="docutils literal notranslate"><span class="pre">hpx_add_tuner_area</span></code>: its sources register the area with
+<code class="docutils literal notranslate"><span class="pre">HPX_TUNE_REGISTER_AREA</span></code> (see <code class="docutils literal notranslate"><span class="pre">tools/tuners/area.hpp</span></code>) and are compiled
+into <code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code>, which offers it as any other area:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">hpx_add_tuner_area</span><span class="p">(</span><span class="s">tensix</span><span class="w"> </span><span class="s">SOURCES</span><span class="w"> </span><span class="s">tensix_area.cpp</span><span class="w"> </span><span class="s">HEADERS</span><span class="w"> </span><span class="s">tensix_area.hpp</span><span class="p">)</span>
+</pre></div>
+</div>
 <section id="the-idle-area-idle">
 <span id="hpx-tune-idle"></span><h3>The idle area (<code class="docutils literal notranslate"><span class="pre">--idle</span></code>)<a class="headerlink" href="#the-idle-area-idle" title="Link to this heading">#</a></h3>
 <p>The idle area tunes the settings of <a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-idle-backoff"><span class="std std-ref">Idle backoff</span></a>:</p>
