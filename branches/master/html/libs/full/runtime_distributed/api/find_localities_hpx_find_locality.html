@@ -1774,6 +1774,7 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx13find_localityEN10components14component_typeER10error_code"><code class="docutils literal notranslate"><span class="pre">find_locality()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx13find_localityERKNSt6stringER10error_code"><code class="docutils literal notranslate"><span class="pre">find_locality()</span></code></a></li>
 </ul>
             </nav>
         </div>
@@ -1787,7 +1788,7 @@ document.write(`
                   
   <section id="hpx-find-locality">
 <span id="modules-find-localities-hpx-find-locality-api"></span><h1>hpx::find_locality<a class="headerlink" href="#hpx-find-locality" title="Link to this heading">#</a></h1>
-<p>Defined in header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/10c8208ddafc2dac84ceabb76fa8ed9c70da8302/libs/full/include/include/hpx/runtime.hpp">hpx/runtime.hpp</a>.</p>
+<p>Defined in header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/84e15db00ed9aec0665ce74daacc7a520220af2d/libs/full/include/include/hpx/runtime.hpp">hpx/runtime.hpp</a>.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
 <em>HPX</em> API.</p>
 <dl class="cpp function">
@@ -1821,6 +1822,29 @@ document.write(`
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The global id representing an arbitrary locality currently available to this application which supports the creation of instances of the given component type. If no locality supporting the given component type is currently available, this function will return <em>hpx::invalid_id</em>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx13find_localityERKNSt6stringER10error_code">
+<span id="_CPPv3N3hpx13find_localityERKNSt6stringER10error_code"></span><span id="_CPPv2N3hpx13find_localityERKNSt6stringER10error_code"></span><span id="hpx::find_locality__ssCR.error_codeR"></span><span class="target" id="namespacehpx_1a5ac4fd1ad5f6af15aa07ba3362422d39"></span><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../naming_base/api/id_type_hpx_id_type.html#_CPPv4N3hpx7id_typeE" title="hpx::id_type"><span class="n"><span class="pre">id_type</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../../../../components/component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">find_locality</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">name</span></span>, <a class="reference internal" href="../../../core/errors/api/error_code_hpx_error_code.html#_CPPv4N3hpx10error_codeE" title="hpx::error_code"><span class="n"><span class="pre">error_code</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">ec</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../core/errors/api/exception_fwd.html#_CPPv4N3hpx6throwsE" title="hpx::throws"><span class="n"><span class="pre">throws</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx13find_localityERKNSt6stringER10error_code" title="Link to this definition">#</a><br /></dt>
+<dd><p>Return the global id of the locality with the given name. </p>
+<p>A locality can be given an explicit name when it is started, with the configuration setting hpx.locality_name (e.g. on the command line as &amp;#8212;hpx:ini=hpx.locality_name=model) or the environment variable HPX_LOCALITY_NAME. The name is registered before hpx_main runs. A name belongs to one locality at a time: a locality whose name is taken already doesn’t start. The name is free again once its locality has disconnected or is found lost, a locality that replaces it can take it.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><em><a class="reference internal" href="../../../core/runtime_local/api/get_locality_name_hpx_get_locality_name.html#namespacehpx_1af59b323d00d708f6f9faed64817f15f6"><span class="std std-ref">hpx::get_locality_name()</span></a></em>, <em>hpx::find_here()</em></p>
+</div>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – [in] The explicit name of the locality. </p></li>
+<li><p><strong>ec</strong> – [in,out] this represents the error status on exit, if this is pre-initialized to <em>hpx::throws</em> the function will throw on error instead.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The global id of the locality with the given name. If there is none, this function reports hpx::error::bad_parameter and returns <em>hpx::invalid_id</em>.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1873,6 +1897,7 @@ document.write(`
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx13find_localityEN10components14component_typeER10error_code"><code class="docutils literal notranslate"><span class="pre">find_locality()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx13find_localityERKNSt6stringER10error_code"><code class="docutils literal notranslate"><span class="pre">find_locality()</span></code></a></li>
 </ul>
   </nav></div>
 

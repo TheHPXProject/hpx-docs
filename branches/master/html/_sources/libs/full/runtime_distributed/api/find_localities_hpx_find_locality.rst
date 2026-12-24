@@ -19,5 +19,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 |hpx| API.
 
 
-.. doxygenfunction:: hpx::find_locality
+.. doxygenfunction:: hpx::find_locality(components::component_type type, error_code & ec)
+   :project: hpx
+.. doxygenfunction:: hpx::find_locality(std::string const & name, error_code & ec)
    :project: hpx

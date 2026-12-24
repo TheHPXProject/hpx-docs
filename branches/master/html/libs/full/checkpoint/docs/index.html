@@ -2060,10 +2060,13 @@ ids in their data, so they refer to each other as the saved ones did. It
 returns a <code class="docutils literal notranslate"><span class="pre">restored_ids</span></code>: <code class="docutils literal notranslate"><span class="pre">find(saved)</span></code> gives the new id of the component
 saved under the given id, and iterating over it gives all of them. Anything
 else the components refer to has to be given its id in this run, except the
-console: <code class="docutils literal notranslate"><span class="pre">bind_restored</span></code> takes a <code class="docutils literal notranslate"><span class="pre">restored_ids</span></code> as well, filled with
-<code class="docutils literal notranslate"><span class="pre">add(saved,</span> <span class="pre">now)</span></code>. Locality ids are numbered the same way in every run, so
-a saved reference to locality 1 can be given the id of locality 1 of this
-run:</p>
+console and the localities that have an explicit name: a saved reference to a
+locality started with <code class="docutils literal notranslate"><span class="pre">hpx.locality_name</span></code> (e.g.
+<code class="docutils literal notranslate"><span class="pre">--hpx:ini=hpx.locality_name=model</span></code>) stands for the locality with that name
+in this run, and the console for the console of this run. <code class="docutils literal notranslate"><span class="pre">bind_restored</span></code>
+takes a <code class="docutils literal notranslate"><span class="pre">restored_ids</span></code> as well, filled with <code class="docutils literal notranslate"><span class="pre">add(saved,</span> <span class="pre">now)</span></code>, which wins
+over a name. Without a name, a saved reference to locality 1 can be given, for
+example, the id of locality 1 of this run:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hpx</span><span class="o">::</span><span class="n">components</span><span class="o">::</span><span class="n">server</span><span class="o">::</span><span class="n">restored_ids</span><span class="w"> </span><span class="n">translations</span><span class="p">;</span>
 <span class="n">translations</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">naming</span><span class="o">::</span><span class="n">get_id_from_locality_id</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
 <span class="w">    </span><span class="n">hpx</span><span class="o">::</span><span class="n">find_all_localities</span><span class="p">()[</span><span class="mi">1</span><span class="p">]);</span>

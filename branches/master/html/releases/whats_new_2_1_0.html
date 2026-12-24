@@ -1775,6 +1775,7 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heap-algorithms">Heap algorithms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-in-other-repositories">Modules in other repositories</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-names-of-localities">Explicit names of localities</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plugins-of-an-application-s-own-kinds">Plugins of an application’s own kinds</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
@@ -1810,6 +1811,19 @@ repositories with additional modules that are built as a part of <em>HPX</em>, i
 parcelports. The script <code class="docutils literal notranslate"><span class="pre">libs/create_external_module_skeleton.py</span></code> generates the
 skeleton of such a module. See <a class="reference internal" href="../contributing/modules.html#external-modules"><span class="std std-ref">Modules in other repositories</span></a>.</p>
 </section>
+<section id="explicit-names-of-localities">
+<h2>Explicit names of localities<a class="headerlink" href="#explicit-names-of-localities" title="Link to this heading">#</a></h2>
+<p>A locality can be given an explicit name when it is started, with the
+configuration setting <code class="docutils literal notranslate"><span class="pre">hpx.locality_name</span></code> (e.g.
+<code class="docutils literal notranslate"><span class="pre">--hpx:ini=hpx.locality_name=model</span></code>) or the environment variable
+<code class="docutils literal notranslate"><span class="pre">HPX_LOCALITY_NAME</span></code> (<a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8859">Issue #8859</a>). The name is registered with AGAS on
+the root locality, as <code class="docutils literal notranslate"><span class="pre">/0/locality#&lt;name&gt;</span></code>, before <code class="docutils literal notranslate"><span class="pre">hpx_main</span></code> runs, also for
+localities that connect later. <code class="docutils literal notranslate"><span class="pre">hpx::find_locality(name)</span></code> returns the id of
+the locality with the given name, and <code class="docutils literal notranslate"><span class="pre">hpx::get_locality_name()</span></code> returns the
+name. A name belongs to one locality at a time: a locality whose name is taken
+doesn’t start. The name is free again once its locality has disconnected or is
+found lost, so that a locality replacing it can take it.</p>
+</section>
 <section id="checkpoints-of-a-component-storage">
 <h2>Checkpoints of a component storage<a class="headerlink" href="#checkpoints-of-a-component-storage" title="Link to this heading">#</a></h2>
 <p>A <code class="docutils literal notranslate"><span class="pre">hpx::components::component_storage</span></code> can be saved with
@@ -1818,9 +1832,11 @@ skeleton of such a module. See <a class="reference internal" href="../contributi
 (<a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8858">Issue #8858</a>). Components that the stored ones refer to are saved with
 it and go on living, if they can be saved: migratable components with a
 serialization function that don’t opt out (another <code class="docutils literal notranslate"><span class="pre">component_storage</span></code> does,
-see <code class="docutils literal notranslate"><span class="pre">traits::component_supports_checkpoint</span></code>). Other references, including
-those to localities other than the console, are listed in the checkpoint;
-<code class="docutils literal notranslate"><span class="pre">bind_restored</span></code> needs a translation for each of them.
+see <code class="docutils literal notranslate"><span class="pre">traits::component_supports_checkpoint</span></code>). Other references are listed
+in the checkpoint; <code class="docutils literal notranslate"><span class="pre">bind_restored</span></code> needs a translation for each of them,
+except for the console and for localities with an explicit name
+(<code class="docutils literal notranslate"><span class="pre">hpx.locality_name</span></code>), which stand for the locality with the same name in
+the restoring run.
 <code class="docutils literal notranslate"><span class="pre">component_storage::bind_restored</span></code> gives the restored components new ids and
 makes them refer to each other as before.
 <code class="docutils literal notranslate"><span class="pre">hpx::components::migrate_from_storage</span></code> without a template argument re-creates
@@ -2210,6 +2226,7 @@ waiters, among them the failure detector’s (<a class="reference external" href
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heap-algorithms">Heap algorithms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-in-other-repositories">Modules in other repositories</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-names-of-localities">Explicit names of localities</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plugins-of-an-application-s-own-kinds">Plugins of an application’s own kinds</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>

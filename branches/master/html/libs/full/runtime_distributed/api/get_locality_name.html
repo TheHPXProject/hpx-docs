@@ -1813,7 +1813,7 @@ document.write(`
 <dd class="field-odd"><p><strong>id</strong> – [in] The global id of the locality for which the name should be retrieved</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>This function returns the name for the locality of the given id. The name is retrieved from the underlying networking layer and may be different for different parcel ports.</p>
+<dd class="field-even"><p>This function returns the name for the locality of the given id: the explicit name it was given (hpx.locality_name), which AGAS knows also if the locality can’t be reached. Otherwise the locality is asked for its name, see <em><a class="reference internal" href="#get__locality__name_8hpp_1aeab768c20bd4ce7ea0b521a9b8cd92fa"><span class="std std-ref">get_locality_name()</span></a></em>.</p>
 </dd>
 </dl>
 </dd></dl>
