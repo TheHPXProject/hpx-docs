@@ -3397,7 +3397,10 @@ on the compile time preprocessor constant
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.array_optimization</span></code></p></td>
 <td><p>This property defines whether this <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> is allowed to utilize
 array optimizations during serialization of <a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">parcel</span></a> data. The default is
-<code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></td>
+<code class="docutils literal notranslate"><span class="pre">1</span></code>. If <em>HPX</em> was configured with
+<code class="docutils literal notranslate"><span class="pre">HPX_SERIALIZATION_WITH_ALL_TYPES_ARE_BITWISE_SERIALIZABLE=ON</span></code>, array
+optimizations can’t be disabled; a value of <code class="docutils literal notranslate"><span class="pre">0</span></code> disables the zero copy
+optimizations only.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.zero_copy_optimization</span></code></p></td>
 <td><p>This property defines whether this <a class="reference internal" href="../terminology.html#term-Locality"><span class="xref std std-term">locality</span></a> is allowed to utilize
