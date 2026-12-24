@@ -1794,6 +1794,10 @@ return pages for a long time,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">allocate(layout)</span></code>: the zeroed memory for the mailbox, freed by the
 destructor, and <code class="docutils literal notranslate"><span class="pre">scratch_bytes(num_pes)</span></code>: additional space the parcelport
 needs at its beginning,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">private_tx</span></code> (optional, <code class="docutils literal notranslate"><span class="pre">false</span></code> if missing): <code class="docutils literal notranslate"><span class="pre">true</span></code> if the transport
+can send from memory the other localities can’t reach. The pages a message
+is staged in are then kept in ordinary memory instead of in the mailbox,
+which is half as large then,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">batch</span></code>: sends up to <code class="docutils literal notranslate"><span class="pre">max_pages</span></code> pages (<code class="docutils literal notranslate"><span class="pre">put_page</span></code>), then the new value
 of the counter, which must not arrive before the pages (<code class="docutils literal notranslate"><span class="pre">publish</span></code>),</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">send_ready(dst)</span></code>: false while the pages of the last batch are still needed,</p></li>

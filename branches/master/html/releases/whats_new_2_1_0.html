@@ -2040,6 +2040,14 @@ for a peer that is already joined returns that same value without asking
 the peer, while <code class="docutils literal notranslate"><span class="pre">query_state(locality,</span> <span class="pre">locality)</span></code> asks the locality for
 its current state. The locality can still move on to a newer epoch before
 the dispatch arrives, in which case the dispatch is fenced.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx::any_cast&lt;T&gt;</span></code> of a <code class="docutils literal notranslate"><span class="pre">const</span></code> <code class="docutils literal notranslate"><span class="pre">any</span></code> now returns a <code class="docutils literal notranslate"><span class="pre">T</span></code> by value, as
+<code class="docutils literal notranslate"><span class="pre">std::any_cast</span></code> does, instead of a reference into the <code class="docutils literal notranslate"><span class="pre">any</span></code>, which
+dangled once a temporary <code class="docutils literal notranslate"><span class="pre">any</span></code> was destroyed. Use
+<code class="docutils literal notranslate"><span class="pre">hpx::any_cast&lt;T</span> <span class="pre">const&amp;&gt;</span></code> to get a reference to the stored value. A new
+overload for an rvalue <code class="docutils literal notranslate"><span class="pre">any</span></code> moves the value out instead of copying it.
+Binding the result to a non-<code class="docutils literal notranslate"><span class="pre">const</span></code> reference or casting to a move-only
+<code class="docutils literal notranslate"><span class="pre">T</span></code> from a <code class="docutils literal notranslate"><span class="pre">const</span></code> <code class="docutils literal notranslate"><span class="pre">any</span></code> no longer compiles, and
+<code class="docutils literal notranslate"><span class="pre">auto</span> <span class="pre">const&amp;</span> <span class="pre">x</span> <span class="pre">=</span> <span class="pre">hpx::any_cast&lt;T&gt;(a)</span></code> now refers to a copy.</p></li>
 </ul>
 </section>
 <section id="process-launch">
