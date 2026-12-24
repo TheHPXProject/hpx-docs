@@ -2037,7 +2037,8 @@ given more than once. The default is <code class="docutils literal notranslate">
 <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code> has a tuner; without one it gets the
 tuner the runtime gives it (<code class="docutils literal notranslate"><span class="pre">HPX_SCHEDULER_TUNER</span></code>, else
 <code class="docutils literal notranslate"><span class="pre">static</span></code>), so that its section is the one its pools read. A tuner
-for another scheduler is an error.</p></td>
+for another scheduler, or <code class="docutils literal notranslate"><span class="pre">none</span></code> for <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code>,
+is an error.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--pool-size</span></code>, <code class="docutils literal notranslate"><span class="pre">-p</span></code></p></td>
 <td><p>A pool size in worker threads to measure the cap for; may be given
@@ -2061,7 +2062,9 @@ writes the cap without that check.</p></td>
 <p>The check of the idle area starts, for each scheduler and tuner of the file, a
 child process with two pools, one of a pool size that has a section of its own
 in the file (if there is one) and one of a size that has none. Each pool’s
-settings have to be those of the section the runtime takes for it.</p>
+settings have to be those of the section the runtime takes for it. Rows no
+built-in tuner reads, such as <code class="docutils literal notranslate"><span class="pre">none</span></code> under <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code> or a
+tuner under another scheduler, are reported as not checked.</p>
 </section>
 <section id="the-chunk-area-chunk">
 <span id="hpx-tune-chunk"></span><h3>The chunk area (<code class="docutils literal notranslate"><span class="pre">--chunk</span></code>)<a class="headerlink" href="#the-chunk-area-chunk" title="Link to this heading">#</a></h3>

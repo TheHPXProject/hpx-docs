@@ -34,3 +34,5 @@ See also:
    :project: hpx
 .. doxygenfunction:: hpx::any_cast(util::basic_any< IArch, OArch, Char, Copyable > const & operand)
    :project: hpx
+.. doxygenfunction:: hpx::any_cast(util::basic_any< IArch, OArch, Char, Copyable > && operand)
+   :project: hpx

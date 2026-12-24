@@ -1822,8 +1822,11 @@ see <code class="docutils literal notranslate"><span class="pre">traits::compone
 those to localities other than the console, are listed in the checkpoint;
 <code class="docutils literal notranslate"><span class="pre">bind_restored</span></code> needs a translation for each of them.
 <code class="docutils literal notranslate"><span class="pre">component_storage::bind_restored</span></code> gives the restored components new ids and
-makes them refer to each other as before. A storage can be migrated itself,
-with the components stored in it.</p>
+makes them refer to each other as before.
+<code class="docutils literal notranslate"><span class="pre">hpx::components::migrate_from_storage</span></code> without a template argument re-creates
+a stored component without knowing its type: each type that can be saved
+registers a loader next to its saver (see <code class="docutils literal notranslate"><span class="pre">hpx::components::loader</span></code>). A
+storage can be migrated itself, with the components stored in it.</p>
 <p><code class="docutils literal notranslate"><span class="pre">hpx::util::save_checkpoint</span></code> saves the component of a client from any
 locality: its state is taken on the locality where it lives (<code class="docutils literal notranslate"><span class="pre">get_ptr</span></code> works
 only there) and sent back if that’s another one, which needs the component to
@@ -2037,6 +2040,14 @@ for a peer that is already joined returns that same value without asking
 the peer, while <code class="docutils literal notranslate"><span class="pre">query_state(locality,</span> <span class="pre">locality)</span></code> asks the locality for
 its current state. The locality can still move on to a newer epoch before
 the dispatch arrives, in which case the dispatch is fenced.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx::any_cast&lt;T&gt;</span></code> of a <code class="docutils literal notranslate"><span class="pre">const</span></code> <code class="docutils literal notranslate"><span class="pre">any</span></code> now returns a <code class="docutils literal notranslate"><span class="pre">T</span></code> by value, as
+<code class="docutils literal notranslate"><span class="pre">std::any_cast</span></code> does, instead of a reference into the <code class="docutils literal notranslate"><span class="pre">any</span></code>, which
+dangled once a temporary <code class="docutils literal notranslate"><span class="pre">any</span></code> was destroyed. Use
+<code class="docutils literal notranslate"><span class="pre">hpx::any_cast&lt;T</span> <span class="pre">const&amp;&gt;</span></code> to get a reference to the stored value. A new
+overload for an rvalue <code class="docutils literal notranslate"><span class="pre">any</span></code> moves the value out instead of copying it.
+Binding the result to a non-<code class="docutils literal notranslate"><span class="pre">const</span></code> reference or casting to a move-only
+<code class="docutils literal notranslate"><span class="pre">T</span></code> from a <code class="docutils literal notranslate"><span class="pre">const</span></code> <code class="docutils literal notranslate"><span class="pre">any</span></code> no longer compiles, and
+<code class="docutils literal notranslate"><span class="pre">auto</span> <span class="pre">const&amp;</span> <span class="pre">x</span> <span class="pre">=</span> <span class="pre">hpx::any_cast&lt;T&gt;(a)</span></code> now refers to a copy.</p></li>
 </ul>
 </section>
 <section id="process-launch">
