@@ -1969,10 +1969,12 @@ looks divided by the number of staged tasks are needed, finding none starts
 over), and the thief that completes the count steals a single task, ignoring
 the minimum. A worker that was just woken up because new work arrived (see
 <a class="reference internal" href="#thread-scheduler-idle-backoff"><span class="std std-ref">Idle backoff</span></a>) ignores the minimum for its first steal.
-<code class="docutils literal notranslate"><span class="pre">hpx.thread_queue.min_tasks_to_steal_staged</span></code> (0) always applies. The local
-and shared priority schedulers steal staged tasks right away; the
-work-requesting schedulers do not steal staged tasks (see
-<a class="reference internal" href="#thread-scheduler-matrix"><span class="std std-ref">Which scheduler uses which setting</span></a>).</p>
+<code class="docutils literal notranslate"><span class="pre">hpx.thread_queue.min_tasks_to_steal_staged</span></code> (0) always applies. With the
+local scheduler and stealing enabled, idle workers can steal staged tasks
+once their idle loop count exceeds half of <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_loop_count</span></code>.
+Fast idle mode allows them to try right away. The shared priority scheduler
+steals staged tasks right away, and the work-requesting schedulers do not
+steal staged tasks (see <a class="reference internal" href="#thread-scheduler-matrix"><span class="std std-ref">Which scheduler uses which setting</span></a>).</p>
 <p><code class="docutils literal notranslate"><span class="pre">hpx.thread_queue.min_tasks_to_steal_staged</span></code> only applies to stealing; a
 worker always converts its own staged tasks.</p>
 </section>
@@ -2219,8 +2221,7 @@ suspending and resuming worker threads of a pool.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enable_stealing</span></code> (<code class="docutils literal notranslate"><span class="pre">0x20</span></code>)</p></td>
 <td><p>on</p></td>
-<td><p>Idle workers steal work from other workers (the local scheduler always
-steals).</p></td>
+<td><p>Idle workers steal work from other workers.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable_stealing_numa</span></code> (<code class="docutils literal notranslate"><span class="pre">0x40</span></code>)</p></td>
 <td><p>on</p></td>
@@ -2283,7 +2284,8 @@ parcelports for their own thread pools).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">idle_loop_count_steal_staged</span></code>, <code class="docutils literal notranslate"><span class="pre">min_tasks_to_steal_staged_early</span></code></p></td>
 <td><p>yes</p></td>
-<td><p>no (steals staged tasks right away)</p></td>
+<td><p>no (uses half of <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_loop_count</span></code> as the threshold, or
+tries immediately in fast idle mode)</p></td>
 <td><p>no (does not steal staged tasks)</p></td>
 <td><p>no</p></td>
 <td><p>no</p></td>

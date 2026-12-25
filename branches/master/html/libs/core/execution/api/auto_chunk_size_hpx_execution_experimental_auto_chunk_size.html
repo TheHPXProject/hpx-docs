@@ -1787,13 +1787,17 @@ document.write(`
                   
   <section id="hpx-execution-experimental-auto-chunk-size">
 <span id="modules-auto-chunk-size-hpx-execution-experimental-auto-chunk-size-api"></span><h1>hpx::execution::experimental::auto_chunk_size<a class="headerlink" href="#hpx-execution-experimental-auto-chunk-size" title="Link to this heading">#</a></h1>
-<p>Defined in header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/7b06202cb4e1b0adbf22ba8914e6aea2304dc711/libs/core/include_local/include/hpx/execution.hpp">hpx/execution.hpp</a>.</p>
+<p>Defined in header <a class="reference external" href="http://github.com/TheHPXProject/hpx/blob/7d12f6e7b61e2c19cba30f76d90443ddd5a98a7b/libs/core/include_local/include/hpx/execution.hpp">hpx/execution.hpp</a>.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
 <em>HPX</em> API.</p>
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx9execution12experimental15auto_chunk_sizeE">
 <span id="_CPPv3N3hpx9execution12experimental15auto_chunk_sizeE"></span><span id="_CPPv2N3hpx9execution12experimental15auto_chunk_sizeE"></span><span id="hpx::execution::experimental::auto_chunk_size"></span><span class="target" id="structhpx_1_1execution_1_1experimental_1_1auto__chunk__size"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">auto_chunk_size</span></span></span><a class="headerlink" href="#_CPPv4N3hpx9execution12experimental15auto_chunk_sizeE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Loop iterations are divided into pieces and then assigned to threads. The number of loop iterations combined is determined based on measurements of how long the execution of 1% of the overall number of iterations takes. This executor parameters type makes sure that as many loop iterations are combined as necessary to run for the amount of time specified. </p>
+<dd><p>Loop iterations are divided into pieces and then assigned to threads. The number of loop iterations combined is determined based on measurements of how long the execution of 1% of the overall number of iterations takes. This executor parameters type makes sure that as many loop iterations are combined as necessary to run for the amount of time specified.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><em><a class="reference internal" href="../../algorithms/api/algorithms_merge_hpx_merge.html#namespacehpx_1a5a0a7497526dc5848bce0d4da5db87ae"><span class="std std-ref">hpx::merge</span></a></em> doesn’t measure the iterations: it calculates the chunk size from the number of cores (at most one chunk per core), and the times given to the constructor have no effect. </p>
+</div>
 </dd></dl>
 
 </section>
