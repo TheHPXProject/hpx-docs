@@ -52,7 +52,7 @@
     <link rel="prev" title="Getting HPX" href="getting_hpx.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 24, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
   </head>
   
   
@@ -2144,6 +2144,22 @@ a register.</p>
 </dd></dl>
 
 <dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_JCC_ERRATUM_MITIGATION">
+<span class="sig-name descname"><span class="pre">HPX_WITH_JCC_ERRATUM_MITIGATION</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_JCC_ERRATUM_MITIGATION" title="Link to this definition">#</a></dt>
+<dd><p>Work around the Intel JCC erratum (default <code class="docutils literal notranslate"><span class="pre">OFF</span></code>, x86 only). With the microcode update for
+it, processors derived from Skylake (Skylake to Cascade Lake, Comet Lake) don’t keep a 32-byte
+block of code in the decoded instruction cache if a jump crosses its end or ends on it. A loop
+with such a jump runs from the legacy decoders, which can make it much slower, so the speed of
+tight loops then depends on where the compiler happens to place their jumps. The option pads
+the jumps off these boundaries: <code class="docutils literal notranslate"><span class="pre">-Wa,-mbranches-within-32B-boundaries</span></code> with GCC (binutils
+2.34 or later), <code class="docutils literal notranslate"><span class="pre">-mbranches-within-32B-boundaries</span></code> with Clang, <code class="docutils literal notranslate"><span class="pre">/QIntel-jcc-erratum</span></code> with
+MSVC. If the compiler doesn’t take the flag, configuring warns and builds without it. The
+flag is public: most of <em>HPX</em>’s code (its algorithms, for instance) is compiled as part of the
+applications, so targets linking to <em>HPX</em> are compiled with it as well. The padding makes the
+code a little larger; other processors don’t gain from it.</p>
+</dd></dl>
+
+<dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-HPX_WITH_EXAMPLES">
 <span class="sig-name descname"><span class="pre">HPX_WITH_EXAMPLES</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-HPX_WITH_EXAMPLES" title="Link to this definition">#</a></dt>
 <dd><p>Build examples.</p>
@@ -2568,7 +2584,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 24, 2026.
+  Last updated on Dec 25, 2026.
   <br/>
 </p>
   </div>

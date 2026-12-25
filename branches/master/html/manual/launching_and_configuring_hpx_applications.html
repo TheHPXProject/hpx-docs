@@ -52,7 +52,7 @@
     <link rel="prev" title="Starting the HPX runtime" href="starting_the_hpx_runtime.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 24, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
   </head>
   
   
@@ -2010,6 +2010,7 @@ loaded from.</p></td>
 <span class="na">huge_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_HUGE_STACK_SIZE:&lt;hpx_huge_stack_size&gt;}</span>
 <span class="na">use_guard_pages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_THREAD_GUARD_PAGE:1}</span>
 <span class="na">unbind_on_reset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_STACKS_UNBIND_ON_RESET:1}</span>
+<span class="na">keep_resident</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_STACKS_KEEP_RESIDENT:0}</span>
 </pre></div>
 </div>
 <div class="pst-scrollable-table-container"><table class="table" id="ini-hpx">
@@ -2325,10 +2326,25 @@ process. On Linux, <code class="docutils literal notranslate"><span class="pre">
 pages on next touch. FreeBSD’s <code class="docutils literal notranslate"><span class="pre">MADV_DONTNEED</span></code> only lowers page
 priority and does <strong>not</strong> scrub residual stack data; <code class="docutils literal notranslate"><span class="pre">MADV_FREE</span></code> is
 not a substitute for that guarantee either. Even on Linux, mode <code class="docutils literal notranslate"><span class="pre">2</span></code>
-does not sanitize the entire stack: the top page is excluded, a clean
+does not sanitize the entire stack: the resident part (see
+<code class="docutils literal notranslate"><span class="pre">hpx.stacks.keep_resident</span></code>) is excluded, a clean
 watermark skips advice, and failed advice leaves old contents in place
 for reuse. Do not rely on any stack recycling mode to scrub secrets;
 clear sensitive data explicitly before its lifetime ends.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.keep_resident</span></code></p></td>
+<td><p>The number of bytes at the top of a recycled stack that are never
+advised by <code class="docutils literal notranslate"><span class="pre">hpx.stacks.unbind_on_reset</span></code>, rounded up to whole pages.
+The default, <code class="docutils literal notranslate"><span class="pre">0</span></code>, keeps one page. The check that decides whether a
+stack is advised at all looks at the bottom of this part: a thread
+that stays within it costs nothing when it is recycled, and for a
+deeper thread only the pages below it are advised. Each stack in the
+thread pools keeps at least this part resident (this value rounded up
+to whole pages, at least one page); other pages can stay resident as
+well, for instance with <code class="docutils literal notranslate"><span class="pre">MADV_FREE</span></code> until the kernel reclaims them.
+Negative values are treated as <code class="docutils literal notranslate"><span class="pre">0</span></code>.
+Larger values help where <code class="docutils literal notranslate"><span class="pre">madvise</span></code> and the page faults after it are
+expensive (some RISC-V systems, for instance).</p></td>
 </tr>
 </tbody>
 </table>
@@ -3334,7 +3350,7 @@ sections, one for each component.</p>
 <span class="na">zero_copy_optimization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_ZERO_COPY_OPTIMIZATION:$[hpx.parcel.array_optimization]}</span>
 <span class="na">zero_copy_receive_optimization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_ZERO_COPY_RECEIVE_OPTIMIZATION:$[hpx.parcel.array_optimization]}</span>
 <span class="na">async_serialization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_ASYNC_SERIALIZATION:1}</span>
-<span class="na">fast_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_FAST_PATH:0}</span>
+<span class="na">fast_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_FAST_PATH:-1}</span>
 <span class="na">message_handlers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_MESSAGE_HANDLERS:0}</span>
 <span class="na">device_conduit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_DEVICE_CONDUIT:auto}</span>
 <span class="na">conduit_host_chunks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_PARCEL_CONDUIT_HOST_CHUNKS:1}</span>
@@ -3480,11 +3496,13 @@ other nodes. The default is <code class="docutils literal notranslate"><span cla
 a machine (see <a class="reference internal" href="tuning_hpx_for_a_machine.html#hpx-tune-parcel"><span class="std std-ref">The parcel area (--parcel)</span></a>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.fast_path</span></code></p></td>
-<td><p>This property defines whether a parcelport that sends parcels
-immediately (MPI, LCI or LCW with <code class="docutils literal notranslate"><span class="pre">sendimm=1</span></code> in its section)
-encodes a <a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">parcel</span></a> in one pass, without the preprocessing pass,
-if the destination can take the parcel now and the parcel has no
-serialization filter.
+<td><p>This property defines which parcels a parcelport that sends parcels
+immediately (MPI with <code class="docutils literal notranslate"><span class="pre">sendimm=1</span></code> in its section, LCI, LCW, GASNet,
+OpenSHMEM) encodes in one pass, without the preprocessing pass, if the
+destination can take the <a class="reference internal" href="../terminology.html#term-Parcel"><span class="xref std std-term">parcel</span></a> now and the parcel has no
+serialization filter: <code class="docutils literal notranslate"><span class="pre">-1</span></code> those whose arguments need no
+preprocessing pass (<code class="docutils literal notranslate"><span class="pre">hpx::traits::needs_preprocessing</span></code>), <code class="docutils literal notranslate"><span class="pre">1</span></code>
+every parcel, <code class="docutils literal notranslate"><span class="pre">0</span></code> none (every parcel takes both passes).
 A parcel with a value that needs the preprocessing pass (a managed
 <code class="docutils literal notranslate"><span class="pre">id_type</span></code>, a future or <code class="docutils literal notranslate"><span class="pre">task_group</span></code> that is not ready, data the
 device conduit (<code class="docutils literal notranslate"><span class="pre">hpx.parcel.device_conduit</span></code>) moves to the
@@ -3494,7 +3512,7 @@ and takes the usual path; the work of the stopped encode is lost. A
 save function of a user type that relies on the preprocessing pass
 must call <code class="docutils literal notranslate"><span class="pre">ar.defer_to_preprocessing()</span></code> before any side effect and,
 if it returns <code class="docutils literal notranslate"><span class="pre">true</span></code>, return without saving anything.
-The default is <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></td>
+The default is <code class="docutils literal notranslate"><span class="pre">-1</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.parcel.message_handlers</span></code></p></td>
 <td><p>This property defines whether message handlers are loaded. The default is
@@ -5525,7 +5543,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 24, 2026.
+  Last updated on Dec 25, 2026.
   <br/>
 </p>
   </div>

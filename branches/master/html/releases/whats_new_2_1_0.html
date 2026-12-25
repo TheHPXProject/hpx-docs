@@ -52,7 +52,7 @@
     <link rel="prev" title="Releases" href="../releases.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 24, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
   </head>
   
   
@@ -1778,6 +1778,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-names-of-localities">Explicit names of localities</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plugins-of-an-application-s-own-kinds">Plugins of an application’s own kinds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resident-part-of-recycled-stacks">Resident part of recycled stacks</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agas">AGAS</a></li>
@@ -1874,6 +1875,17 @@ registered with the same macros as the kinds of plugins <em>HPX</em> knows, such
 binary filters. <code class="docutils literal notranslate"><span class="pre">Factory</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">hpx::plugins::plugin_factory_base</span></code>;
 a plugin that isn’t loaded, is disabled, or whose factory isn’t a <code class="docutils literal notranslate"><span class="pre">Factory</span></code>
 is reported as <code class="docutils literal notranslate"><span class="pre">hpx::error::bad_plugin_type</span></code>.</p>
+</section>
+<section id="resident-part-of-recycled-stacks">
+<h2>Resident part of recycled stacks<a class="headerlink" href="#resident-part-of-recycled-stacks" title="Link to this heading">#</a></h2>
+<p>The new configuration setting <code class="docutils literal notranslate"><span class="pre">hpx.stacks.keep_resident</span></code> (environment
+variable <code class="docutils literal notranslate"><span class="pre">HPX_STACKS_KEEP_RESIDENT</span></code>) gives the number of bytes at the top of
+a recycled thread stack that <code class="docutils literal notranslate"><span class="pre">hpx.stacks.unbind_on_reset</span></code> never advises. The
+check that decides whether a stack is advised at all moves to the bottom of
+that part: a thread that stays within it costs nothing when it is recycled,
+and for a deeper thread only the pages below it are advised. The default,
+<code class="docutils literal notranslate"><span class="pre">0</span></code>, keeps one page, as before. Larger values help where <code class="docutils literal notranslate"><span class="pre">madvise</span></code> and the
+page faults after it are expensive.</p>
 </section>
 <section id="breaking-changes">
 <h2>Breaking changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">#</a></h2>
@@ -2229,6 +2241,7 @@ waiters, among them the failure detector’s (<a class="reference external" href
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-names-of-localities">Explicit names of localities</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plugins-of-an-application-s-own-kinds">Plugins of an application’s own kinds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resident-part-of-recycled-stacks">Resident part of recycled stacks</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agas">AGAS</a></li>
@@ -2267,7 +2280,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 24, 2026.
+  Last updated on Dec 25, 2026.
   <br/>
 </p>
   </div>
