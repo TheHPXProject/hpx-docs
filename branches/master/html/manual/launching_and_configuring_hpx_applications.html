@@ -2010,7 +2010,6 @@ loaded from.</p></td>
 <span class="na">huge_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_HUGE_STACK_SIZE:&lt;hpx_huge_stack_size&gt;}</span>
 <span class="na">use_guard_pages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_THREAD_GUARD_PAGE:1}</span>
 <span class="na">unbind_on_reset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_STACKS_UNBIND_ON_RESET:1}</span>
-<span class="na">keep_resident</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_STACKS_KEEP_RESIDENT:0}</span>
 </pre></div>
 </div>
 <div class="pst-scrollable-table-container"><table class="table" id="ini-hpx">
@@ -2326,25 +2325,10 @@ process. On Linux, <code class="docutils literal notranslate"><span class="pre">
 pages on next touch. FreeBSD’s <code class="docutils literal notranslate"><span class="pre">MADV_DONTNEED</span></code> only lowers page
 priority and does <strong>not</strong> scrub residual stack data; <code class="docutils literal notranslate"><span class="pre">MADV_FREE</span></code> is
 not a substitute for that guarantee either. Even on Linux, mode <code class="docutils literal notranslate"><span class="pre">2</span></code>
-does not sanitize the entire stack: the resident part (see
-<code class="docutils literal notranslate"><span class="pre">hpx.stacks.keep_resident</span></code>) is excluded, a clean
+does not sanitize the entire stack: the top page is excluded, a clean
 watermark skips advice, and failed advice leaves old contents in place
 for reuse. Do not rely on any stack recycling mode to scrub secrets;
 clear sensitive data explicitly before its lifetime ends.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.keep_resident</span></code></p></td>
-<td><p>The number of bytes at the top of a recycled stack that are never
-advised by <code class="docutils literal notranslate"><span class="pre">hpx.stacks.unbind_on_reset</span></code>, rounded up to whole pages.
-The default, <code class="docutils literal notranslate"><span class="pre">0</span></code>, keeps one page. The check that decides whether a
-stack is advised at all looks at the bottom of this part: a thread
-that stays within it costs nothing when it is recycled, and for a
-deeper thread only the pages below it are advised. Each stack in the
-thread pools keeps at least this part resident (this value rounded up
-to whole pages, at least one page); other pages can stay resident as
-well, for instance with <code class="docutils literal notranslate"><span class="pre">MADV_FREE</span></code> until the kernel reclaims them.
-Negative values are treated as <code class="docutils literal notranslate"><span class="pre">0</span></code>.
-Larger values help where <code class="docutils literal notranslate"><span class="pre">madvise</span></code> and the page faults after it are
-expensive (some RISC-V systems, for instance).</p></td>
 </tr>
 </tbody>
 </table>
