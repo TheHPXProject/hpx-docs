@@ -1895,6 +1895,15 @@ the <em>HPX</em> core library, also when <em>HPX</em> is built as shared librari
 (<code class="docutils literal notranslate"><span class="pre">TRACY_VERBOSE</span></code>). If your project already defines a <code class="docutils literal notranslate"><span class="pre">tracy::tracy</span></code> target
 before <em>HPX</em> is configured, <em>HPX</em> uses that target and does not apply the
 settings above.</p>
+<p>A build-tree package or static <em>HPX</em> installation may export a
+<code class="docutils literal notranslate"><span class="pre">tracy::tracy</span></code> wrapper target. If a consumer supplies its own target with
+that name, define it before calling
+<code class="docutils literal notranslate"><span class="pre">find_package(HPX)</span></code> so the package uses the consumer’s target. For static
+<em>HPX</em>, a consumer-supplied target must transitively link the Tracy client
+library, whether <em>HPX</em> is used from its build tree or an installation. When
+<em>HPX</em> was built with a pre-existing <code class="docutils literal notranslate"><span class="pre">tracy::tracy</span></code> target, it does not export
+that target. Consumers of its build tree (shared or static), and consumers of
+its static installation, must define the target before <code class="docutils literal notranslate"><span class="pre">find_package(HPX)</span></code>.</p>
 <p>On Windows, <em>HPX</em> sets <code class="docutils literal notranslate"><span class="pre">TRACY_DBGHELP_LOCK=HpxDbgHelp</span></code> on the Tracy client,
 so DbgHelp calls from Tracy and from the symbol lookup in <em>HPX</em> share a single
 mutex.</p>
