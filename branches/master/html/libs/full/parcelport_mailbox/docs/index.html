@@ -1798,16 +1798,6 @@ needs at its beginning,</p></li>
 can send from memory the other localities can’t reach. The pages a message
 is staged in are then kept in ordinary memory instead of in the mailbox,
 which is half as large then,</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">direct_tx</span></code> (optional, <code class="docutils literal notranslate"><span class="pre">false</span></code> if missing): <code class="docutils literal notranslate"><span class="pre">true</span></code> if the transport
-can write aligned words from any memory into a page. Its <code class="docutils literal notranslate"><span class="pre">batch</span></code> then has
-<code class="docutils literal notranslate"><span class="pre">put_words(k,</span> <span class="pre">to,</span> <span class="pre">words,</span> <span class="pre">n)</span></code> instead of <code class="docutils literal notranslate"><span class="pre">put_page</span></code>: it writes <code class="docutils literal notranslate"><span class="pre">n</span></code>
-words to the address <code class="docutils literal notranslate"><span class="pre">to</span></code> in page <code class="docutils literal notranslate"><span class="pre">k</span></code> and has read them when it
-returns. The pages aren’t staged, there is no copy of a message into staging
-pages, and no staging pages at all. <code class="docutils literal notranslate"><span class="pre">put_page_words</span></code>
-(<code class="docutils literal notranslate"><span class="pre">message_page.hpp</span></code>) writes a page from the pieces of a message in one
-pass, computing the checksum on the way: long aligned runs are written where
-they are, short ones are gathered first, and a page that fits into the
-gathering buffer, 4 KB, is one call of <code class="docutils literal notranslate"><span class="pre">put_words</span></code>,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">batch</span></code>: sends up to <code class="docutils literal notranslate"><span class="pre">max_pages</span></code> pages (<code class="docutils literal notranslate"><span class="pre">put_page</span></code>), then the new value
 of the counter, which must not arrive before the pages (<code class="docutils literal notranslate"><span class="pre">publish</span></code>),</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">send_ready(dst)</span></code>: false while the pages of the last batch are still needed,</p></li>
