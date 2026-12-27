@@ -502,6 +502,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../full/components_base/api/managed_component_base.html">hpx/components_base/server/managed_component_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../full/components_base/api/migration_support.html">hpx/components_base/server/migration_support.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../full/components_base/api/fixed_component_base.html">hpx/components_base/server/fixed_component_base.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../full/components_base/api/component_registers_itself.html">hpx/components_base/traits/component_registers_itself.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../full/components_base/api/component_registered_elsewhere.html">hpx/components_base/traits/component_registered_elsewhere.hpp</a></li>
 </ul>
 </details></li>
@@ -585,6 +586,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../full/runtime_components/api/create_component_helpers.html">hpx/runtime_components/create_component_helpers.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../full/runtime_components/api/reflect_client.html">hpx/runtime_components/reflect_client.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../full/runtime_components/api/macros.html">hpx/runtime_components/macros.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../full/runtime_components/api/component_registrar.html">hpx/runtime_components/component_registrar.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../full/runtime_components/api/components_fwd.html">hpx/runtime_components/components_fwd.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../full/runtime_components/api/new_hpx_new.html">hpx::new_</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../full/runtime_components/api/new_local_new.html">local_new</a></li>
@@ -1841,7 +1843,11 @@ document.write(`
 <span id="_CPPv3N3hpx4util15io_service_poolE"></span><span id="_CPPv2N3hpx4util15io_service_poolE"></span><span id="hpx::util::io_service_pool"></span><span class="target" id="classhpx_1_1util_1_1io__service__pool"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">io_service_pool</span></span></span><a class="headerlink" href="#_CPPv4N3hpx4util15io_service_poolE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
 <em>#include &lt;<a class="reference internal" href="#io-service-pool-8hpp"><span class="std std-ref">io_service_pool.hpp</span></a>&gt;</em></div>
-<p>A pool of io_service objects. </p>
+<p>A pool of io_service objects.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Caller-owned workers must leave <em>thread_run</em> before the pool is cleared, restarted, or destroyed. </p>
+</div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">

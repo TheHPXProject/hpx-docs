@@ -502,6 +502,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/components_base/api/managed_component_base.html">hpx/components_base/server/managed_component_base.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/components_base/api/migration_support.html">hpx/components_base/server/migration_support.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/components_base/api/fixed_component_base.html">hpx/components_base/server/fixed_component_base.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/components_base/api/component_registers_itself.html">hpx/components_base/traits/component_registers_itself.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/components_base/api/component_registered_elsewhere.html">hpx/components_base/traits/component_registered_elsewhere.hpp</a></li>
 </ul>
 </details></li>
@@ -585,6 +586,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/runtime_components/api/create_component_helpers.html">hpx/runtime_components/create_component_helpers.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/runtime_components/api/reflect_client.html">hpx/runtime_components/reflect_client.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/runtime_components/api/macros.html">hpx/runtime_components/macros.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/full/runtime_components/api/component_registrar.html">hpx/runtime_components/component_registrar.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/runtime_components/api/components_fwd.html">hpx/runtime_components/components_fwd.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/runtime_components/api/new_hpx_new.html">hpx::new_</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/full/runtime_components/api/new_local_new.html">local_new</a></li>
@@ -1776,6 +1778,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#global-names">Global names</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posting-actions">Posting actions</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#action-type-definition">Action type definition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#components-without-registration-macros">Components without registration macros</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reflection-based-component-actions-experimental">Reflection-based component actions (experimental)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#action-invocation">Action invocation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#posting-an-action-asynchronously-without-any-synchronization">Posting an action asynchronously without any synchronization</a></li>
@@ -2042,10 +2045,68 @@ type for them, the same way as global functions:</p>
 <span class="w">        </span><span class="n">component_id</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="s">&quot;42&quot;</span><span class="p">));</span>
 </pre></div>
 </div>
-<p>The component itself still has to be registered using
-<a class="reference internal" href="../libs/full/runtime_components/api/component_factory_HPX_REGISTER_COMPONENT.html#c.HPX_REGISTER_COMPONENT" title="HPX_REGISTER_COMPONENT"><code class="xref c c-macro docutils literal notranslate"><span class="pre">HPX_REGISTER_COMPONENT</span></code></a>, only the action macros are not needed. In
-addition to an <code class="docutils literal notranslate"><span class="pre">hpx::id_type</span></code> or a distribution policy, the target can also be
-a client of the component.</p>
+<p>The component itself still has to be registered, either using
+<a class="reference internal" href="../libs/full/runtime_components/api/component_factory_HPX_REGISTER_COMPONENT.html#c.HPX_REGISTER_COMPONENT" title="HPX_REGISTER_COMPONENT"><code class="xref c c-macro docutils literal notranslate"><span class="pre">HPX_REGISTER_COMPONENT</span></code></a> or by letting it register itself (see
+<a class="reference internal" href="#components-registering-themselves"><span class="std std-ref">Components without registration macros</span></a>), only the action macros are not
+needed. In addition to an <code class="docutils literal notranslate"><span class="pre">hpx::id_type</span></code> or a distribution policy, the target
+can also be a client of the component.</p>
+</section>
+<section id="components-without-registration-macros">
+<span id="components-registering-themselves"></span><h3>Components without registration macros<a class="headerlink" href="#components-without-registration-macros" title="Link to this heading">#</a></h3>
+<p>A component can register itself with the runtime instead of being registered
+using <a class="reference internal" href="../libs/full/runtime_components/api/component_factory_HPX_REGISTER_COMPONENT.html#c.HPX_REGISTER_COMPONENT" title="HPX_REGISTER_COMPONENT"><code class="xref c c-macro docutils literal notranslate"><span class="pre">HPX_REGISTER_COMPONENT</span></code></a>. It opts in by declaring a member type
+alias <code class="docutils literal notranslate"><span class="pre">component_registers_itself</span></code> that names the component itself, or by
+specializing the trait <code class="docutils literal notranslate"><span class="pre">hpx::traits::component_registers_itself</span></code>. Together
+with <code class="docutils literal notranslate"><span class="pre">hpx::async&lt;&amp;f&gt;</span></code>, such a component needs no macros at all:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">namespace</span><span class="w"> </span><span class="nn">app</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">counter</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">components</span><span class="o">::</span><span class="n">component_base</span><span class="o">&lt;</span><span class="n">counter</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">using</span><span class="w"> </span><span class="n">component_registers_itself</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">counter</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+
+<span class="n">hpx</span><span class="o">::</span><span class="n">id_type</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">new_</span><span class="o">&lt;</span><span class="n">app</span><span class="o">::</span><span class="n">counter</span><span class="o">&gt;</span><span class="p">(</span><span class="n">locality</span><span class="p">).</span><span class="n">get</span><span class="p">();</span>
+<span class="n">hpx</span><span class="o">::</span><span class="n">future</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">async</span><span class="o">&lt;&amp;</span><span class="n">app</span><span class="o">::</span><span class="n">counter</span><span class="o">::</span><span class="n">add</span><span class="o">&gt;</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Every module (the executable or a shared library) that creates the component
+registers it. This needs <code class="docutils literal notranslate"><span class="pre">hpx/modules/runtime_components.hpp</span></code>, which
+<code class="docutils literal notranslate"><span class="pre">hpx/include/components.hpp</span></code> includes: creating the component where it isn’t
+included fails to compile. When <em>HPX</em> is used as a C++ module, importing it
+always makes the registration available. Components based on
+<code class="docutils literal notranslate"><span class="pre">hpx::components::component_base</span></code> and on
+<code class="docutils literal notranslate"><span class="pre">hpx::components::managed_component_base</span></code> can register themselves.</p>
+<p>The name of the component is derived from its type, the same way
+<code class="docutils literal notranslate"><span class="pre">hpx::async&lt;&amp;f&gt;</span></code> names its actions, so all localities have to run the same
+executable. A component can also name itself with a static data member:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">component_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;app_counter&quot;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>If two different component types register themselves under the same name (for
+instance two types with the same name in anonymous namespaces), the runtime
+fails to start with <code class="docutils literal notranslate"><span class="pre">hpx::error::duplicate_component_id</span></code>. Names that differ
+in letter case only count as the same name.</p>
+<p>A few limitations apply:</p>
+<ul class="simple">
+<li><p>A component that is used by more than one module, such as a component that
+is defined in a shared library and created by the executable as well, has to
+be exported using <code class="docutils literal notranslate"><span class="pre">HPX_COMPONENT_EXPORT</span></code>, so that all modules share its
+type id (and the heap of a managed component). On Windows, a component that
+registers itself can’t be used by more than one module (executable or DLL)
+yet.</p></li>
+<li><p>The component has to be in the executable or in a library that is loaded
+together with it. A component in a library that is loaded after the runtime
+has started (using <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> or <code class="docutils literal notranslate"><span class="pre">LoadLibrary</span></code>) is not registered.</p></li>
+<li><p>Components deriving from other components can’t register themselves yet.</p></li>
+</ul>
 </section>
 <section id="reflection-based-component-actions-experimental">
 <span id="reflection-based-component-actions"></span><h3>Reflection-based component actions (experimental)<a class="headerlink" href="#reflection-based-component-actions-experimental" title="Link to this heading">#</a></h3>
@@ -3527,6 +3588,7 @@ dimension index” equal to the value returned by <code class="docutils literal 
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#global-names">Global names</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posting-actions">Posting actions</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#action-type-definition">Action type definition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#components-without-registration-macros">Components without registration macros</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reflection-based-component-actions-experimental">Reflection-based component actions (experimental)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#action-invocation">Action invocation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#posting-an-action-asynchronously-without-any-synchronization">Posting an action asynchronously without any synchronization</a></li>
