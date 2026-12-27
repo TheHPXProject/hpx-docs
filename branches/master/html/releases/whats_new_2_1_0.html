@@ -2088,6 +2088,11 @@ for a peer that is already joined returns that same value without asking
 the peer, while <code class="docutils literal notranslate"><span class="pre">query_state(locality,</span> <span class="pre">locality)</span></code> asks the locality for
 its current state. The locality can still move on to a newer epoch before
 the dispatch arrives, in which case the dispatch is fenced.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx::parcelset::parcelport::remove_from_connection_cache</span></code> has a second
+parameter, <code class="docutils literal notranslate"><span class="pre">forced</span></code>: true if the locality was disconnected with
+<code class="docutils literal notranslate"><span class="pre">hpx::force_disconnect</span></code>, false if it left with <code class="docutils literal notranslate"><span class="pre">hpx::disconnect</span></code>.
+Parcelports in other repositories that override it have to add the parameter;
+those whose connections tell when the other side is done can ignore it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">hpx::any_cast&lt;T&gt;</span></code> of a <code class="docutils literal notranslate"><span class="pre">const</span></code> <code class="docutils literal notranslate"><span class="pre">any</span></code> now returns a <code class="docutils literal notranslate"><span class="pre">T</span></code> by value, as
 <code class="docutils literal notranslate"><span class="pre">std::any_cast</span></code> does, instead of a reference into the <code class="docutils literal notranslate"><span class="pre">any</span></code>, which
 dangled once a temporary <code class="docutils literal notranslate"><span class="pre">any</span></code> was destroyed. Use

@@ -1791,7 +1791,7 @@ pages it has <code class="docutils literal notranslate"><span class="pre">produc
 <code class="docutils literal notranslate"><span class="pre">consumed</span></code> on the sending locality, which may then reuse them.</p>
 <p>The rings and the counters are in <code class="docutils literal notranslate"><span class="pre">mailbox_array&lt;Transport&gt;</span></code>. The transport is
 what differs between the communication libraries, it has</p>
-<ul class="simple">
+<ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, for messages, and <code class="docutils literal notranslate"><span class="pre">report_stalls</span></code>: report a locality that doesn’t
 return pages for a long time,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">allocate(layout)</span></code>: the zeroed memory for the mailbox, freed by the
@@ -1811,11 +1811,42 @@ pages, and no staging pages at all. <code class="docutils literal notranslate"><
 pass, computing the checksum on the way: long aligned runs are written where
 they are, short ones are gathered first, and a page that fits into the
 gathering buffer, 4 KB, is one call of <code class="docutils literal notranslate"><span class="pre">put_words</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dynamic_membership</span></code> (optional, <code class="docutils literal notranslate"><span class="pre">false</span></code> if missing): <code class="docutils literal notranslate"><span class="pre">true</span></code> if
+localities may join a running application, leave it or die. The mailbox then
+keeps the state of each other locality (<code class="docutils literal notranslate"><span class="pre">membership.hpp</span></code>: absent, joining,
+member, leaving, gone), which the transport changes as it learns about them
+(its <code class="docutils literal notranslate"><span class="pre">allocate</span></code> gets it: <code class="docutils literal notranslate"><span class="pre">allocate(layout,</span> <span class="pre">membership)</span></code>), and a locality
+is reached through the parcelport only while it is a member. Such a
+transport also has</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">finished(pe)</span></code>: a locality that leaves has sent all it will send (what
+it has published is read before it is gone),</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stopped(pe)</span></code>: the run of a locality can’t write into this memory
+anymore (its process has ended, a new run of it has started). A gone
+locality’s counters are reset, and it becomes absent, only then: a late
+write of the old run would change what the next run starts from. That
+HPX has disconnected a locality doesn’t tell this.</p></li>
+</ul>
+<p>Each run of a locality has a generation, a number other than 0 that tells
+its runs apart: the transport sets this run’s with
+<code class="docutils literal notranslate"><span class="pre">membership::set_my_generation</span></code> while it allocates, and gives a joining
+locality’s with <code class="docutils literal notranslate"><span class="pre">membership::join(pe,</span> <span class="pre">generation)</span></code>. The parcelport’s
+locality type then carries it: a constructor <code class="docutils literal notranslate"><span class="pre">(rank,</span> <span class="pre">generation)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">generation()</span></code>, compared and ordered with the rank. A locality names a
+run, so a parcel or a disconnect notification for a run that is over
+never reaches the next run on the same rank; generation 0 stands for
+whichever run is there (the AGAS locality, before it has registered).
+Without <code class="docutils literal notranslate"><span class="pre">dynamic_membership</span></code> every locality is a member from start to
+end, and nothing is kept or checked,</p>
+</li>
 <li><p><code class="docutils literal notranslate"><span class="pre">batch</span></code>: sends up to <code class="docutils literal notranslate"><span class="pre">max_pages</span></code> pages (<code class="docutils literal notranslate"><span class="pre">put_page</span></code>), then the new value
 of the counter, which must not arrive before the pages (<code class="docutils literal notranslate"><span class="pre">publish</span></code>),</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">send_ready(dst)</span></code>: false while the pages of the last batch are still needed,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">put_credit(src,</span> <span class="pre">counter,</span> <span class="pre">value)</span></code>: sends the number of consumed pages,
-<code class="docutils literal notranslate"><span class="pre">credit_ready(src)</span></code> is false while that is in flight,</p></li>
+<code class="docutils literal notranslate"><span class="pre">credit_ready(src)</span></code> is false while that is in flight. With
+<code class="docutils literal notranslate"><span class="pre">dynamic_membership</span></code> both are waited for also when the other locality is
+gone, before its counters are reset: they have to become true without its
+help, as the transfers complete here,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">credit_batch(slots)</span></code>: the number of consumed pages that are reported
 together,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">progress()</span></code> is called before a scan of several localities,
