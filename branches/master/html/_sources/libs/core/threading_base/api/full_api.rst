@@ -35,6 +35,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /libs/core/threading_base/api/thread_pool_base.rst
    /libs/core/threading_base/api/with_annotations_hpx_threads_with_annotations.rst
    /libs/core/threading_base/api/annotated_function_hpx_annotated_function.rst
+   /libs/core/threading_base/api/idle_rate_tracker.rst
    /libs/core/threading_base/api/scoped_annotation_hpx_scoped_annotation.rst
    /libs/core/threading_base/api/print.rst
    /libs/core/threading_base/api/scheduler_tuning.rst
