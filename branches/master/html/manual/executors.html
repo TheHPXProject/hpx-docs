@@ -2712,6 +2712,56 @@ for the wrapped function, which gives it <code class="docutils literal notransla
 <span class="p">};</span>
 </pre></div>
 </div>
+<p>The run time of a generic function depends on the types it is called with.
+<code class="docutils literal notranslate"><span class="pre">hpx::traits::get_task_timing_for&lt;F,</span> <span class="pre">Args...&gt;</span></code> gives the timing of a call
+of an <code class="docutils literal notranslate"><span class="pre">F</span></code> with arguments of the types <code class="docutils literal notranslate"><span class="pre">Args</span></code>, as an
+<code class="docutils literal notranslate"><span class="pre">hpx::task_size_and_time</span></code>: the size and the run time of the call and, where
+they are known, the bytes it reads and writes and the time of its operations.
+Unless it is specialized, it returns what the traits above give for the
+function, whatever the arguments:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">scale</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="k">operator</span><span class="p">()(</span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="c1">// a quarter of a nanosecond for a float, half of one for a double</span>
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Arg</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="k">requires</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_floating_point_v</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">remove_cvref_t</span><span class="o">&lt;</span><span class="n">Arg</span><span class="o">&gt;&gt;</span><span class="p">)</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">hpx</span><span class="o">::</span><span class="n">traits</span><span class="o">::</span><span class="n">get_task_timing_for</span><span class="o">&lt;</span><span class="n">scale</span><span class="p">,</span><span class="w"> </span><span class="n">Arg</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">task_size_and_time</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="n">scale</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="n">hpx</span><span class="o">::</span><span class="n">task_size</span><span class="o">::</span><span class="n">nano</span><span class="p">,</span>
+<span class="w">            </span><span class="n">hpx</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">picoseconds</span><span class="p">(</span>
+<span class="w">                </span><span class="k">sizeof</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">remove_cvref_t</span><span class="o">&lt;</span><span class="n">Arg</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">250</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">500</span><span class="p">)};</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="c1">// half a nanosecond for each element</span>
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<span class="n">hpx</span><span class="o">::</span><span class="n">for_each</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">execution</span><span class="o">::</span><span class="n">par</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span><span class="w"> </span><span class="n">scale</span><span class="p">());</span>
+</pre></div>
+</div>
+<p>The parallel algorithms look it up with the types they call the function with,
+including references and <code class="docutils literal notranslate"><span class="pre">const</span></code>: <code class="docutils literal notranslate"><span class="pre">double&amp;</span></code> for the elements above. They
+use the traits that don’t depend on the arguments instead, so that a
+specialization doesn’t have to handle these cases,</p>
+<ul class="simple">
+<li><p>if they may call the function with vector packs: with the vectorizing
+policies (<code class="docutils literal notranslate"><span class="pre">hpx::execution::simd</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx::execution::par_simd</span></code>) and, with
+any policy, for a function marked with <code class="docutils literal notranslate"><span class="pre">hpx::simd_safe</span></code>,</p></li>
+<li><p>if the function runs a whole chunk of the loop, not one iteration, and</p></li>
+<li><p>if they don’t know the types: for elements passed through a projection and
+for <code class="docutils literal notranslate"><span class="pre">for_loop</span></code> with a range, a stride, inductions or reductions.</p></li>
+</ul>
+<p>A specialization that gives the bytes of a call has to give their time as well.
+One for more than a single function should be constrained to unqualified types
+and leave out wrappers (<code class="docutils literal notranslate"><span class="pre">hpx::traits::wrapping_function</span></code>): <em>HPX</em> forwards
+from these to the function inside.</p>
 <p>An action binds a single function, so its size is the size of that function.
 <code class="docutils literal notranslate"><span class="pre">HPX_ACTION_HAS_TASK_SIZE(action,</span> <span class="pre">size)</span></code> gives an action a size, and an
 action that binds a function given a size with <code class="docutils literal notranslate"><span class="pre">hpx::with_task_size</span></code> has
