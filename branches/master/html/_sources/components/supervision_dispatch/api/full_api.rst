@@ -40,6 +40,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /components/supervision_dispatch/api/testing_hpx_supervision_testing_announce_for_testing.rst
    /components/supervision_dispatch/api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.rst
    /components/supervision_dispatch/api/testing_hpx_supervision_testing_set_init_hook_for_testing.rst
+   /components/supervision_dispatch/api/testing_hpx_supervision_testing_set_silence_probe_hook_for_testing.rst
    /components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_exit_code.rst
    /components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_handler_type.rst
    /components/supervision_dispatch/api/root_locality_hpx_supervision_set_root_locality_failed_handler.rst

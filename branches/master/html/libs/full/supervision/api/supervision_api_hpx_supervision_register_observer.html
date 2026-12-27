@@ -1503,6 +1503,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_announce_for_testing.html">hpx::supervision::testing::announce_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.html">hpx::supervision::testing::set_finalize_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_init_hook_for_testing.html">hpx::supervision::testing::set_init_hook_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_silence_probe_hook_for_testing.html">hpx::supervision::testing::set_silence_probe_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_exit_code.html">hpx::supervision::root_locality_failed_exit_code</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_handler_type.html">hpx::supervision::root_locality_failed_handler_type</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../components/supervision_dispatch/api/root_locality_hpx_supervision_set_root_locality_failed_handler.html">hpx::supervision::set_root_locality_failed_handler</a></li>
@@ -1831,11 +1832,15 @@ document.write(`
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
+<p>A terminal event published synchronously may overtake earlier events of its epoch that are still being delivered in the background; these are dropped then, as are those of earlier epochs. A callback already entered at that time may return after the one for the terminal event. </p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
 <p>A failed send is told apart from an exception thrown by the callback by the locality the error was raised on. A callback that rethrows a <code class="docutils literal notranslate"><span class="pre">hpx::error::locality_was_disconnected</span></code> error raised on <em>locality</em> (e.g. by a call it made back to <em>locality</em>) is therefore taken for a failed send, and the observer is unregistered although it is still reachable. </p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If <em>target</em> already has a lifecycle state, the callback is invoked with it (see <em><a class="reference internal" href="supervision_api_hpx_supervision_query_state.html#namespacehpx_1_1supervision_1a09f18d5f81d5079b72a376d398dd4e73"><span class="std std-ref">query_state()</span></a></em>). Registration does not wait for that: the callback may be invoked after the returned future became ready. It is invoked with the current state before it is invoked for any event published later: when invoked with the current state, it must not publish an event for <em>target</em> with <em><a class="reference internal" href="supervision_api_hpx_supervision_publish_event.html#namespacehpx_1_1supervision_1a72d9c50942e86a2aa07a98d30d98b4f2"><span class="std std-ref">publish_event()</span></a></em>, which would wait for this invocation to return (use <em>publish_event_no_notify()</em>). </p>
+<p>If <em>target</em> already has a lifecycle state, the callback is invoked with it (see <em><a class="reference internal" href="supervision_api_hpx_supervision_query_state.html#namespacehpx_1_1supervision_1a09f18d5f81d5079b72a376d398dd4e73"><span class="std std-ref">query_state()</span></a></em>). Registration does not wait for that: the callback may be invoked after the returned future became ready. It is invoked with the current state before it is invoked for any event published later, except for a terminal event that fences <em>target</em> (failure detection took it for lost), or that is published while earlier events of <em>target</em> are still being delivered in the background: such an event may come first, the state is dropped then. When invoked with the current state, it must not publish an event for <em>target</em> with <em><a class="reference internal" href="supervision_api_hpx_supervision_publish_event.html#namespacehpx_1_1supervision_1a72d9c50942e86a2aa07a98d30d98b4f2"><span class="std std-ref">publish_event()</span></a></em>, which would wait for this invocation to return (use <em>publish_event_no_notify()</em>). </p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>

@@ -35,6 +35,7 @@ See also:
    - :ref:`hpx::supervision::testing::announce_for_testing <modules_testing_hpx_supervision_testing_announce_for_testing_api>`
    - :ref:`hpx::supervision::testing::set_finalize_hook_for_testing <modules_testing_hpx_supervision_testing_set_finalize_hook_for_testing_api>`
    - :ref:`hpx::supervision::testing::set_init_hook_for_testing <modules_testing_hpx_supervision_testing_set_init_hook_for_testing_api>`
+   - :ref:`hpx::supervision::testing::set_silence_probe_hook_for_testing <modules_testing_hpx_supervision_testing_set_silence_probe_hook_for_testing_api>`
 
 .. doxygenfunction:: hpx::supervision::testing::suspend_heartbeat_for_testing
    :project: hpx

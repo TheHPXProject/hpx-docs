@@ -1503,6 +1503,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_announce_for_testing.html">hpx::supervision::testing::announce_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.html">hpx::supervision::testing::set_finalize_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_init_hook_for_testing.html">hpx::supervision::testing::set_init_hook_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_silence_probe_hook_for_testing.html">hpx::supervision::testing::set_silence_probe_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_exit_code.html">hpx::supervision::root_locality_failed_exit_code</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_handler_type.html">hpx::supervision::root_locality_failed_handler_type</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_set_root_locality_failed_handler.html">hpx::supervision::set_root_locality_failed_handler</a></li>
@@ -2088,6 +2089,21 @@ for a peer that is already joined returns that same value without asking
 the peer, while <code class="docutils literal notranslate"><span class="pre">query_state(locality,</span> <span class="pre">locality)</span></code> asks the locality for
 its current state. The locality can still move on to a newer epoch before
 the dispatch arrives, in which case the dispatch is fenced.</p></li>
+<li><p>The asynchronous <code class="docutils literal notranslate"><span class="pre">hpx::supervision::publish_event(locality,</span> <span class="pre">target,</span> <span class="pre">ev,</span>
+<span class="pre">epoch)</span></code> now returns once the event is recorded by the supervision manager
+on <code class="docutils literal notranslate"><span class="pre">locality</span></code>, as documented, instead of once all observers were
+notified. A publication on the calling locality is recorded before the call
+returns. The observers are notified in the background, in the order the
+events were recorded, separately for each locality of observers. Callers
+that relied on the returned future to wait for the observers must use the
+synchronous overload (<code class="docutils literal notranslate"><span class="pre">hpx::launch::sync</span></code>) or the local
+<code class="docutils literal notranslate"><span class="pre">publish_event(target,</span> <span class="pre">ev,</span> <span class="pre">epoch)</span></code> instead, both of which still wait,
+with one exception: a non-terminal event published while earlier events of
+the target are still being delivered in the background is delivered after
+them, in the background as well, and the call returns without waiting
+for its observers. Code that needs an observer’s reaction before it goes on
+must have that observer acknowledge it rather than rely on the publication
+returning (<a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8982">PR #8982</a>).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">hpx::parcelset::parcelport::remove_from_connection_cache</span></code> has a second
 parameter, <code class="docutils literal notranslate"><span class="pre">forced</span></code>: true if the locality was disconnected with
 <code class="docutils literal notranslate"><span class="pre">hpx::force_disconnect</span></code>, false if it left with <code class="docutils literal notranslate"><span class="pre">hpx::disconnect</span></code>.
@@ -2203,6 +2219,19 @@ epoch as stale, and <code class="docutils literal notranslate"><span class="pre"
 <code class="docutils literal notranslate"><span class="pre">hpx::error::stale_state</span></code>. An epoch newer than the current one, and a
 target that is unknown locally, are still admitted (<a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7834">Issue #7834</a>,
 <a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8439">PR #8439</a>).</p></li>
+<li><p>A locality that leaves (<code class="docutils literal notranslate"><span class="pre">hpx::supervision::finalize()</span></code>) records
+<code class="docutils literal notranslate"><span class="pre">event::completed</span></code> before it goes on, and waits at most one heartbeat
+interval for its observers to be told. The supervision dispatcher passes
+the changes of the state it mirrors for a peer on to the observers of that
+state, without waiting for them, and publishes <code class="docutils literal notranslate"><span class="pre">event::losing_locality</span></code>
+into it as a suspicion once the peer has missed two heartbeat intervals:
+the peer’s next heartbeat clears it (<code class="docutils literal notranslate"><span class="pre">losing_locality</span> <span class="pre">-&gt;</span> <span class="pre">running</span></code>), a
+suspected peer may still leave normally (<code class="docutils literal notranslate"><span class="pre">losing_locality</span> <span class="pre">-&gt;</span>
+<span class="pre">completed</span></code>), and one that stays silent is fenced as before. Only a peer
+whose state is <code class="docutils literal notranslate"><span class="pre">running</span></code> or <code class="docutils literal notranslate"><span class="pre">suspending</span></code> is suspected: a peer that is
+still in <code class="docutils literal notranslate"><span class="pre">started</span></code> (it is initializing) and stops pulsing is fenced
+without <code class="docutils literal notranslate"><span class="pre">losing_locality</span></code> first. A suspected peer is still admitted
+(<a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8982">PR #8982</a>).</p></li>
 <li><p>The poll timeout of the failure detector can be configured with the new
 setting <code class="docutils literal notranslate"><span class="pre">hpx.supervision.failure_detection_timeout</span></code> (in milliseconds,
 default <code class="docutils literal notranslate"><span class="pre">60000</span></code>, also through the environment variable

@@ -1503,6 +1503,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_announce_for_testing.html">hpx::supervision::testing::announce_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_finalize_hook_for_testing.html">hpx::supervision::testing::set_finalize_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_init_hook_for_testing.html">hpx::supervision::testing::set_init_hook_for_testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/testing_hpx_supervision_testing_set_silence_probe_hook_for_testing.html">hpx::supervision::testing::set_silence_probe_hook_for_testing</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_exit_code.html">hpx::supervision::root_locality_failed_exit_code</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_root_locality_failed_handler_type.html">hpx::supervision::root_locality_failed_handler_type</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../components/supervision_dispatch/api/root_locality_hpx_supervision_set_root_locality_failed_handler.html">hpx::supervision::set_root_locality_failed_handler</a></li>
@@ -1793,6 +1794,7 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heartbeats-distinguishing-idle-from-dead">Heartbeats: distinguishing idle from dead</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-this-is-needed">Why this is needed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#suspicion-before-the-fence">Suspicion before the fence</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operational-properties">Operational properties</a></li>
 </ul>
 </li>
@@ -1901,7 +1903,18 @@ racing to create duplicate registries. <a class="reference internal" href="../co
 ordering in reverse - it publishes <code class="docutils literal notranslate"><span class="pre">event::completed</span></code> for the local
 locality, unregisters the symbol name, and releases the <a class="reference internal" href="../components/supervision_dispatch/api/registry_hpx_supervision_registry.html#modules-registry-hpx-supervision-registry-api"><span class="std std-ref">registry</span></a> component -
 and is always safe to call speculatively (e.g. during shutdown) even if <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a>
-was never called, since it is a no-op unless the runtime is currently active.</p>
+was never called, since it is a no-op unless the runtime is currently active.
+<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a> records
+<code class="docutils literal notranslate"><span class="pre">event::completed</span></code> before it goes on, and waits for the observers of the
+locality to get it at most one heartbeat interval (a fourth of the
+failure-detection timeout): an observer that doesn’t answer (its
+locality may have died without its connection reporting an error) doesn’t hold
+up the leave, the delivery goes on in the background until the runtime shuts
+down. The observers on one
+locality are notified one after the other, so such an observer still delays
+the others on its locality, in the background. The peers supervising the locality latch <code class="docutils literal notranslate"><span class="pre">completed</span></code> in
+its shadow, stop probing it, and pass it on to the observers of the shadow
+(see “Ongoing synchronization” below).</p>
 <p>Applications should treat <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a>/<a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_finalize.html#modules-dispatch-api-hpx-supervision-finalize-api"><span class="std std-ref">finalize()</span></a> as a matched pair around
 the portion of the program that performs supervised, fenced dispatch, and
 should not assume any lifecycle event is visible to peers before <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a>’s
@@ -2187,14 +2200,20 @@ stuck mid-transition.</p>
 epoch and mirrored into peer shadows:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>unknown -&gt; started -&gt; running -&gt; suspending -&gt; completed
                     \-&gt; failed
-                    \-&gt; losing_locality
+                    \-&gt; losing_locality -&gt; running
+                                        \-&gt; completed
+                                        \-&gt; failed
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">completed</span></code> and <code class="docutils literal notranslate"><span class="pre">failed</span></code> are terminal: once published for a target/epoch,
 later terminal publications for that same target/epoch are rejected as
 already-terminal, and publications carrying a lower epoch are rejected as
 stale. <code class="docutils literal notranslate"><span class="pre">losing_locality</span></code> is a non-terminal warning that the hosting locality
-may become unavailable.</p>
+may become unavailable. Failure detection publishes it into the shadow of a
+peer that has missed two heartbeat intervals, as a suspicion (see “Suspicion
+before the fence” below): the peer’s next heartbeat clears it again
+(<code class="docutils literal notranslate"><span class="pre">running</span></code>), a suspected peer may still leave normally (<code class="docutils literal notranslate"><span class="pre">completed</span></code>), and
+one that stays silent is fenced (<code class="docutils literal notranslate"><span class="pre">failed</span></code>).</p>
 </section>
 <section id="how-they-interact">
 <h3>How they interact<a class="headerlink" href="#how-they-interact" title="Link to this heading">#</a></h3>
@@ -2249,6 +2268,43 @@ This doesn’t cover <code class="docutils literal notranslate"><span class="pre
 that supports migration if the caller didn’t know the object’s current
 locality when it made the call: these may still wait forever.</p></li>
 </ul>
+</section>
+<section id="suspicion-before-the-fence">
+<h3>Suspicion before the fence<a class="headerlink" href="#suspicion-before-the-fence" title="Link to this heading">#</a></h3>
+<p>Fencing a peer takes about two poll timeouts of silence, so that a slow
+peer is not fenced by mistake. Observers that would rather know earlier that
+something is wrong with a peer get a suspicion first: once nothing has been
+mirrored into a peer’s shadow for two heartbeat intervals (one missed interval
+is not enough, a heartbeat often arrives a little late), failure detection
+publishes <code class="docutils literal notranslate"><span class="pre">event::losing_locality</span></code> into the shadow. Only a peer whose
+shadow is <code class="docutils literal notranslate"><span class="pre">running</span></code> (or <code class="docutils literal notranslate"><span class="pre">suspending</span></code>) is suspected: its heartbeat
+publishes <code class="docutils literal notranslate"><span class="pre">running</span></code>, which clears the suspicion. The observers of the
+shadow (see “Ongoing synchronization” below) are told in the background, in
+order with the other changes of the shadow, and get the way out of the
+suspicion as well:</p>
+<ul class="simple">
+<li><p>the peer’s next heartbeat in the same epoch clears it
+(<code class="docutils literal notranslate"><span class="pre">losing_locality</span> <span class="pre">-&gt;</span> <span class="pre">running</span></code>);</p></li>
+<li><p>a suspected peer may still leave normally
+(<code class="docutils literal notranslate"><span class="pre">losing_locality</span> <span class="pre">-&gt;</span> <span class="pre">completed</span></code>);</p></li>
+<li><p>a peer that stays silent is fenced as before (<code class="docutils literal notranslate"><span class="pre">losing_locality</span> <span class="pre">-&gt;</span>
+<span class="pre">failed</span></code>), the suspicion doesn’t change when: failure detection doesn’t
+take the suspicion it published itself for a sign of life.</p></li>
+</ul>
+<p>A peer that is still initializing (its shadow is <code class="docutils literal notranslate"><span class="pre">started</span></code>) is not
+suspected: it pulses <code class="docutils literal notranslate"><span class="pre">started</span></code>, which can’t follow <code class="docutils literal notranslate"><span class="pre">losing_locality</span></code>. If
+it stops pulsing, it is fenced without a suspicion first.</p>
+<p>A known limit: failure detection decides on the suspicion with the shadow as
+it reads it right before the publication, but the supervision manager has no
+conditional publication, so a heartbeat that is mirrored between that read
+and the publication of the suspicion is overwritten by it. The
+observers then see the peer suspected although it just sent a heartbeat,
+until its next heartbeat clears the suspicion again (one heartbeat interval
+later). Failure detection itself is not misled: it counts the heartbeat as a
+sign of life all the same.</p>
+<p>A suspected peer is still admitted (<a class="reference internal" href="../libs/full/supervision/api/supervision_api_hpx_supervision_check_admission.html#modules-supervision-api-hpx-supervision-check-admission-api"><span class="std std-ref">check_admission()</span></a> refuses terminal states only): it may
+only be late. It is up to the observers whether they stop handing it new work
+early.</p>
 </section>
 <section id="operational-properties">
 <h3>Operational properties<a class="headerlink" href="#operational-properties" title="Link to this heading">#</a></h3>
@@ -2460,6 +2516,44 @@ the joining registry to mirror that event onto the local shadow, at the same
 epoch it actually occurred in. No round trip is initiated by the joining
 side to “check in” on a peer; synchronization is entirely push-driven by
 whichever locality actually observes the peer’s own state changing.</p>
+<p>Every change mirrored into the shadow is passed on to the observers
+registered for it, on the joining locality, e.g. a hub that watches all peers
+of a locality through their shadows: they learn about a peer’s events (its
+<code class="docutils literal notranslate"><span class="pre">completed</span></code> when it leaves, its suspicion and its fence, see above) just as
+the peer’s own observers do. The callback records each change in the shadow
+and lets the observers be notified in the background (the asynchronous
+<a class="reference internal" href="../libs/full/supervision/api/supervision_api_hpx_supervision_publish_event.html#modules-supervision-api-hpx-supervision-publish-event-api"><span class="std std-ref">publish_event()</span></a>), in the order
+the changes were recorded, so an observer that doesn’t answer holds up
+neither the mirroring of the peer’s later events nor the removal of the peer.
+A repeated event (a heartbeat) is passed on as a heartbeat; an observer that
+is still busy skips it. A heartbeat that changes the shadow (the <code class="docutils literal notranslate"><span class="pre">running</span></code>
+that clears a suspicion) isn’t skipped, it is passed on in order with the
+other changes. The fence is not part of that ordered stream: it
+overtakes the events still being delivered, so it may reach an observer before
+a suspicion (or the heartbeat that cleared it) of the same epoch that was
+recorded earlier.
+Such an event is dropped for an observer once that observer got the terminal
+event of the epoch, unless its callback was already entered (or admitted)
+before: such a callback may still run after the fence’s, as the fence doesn’t
+wait for callbacks that may block. The fence stays final, the shadow is
+<code class="docutils literal notranslate"><span class="pre">failed</span></code>. The shadow of a registry that joined its
+own locality is the locality’s own state: its observers were told already,
+nothing is passed on then.</p>
+<p>The peer’s own events don’t all reach the registry in the order the peer
+published them either: those it publishes with the asynchronous
+<a class="reference internal" href="../libs/full/supervision/api/supervision_api_hpx_supervision_publish_event.html#modules-supervision-api-hpx-supervision-publish-event-api"><span class="std std-ref">publish_event()</span></a> are delivered
+in the background, those it publishes synchronously are not ordered against
+them. A terminal event that arrives while the shadow still lacks the
+<code class="docutils literal notranslate"><span class="pre">running</span></code> the peer published before it (the shadow is still <code class="docutils literal notranslate"><span class="pre">started</span></code>,
+which can’t go to <code class="docutils literal notranslate"><span class="pre">completed</span></code> directly) is preceded by that <code class="docutils literal notranslate"><span class="pre">running</span></code> in
+the shadow, which the callback fills in: the peer evidently ran. The
+<code class="docutils literal notranslate"><span class="pre">running</span></code> that arrives later is refused, the shadow is terminal by then.
+The same is done for a <code class="docutils literal notranslate"><span class="pre">suspending</span></code> that arrives while the shadow is
+<code class="docutils literal notranslate"><span class="pre">started</span></code> or <code class="docutils literal notranslate"><span class="pre">losing_locality</span></code>, neither of which can go to <code class="docutils literal notranslate"><span class="pre">suspending</span></code>
+directly. A <code class="docutils literal notranslate"><span class="pre">running</span></code> that arrives after that <code class="docutils literal notranslate"><span class="pre">suspending</span></code> is applied, as
+the peer may resume, so the shadow is <code class="docutils literal notranslate"><span class="pre">running</span></code> then. A
+terminal event evicts the peer only once the shadow holds a terminal state of
+that epoch, which is the tombstone the eviction leaves behind.</p>
 <p>If the mirrored event is terminal (<code class="docutils literal notranslate"><span class="pre">completed</span></code> or <code class="docutils literal notranslate"><span class="pre">failed</span></code>), the
 callback additionally schedules - via <a class="reference internal" href="../libs/core/async_local/api/async_function_pointer_hpx_post.html#modules-async-function-pointer-hpx-post-api"><span class="std std-ref">hpx::post()</span></a>, deferred rather than
 inline, since the callback itself does not hold the registry’s lock - the
@@ -3076,6 +3170,7 @@ and <a class="reference internal" href="../components/supervision_dispatch/api/d
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heartbeats-distinguishing-idle-from-dead">Heartbeats: distinguishing idle from dead</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-this-is-needed">Why this is needed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#suspicion-before-the-fence">Suspicion before the fence</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operational-properties">Operational properties</a></li>
 </ul>
 </li>
