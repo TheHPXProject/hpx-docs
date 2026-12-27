@@ -1782,6 +1782,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plugins-of-an-application-s-own-kinds">Plugins of an application’s own kinds</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resident-part-of-recycled-stacks">Resident part of recycled stacks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#releasing-thread-stacks-when-a-worker-is-idle">Releasing thread stacks when a worker is idle</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agas">AGAS</a></li>
@@ -1889,6 +1890,22 @@ that part: a thread that stays within it costs nothing when it is recycled,
 and for a deeper thread only the pages below it are advised. The default,
 <code class="docutils literal notranslate"><span class="pre">0</span></code>, keeps one page, as before. Larger values help where <code class="docutils literal notranslate"><span class="pre">madvise</span></code> and the
 page faults after it are expensive.</p>
+</section>
+<section id="releasing-thread-stacks-when-a-worker-is-idle">
+<h2>Releasing thread stacks when a worker is idle<a class="headerlink" href="#releasing-thread-stacks-when-a-worker-is-idle" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">hpx.stacks.unbind_on_reset=3</span></code> (environment variable
+<code class="docutils literal notranslate"><span class="pre">HPX_STACKS_UNBIND_ON_RESET</span></code>) takes <code class="docutils literal notranslate"><span class="pre">madvise</span></code> off the path of a thread
+that ends: its stack is only marked, and a worker thread that has been idle
+long enough advises the marked stacks of its queues with <code class="docutils literal notranslate"><span class="pre">MADV_FREE</span></code>.
+Recycling a thread then costs what it costs without any advice (mode <code class="docutils literal notranslate"><span class="pre">0</span></code>),
+and the memory is still given back when the program is idle (after
+<code class="docutils literal notranslate"><span class="pre">hpx.max_idle_loop_count</span></code> rounds without work in a row, fewer in fast idle
+mode: a worker thread that always gets work again before that, for instance
+from frequent timers, keeps its stacks). The local, local-priority (and the
+static schedulers built on them), work-requesting and shared-priority
+schedulers support it. It is the new default; <code class="docutils literal notranslate"><span class="pre">1</span></code>, the previous default,
+advises each stack with <code class="docutils literal notranslate"><span class="pre">MADV_FREE</span></code> when its thread ends, which still gives
+the memory back where workers are rarely idle.</p>
 </section>
 <section id="breaking-changes">
 <h2>Breaking changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">#</a></h2>
@@ -2245,6 +2262,7 @@ waiters, among them the failure detector’s (<a class="reference external" href
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoints-of-a-component-storage">Checkpoints of a component storage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plugins-of-an-application-s-own-kinds">Plugins of an application’s own kinds</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resident-part-of-recycled-stacks">Resident part of recycled stacks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#releasing-thread-stacks-when-a-worker-is-idle">Releasing thread stacks when a worker is idle</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">Breaking changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-launch">Process launch</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agas">AGAS</a></li>

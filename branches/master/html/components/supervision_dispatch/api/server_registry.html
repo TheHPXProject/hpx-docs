@@ -1804,6 +1804,7 @@ document.write(`
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry18register_observersERKN3hpx7id_typeENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">register_observers()</span></code></a></li>
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry10evict_peerERKN3hpx7id_typeENSt8optionalINSt8uint64_tEEENSt8uint64_tEN3hpx7id_typeEb"><code class="docutils literal notranslate"><span class="pre">evict_peer()</span></code></a></li>
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry12cleanup_peerERKN3hpx7id_typeERKN3hpx7id_typeERKN3hpx7id_typeEb"><code class="docutils literal notranslate"><span class="pre">cleanup_peer()</span></code></a></li>
+<li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry16undo_failed_joinERKN3hpx7id_typeENSt8uint64_tEbb"><code class="docutils literal notranslate"><span class="pre">undo_failed_join()</span></code></a></li>
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry4mtx_E"><code class="docutils literal notranslate"><span class="pre">mtx_</span></code></a></li>
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry5cond_E"><code class="docutils literal notranslate"><span class="pre">cond_</span></code></a></li>
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry6peers_E"><code class="docutils literal notranslate"><span class="pre">peers_</span></code></a></li>
@@ -2069,6 +2070,22 @@ document.write(`
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx11supervision6server8registry16undo_failed_joinERKN3hpx7id_typeENSt8uint64_tEbb">
+<span id="_CPPv3N3hpx11supervision6server8registry16undo_failed_joinERKN3hpx7id_typeENSt8uint64_tEbb"></span><span id="_CPPv2N3hpx11supervision6server8registry16undo_failed_joinERKN3hpx7id_typeENSt8uint64_tEbb"></span><span id="hpx::supervision::server::registry::undo_failed_join__hpx::id_typeCR.std::uint64_t.b.b"></span><span class="target" id="classhpx_1_1supervision_1_1server_1_1registry_1a891a99e46d291dd6381d2d73e6c3b6d2"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">undo_failed_join</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../component_storage/api/migrate_from_storage.html#_CPPv43hpx" title="hpx"><span class="n"><span class="pre">hpx</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../libs/full/naming_base/api/id_type_hpx_id_type.html#_CPPv4N3hpx7id_typeE" title="hpx::id_type"><span class="n"><span class="pre">id_type</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">peer_locality</span></span>, <a class="reference internal" href="../../../libs/core/coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">epoch</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">fence</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">remove</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx11supervision6server8registry16undo_failed_joinERKN3hpx7id_typeENSt8uint64_tEbb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Undoes what a failed <a class="reference internal" href="#classhpx_1_1supervision_1_1server_1_1registry_1a74fd606fccc3966bc11384b1e7f91765"><span class="std std-ref">join()</span></a> did to the state this locality keeps for <code class="docutils literal notranslate"><span class="pre">peer_locality</span></code>, before its reservation is released. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>peer_locality</strong> – The peer whose join failed. </p></li>
+<li><p><strong>epoch</strong> – The epoch the join started in that state. </p></li>
+<li><p><strong>fence</strong> – The join started <code class="docutils literal notranslate"><span class="pre">epoch</span></code> over the tombstone of a fenced peer: fence the peer in it, so that the tombstone stays. </p></li>
+<li><p><strong>remove</strong> – There was no record of the peer before the join: remove the state the join created. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-members">Private Members</p>
@@ -2295,6 +2312,7 @@ document.write(`
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry18register_observersERKN3hpx7id_typeENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">register_observers()</span></code></a></li>
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry10evict_peerERKN3hpx7id_typeENSt8optionalINSt8uint64_tEEENSt8uint64_tEN3hpx7id_typeEb"><code class="docutils literal notranslate"><span class="pre">evict_peer()</span></code></a></li>
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry12cleanup_peerERKN3hpx7id_typeERKN3hpx7id_typeERKN3hpx7id_typeEb"><code class="docutils literal notranslate"><span class="pre">cleanup_peer()</span></code></a></li>
+<li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry16undo_failed_joinERKN3hpx7id_typeENSt8uint64_tEbb"><code class="docutils literal notranslate"><span class="pre">undo_failed_join()</span></code></a></li>
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry4mtx_E"><code class="docutils literal notranslate"><span class="pre">mtx_</span></code></a></li>
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry5cond_E"><code class="docutils literal notranslate"><span class="pre">cond_</span></code></a></li>
 <li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx11supervision6server8registry6peers_E"><code class="docutils literal notranslate"><span class="pre">peers_</span></code></a></li>

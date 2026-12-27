@@ -1806,6 +1806,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime7suspendEv"><code class="docutils literal notranslate"><span class="pre">suspend()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime6resumeEv"><code class="docutils literal notranslate"><span class="pre">resume()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime8finalizeEd"><code class="docutils literal notranslate"><span class="pre">finalize()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime20finalize_after_errorEd"><code class="docutils literal notranslate"><span class="pre">finalize_after_error()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime21is_networking_enabledEv"><code class="docutils literal notranslate"><span class="pre">is_networking_enabled()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime18get_thread_managerEv"><code class="docutils literal notranslate"><span class="pre">get_thread_manager()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7runtime4hereEv"><code class="docutils literal notranslate"><span class="pre">here()</span></code></a></li>
@@ -2132,6 +2133,20 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7runtime8finalizeEd">
 <span id="_CPPv3N3hpx7runtime8finalizeEd"></span><span id="_CPPv2N3hpx7runtime8finalizeEd"></span><span id="hpx::runtime::finalize__double"></span><span class="target" id="classhpx_1_1runtime_1ab36f7bb76e0c8f3de8cb3475c174b5e0"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">finalize</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx7runtime8finalizeEd" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7runtime20finalize_after_errorEd">
+<span id="_CPPv3N3hpx7runtime20finalize_after_errorEd"></span><span id="_CPPv2N3hpx7runtime20finalize_after_errorEd"></span><span id="hpx::runtime::finalize_after_error__double"></span><span class="target" id="classhpx_1_1runtime_1abd000c57d5fc631a467cc03f0eb09c42"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">finalize_after_error</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">shutdown_timeout</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx7runtime20finalize_after_errorEd" title="Link to this definition">#</a><br /></dt>
+<dd><p>End the application after hpx_main (or a startup function) has failed with an exception. </p>
+<p>Unlike finalize(), this doesn’t wait for the remaining work of the application to finish: work that depends on the failed hpx_main may never finish (e.g. a thread of another locality waiting in a barrier this locality doesn’t reach anymore). The (pre-)shutdown functions still run, but threads that are suspended after them are aborted instead of being waited for. The error has been reported already when this is called.</p>
+<p>
+The local runtime has no other localities: this is the same as finalize() there. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>shutdown_timeout</strong> – [in] As for finalize(): how long stopping the runtime waits for the aborted threads to end, -1.0 for no limit.</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7runtime21is_networking_enabledEv">
@@ -2792,6 +2807,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime7suspendEv"><code class="docutils literal notranslate"><span class="pre">suspend()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime6resumeEv"><code class="docutils literal notranslate"><span class="pre">resume()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime8finalizeEd"><code class="docutils literal notranslate"><span class="pre">finalize()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime20finalize_after_errorEd"><code class="docutils literal notranslate"><span class="pre">finalize_after_error()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime21is_networking_enabledEv"><code class="docutils literal notranslate"><span class="pre">is_networking_enabled()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7runtime18get_thread_managerEv"><code class="docutils literal notranslate"><span class="pre">get_thread_manager()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hpx7runtime4hereEv"><code class="docutils literal notranslate"><span class="pre">here()</span></code></a></li>
