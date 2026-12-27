@@ -1780,6 +1780,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-a-debugger-with-hpx-applications">Using a debugger with <em>HPX</em> applications</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-hpx-threads-with-gdb">Inspecting <em>HPX</em> threads with <code class="docutils literal notranslate"><span class="pre">gdb</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-sanitizers-with-hpx-applications">Using sanitizers with <em>HPX</em> applications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fuzzing-the-serialization-library">Fuzzing the serialization library</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debugging-applications-using-core-files">Debugging applications using core files</a></li>
 </ul>
             </nav>
@@ -1941,6 +1942,25 @@ worker thread. Some synchronization in the <em>HPX</em> scheduler (its lock-free
 and fences) is not visible to ThreadSanitizer yet, so programs that start the
 <em>HPX</em> runtime still get reports from <em>HPX</em> itself.</p>
 </section>
+<section id="fuzzing-the-serialization-library">
+<h2>Fuzzing the serialization library<a class="headerlink" href="#fuzzing-the-serialization-library" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">HPX_WITH_FUZZING</span></code> builds the libFuzzer targets (Clang only). Each target
+reads arbitrary bytes the way <em>HPX</em> reads a message from another locality, so
+combine it with AddressSanitizer and UndefinedBehaviorSanitizer as described
+above, for instance with
+<code class="docutils literal notranslate"><span class="pre">-fsanitize=address,undefined</span> <span class="pre">-fno-sanitize-recover=undefined</span>
+<span class="pre">-fno-omit-frame-pointer</span></code> in <code class="docutils literal notranslate"><span class="pre">CMAKE_CXX_FLAGS</span></code> and
+<code class="docutils literal notranslate"><span class="pre">-fsanitize=address,undefined</span></code> in <code class="docutils literal notranslate"><span class="pre">CMAKE_EXE_LINKER_FLAGS</span></code> and
+<code class="docutils literal notranslate"><span class="pre">CMAKE_SHARED_LINKER_FLAGS</span></code>. Without <code class="docutils literal notranslate"><span class="pre">-fno-sanitize-recover=undefined</span></code>,
+UndefinedBehaviorSanitizer only prints its reports and the fuzzer doesn’t stop at
+them. The tests only run the seed inputs once. To fuzz, let a target write its
+seeds, then run it with a new directory for the inputs it finds and the seeds:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>./bin/input_archive_fuzzer<span class="w"> </span>--write-seeds<span class="w"> </span>seeds
+<span class="gp">$ </span>mkdir<span class="w"> </span>new_inputs
+<span class="gp">$ </span>./bin/input_archive_fuzzer<span class="w"> </span>new_inputs<span class="w"> </span>seeds
+</pre></div>
+</div>
+</section>
 <section id="debugging-applications-using-core-files">
 <span id="debugging-core"></span><h2>Debugging applications using core files<a class="headerlink" href="#debugging-applications-using-core-files" title="Link to this heading">#</a></h2>
 <p>For <em>HPX</em> to generate useful core files, <em>HPX</em> has to be compiled without signal
@@ -2022,6 +2042,7 @@ core files as well. A core file of a hung application can be written with
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-a-debugger-with-hpx-applications">Using a debugger with <em>HPX</em> applications</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-hpx-threads-with-gdb">Inspecting <em>HPX</em> threads with <code class="docutils literal notranslate"><span class="pre">gdb</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-sanitizers-with-hpx-applications">Using sanitizers with <em>HPX</em> applications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fuzzing-the-serialization-library">Fuzzing the serialization library</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debugging-applications-using-core-files">Debugging applications using core files</a></li>
 </ul>
   </nav></div>
