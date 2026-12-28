@@ -2033,7 +2033,8 @@ locality that leaves (<code class="docutils literal notranslate"><span class="pr
 it at most one heartbeat interval, the delivery goes on in the
 background. The dispatcher also publishes
 <code class="docutils literal notranslate"><span class="pre">event::losing_locality</span></code> into the mirrored state of a peer that has
-missed two heartbeat intervals, as a suspicion before it fences the peer;
+missed two heartbeat intervals, or that a parcelport has lost, as a
+suspicion before it fences the peer;
 the peer’s next heartbeat clears it (<code class="docutils literal notranslate"><span class="pre">event::running</span></code>), and a suspected
 peer may still leave normally (<code class="docutils literal notranslate"><span class="pre">event::completed</span></code>).</p>
 <p>A new observer is told the current state of the target right away, without

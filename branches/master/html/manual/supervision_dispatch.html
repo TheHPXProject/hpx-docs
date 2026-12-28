@@ -2210,10 +2210,10 @@ later terminal publications for that same target/epoch are rejected as
 already-terminal, and publications carrying a lower epoch are rejected as
 stale. <code class="docutils literal notranslate"><span class="pre">losing_locality</span></code> is a non-terminal warning that the hosting locality
 may become unavailable. Failure detection publishes it into the shadow of a
-peer that has missed two heartbeat intervals, as a suspicion (see “Suspicion
-before the fence” below): the peer’s next heartbeat clears it again
-(<code class="docutils literal notranslate"><span class="pre">running</span></code>), a suspected peer may still leave normally (<code class="docutils literal notranslate"><span class="pre">completed</span></code>), and
-one that stays silent is fenced (<code class="docutils literal notranslate"><span class="pre">failed</span></code>).</p>
+peer that has missed two heartbeat intervals, or that a parcelport has lost, as
+a suspicion (see “Suspicion before the fence” below): the peer’s next heartbeat
+clears it again (<code class="docutils literal notranslate"><span class="pre">running</span></code>), a suspected peer may still leave normally
+(<code class="docutils literal notranslate"><span class="pre">completed</span></code>), and one that stays silent is fenced (<code class="docutils literal notranslate"><span class="pre">failed</span></code>).</p>
 </section>
 <section id="how-they-interact">
 <h3>How they interact<a class="headerlink" href="#how-they-interact" title="Link to this heading">#</a></h3>
@@ -2294,6 +2294,11 @@ take the suspicion it published itself for a sign of life.</p></li>
 <p>A peer that is still initializing (its shadow is <code class="docutils literal notranslate"><span class="pre">started</span></code>) is not
 suspected: it pulses <code class="docutils literal notranslate"><span class="pre">started</span></code>, which can’t follow <code class="docutils literal notranslate"><span class="pre">losing_locality</span></code>. If
 it stops pulsing, it is fenced without a suspicion first.</p>
+<p>A parcelport that notices by itself that it has lost a peer (e.g. by a heartbeat
+of its transport) tells failure detection. The peer is then suspected at once,
+and fenced after about one poll timeout of silence from then on instead of two:
+the parcelport has found it unresponsive as well. A peer that is still alive
+clears the suspicion with its next heartbeat, and isn’t fenced.</p>
 <p>A known limit: failure detection decides on the suspicion with the shadow as
 it reads it right before the publication, but the supervision manager has no
 conditional publication, so a heartbeat that is mirrored between that read
