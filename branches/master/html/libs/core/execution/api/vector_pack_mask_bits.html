@@ -1357,6 +1357,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../thread_support/api/wrapped_function_traits.html">hpx/thread_support/wrapped_function_traits.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../thread_support/api/thread_enums.html">hpx/thread_support/thread_enums.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../thread_support/api/stack_size.html">hpx/thread_support/stack_size.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../thread_support/api/known_operation.html">hpx/thread_support/known_operation.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../thread_support/api/task_size.html">hpx/thread_support/task_size.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../thread_support/api/unlock_guard_hpx_unlock_guard.html">hpx::unlock_guard</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../thread_support/api/spinlock.html">hpx/thread_support/spinlock.hpp</a></li>
@@ -1782,6 +1783,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx8parallel6traitsE"><code class="docutils literal notranslate"><span class="pre">hpx::parallel::traits</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx8parallel6traits24vector_pack_mask_to_bitsEKb"><code class="docutils literal notranslate"><span class="pre">vector_pack_mask_to_bits()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hpx8parallel6traits26vector_pack_mask_from_bitsEbKNSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">vector_pack_mask_from_bits()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx8parallel6traits28vector_pack_mask_store_boolsEKbPb"><code class="docutils literal notranslate"><span class="pre">vector_pack_mask_store_bools()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1804,7 +1806,7 @@ document.write(`
 <p>Defined in header hpx/execution/traits/vector_pack_mask_bits.hpp.</p>
 <p>See <a class="reference internal" href="../../../../api/public_api.html#public-api"><span class="std std-ref">Public API</span></a> for a list of names and headers that are part of the public
 <em>HPX</em> API.</p>
-<p>The lanes of a mask as the bits of an integer and back: vector_pack_mask_to_bits(msk) returns an integer whose bit i is set if lane i of msk is true, vector_pack_mask_from_bits&lt;Mask&gt;(bits) the mask whose lane i is true if bit i of bits is set (masks of up to 64 lanes; the bits above the last lane are 0, and are ignored). </p>
+<p>The lanes of a mask as the bits of an integer and back: vector_pack_mask_to_bits(msk) returns an integer whose bit i is set if lane i of msk is true, vector_pack_mask_from_bits&lt;Mask&gt;(bits) the mask whose lane i is true if bit i of bits is set (masks of up to 64 lanes; the bits above the last lane are 0, and are ignored). vector_pack_mask_store_bools(msk, flags) stores lane i of msk to flags[i]. </p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv43hpx">
 <span id="_CPPv33hpx"></span><span id="_CPPv23hpx"></span><span id="hpx"></span><span class="target" id="namespacehpx"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hpx</span></span></span><br /></dt>
@@ -1826,6 +1828,12 @@ document.write(`
 <dt class="sig sig-object cpp" id="_CPPv4I0EN3hpx8parallel6traits26vector_pack_mask_from_bitsEbKNSt8uint64_tE">
 <span id="_CPPv3I0EN3hpx8parallel6traits26vector_pack_mask_from_bitsEKNSt8uint64_tE"></span><span id="_CPPv2I0EN3hpx8parallel6traits26vector_pack_mask_from_bitsEKNSt8uint64_tE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Mask</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="vector__pack__mask__bits_8hpp_1a9248909a225f153a22b1bd5fd5480b05"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">vector_pack_mask_from_bits</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">bits</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I0EN3hpx8parallel6traits26vector_pack_mask_from_bitsEbKNSt8uint64_tE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The scalar mask that is true if bit 0 of <em>bits</em> is set. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx8parallel6traits28vector_pack_mask_store_boolsEKbPb">
+<span id="_CPPv3N3hpx8parallel6traits28vector_pack_mask_store_boolsEKbPb"></span><span id="_CPPv2N3hpx8parallel6traits28vector_pack_mask_store_boolsEKbPb"></span><span id="hpx::parallel::traits::vector_pack_mask_store_bools__bC.bPCE"></span><span class="target" id="vector__pack__mask__bits_8hpp_1a7d68c797e97e8fe78fad2baf10497fb4"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">vector_pack_mask_store_bools</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">flags</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx8parallel6traits28vector_pack_mask_store_boolsEKbPb" title="Link to this definition">#</a><br /></dt>
+<dd><p>The scalar mask <em>value</em> as one flag. </p>
 </dd></dl>
 
 </div>
@@ -1887,6 +1895,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx8parallel6traitsE"><code class="docutils literal notranslate"><span class="pre">hpx::parallel::traits</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx8parallel6traits24vector_pack_mask_to_bitsEKb"><code class="docutils literal notranslate"><span class="pre">vector_pack_mask_to_bits()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hpx8parallel6traits26vector_pack_mask_from_bitsEbKNSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">vector_pack_mask_from_bits()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx8parallel6traits28vector_pack_mask_store_boolsEKbPb"><code class="docutils literal notranslate"><span class="pre">vector_pack_mask_store_bools()</span></code></a></li>
 </ul>
 </li>
 </ul>
