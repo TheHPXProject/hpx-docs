@@ -2560,8 +2560,8 @@ instead, as any <code class="docutils literal notranslate"><span class="pre">std
 so the scheduler sees a size as before, and <code class="docutils literal notranslate"><span class="pre">task_size_chunk_size</span></code> takes the
 time itself as the run time of one iteration. For a loop body the time is that
 of one element of the loop, whatever the execution policy.
-<code class="docutils literal notranslate"><span class="pre">hpx::traits::get_task_time</span></code> reads the time, which is zero for a function
-that gives none:</p>
+<code class="docutils literal notranslate"><span class="pre">hpx::traits::get_task_timing</span></code> reads the size and the time (as an
+<code class="docutils literal notranslate"><span class="pre">hpx::task_size_and_time</span></code>), the time is zero for a function that gives none:</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// adding two doubles takes about a quarter of a nanosecond</span>
 <span class="n">hpx</span><span class="o">::</span><span class="n">transform</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">execution</span><span class="o">::</span><span class="n">par</span><span class="p">.</span><span class="n">with</span><span class="p">(</span>
 <span class="w">                   </span><span class="n">hpx</span><span class="o">::</span><span class="n">execution</span><span class="o">::</span><span class="n">experimental</span><span class="o">::</span><span class="n">task_size_chunk_size</span><span class="p">()),</span>
@@ -2686,8 +2686,9 @@ the parallel algorithms create around their loop bodies, for instance) do. A
 wrapper of your own can do the same by specializing
 <code class="docutils literal notranslate"><span class="pre">hpx::traits::get_task_size</span></code>, the same way wrappers forward annotations with
 <code class="docutils literal notranslate"><span class="pre">hpx::traits::get_function_annotation</span></code>; a time given with
-<code class="docutils literal notranslate"><span class="pre">hpx::timed_task</span></code> is forwarded by specializing <code class="docutils literal notranslate"><span class="pre">hpx::traits::get_task_time</span></code>
-the same way. It derives from the specialization
+<code class="docutils literal notranslate"><span class="pre">hpx::timed_task</span></code> is forwarded by specializing
+<code class="docutils literal notranslate"><span class="pre">hpx::traits::get_task_timing</span></code>. A specialization of <code class="docutils literal notranslate"><span class="pre">get_task_size</span></code>
+derives from the specialization
 for the wrapped function, which gives it <code class="docutils literal notranslate"><span class="pre">value</span></code>, and forwards <code class="docutils literal notranslate"><span class="pre">call</span></code>:</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">F</span><span class="o">&gt;</span>
 <span class="k">struct</span><span class="w"> </span><span class="nc">my_wrapper</span>
