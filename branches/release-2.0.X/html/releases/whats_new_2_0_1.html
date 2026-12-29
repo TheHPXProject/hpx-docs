@@ -52,7 +52,7 @@
     <link rel="prev" title="Releases" href="../releases.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   </head>
   
   
@@ -1666,6 +1666,8 @@ futures, which fixes <code class="docutils literal notranslate"><span class="pre
 use their frame after it was freed or cause a double free, and the
 asynchronous pack traversal (used by <code class="docutils literal notranslate"><span class="pre">hpx::dataflow</span></code> and
 <code class="docutils literal notranslate"><span class="pre">hpx::when_all</span></code>) destroys its iterators before its frame completes.</p></li>
+<li><p>The result of a coroutine returning an <code class="docutils literal notranslate"><span class="pre">hpx::future</span></code> is destroyed only after
+the accesses of the other holders of its shared state.</p></li>
 <li><p>A timer no longer wakes a thread after the suspension it was set for has
 ended.</p></li>
 <li><p>A suspension with a timeout no longer misses its timeout when creating the
@@ -1726,6 +1728,18 @@ instance its stop token, to the sender before them.</p></li>
 that <code class="docutils literal notranslate"><span class="pre">sync_wait</span></code> gives its receiver.</p></li>
 <li><p>The bulk operations of the thread pool scheduler use only the worker threads
 of the pool they run on.</p></li>
+<li><p>The bulk operations of the thread pool and parallel schedulers run in parallel
+again after <code class="docutils literal notranslate"><span class="pre">continues_on</span></code>, and under <code class="docutils literal notranslate"><span class="pre">starts_on</span></code> and <code class="docutils literal notranslate"><span class="pre">on</span></code>, instead of
+sequentially on one thread.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bulk</span></code> on the thread pool scheduler passes the elements of a range shape to
+the function instead of their positions, and can be started from a thread
+that is not an <em>HPX</em> thread.</p></li>
+<li><p>Bulk shapes that are too large for the thread pool scheduler are reported as
+an error instead of being cut to 32 bits, and the chunked bulk operations of
+<code class="docutils literal notranslate"><span class="pre">parallel_scheduler</span></code> handle 2^32 and more elements per chunk.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">continues_on</span></code> to the thread pool scheduler forwards errors of any type.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">read()</span></code> of an <code class="docutils literal notranslate"><span class="pre">async_rw_mutex</span></code> after a <code class="docutils literal notranslate"><span class="pre">readwrite()</span></code> no longer hangs,
+and its senders can be destroyed without being started.</p></li>
 </ul>
 </section>
 <section id="parallel-algorithms">
@@ -1736,6 +1750,48 @@ of the pool they run on.</p></li>
 <code class="docutils literal notranslate"><span class="pre">partial_sort</span></code>, <code class="docutils literal notranslate"><span class="pre">nth_element</span></code>, <code class="docutils literal notranslate"><span class="pre">make_heap</span></code>, <code class="docutils literal notranslate"><span class="pre">any_of</span></code> and
 <code class="docutils literal notranslate"><span class="pre">reduce_by_key</span></code>, and of the reducing algorithms used with
 <code class="docutils literal notranslate"><span class="pre">auto_chunk_size</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inclusive_scan</span></code>, <code class="docutils literal notranslate"><span class="pre">exclusive_scan</span></code>, their transforming versions and
+<code class="docutils literal notranslate"><span class="pre">copy_if</span></code> give correct results with <code class="docutils literal notranslate"><span class="pre">auto_chunk_size</span></code>, and the chunk used
+for measuring no longer goes past the end of the range.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx::merge</span></code> works with <code class="docutils literal notranslate"><span class="pre">std::move_iterator</span></code> inputs and compiles with
+<code class="docutils literal notranslate"><span class="pre">auto_chunk_size</span></code> and <code class="docutils literal notranslate"><span class="pre">persistent_auto_chunk_size</span></code>.</p></li>
+<li><p>The parallel <code class="docutils literal notranslate"><span class="pre">ranges</span></code> set operations return the ends of their inputs and
+accept sentinels of a different type. The sequential ones and <code class="docutils literal notranslate"><span class="pre">includes</span></code> no
+longer use temporaries returned by the iterators after they were destroyed.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">hpx::ranges</span></code> versions of <code class="docutils literal notranslate"><span class="pre">remove</span></code>, <code class="docutils literal notranslate"><span class="pre">remove_if</span></code>, <code class="docutils literal notranslate"><span class="pre">replace</span></code>,
+<code class="docutils literal notranslate"><span class="pre">replace_if</span></code>, <code class="docutils literal notranslate"><span class="pre">replace_copy</span></code>, <code class="docutils literal notranslate"><span class="pre">replace_copy_if</span></code>, <code class="docutils literal notranslate"><span class="pre">find_if</span></code>,
+<code class="docutils literal notranslate"><span class="pre">find_if_not</span></code>, <code class="docutils literal notranslate"><span class="pre">find_last_if</span></code>, <code class="docutils literal notranslate"><span class="pre">find_last_if_not</span></code> and
+<code class="docutils literal notranslate"><span class="pre">contains_subrange</span></code> accept projections that change the type of the elements.
+<code class="docutils literal notranslate"><span class="pre">ranges::remove_copy</span></code> no longer converts the projected elements to the type
+of the value, and the parallel <code class="docutils literal notranslate"><span class="pre">ranges::includes</span></code> doesn’t copy them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">starts_with</span></code>, <code class="docutils literal notranslate"><span class="pre">ranges::contains</span></code>, <code class="docutils literal notranslate"><span class="pre">ranges::partial_sort_copy</span></code>,
+<code class="docutils literal notranslate"><span class="pre">uninitialized_copy_n</span></code>, <code class="docutils literal notranslate"><span class="pre">uninitialized_move_n</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ranges::uninitialized_copy</span></code> and <code class="docutils literal notranslate"><span class="pre">ranges::uninitialized_move</span></code> no longer
+lose elements of single-pass inputs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ends_with</span></code> without an execution policy requires forward iterators or
+inputs of known size. It no longer accepts other single-pass iterators, for
+which it couldn’t work.</p></li>
+<li><p>The parallel <code class="docutils literal notranslate"><span class="pre">partial_sort</span></code> returns the end of the whole range, and the
+parallel <code class="docutils literal notranslate"><span class="pre">nth_element</span></code> no longer accesses the element after the range.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">equal</span></code> with a sender policy no longer reads past the end of the second
+range if it is shorter than the first one.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reduce_by_key</span></code> no longer overwrites elements after the end of its output.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stable_partition</span></code> no longer moves elements onto themselves, which could
+destroy their values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">shift_left</span></code> and <code class="docutils literal notranslate"><span class="pre">shift_right</span></code> with an execution policy compile with
+forward iterators.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reduce</span></code> and <code class="docutils literal notranslate"><span class="pre">transform_reduce</span></code> of narrow integer types no longer overflow
+while they combine partial results in the narrow type. With <code class="docutils literal notranslate"><span class="pre">unseq</span></code> and
+<code class="docutils literal notranslate"><span class="pre">par_unseq</span></code> they give correct results for large element types, and the
+version of <code class="docutils literal notranslate"><span class="pre">transform_reduce</span></code> with two ranges is vectorized for <code class="docutils literal notranslate"><span class="pre">float</span></code>
+and <code class="docutils literal notranslate"><span class="pre">double</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inclusive_scan</span></code> and <code class="docutils literal notranslate"><span class="pre">exclusive_scan</span></code> compile with <code class="docutils literal notranslate"><span class="pre">par_simd</span></code>, the
+<code class="docutils literal notranslate"><span class="pre">fixed_size_simd</span></code> policies vectorize with the <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code>
+backend, and iterators to volatile elements are no longer used for SIMD.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fma</span></code> and the exclusive or of two masks compile with the emulated SIMD
+types.</p></li>
+<li><p>An empty range with value-initialized iterators no longer fails the checks of
+the debug mode of libstdc++.</p></li>
 <li><p>Fixed the iterators returned by <code class="docutils literal notranslate"><span class="pre">reverse_copy</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_copy</span></code> and the
 sequential <code class="docutils literal notranslate"><span class="pre">ranges::transform</span></code> and <code class="docutils literal notranslate"><span class="pre">ranges::set_intersection</span></code>.</p></li>
 <li><p>More <code class="docutils literal notranslate"><span class="pre">hpx::ranges</span></code> algorithms accept a sentinel of a different type than
@@ -1745,6 +1801,9 @@ iterator to be convertible to the type of the initial value.</p></li>
 with a sender policy.</p></li>
 <li><p>The segmented versions of <code class="docutils literal notranslate"><span class="pre">equal</span></code>, <code class="docutils literal notranslate"><span class="pre">mismatch</span></code>, <code class="docutils literal notranslate"><span class="pre">adjacent_difference</span></code>,
 <code class="docutils literal notranslate"><span class="pre">copy</span></code> and <code class="docutils literal notranslate"><span class="pre">transform</span></code> handle partition boundaries correctly.</p></li>
+<li><p>The segmented parallel <code class="docutils literal notranslate"><span class="pre">mismatch</span></code> reports the exceptions thrown by a
+comparison even if an earlier comparison found a mismatch, and the segmented
+<code class="docutils literal notranslate"><span class="pre">equal</span></code> and <code class="docutils literal notranslate"><span class="pre">mismatch</span></code> accept const elements in the second range.</p></li>
 <li><p>The parallel algorithms compile with <code class="docutils literal notranslate"><span class="pre">guided_chunk_size</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">for_loop_strided</span></code> and <code class="docutils literal notranslate"><span class="pre">for_loop_n_strided</span></code> pass the correct induction
 values to every partition when they run with a parallel policy.</p></li>
@@ -1757,6 +1816,15 @@ values to every partition when they run with a parallel policy.</p></li>
 steal masks in the local schedulers and the counting of threads in the
 thread queues.</p></li>
 <li><p>The index-queue bulk executors handle failures to spawn a thread.</p></li>
+<li><p>Bulk executions that spawn their tasks hierarchically wait for the tasks
+already launched if launching another one fails, and run all elements on the
+requested stack size.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fork_join_executor</span></code> can be created and used from a thread outside of the
+worker threads it runs on, and places its work correctly on thread pools that
+don’t start at the first worker thread.</p></li>
+<li><p>The bulk functions and <code class="docutils literal notranslate"><span class="pre">sync_execute</span></code> of <code class="docutils literal notranslate"><span class="pre">limiting_executor</span></code> compile, and
+it no longer hangs after bulk operations or after the underlying executor
+rejected a task.</p></li>
 <li><p>The SIGSEGV and termination handlers no longer deadlock on POSIX systems.</p></li>
 <li><p>A thread created from outside a pool while its last worker leaves the
 scheduling loop is no longer stranded, which could make the runtime hang at
@@ -1876,15 +1944,37 @@ specification.</p></li>
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8986">Issue #8986</a> - find_package(HPX) fails if HPX was built with HPX_WITH_ITTNOTIFY=ON</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8889">Issue #8889</a> - Static builds: –whole-archive around module libraries is empty, unreferenced objects are dropped</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8878">Issue #8878</a> - hpx::merge doesn’t compile with auto_chunk_size or persistent_auto_chunk_size</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8637">Issue #8637</a> - set_difference: -Wmaybe-uninitialized warning in set_difference.hpp:224 with GCC 15.1.0</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8597">Issue #8597</a> - <cite>when_some</cite> may return incomplete results during concurrent future completion</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8574">Issue #8574</a> - bulk after starts_on/on(thread_pool_scheduler) runs sequentially; thread_pool_bulk_sender adds set_error(std::exception_ptr)</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8573">Issue #8573</a> - thread_pool_scheduler_bulk narrows shape to std::uint32_t</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8530">Issue #8530</a> - ranges::uninitialized_copy and ranges::uninitialized_move consume single-pass input with an empty destination</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8528">Issue #8528</a> - uninitialized_copy_n and uninitialized_move_n skip elements with single-pass input iterators</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8526">Issue #8526</a> - bulk after continues_on(thread_pool_scheduler) runs sequentially on one OS thread</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8518">Issue #8518</a> - Parallel ranges::includes unnecessarily copies move-only projected keys</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8517">Issue #8517</a> - Parallel shift_left and shift_right fail to compile with forward-only iterators</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8516">Issue #8516</a> - ranges::partial_sort_copy loses elements from single-pass input with a distinct sentinel</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8515">Issue #8515</a> - limiting_executor::wait_all hangs after a rejected single-task submission</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8484">Issue #8484</a> - auto_chunk_size(n) with n &gt;= range length writes past the range or crashes with SIGFPE</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8483">Issue #8483</a> - inclusive_scan, exclusive_scan and copy_if give wrong results with auto_chunk_size()</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8458">Issue #8458</a> - HPX_IOSTREAM_WITH_WIDE_STREAMS has no effect</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8457">Issue #8457</a> - counting_semaphore_var: signal() can leave a waiter blocked when waiters request different counts (lost wakeup)</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8450">Issue #8450</a> - UBSan: invalid downcast after destroy() in future_data_allocator::destroy()</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8360">Issue #8360</a> - starts_with no-policy implementation consumes single-pass input iterators</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8359">Issue #8359</a> - ends_with no-policy overloads accept unsized single-pass input iterators</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8351">Issue #8351</a> - Fix one-shot weak compare-exchange in SPSC and MPSC channel close()</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8335">Issue #8335</a> - [Bug] async_rw_mutex: permanent deadlock on read() after readwrite() and Debug assertion failures on unstarted senders</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8306">Issue #8306</a> - hpx::ranges::find_last_if and find_last_if_not reject predicates over projected values</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8262">Issue #8262</a> - hpx::util::traverse_pack does not compile for std::array</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8249">Issue #8249</a> - Parallel ranges set operations (set_union, set_intersection, set_difference, set_symmetric_difference) do not compile with a sentinel of a different type</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8237">Issue #8237</a> - Parallel partial_sort returns an iterator inside the range for large inputs</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8218">Issue #8218</a> - Stale wakeup of a std::thread waiter makes a later condition_variable::wait() return timeout</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8217">Issue #8217</a> - Timed suspension can lose its timeout if creating the timer thread yields</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8200">Issue #8200</a> - hpx::ranges::remove_if and remove do not compile with a projection that changes the value type</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8179">Issue #8179</a> - Deserializing a null shared_ptr/unique_ptr does not clear the existing target</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8156">Issue #8156</a> - hpx::ranges::find_if, find_if_not, and contains_subrange check predicate invocability against unprojected iterator value_type instead of projected type</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8155">Issue #8155</a> - hpx::ranges::replace, replace_if, replace_copy, and replace_copy_if fail to compile with value-type-changing projections (and replace_copy rejects output iterators)</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8129">Issue #8129</a> - hpx::ranges::contains and the two-range hpx::ranges::transform don’t compile with a sentinel of a different type</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8127">Issue #8127</a> - Segmented copy traversal mishandles partition boundaries and different localities</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/8124">Issue #8124</a> - Unary segmented traversal mishandles partition boundaries and foreign localities</p></li>
@@ -1910,6 +2000,7 @@ specification.</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7945">Issue #7945</a> - hpx::unwrap fails to compile for a container of containers without futures, which breaks hpx::reduce of std::string</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7940">Issue #7940</a> - Sequential ranges::transform (two ranges) and ranges::set_intersection return the wrong in1/in2 iterators</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7935">Issue #7935</a> - Parallel set_union and set_symmetric_difference silently drop elements of the second range</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7932">Issue #7932</a> - Parallel ranges set operations (set_union, set_intersection, set_difference, set_symmetric_difference) return the wrong in1/in2 iterators</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7929">Issue #7929</a> - partial_sort and nth_element return wrong results when the recursion depth limit is reached: the heap fallback selects the largest elements</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7924">Issue #7924</a> - Coordinate lifecycle epoch transitions with fenced-peer eviction</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7921">Issue #7921</a> - Work-requesting scheduler: a thread yielding with pending_boost starves other work on its worker thread</p></li>
@@ -1924,7 +2015,7 @@ specification.</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7861">Issue #7861</a> - rotate_sender test aborts with std::bad_array_new_length</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7851">Issue #7851</a> - Unsynchronized Move-Assignment in concurrent_unordered_map and concurrent_unordered_set</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7814">Issue #7814</a> - Segmented equal and mismatch mishandle unaligned ranges and partition placement</p></li>
-<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7811">Issue #7811</a> - Scheduler mode setters apply PU masks to the wrong workers, and write past <a href="#id2"><span class="problematic" id="id3">modes_</span></a> with several pools</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7811">Issue #7811</a> - Scheduler mode setters apply PU masks to the wrong workers, and write past modes_ with several pools</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7806">Issue #7806</a> - Critical concurrency and safety defects in P2300 execution algorithms and async combinators</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/7788">Issue #7788</a> - stop_callback destructor doesn’t wait for a callback running on another non-HPX thread</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/6647">Issue #6647</a> - Incorrect reduce implementation</p></li>
@@ -1936,52 +2027,100 @@ specification.</p></li>
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/9085">PR #9085</a> - Remove the GASNet parcelport from the 2.0 releases</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8994">PR #8994</a> - Create Amplifier::amplifier in HPXConfig.cmake for ITT builds</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8988">PR #8988</a> - Keep reduce_by_key from overwriting values past the returned iterator</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8983">PR #8983</a> - propagate the disabled TBB backend to HPX modules</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8915">PR #8915</a> - Bump lukka/get-cmake from 4.5.1 to 4.5.2</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8914">PR #8914</a> - fix static module registration when linking HPX</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8891">PR #8891</a> - Fix merge not compiling with auto_chunk_size</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8846">PR #8846</a> - Name the dependency’s file for private dependencies in pkgconfig files</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8840">PR #8840</a> - Prevent narrowing in the parallel scheduler’s chunked backend</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8836">PR #8836</a> - Keep projected values intact in ranges remove_copy</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8835">PR #8835</a> - Honor error codes in packaged_task::get_future</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8834">PR #8834</a> - Allow const synchronous execution through limiting_executor</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8809">PR #8809</a> - Don’t wait without bound in wait_or_handle_timeout with an error code</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8798">PR #8798</a> - algorithms: Return original end iterator from nth_element scheduler-executor path</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8774">PR #8774</a> - Fix a race in the wait_for_7915 regression test</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8747">PR #8747</a> - Export Tracy targets in build-tree HPX packages</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8746">PR #8746</a> - Don’t move the iterators in the constructors of the chunk iterators</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8744">PR #8744</a> - Keep Tracy Debug diagnostics opt-in</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8712">PR #8712</a> - Keep the shift of the sentinel tests of shift_right within the range</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8708">PR #8708</a> - algorithms: Guard against self-move-assignment in stable_partition_seq</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8699">PR #8699</a> - Fix bulk sender scheduling under starts_on and on</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8692">PR #8692</a> - Bump github/codeql-action from 4.39.6 to 4.39.7</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8691">PR #8691</a> - Run all elements of hierarchical bulk operations on the requested stack size</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8677">PR #8677</a> - Fix dangling references in the sequential set operations</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8662">PR #8662</a> - Fix fma and operator^ of masks in the emulated simd types</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8658">PR #8658</a> - Cache vcpkg.exe for the Windows CI jobs and retry its download</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8655">PR #8655</a> - Wait for the launched tasks if hierarchical spawning fails</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8649">PR #8649</a> - Check the count in all versions of wait_some</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8647">PR #8647</a> - Synchronize when_some index publication</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8644">PR #8644</a> - Prevent silent overflow in bulk scheduler shape handling</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8629">PR #8629</a> - Fix equal reading past end of second range on sender policies</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8626">PR #8626</a> - Detect the target architecture when cross-compiling</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8624">PR #8624</a> - Check the sign-off of all commits of large pull requests</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8620">PR #8620</a> - Keep a vcpkg cache per version of the runner image</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8609">PR #8609</a> - algorithms: Fix out-of-bounds access in parallel nth_element on 1-element subranges</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8593">PR #8593</a> - Fill the vcpkg cache with the CMake the Windows workflows use</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8585">PR #8585</a> - Bump github/codeql-action from 4.39.5 to 4.39.6</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8579">PR #8579</a> - Support a std::forward_list of futures in when_all, when_any and when_some</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8576">PR #8576</a> - Add scoped_background_timer.hpp to the thread_pools module header</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8561">PR #8561</a> - Allow installed HPX test configuration with default options</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8557">PR #8557</a> - futures: fix overlapping construction in concurrent set_value</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8541">PR #8541</a> - Fix bulk after continues_on on thread_pool and parallel schedulers</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8533">PR #8533</a> - Fix input consumption in bounded uninitialized transfers</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8532">PR #8532</a> - Fix single-pass input handling in counted uninitialized transfers</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8525">PR #8525</a> - Release limiting executor slots after rejected submission</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8523">PR #8523</a> - Preserve references to projected includes keys</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8522">PR #8522</a> - Dispatch forward-only shifts to the compatible implementation</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8521">PR #8521</a> - Consume single-pass partial_sort_copy input once</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8495">PR #8495</a> - Fix HPX_IOSTREAM_WITH_WIDE_STREAMS handling</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8488">PR #8488</a> - Return a ready future from when_any if all ranges are empty</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8486">PR #8486</a> - Keep the auto_chunk_size test chunk inside the range</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8485">PR #8485</a> - Fix scan algorithms returning wrong results with auto_chunk_size</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8465">PR #8465</a> - Allow the condition_variable2 minimal wait check 5 seconds of slack</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8459">PR #8459</a> - synchronization: don’t lose a wakeup in counting_semaphore::signal</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8456">PR #8456</a> - Fix unseq reduce and transform_reduce for types larger than a lane</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8455">PR #8455</a> - Fix the block size of the unseq binary transform_reduce</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8454">PR #8454</a> - executors: Pass shape elements instead of positions for range shapes in thread_pool_scheduler bulk</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8451">PR #8451</a> - Avoid downcasting a destroyed object in future_data_allocator::destroy</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8438">PR #8438</a> - Exclude volatile iterators from datapar SIMD compatibility</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8417">PR #8417</a> - Return a ready future from when_any for an empty range</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8416">PR #8416</a> - Fix reduce and transform_reduce of narrow integer types</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8397">PR #8397</a> - lcos_local: Release spinlock before fulfilling promises in channel and trigger</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8381">PR #8381</a> - Fix ranges::replace and replace_copy with a projection</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8372">PR #8372</a> - Fix starts_with for single-pass input iterators</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8361">PR #8361</a> - Fix ends_with constraints for single-pass iterators</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8358">PR #8358</a> - Fix async_rw_mutex read() after readwrite() and dropped senders</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8357">PR #8357</a> - synchronization: Wake queued upgraders in shared_mutex::unlock_upgrade()</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8353">PR #8353</a> - Fix channel close compare-exchange</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8342">PR #8342</a> - Check ranges find_if, find_if_not and contains_subrange predicates against projected types</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8336">PR #8336</a> - nth_element_range test: keep nth inside the range that ends before the last element</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8331">PR #8331</a> - Don’t bound how late a semaphore’s timed wait returns in its tests</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8329">PR #8329</a> - Deploy the documentation of tags and branches where it belongs</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8318">PR #8318</a> - executors: Fix argument order and in-flight counting in limiting_executor bulk operations</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8309">PR #8309</a> - Fix projected predicates in ranges find_last_if and find_last_if_not</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8303">PR #8303</a> - async_combinators: Guard null shared state in wait_some and wait_any</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8298">PR #8298</a> - Publish a timed suspension tag after the timer thread is created</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8296">PR #8296</a> - Make the condition_variable test independent of timing</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8287">PR #8287</a> - executors: Forward arbitrary error types in thread_pool_continues_on_sender</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8284">PR #8284</a> - async_combinators: Avoid moving out of shared_future state in split_future</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8282">PR #8282</a> - Fix stale wakeups in non-HPX condition variable waits</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8266">PR #8266</a> - Bump github/codeql-action from 4.39.4 to 4.39.5</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8263">PR #8263</a> - Let traverse_pack visit the elements of a std::array</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8250">PR #8250</a> - Accept a sentinel of a different type in the parallel ranges set operations</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8246">PR #8246</a> - Recognize std::experimental fixed_size_simd packs as vector packs</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8243">PR #8243</a> - Fix hpx::merge with std::move_iterator inputs</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8238">PR #8238</a> - Return the end of the whole range from the parallel partial_sort</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8230">PR #8230</a> - executors: Fix out-of-bounds region_data_ access and worker placement in fork_join_executor</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8228">PR #8228</a> - executors: Guard against sentinel worker index in thread_pool_scheduler_bulk</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8222">PR #8222</a> - Bump lukka/get-cmake from 4.5.0 to 4.5.1</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8219">PR #8219</a> - Make tests from the 2.0.1 review more robust, and fix error code trimming and supervision docs</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8215">PR #8215</a> - Fix review findings in the bulk scheduler and the distributed runtime</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8214">PR #8214</a> - Acquire the last worker’s departure before checking that the pool stops</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8211">PR #8211</a> - Fix review findings in coroutines, contains, and segmented comparisons</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8205">PR #8205</a> - Fix the random test data of the algorithm tests and honor –seed</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8204">PR #8204</a> - Bump github/codeql-action from 4.39.3 to 4.39.4</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8201">PR #8201</a> - Apply the predicate of ranges::remove_if and remove to the projected type</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8197">PR #8197</a> - Fix two warnings that fail Clang builds with warnings as errors</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8194">PR #8194</a> - Report parcelport failures at startup instead of terminating</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8193">PR #8193</a> - execution: Drive run_loop in sync_wait_domain to prevent receiver scheduler deadlock</p></li>
@@ -1995,6 +2134,7 @@ specification.</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8172">PR #8172</a> - Fix serializing into archives with a binary filter</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8171">PR #8171</a> - Support HPX::auto_wrap_main with clang targeting the MSVC ABI</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8169">PR #8169</a> - Leave out the tests MSVC 19.52 doesn’t compile in the VS2026 modules CI</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8168">PR #8168</a> - algorithms: fix par_simd execution in parallel scan and add datapar benchmarks and tests</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8164">PR #8164</a> - Fix cross-worker free-list race in shared-priority scheduler</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8163">PR #8163</a> - Fix late condition variable notifications after timeout</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8162">PR #8162</a> - Prevent pending boost from starving normal scheduler work</p></li>
@@ -2109,6 +2249,7 @@ specification.</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/7951">PR #7951</a> - Make hpx::unwrap SFINAE-friendly for nested containers without futures</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/7941">PR #7941</a> - Fix the input iterators returned by sequential ranges::transform and set_intersection</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/7934">PR #7934</a> - Fix reducing algorithms with auto_chunk_size and parallel_executor</p></li>
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/7933">PR #7933</a> - Fix parallel set operations returning the wrong result iterators</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/7930">PR #7930</a> - Fix the heap fallback of partial_sort and nth_element</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/7922">PR #7922</a> - Evict peers fenced by failure detection from the registry</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/7914">PR #7914</a> - Return last as the input iterator from reverse_copy and rotate_copy</p></li>
@@ -2223,7 +2364,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

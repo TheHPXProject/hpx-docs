@@ -34,6 +34,8 @@ Synchronization, futures and LCOs
   use their frame after it was freed or cause a double free, and the
   asynchronous pack traversal (used by ``hpx::dataflow`` and
   ``hpx::when_all``) destroys its iterators before its frame completes.
+- The result of a coroutine returning an ``hpx::future`` is destroyed only after
+  the accesses of the other holders of its shared state.
 - A timer no longer wakes a thread after the suspension it was set for has
   ended.
 - A suspension with a timeout no longer misses its timeout when creating the
@@ -93,6 +95,18 @@ Senders and receivers
   that ``sync_wait`` gives its receiver.
 - The bulk operations of the thread pool scheduler use only the worker threads
   of the pool they run on.
+- The bulk operations of the thread pool and parallel schedulers run in parallel
+  again after ``continues_on``, and under ``starts_on`` and ``on``, instead of
+  sequentially on one thread.
+- ``bulk`` on the thread pool scheduler passes the elements of a range shape to
+  the function instead of their positions, and can be started from a thread
+  that is not an |hpx| thread.
+- Bulk shapes that are too large for the thread pool scheduler are reported as
+  an error instead of being cut to 32 bits, and the chunked bulk operations of
+  ``parallel_scheduler`` handle 2^32 and more elements per chunk.
+- ``continues_on`` to the thread pool scheduler forwards errors of any type.
+- A ``read()`` of an ``async_rw_mutex`` after a ``readwrite()`` no longer hangs,
+  and its senders can be destroyed without being started.
 
 Parallel algorithms
 -------------------
@@ -102,6 +116,48 @@ Parallel algorithms
   ``partial_sort``, ``nth_element``, ``make_heap``, ``any_of`` and
   ``reduce_by_key``, and of the reducing algorithms used with
   ``auto_chunk_size``.
+- ``inclusive_scan``, ``exclusive_scan``, their transforming versions and
+  ``copy_if`` give correct results with ``auto_chunk_size``, and the chunk used
+  for measuring no longer goes past the end of the range.
+- ``hpx::merge`` works with ``std::move_iterator`` inputs and compiles with
+  ``auto_chunk_size`` and ``persistent_auto_chunk_size``.
+- The parallel ``ranges`` set operations return the ends of their inputs and
+  accept sentinels of a different type. The sequential ones and ``includes`` no
+  longer use temporaries returned by the iterators after they were destroyed.
+- The ``hpx::ranges`` versions of ``remove``, ``remove_if``, ``replace``,
+  ``replace_if``, ``replace_copy``, ``replace_copy_if``, ``find_if``,
+  ``find_if_not``, ``find_last_if``, ``find_last_if_not`` and
+  ``contains_subrange`` accept projections that change the type of the elements.
+  ``ranges::remove_copy`` no longer converts the projected elements to the type
+  of the value, and the parallel ``ranges::includes`` doesn't copy them.
+- ``starts_with``, ``ranges::contains``, ``ranges::partial_sort_copy``,
+  ``uninitialized_copy_n``, ``uninitialized_move_n``,
+  ``ranges::uninitialized_copy`` and ``ranges::uninitialized_move`` no longer
+  lose elements of single-pass inputs.
+- ``ends_with`` without an execution policy requires forward iterators or
+  inputs of known size. It no longer accepts other single-pass iterators, for
+  which it couldn't work.
+- The parallel ``partial_sort`` returns the end of the whole range, and the
+  parallel ``nth_element`` no longer accesses the element after the range.
+- ``equal`` with a sender policy no longer reads past the end of the second
+  range if it is shorter than the first one.
+- ``reduce_by_key`` no longer overwrites elements after the end of its output.
+- ``stable_partition`` no longer moves elements onto themselves, which could
+  destroy their values.
+- ``shift_left`` and ``shift_right`` with an execution policy compile with
+  forward iterators.
+- ``reduce`` and ``transform_reduce`` of narrow integer types no longer overflow
+  while they combine partial results in the narrow type. With ``unseq`` and
+  ``par_unseq`` they give correct results for large element types, and the
+  version of ``transform_reduce`` with two ranges is vectorized for ``float``
+  and ``double``.
+- ``inclusive_scan`` and ``exclusive_scan`` compile with ``par_simd``, the
+  ``fixed_size_simd`` policies vectorize with the ``STD_EXPERIMENTAL_SIMD``
+  backend, and iterators to volatile elements are no longer used for SIMD.
+- ``fma`` and the exclusive or of two masks compile with the emulated SIMD
+  types.
+- An empty range with value-initialized iterators no longer fails the checks of
+  the debug mode of libstdc++.
 - Fixed the iterators returned by ``reverse_copy``, ``rotate_copy`` and the
   sequential ``ranges::transform`` and ``ranges::set_intersection``.
 - More ``hpx::ranges`` algorithms accept a sentinel of a different type than
@@ -111,6 +167,9 @@ Parallel algorithms
   with a sender policy.
 - The segmented versions of ``equal``, ``mismatch``, ``adjacent_difference``,
   ``copy`` and ``transform`` handle partition boundaries correctly.
+- The segmented parallel ``mismatch`` reports the exceptions thrown by a
+  comparison even if an earlier comparison found a mismatch, and the segmented
+  ``equal`` and ``mismatch`` accept const elements in the second range.
 - The parallel algorithms compile with ``guided_chunk_size``.
 - ``for_loop_strided`` and ``for_loop_n_strided`` pass the correct induction
   values to every partition when they run with a parallel policy.
@@ -122,6 +181,15 @@ Schedulers, threads and containers
   steal masks in the local schedulers and the counting of threads in the
   thread queues.
 - The index-queue bulk executors handle failures to spawn a thread.
+- Bulk executions that spawn their tasks hierarchically wait for the tasks
+  already launched if launching another one fails, and run all elements on the
+  requested stack size.
+- ``fork_join_executor`` can be created and used from a thread outside of the
+  worker threads it runs on, and places its work correctly on thread pools that
+  don't start at the first worker thread.
+- The bulk functions and ``sync_execute`` of ``limiting_executor`` compile, and
+  it no longer hangs after bulk operations or after the underlying executor
+  rejected a task.
 - The SIGSEGV and termination handlers no longer deadlock on POSIX systems.
 - A thread created from outside a pool while its last worker leaves the
   scheduling loop is no longer stranded, which could make the runtime hang at
@@ -236,15 +304,37 @@ Closed issues
 
 * :hpx-issue:`8986` - find_package(HPX) fails if HPX was built with HPX_WITH_ITTNOTIFY=ON
 * :hpx-issue:`8889` - Static builds: --whole-archive around module libraries is empty, unreferenced objects are dropped
+* :hpx-issue:`8878` - hpx::merge doesn't compile with auto_chunk_size or persistent_auto_chunk_size
+* :hpx-issue:`8637` - set_difference: -Wmaybe-uninitialized warning in set_difference.hpp:224 with GCC 15.1.0
 * :hpx-issue:`8597` - `when_some` may return incomplete results during concurrent future completion
+* :hpx-issue:`8574` - bulk after starts_on/on(thread_pool_scheduler) runs sequentially; thread_pool_bulk_sender adds set_error(std::exception_ptr)
+* :hpx-issue:`8573` - thread_pool_scheduler_bulk narrows shape to std::uint32_t
+* :hpx-issue:`8530` - ranges::uninitialized_copy and ranges::uninitialized_move consume single-pass input with an empty destination
+* :hpx-issue:`8528` - uninitialized_copy_n and uninitialized_move_n skip elements with single-pass input iterators
+* :hpx-issue:`8526` - bulk after continues_on(thread_pool_scheduler) runs sequentially on one OS thread
+* :hpx-issue:`8518` - Parallel ranges::includes unnecessarily copies move-only projected keys
+* :hpx-issue:`8517` - Parallel shift_left and shift_right fail to compile with forward-only iterators
+* :hpx-issue:`8516` - ranges::partial_sort_copy loses elements from single-pass input with a distinct sentinel
+* :hpx-issue:`8515` - limiting_executor::wait_all hangs after a rejected single-task submission
+* :hpx-issue:`8484` - auto_chunk_size(n) with n >= range length writes past the range or crashes with SIGFPE
+* :hpx-issue:`8483` - inclusive_scan, exclusive_scan and copy_if give wrong results with auto_chunk_size()
 * :hpx-issue:`8458` - HPX_IOSTREAM_WITH_WIDE_STREAMS has no effect
 * :hpx-issue:`8457` - counting_semaphore_var: signal() can leave a waiter blocked when waiters request different counts (lost wakeup)
 * :hpx-issue:`8450` - UBSan: invalid downcast after destroy() in future_data_allocator::destroy()
+* :hpx-issue:`8360` - starts_with no-policy implementation consumes single-pass input iterators
+* :hpx-issue:`8359` - ends_with no-policy overloads accept unsized single-pass input iterators
 * :hpx-issue:`8351` - Fix one-shot weak compare-exchange in SPSC and MPSC channel close()
+* :hpx-issue:`8335` - [Bug] async_rw_mutex: permanent deadlock on read() after readwrite() and Debug assertion failures on unstarted senders
+* :hpx-issue:`8306` - hpx::ranges::find_last_if and find_last_if_not reject predicates over projected values
 * :hpx-issue:`8262` - hpx::util::traverse_pack does not compile for std::array
+* :hpx-issue:`8249` - Parallel ranges set operations (set_union, set_intersection, set_difference, set_symmetric_difference) do not compile with a sentinel of a different type
+* :hpx-issue:`8237` - Parallel partial_sort returns an iterator inside the range for large inputs
 * :hpx-issue:`8218` - Stale wakeup of a std::thread waiter makes a later condition_variable::wait() return timeout
 * :hpx-issue:`8217` - Timed suspension can lose its timeout if creating the timer thread yields
+* :hpx-issue:`8200` - hpx::ranges::remove_if and remove do not compile with a projection that changes the value type
 * :hpx-issue:`8179` - Deserializing a null shared_ptr/unique_ptr does not clear the existing target
+* :hpx-issue:`8156` - hpx::ranges::find_if, find_if_not, and contains_subrange check predicate invocability against unprojected iterator value_type instead of projected type
+* :hpx-issue:`8155` - hpx::ranges::replace, replace_if, replace_copy, and replace_copy_if fail to compile with value-type-changing projections (and replace_copy rejects output iterators)
 * :hpx-issue:`8129` - hpx::ranges::contains and the two-range hpx::ranges::transform don't compile with a sentinel of a different type
 * :hpx-issue:`8127` - Segmented copy traversal mishandles partition boundaries and different localities
 * :hpx-issue:`8124` - Unary segmented traversal mishandles partition boundaries and foreign localities
@@ -270,6 +360,7 @@ Closed issues
 * :hpx-issue:`7945` - hpx::unwrap fails to compile for a container of containers without futures, which breaks hpx::reduce of std::string
 * :hpx-issue:`7940` - Sequential ranges::transform (two ranges) and ranges::set_intersection return the wrong in1/in2 iterators
 * :hpx-issue:`7935` - Parallel set_union and set_symmetric_difference silently drop elements of the second range
+* :hpx-issue:`7932` - Parallel ranges set operations (set_union, set_intersection, set_difference, set_symmetric_difference) return the wrong in1/in2 iterators
 * :hpx-issue:`7929` - partial_sort and nth_element return wrong results when the recursion depth limit is reached: the heap fallback selects the largest elements
 * :hpx-issue:`7924` - Coordinate lifecycle epoch transitions with fenced-peer eviction
 * :hpx-issue:`7921` - Work-requesting scheduler: a thread yielding with pending_boost starves other work on its worker thread
@@ -284,7 +375,7 @@ Closed issues
 * :hpx-issue:`7861` - rotate_sender test aborts with std::bad_array_new_length
 * :hpx-issue:`7851` - Unsynchronized Move-Assignment in concurrent_unordered_map and concurrent_unordered_set
 * :hpx-issue:`7814` - Segmented equal and mismatch mishandle unaligned ranges and partition placement
-* :hpx-issue:`7811` - Scheduler mode setters apply PU masks to the wrong workers, and write past modes_ with several pools
+* :hpx-issue:`7811` - Scheduler mode setters apply PU masks to the wrong workers, and write past modes\_ with several pools
 * :hpx-issue:`7806` - Critical concurrency and safety defects in P2300 execution algorithms and async combinators
 * :hpx-issue:`7788` - stop_callback destructor doesn't wait for a callback running on another non-HPX thread
 * :hpx-issue:`6647` - Incorrect reduce implementation
@@ -295,52 +386,100 @@ Closed pull requests
 
 * :hpx-pr:`9085` - Remove the GASNet parcelport from the 2.0 releases
 * :hpx-pr:`8994` - Create Amplifier::amplifier in HPXConfig.cmake for ITT builds
+* :hpx-pr:`8988` - Keep reduce_by_key from overwriting values past the returned iterator
 * :hpx-pr:`8983` - propagate the disabled TBB backend to HPX modules
 * :hpx-pr:`8915` - Bump lukka/get-cmake from 4.5.1 to 4.5.2
 * :hpx-pr:`8914` - fix static module registration when linking HPX
+* :hpx-pr:`8891` - Fix merge not compiling with auto_chunk_size
 * :hpx-pr:`8846` - Name the dependency's file for private dependencies in pkgconfig files
+* :hpx-pr:`8840` - Prevent narrowing in the parallel scheduler's chunked backend
+* :hpx-pr:`8836` - Keep projected values intact in ranges remove_copy
 * :hpx-pr:`8835` - Honor error codes in packaged_task::get_future
+* :hpx-pr:`8834` - Allow const synchronous execution through limiting_executor
 * :hpx-pr:`8809` - Don't wait without bound in wait_or_handle_timeout with an error code
+* :hpx-pr:`8798` - algorithms: Return original end iterator from nth_element scheduler-executor path
 * :hpx-pr:`8774` - Fix a race in the wait_for_7915 regression test
 * :hpx-pr:`8747` - Export Tracy targets in build-tree HPX packages
+* :hpx-pr:`8746` - Don't move the iterators in the constructors of the chunk iterators
 * :hpx-pr:`8744` - Keep Tracy Debug diagnostics opt-in
+* :hpx-pr:`8712` - Keep the shift of the sentinel tests of shift_right within the range
+* :hpx-pr:`8708` - algorithms: Guard against self-move-assignment in stable_partition_seq
+* :hpx-pr:`8699` - Fix bulk sender scheduling under starts_on and on
 * :hpx-pr:`8692` - Bump github/codeql-action from 4.39.6 to 4.39.7
+* :hpx-pr:`8691` - Run all elements of hierarchical bulk operations on the requested stack size
+* :hpx-pr:`8677` - Fix dangling references in the sequential set operations
+* :hpx-pr:`8662` - Fix fma and operator^ of masks in the emulated simd types
 * :hpx-pr:`8658` - Cache vcpkg.exe for the Windows CI jobs and retry its download
+* :hpx-pr:`8655` - Wait for the launched tasks if hierarchical spawning fails
 * :hpx-pr:`8649` - Check the count in all versions of wait_some
 * :hpx-pr:`8647` - Synchronize when_some index publication
+* :hpx-pr:`8644` - Prevent silent overflow in bulk scheduler shape handling
+* :hpx-pr:`8629` - Fix equal reading past end of second range on sender policies
 * :hpx-pr:`8626` - Detect the target architecture when cross-compiling
 * :hpx-pr:`8624` - Check the sign-off of all commits of large pull requests
 * :hpx-pr:`8620` - Keep a vcpkg cache per version of the runner image
+* :hpx-pr:`8609` - algorithms: Fix out-of-bounds access in parallel nth_element on 1-element subranges
 * :hpx-pr:`8593` - Fill the vcpkg cache with the CMake the Windows workflows use
 * :hpx-pr:`8585` - Bump github/codeql-action from 4.39.5 to 4.39.6
 * :hpx-pr:`8579` - Support a std::forward_list of futures in when_all, when_any and when_some
 * :hpx-pr:`8576` - Add scoped_background_timer.hpp to the thread_pools module header
 * :hpx-pr:`8561` - Allow installed HPX test configuration with default options
 * :hpx-pr:`8557` - futures: fix overlapping construction in concurrent set_value
+* :hpx-pr:`8541` - Fix bulk after continues_on on thread_pool and parallel schedulers
+* :hpx-pr:`8533` - Fix input consumption in bounded uninitialized transfers
+* :hpx-pr:`8532` - Fix single-pass input handling in counted uninitialized transfers
+* :hpx-pr:`8525` - Release limiting executor slots after rejected submission
+* :hpx-pr:`8523` - Preserve references to projected includes keys
+* :hpx-pr:`8522` - Dispatch forward-only shifts to the compatible implementation
+* :hpx-pr:`8521` - Consume single-pass partial_sort_copy input once
 * :hpx-pr:`8495` - Fix HPX_IOSTREAM_WITH_WIDE_STREAMS handling
 * :hpx-pr:`8488` - Return a ready future from when_any if all ranges are empty
+* :hpx-pr:`8486` - Keep the auto_chunk_size test chunk inside the range
+* :hpx-pr:`8485` - Fix scan algorithms returning wrong results with auto_chunk_size
 * :hpx-pr:`8465` - Allow the condition_variable2 minimal wait check 5 seconds of slack
 * :hpx-pr:`8459` - synchronization: don't lose a wakeup in counting_semaphore::signal
+* :hpx-pr:`8456` - Fix unseq reduce and transform_reduce for types larger than a lane
+* :hpx-pr:`8455` - Fix the block size of the unseq binary transform_reduce
+* :hpx-pr:`8454` - executors: Pass shape elements instead of positions for range shapes in thread_pool_scheduler bulk
 * :hpx-pr:`8451` - Avoid downcasting a destroyed object in future_data_allocator::destroy
+* :hpx-pr:`8438` - Exclude volatile iterators from datapar SIMD compatibility
 * :hpx-pr:`8417` - Return a ready future from when_any for an empty range
+* :hpx-pr:`8416` - Fix reduce and transform_reduce of narrow integer types
 * :hpx-pr:`8397` - lcos_local: Release spinlock before fulfilling promises in channel and trigger
+* :hpx-pr:`8381` - Fix ranges::replace and replace_copy with a projection
+* :hpx-pr:`8372` - Fix starts_with for single-pass input iterators
+* :hpx-pr:`8361` - Fix ends_with constraints for single-pass iterators
+* :hpx-pr:`8358` - Fix async_rw_mutex read() after readwrite() and dropped senders
 * :hpx-pr:`8357` - synchronization: Wake queued upgraders in shared_mutex::unlock_upgrade()
 * :hpx-pr:`8353` - Fix channel close compare-exchange
+* :hpx-pr:`8342` - Check ranges find_if, find_if_not and contains_subrange predicates against projected types
+* :hpx-pr:`8336` - nth_element_range test: keep nth inside the range that ends before the last element
 * :hpx-pr:`8331` - Don't bound how late a semaphore's timed wait returns in its tests
 * :hpx-pr:`8329` - Deploy the documentation of tags and branches where it belongs
+* :hpx-pr:`8318` - executors: Fix argument order and in-flight counting in limiting_executor bulk operations
+* :hpx-pr:`8309` - Fix projected predicates in ranges find_last_if and find_last_if_not
 * :hpx-pr:`8303` - async_combinators: Guard null shared state in wait_some and wait_any
 * :hpx-pr:`8298` - Publish a timed suspension tag after the timer thread is created
 * :hpx-pr:`8296` - Make the condition_variable test independent of timing
+* :hpx-pr:`8287` - executors: Forward arbitrary error types in thread_pool_continues_on_sender
 * :hpx-pr:`8284` - async_combinators: Avoid moving out of shared_future state in split_future
 * :hpx-pr:`8282` - Fix stale wakeups in non-HPX condition variable waits
 * :hpx-pr:`8266` - Bump github/codeql-action from 4.39.4 to 4.39.5
 * :hpx-pr:`8263` - Let traverse_pack visit the elements of a std::array
+* :hpx-pr:`8250` - Accept a sentinel of a different type in the parallel ranges set operations
+* :hpx-pr:`8246` - Recognize std::experimental fixed_size_simd packs as vector packs
+* :hpx-pr:`8243` - Fix hpx::merge with std::move_iterator inputs
+* :hpx-pr:`8238` - Return the end of the whole range from the parallel partial_sort
+* :hpx-pr:`8230` - executors: Fix out-of-bounds region_data\_ access and worker placement in fork_join_executor
+* :hpx-pr:`8228` - executors: Guard against sentinel worker index in thread_pool_scheduler_bulk
 * :hpx-pr:`8222` - Bump lukka/get-cmake from 4.5.0 to 4.5.1
 * :hpx-pr:`8219` - Make tests from the 2.0.1 review more robust, and fix error code trimming and supervision docs
 * :hpx-pr:`8215` - Fix review findings in the bulk scheduler and the distributed runtime
 * :hpx-pr:`8214` - Acquire the last worker's departure before checking that the pool stops
+* :hpx-pr:`8211` - Fix review findings in coroutines, contains, and segmented comparisons
 * :hpx-pr:`8205` - Fix the random test data of the algorithm tests and honor --seed
 * :hpx-pr:`8204` - Bump github/codeql-action from 4.39.3 to 4.39.4
+* :hpx-pr:`8201` - Apply the predicate of ranges::remove_if and remove to the projected type
 * :hpx-pr:`8197` - Fix two warnings that fail Clang builds with warnings as errors
 * :hpx-pr:`8194` - Report parcelport failures at startup instead of terminating
 * :hpx-pr:`8193` - execution: Drive run_loop in sync_wait_domain to prevent receiver scheduler deadlock
@@ -354,6 +493,7 @@ Closed pull requests
 * :hpx-pr:`8172` - Fix serializing into archives with a binary filter
 * :hpx-pr:`8171` - Support HPX::auto_wrap_main with clang targeting the MSVC ABI
 * :hpx-pr:`8169` - Leave out the tests MSVC 19.52 doesn't compile in the VS2026 modules CI
+* :hpx-pr:`8168` - algorithms: fix par_simd execution in parallel scan and add datapar benchmarks and tests
 * :hpx-pr:`8164` - Fix cross-worker free-list race in shared-priority scheduler
 * :hpx-pr:`8163` - Fix late condition variable notifications after timeout
 * :hpx-pr:`8162` - Prevent pending boost from starving normal scheduler work
@@ -468,6 +608,7 @@ Closed pull requests
 * :hpx-pr:`7951` - Make hpx::unwrap SFINAE-friendly for nested containers without futures
 * :hpx-pr:`7941` - Fix the input iterators returned by sequential ranges::transform and set_intersection
 * :hpx-pr:`7934` - Fix reducing algorithms with auto_chunk_size and parallel_executor
+* :hpx-pr:`7933` - Fix parallel set operations returning the wrong result iterators
 * :hpx-pr:`7930` - Fix the heap fallback of partial_sort and nth_element
 * :hpx-pr:`7922` - Evict peers fenced by failure detection from the registry
 * :hpx-pr:`7914` - Return last as the input iterator from reverse_copy and rotate_copy
