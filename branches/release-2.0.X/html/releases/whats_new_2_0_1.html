@@ -1836,6 +1836,10 @@ a new task on the fiber row of the previous one.</p></li>
 <section id="build-system-and-platform-support">
 <h3>Build system and platform support<a class="headerlink" href="#build-system-and-platform-support" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>The GASNet parcelport was removed from the 2.0 releases, together with the
+options <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET</span></code>, <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_GASNET_CONDUIT</span></code>
+and <code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_GASNET</span></code> and the run wrappers <code class="docutils literal notranslate"><span class="pre">gasnet</span></code> and
+<code class="docutils literal notranslate"><span class="pre">gasnet-smp</span></code> of <code class="docutils literal notranslate"><span class="pre">hpxrun.py</span></code>. <em>HPX</em> V2.1.0 has a new implementation of it.</p></li>
 <li><p><em>HPX</em> builds and runs with CUDA on Windows again.</p></li>
 <li><p>With HIP, the first use of a device from an <em>HPX</em> thread no longer overflows
 its stack: the devices are warmed up before <code class="docutils literal notranslate"><span class="pre">hpx_main</span></code> runs, selected by
@@ -1930,6 +1934,7 @@ specification.</p></li>
 <section id="closed-pull-requests">
 <h2>Closed pull requests<a class="headerlink" href="#closed-pull-requests" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/9085">PR #9085</a> - Remove the GASNet parcelport from the 2.0 releases</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8994">PR #8994</a> - Create Amplifier::amplifier in HPXConfig.cmake for ITT builds</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8983">PR #8983</a> - propagate the disabled TBB backend to HPX modules</p></li>
 <li><p><a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8915">PR #8915</a> - Bump lukka/get-cmake from 4.5.1 to 4.5.2</p></li>

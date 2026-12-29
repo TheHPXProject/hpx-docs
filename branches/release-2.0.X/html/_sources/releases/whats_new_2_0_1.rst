@@ -198,6 +198,10 @@ Utilities and serialization
 Build system and platform support
 ---------------------------------
 
+- The GASNet parcelport was removed from the 2.0 releases, together with the
+  options ``HPX_WITH_PARCELPORT_GASNET``, ``HPX_WITH_PARCELPORT_GASNET_CONDUIT``
+  and ``HPX_WITH_FETCH_GASNET`` and the run wrappers ``gasnet`` and
+  ``gasnet-smp`` of ``hpxrun.py``. |hpx| V2.1.0 has a new implementation of it.
 - |hpx| builds and runs with CUDA on Windows again.
 - With HIP, the first use of a device from an |hpx| thread no longer overflows
   its stack: the devices are warmed up before ``hpx_main`` runs, selected by
@@ -289,6 +293,7 @@ Closed issues
 Closed pull requests
 ====================
 
+* :hpx-pr:`9085` - Remove the GASNet parcelport from the 2.0 releases
 * :hpx-pr:`8994` - Create Amplifier::amplifier in HPXConfig.cmake for ITT builds
 * :hpx-pr:`8983` - propagate the disabled TBB backend to HPX modules
 * :hpx-pr:`8915` - Bump lukka/get-cmake from 4.5.1 to 4.5.2
