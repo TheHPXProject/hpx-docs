@@ -52,7 +52,7 @@
     <link rel="prev" title="Launching and configuring HPX applications" href="launching_and_configuring_hpx_applications.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 30, 2026"/>
   </head>
   
   
@@ -1315,6 +1315,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/synchronization/api/full_api.html">synchronization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/recursive_mutex_hpx_recursive_mutex.html">hpx::recursive_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/barrier_hpx_barrier.html">hpx::barrier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_spsc.html">hpx/synchronization/channel_spsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/shared_mutex_hpx_shared_mutex.html">hpx::shared_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/stop_token_hpx_nostopstate.html">hpx::nostopstate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/stop_token_hpx_stop_callback.html">hpx::stop_callback</a></li>
@@ -1333,6 +1334,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_mpsc.html">hpx/synchronization/channel_mpsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/spinlock_hpx_spinlock.html">hpx::spinlock</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/sliding_semaphore.html">hpx/synchronization/sliding_semaphore.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_mpmc.html">hpx/synchronization/channel_mpmc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/event.html">hpx/synchronization/event.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/once_hpx_once_flag.html">hpx::once_flag</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/once_hpx_call_once.html">hpx::call_once</a></li>
@@ -1806,6 +1808,7 @@ document.write(`
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#task-groups">Task groups</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#threads">Threads</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-local-to-a-thread">Variables local to a thread</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#high-level-parallel-facilities">High level parallel facilities</a><ul class="nav section-nav flex-column">
@@ -3025,6 +3028,52 @@ parallel programming.</p>
 to see how <em>HPX</em> threads are used in combination with other features.</p>
 </div>
 </section>
+<section id="variables-local-to-a-thread">
+<span id="thread-local-variables"></span><h3>Variables local to a thread<a class="headerlink" href="#variables-local-to-a-thread" title="Link to this heading">#</a></h3>
+<p>Avoid <code class="docutils literal notranslate"><span class="pre">thread_local</span></code> variables in code that runs on <em>HPX</em> threads. They don’t
+do what you might expect: such a variable belongs to the operating system
+thread, in <em>HPX</em> the worker, and not to the <em>HPX</em> thread that uses it.</p>
+<ul class="simple">
+<li><p>An <em>HPX</em> thread that was suspended, for example in <code class="docutils literal notranslate"><span class="pre">future::get()</span></code> or while
+it waited for an <code class="docutils literal notranslate"><span class="pre">hpx::mutex</span></code>, can continue on another worker. It then sees
+the variable of that worker, with another value.</p></li>
+<li><p>Even if it continues on the same worker, other <em>HPX</em> threads have run there in
+the meantime, and may have changed the variable.</p></li>
+<li><p>A pointer or a reference to the variable still refers to the one of the first
+worker, which another <em>HPX</em> thread may be using at the same time.</p></li>
+</ul>
+<p>For a value that belongs to an <em>HPX</em> thread, use a local variable, or
+<code class="docutils literal notranslate"><span class="pre">hpx::threads::thread_specific_ptr</span></code>, of which every <em>HPX</em> thread has its own.</p>
+<p>The exception is data that is meant to exist once per worker, like a cache or a
+counter, and that is never used across a suspension. Access it through a
+function that the compiler doesn’t inline, each time you need it:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hpx/config.hpp&gt;</span>
+
+<span class="n">HPX_NOINLINE</span><span class="w"> </span><span class="n">cache</span><span class="o">&amp;</span><span class="w"> </span><span class="n">worker_cache</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">HPX_COMPILER_FENCE</span><span class="p">;</span>
+<span class="w">    </span><span class="k">thread_local</span><span class="w"> </span><span class="n">cache</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">task</span><span class="p">(</span><span class="n">hpx</span><span class="o">::</span><span class="n">future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">worker_cache</span><span class="p">().</span><span class="n">add</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">f</span><span class="p">.</span><span class="n">get</span><span class="p">();</span><span class="w">                  </span><span class="c1">// can continue on another worker</span>
+<span class="w">    </span><span class="n">worker_cache</span><span class="p">().</span><span class="n">add</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span><span class="w">    </span><span class="c1">// the cache of that worker</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Without such a function, the compiler can use the address of the variable again
+after the suspension, although the thread now runs on another worker (see
+<a class="reference external" href="https://github.com/TheHPXProject/hpx/issues/6540">Issue #6540</a> for an example and a detailed explanation). <code class="docutils literal notranslate"><span class="pre">HPX_NOINLINE</span></code>
+alone is not enough: the compiler could still leave out the second call, as it
+sees that the function always returns the same address. <code class="docutils literal notranslate"><span class="pre">HPX_COMPILER_FENCE</span></code>
+prevents this. It creates no instructions.</p>
+<p>With MSVC, <em>HPX</em> adds the option <code class="docutils literal notranslate"><span class="pre">/GT</span></code> (fiber-safe optimizations) to all
+targets that use <em>HPX</em>, which keeps the compiler from using such an address
+again. Everything else above still applies.</p>
+</section>
 </section>
 <section id="high-level-parallel-facilities">
 <span id="parallel"></span><h2>High level parallel facilities<a class="headerlink" href="#high-level-parallel-facilities" title="Link to this heading">#</a></h2>
@@ -3853,6 +3902,7 @@ parameters.</p></li>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#task-groups">Task groups</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#threads">Threads</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-local-to-a-thread">Variables local to a thread</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#high-level-parallel-facilities">High level parallel facilities</a><ul class="nav section-nav flex-column">
@@ -3895,7 +3945,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 29, 2026.
+  Last updated on Dec 30, 2026.
   <br/>
 </p>
   </div>

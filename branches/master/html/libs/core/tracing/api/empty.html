@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/tracing/backends/apex.hpp" href="apex.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 30, 2026"/>
   </head>
   
   
@@ -1315,6 +1315,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../synchronization/api/full_api.html">synchronization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/recursive_mutex_hpx_recursive_mutex.html">hpx::recursive_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/barrier_hpx_barrier.html">hpx::barrier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/channel_spsc.html">hpx/synchronization/channel_spsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/shared_mutex_hpx_shared_mutex.html">hpx::shared_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/stop_token_hpx_nostopstate.html">hpx::nostopstate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/stop_token_hpx_stop_callback.html">hpx::stop_callback</a></li>
@@ -1333,6 +1334,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/channel_mpsc.html">hpx/synchronization/channel_mpsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/spinlock_hpx_spinlock.html">hpx::spinlock</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/sliding_semaphore.html">hpx/synchronization/sliding_semaphore.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/channel_mpmc.html">hpx/synchronization/channel_mpmc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/event.html">hpx/synchronization/event.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/once_hpx_once_flag.html">hpx::once_flag</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/once_hpx_call_once.html">hpx::call_once</a></li>
@@ -1790,6 +1792,8 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing11send_parcelENSt8uint64_tENSt8uint64_tENSt8uint64_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">send_parcel()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing11recv_parcelENSt8uint64_tENSt8uint64_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">recv_parcel()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing16parcel_scheduledENSt8uint64_tENSt8uint64_tENSt8uint64_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">parcel_scheduled()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing14parcel_createdENSt8uint64_tENSt8uint64_tEPKcNSt8uint64_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">parcel_created()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing18parcel_action_doneENSt8uint64_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">parcel_action_done()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing30set_enable_parent_task_handlerE31enable_parent_task_handler_type"><code class="docutils literal notranslate"><span class="pre">set_enable_parent_task_handler()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing16region_init_dataE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::region_init_data</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing12loop_contextE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::loop_context</span></code></a></li>
@@ -1797,6 +1801,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing10mark_eventE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::mark_event</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing22fiber_region_init_dataE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_region_init_data</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing12fiber_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_region</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing23background_fiber_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::background_fiber_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing20fiber_suspend_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_suspend_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing22background_work_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::background_work_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing15task_timer_dataE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::task_timer_data</span></code></a></li>
@@ -1921,6 +1926,43 @@ document.write(`
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing14parcel_createdENSt8uint64_tENSt8uint64_tEPKcNSt8uint64_tENSt8uint64_tE">
+<span id="_CPPv3N3hpx7tracing14parcel_createdENSt8uint64_tENSt8uint64_tEPKcNSt8uint64_tENSt8uint64_tE"></span><span id="_CPPv2N3hpx7tracing14parcel_createdENSt8uint64_tENSt8uint64_tEPKcNSt8uint64_tENSt8uint64_tE"></span><span id="hpx::tracing::parcel_created__std::uint64_t.std::uint64_t.cCP.std::uint64_t.std::uint64_t"></span><span class="target" id="apex_8hpp_1a886eee1b522c450326939ef2b0bfc707"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parcel_created</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tag_msb</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tag_lsb</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">action_name</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">target_locality_id</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">parent_thread_id</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing14parcel_createdENSt8uint64_tENSt8uint64_tEPKcNSt8uint64_tENSt8uint64_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Parcel-created signal: parcel initialized for sending (no-op stub for APEX). </p>
+<p>Parcel-created signal: a parcel has been initialized for sending (its id assigned), before it is serialized. Emitted once for each parcel, by the locality that created it.</p>
+<p>Parcel-created signal: parcel initialized for sending (no-op stub for ITTNotify).</p>
+<p>Parcel-created signal: parcel initialized for sending (no-op stub).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tag_msb</strong> – High 64 bits of the parcel id. </p></li>
+<li><p><strong>tag_lsb</strong> – Low 64 bits of the parcel id. </p></li>
+<li><p><strong>action_name</strong> – Name of the action the parcel carries. </p></li>
+<li><p><strong>target_locality_id</strong> – Destination locality id (see send_parcel). If the parcel is routed through AGAS, this is the locality that created the id of the destination. </p></li>
+<li><p><strong>parent_thread_id</strong> – Parent of the HPX thread that created the parcel; may be 0 when unavailable. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing18parcel_action_doneENSt8uint64_tENSt8uint64_tE">
+<span id="_CPPv3N3hpx7tracing18parcel_action_doneENSt8uint64_tENSt8uint64_tE"></span><span id="_CPPv2N3hpx7tracing18parcel_action_doneENSt8uint64_tENSt8uint64_tE"></span><span id="hpx::tracing::parcel_action_done__std::uint64_t.std::uint64_t"></span><span class="target" id="apex_8hpp_1a51ad471fd446db0fff0d4125488c637d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parcel_action_done</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tag_msb</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tag_lsb</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing18parcel_action_doneENSt8uint64_tENSt8uint64_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Parcel-action-done signal: direct action of a received parcel has run (no-op stub for APEX). </p>
+<p>Parcel-action-done signal: the action carried by a received parcel has run inline, on the thread that handled the parcel. This is how direct actions run if that thread has enough stack space. Not emitted for actions that run as tasks of their own.</p>
+<p>Parcel-action-done signal: direct action of a received parcel has run (no-op stub for ITTNotify).</p>
+<p>Parcel-action-done signal: direct action of a received parcel has run (no-op stub).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tag_msb</strong> – High 64 bits of the parcel id. </p></li>
+<li><p><strong>tag_lsb</strong> – Low 64 bits of the parcel id. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing30set_enable_parent_task_handlerE31enable_parent_task_handler_type">
 <span id="_CPPv3N3hpx7tracing30set_enable_parent_task_handlerE31enable_parent_task_handler_type"></span><span id="_CPPv2N3hpx7tracing30set_enable_parent_task_handlerE31enable_parent_task_handler_type"></span><span id="hpx::tracing::set_enable_parent_task_handler__enable_parent_task_handler_type"></span><span class="target" id="apex_8hpp_1ab98abbbb7b7c44c52c0207e445603b1d"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_enable_parent_task_handler</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">enable_parent_task_handler_type</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">f</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx7tracing30set_enable_parent_task_handlerE31enable_parent_task_handler_type" title="Link to this definition">#</a><br /></dt>
 <dd></dd></dl>
@@ -1964,6 +2006,13 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing12fiber_regionE">
 <span id="_CPPv3N3hpx7tracing12fiber_regionE"></span><span id="_CPPv2N3hpx7tracing12fiber_regionE"></span><span id="hpx::tracing::fiber_region"></span><span class="target" id="structhpx_1_1tracing_1_1fiber__region"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fiber_region</span></span></span><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="apex.html#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing23background_fiber_regionE">
+<span id="_CPPv3N3hpx7tracing23background_fiber_regionE"></span><span id="_CPPv2N3hpx7tracing23background_fiber_regionE"></span><span id="hpx::tracing::background_fiber_region"></span><span class="target" id="structhpx_1_1tracing_1_1background__fiber__region"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">background_fiber_region</span></span></span><br /></dt>
 <dd><div class="docutils container">
 <em>#include &lt;<a class="reference internal" href="apex.html#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
 </dd></dl>
@@ -2057,6 +2106,8 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing11send_parcelENSt8uint64_tENSt8uint64_tENSt8uint64_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">send_parcel()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing11recv_parcelENSt8uint64_tENSt8uint64_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">recv_parcel()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing16parcel_scheduledENSt8uint64_tENSt8uint64_tENSt8uint64_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">parcel_scheduled()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing14parcel_createdENSt8uint64_tENSt8uint64_tEPKcNSt8uint64_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">parcel_created()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing18parcel_action_doneENSt8uint64_tENSt8uint64_tE"><code class="docutils literal notranslate"><span class="pre">parcel_action_done()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing30set_enable_parent_task_handlerE31enable_parent_task_handler_type"><code class="docutils literal notranslate"><span class="pre">set_enable_parent_task_handler()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing16region_init_dataE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::region_init_data</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing12loop_contextE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::loop_context</span></code></a></li>
@@ -2064,6 +2115,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing10mark_eventE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::mark_event</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing22fiber_region_init_dataE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_region_init_data</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing12fiber_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_region</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing23background_fiber_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::background_fiber_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing20fiber_suspend_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_suspend_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing22background_work_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::background_work_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing15task_timer_dataE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::task_timer_data</span></code></a></li>
@@ -2105,7 +2157,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 29, 2026.
+  Last updated on Dec 30, 2026.
   <br/>
 </p>
   </div>

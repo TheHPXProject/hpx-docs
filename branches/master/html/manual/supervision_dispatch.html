@@ -52,7 +52,7 @@
     <link rel="prev" title="The HPX I/O-streams component" href="iostreams.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 30, 2026"/>
   </head>
   
   
@@ -1315,6 +1315,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/synchronization/api/full_api.html">synchronization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/recursive_mutex_hpx_recursive_mutex.html">hpx::recursive_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/barrier_hpx_barrier.html">hpx::barrier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_spsc.html">hpx/synchronization/channel_spsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/shared_mutex_hpx_shared_mutex.html">hpx::shared_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/stop_token_hpx_nostopstate.html">hpx::nostopstate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/stop_token_hpx_stop_callback.html">hpx::stop_callback</a></li>
@@ -1333,6 +1334,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_mpsc.html">hpx/synchronization/channel_mpsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/spinlock_hpx_spinlock.html">hpx::spinlock</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/sliding_semaphore.html">hpx/synchronization/sliding_semaphore.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_mpmc.html">hpx/synchronization/channel_mpmc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/event.html">hpx/synchronization/event.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/once_hpx_once_flag.html">hpx::once_flag</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/once_hpx_call_once.html">hpx::call_once</a></li>
@@ -2369,6 +2371,8 @@ runtime tells the other localities that it is gone, and their shutdown
 (<code class="docutils literal notranslate"><span class="pre">hpx::finalize()</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx::disconnect()</span></code>) would only wait for it. Without
 help, a locality whose locality 0 died just hangs, or has to call
 locality 0 every so often and end itself if no answer comes.</p>
+<p>(This is about a locality that runs. One that is still starting is ended by
+<code class="docutils literal notranslate"><span class="pre">hpx.startup_timeout</span></code> instead, see <a class="reference internal" href="launching_and_configuring_hpx_applications.html#ini-hpx"><span class="std std-ref">the settings of HPX</span></a>.)</p>
 <p>Supervision notices it instead, with the heartbeats and time limits it has
 anyway. A locality other than locality 0 that has joined locality 0 (with
 <a class="reference internal" href="../components/supervision_dispatch/api/dispatch_api_hpx_supervision_init.html#modules-dispatch-api-hpx-supervision-init-api"><span class="std std-ref">init()</span></a> while locality 0 is supervised, or an explicit <a class="reference internal" href="../components/supervision_dispatch/docs/index.html#_CPPv4NK3hpx11supervision8registry4joinERKN3hpx7id_typeE" title="hpx::supervision::registry::join"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">registry::join()</span></code></a>)
@@ -3239,7 +3243,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 29, 2026.
+  Last updated on Dec 30, 2026.
   <br/>
 </p>
   </div>

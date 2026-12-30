@@ -52,7 +52,7 @@
     <link rel="prev" title="Optimizing HPX applications" href="optimizing_hpx_applications.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 30, 2026"/>
   </head>
   
   
@@ -1315,6 +1315,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/synchronization/api/full_api.html">synchronization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/recursive_mutex_hpx_recursive_mutex.html">hpx::recursive_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/barrier_hpx_barrier.html">hpx::barrier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_spsc.html">hpx/synchronization/channel_spsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/shared_mutex_hpx_shared_mutex.html">hpx::shared_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/stop_token_hpx_nostopstate.html">hpx::nostopstate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/stop_token_hpx_stop_callback.html">hpx::stop_callback</a></li>
@@ -1333,6 +1334,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_mpsc.html">hpx/synchronization/channel_mpsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/spinlock_hpx_spinlock.html">hpx::spinlock</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/sliding_semaphore.html">hpx/synchronization/sliding_semaphore.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_mpmc.html">hpx/synchronization/channel_mpmc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/event.html">hpx/synchronization/event.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/once_hpx_once_flag.html">hpx::once_flag</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/once_hpx_call_once.html">hpx::call_once</a></li>
@@ -1789,6 +1791,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-parcel-area-parcel">The parcel area (<code class="docutils literal notranslate"><span class="pre">--parcel</span></code>)</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iteration-factors-for-a-machine">Iteration factors for a machine</a></li>
 </ul>
             </nav>
         </div>
@@ -2389,6 +2392,50 @@ fails. A file that turns host chunks through the conduit on, where this
 build of <em>HPX</em> can’t move them, fails the check.</p>
 </section>
 </section>
+<section id="iteration-factors-for-a-machine">
+<span id="iteration-factors-file"></span><h2>Iteration factors for a machine<a class="headerlink" href="#iteration-factors-for-a-machine" title="Link to this heading">#</a></h2>
+<p><em>HPX</em> predicts what an iteration of a parallel algorithm on builtin types
+costs from the bytes it reads and writes, the rate at which a core copies data
+and a factor of the algorithm’s loop. The factors are constants, so that they
+cost nothing at runtime, and <em>HPX</em>’s own are a compromise between several
+x86-64 and Arm cores. If the code runs on one kind of machine only, <em>HPX</em> can
+be built with factors measured there. They aren’t part of the file
+<code class="docutils literal notranslate"><span class="pre">hpx_tune</span></code> writes:</p>
+<ol class="arabic">
+<li><p>Build the benchmark <code class="docutils literal notranslate"><span class="pre">task_size_single_loop_test</span></code> with <em>HPX</em>’s own
+factors, in the configuration the applications will use
+(<code class="docutils literal notranslate"><span class="pre">HPX_WITH_TESTS_BENCHMARKS=ON</span></code>), and run it on the machine, at least
+four times for each executor the loops will run on, best on several
+nodes. A single run often shows gains that the next one doesn’t have:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>task_size_single_loop_test<span class="w"> </span>--rates<span class="w"> </span>--loops<span class="o">=</span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--executor<span class="o">=</span>shared_suspending_fork_join<span class="w"> </span>&gt;<span class="w"> </span>sfj1.csv
+<span class="gp">$ </span>task_size_single_loop_test<span class="w"> </span>--rates<span class="w"> </span>--loops<span class="o">=</span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--executor<span class="o">=</span>parallel<span class="w"> </span>&gt;<span class="w"> </span>parallel1.csv
+</pre></div>
+</div>
+</li>
+<li><p>Write the factors that make the loops faster to a file:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>tools/iteration_factors.py<span class="w"> </span>--write<span class="o">=</span>my_machine.cmake<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span><span class="nv">my_machine</span><span class="o">=</span>sfj1.csv<span class="w"> </span><span class="nv">my_machine</span><span class="o">=</span>sfj2.csv<span class="w"> </span>...<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span><span class="nv">my_machine</span><span class="o">=</span>parallel1.csv<span class="w"> </span><span class="nv">my_machine</span><span class="o">=</span>parallel2.csv<span class="w"> </span>...
+</pre></div>
+</div>
+<p>A factor for which the loops gain less than 3 percent (<code class="docutils literal notranslate"><span class="pre">--min-gain</span></code>), or
+on which fewer than three of four runs agree, stays as it is.</p>
+</li>
+<li><p>Configure <em>HPX</em> with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_ITERATION_FACTORS_FILE=my_machine.cmake</span></code>.</p></li>
+</ol>
+<p>The file is a CMake script that can be edited and kept with the
+configurations of a machine, for cross-compiling as well. Factors it doesn’t
+have keep <em>HPX</em>’s value. The configuration fails for a name <em>HPX</em> doesn’t know
+and for factors measured with another built-in copy rate than <em>HPX</em>’s. The
+factors are installed with <em>HPX</em>’s headers, so that applications are compiled
+with the same ones.</p>
+<p>Measure again after changing the compiler or updating <em>HPX</em>: a factor belongs
+to the loop the compiler made of an algorithm. A build with datapar kernels
+measures the factors of the kernels (named <code class="docutils literal notranslate"><span class="pre">..._kernel</span></code>), one without them
+those of the element-wise loops.</p>
+</section>
 </section>
 
 
@@ -2447,6 +2494,7 @@ build of <em>HPX</em> can’t move them, fails the check.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-parcel-area-parcel">The parcel area (<code class="docutils literal notranslate"><span class="pre">--parcel</span></code>)</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iteration-factors-for-a-machine">Iteration factors for a machine</a></li>
 </ul>
   </nav></div>
 
@@ -2480,7 +2528,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 29, 2026.
+  Last updated on Dec 30, 2026.
   <br/>
 </p>
   </div>

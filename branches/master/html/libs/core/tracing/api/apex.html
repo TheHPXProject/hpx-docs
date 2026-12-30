@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/tracing/tracing.hpp" href="tracing.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 30, 2026"/>
   </head>
   
   
@@ -1315,6 +1315,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../synchronization/api/full_api.html">synchronization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/recursive_mutex_hpx_recursive_mutex.html">hpx::recursive_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/barrier_hpx_barrier.html">hpx::barrier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/channel_spsc.html">hpx/synchronization/channel_spsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/shared_mutex_hpx_shared_mutex.html">hpx::shared_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/stop_token_hpx_nostopstate.html">hpx::nostopstate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/stop_token_hpx_stop_callback.html">hpx::stop_callback</a></li>
@@ -1333,6 +1334,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/channel_mpsc.html">hpx/synchronization/channel_mpsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/spinlock_hpx_spinlock.html">hpx::spinlock</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/sliding_semaphore.html">hpx/synchronization/sliding_semaphore.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/channel_mpmc.html">hpx/synchronization/channel_mpmc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/event.html">hpx/synchronization/event.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/once_hpx_once_flag.html">hpx::once_flag</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/once_hpx_call_once.html">hpx::call_once</a></li>
@@ -1821,6 +1823,10 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing12fiber_region12fiber_regionERK22fiber_region_init_dataNSt6size_tE"><code class="docutils literal notranslate"><span class="pre">fiber_region()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing23background_fiber_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::background_fiber_region</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing23background_fiber_region23background_fiber_regionERK22fiber_region_init_dataNSt6size_tE"><code class="docutils literal notranslate"><span class="pre">background_fiber_region()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing20fiber_suspend_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_suspend_region</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing20fiber_suspend_region20fiber_suspend_regionEPKc"><code class="docutils literal notranslate"><span class="pre">fiber_suspend_region()</span></code></a></li>
 </ul>
@@ -2118,6 +2124,24 @@ document.write(`
 </dd></dl>
 
 <dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing23background_fiber_regionE">
+<span id="_CPPv3N3hpx7tracing23background_fiber_regionE"></span><span id="_CPPv2N3hpx7tracing23background_fiber_regionE"></span><span id="hpx::tracing::background_fiber_region"></span><span class="target" id="structhpx_1_1tracing_1_1background__fiber__region"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">background_fiber_region</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing23background_fiber_regionE" title="Link to this definition">#</a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+<p>Scoped region for the background thread of a worker. It runs in every round of the scheduling loop, mostly without anything to do, so its fiber is entered only once it opens a zone.</p>
+<p>Scoped region for the background thread of a worker. It runs in every round of the scheduling loop, mostly without anything to do, so its fiber is entered only once it opens a zone. ITT has no fibers, and the background work is a task of its own. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing23background_fiber_region23background_fiber_regionERK22fiber_region_init_dataNSt6size_tE">
+<span id="_CPPv3N3hpx7tracing23background_fiber_region23background_fiber_regionERK22fiber_region_init_dataNSt6size_tE"></span><span id="_CPPv2N3hpx7tracing23background_fiber_region23background_fiber_regionERK22fiber_region_init_dataNSt6size_tE"></span><span id="hpx::tracing::background_fiber_region::background_fiber_region__fiber_region_init_dataCR.std::sCE"></span><span class="target" id="structhpx_1_1tracing_1_1background__fiber__region_1ad9edfd0957d8ed68864aa116b22a748c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">background_fiber_region</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hpx7tracing22fiber_region_init_dataE" title="hpx::tracing::fiber_region_init_data"><span class="n"><span class="pre">fiber_region_init_data</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing23background_fiber_region23background_fiber_regionERK22fiber_region_init_dataNSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Constructs a no-op background fiber region scope. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing20fiber_suspend_regionE">
 <span id="_CPPv3N3hpx7tracing20fiber_suspend_regionE"></span><span id="_CPPv2N3hpx7tracing20fiber_suspend_regionE"></span><span id="hpx::tracing::fiber_suspend_region"></span><span class="target" id="structhpx_1_1tracing_1_1fiber__suspend__region"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fiber_suspend_region</span></span></span><a class="headerlink" href="#_CPPv4N3hpx7tracing20fiber_suspend_regionE" title="Link to this definition">#</a><br /></dt>
 <dd><div class="docutils container">
@@ -2297,6 +2321,10 @@ document.write(`
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing12fiber_region12fiber_regionERK22fiber_region_init_dataNSt6size_tE"><code class="docutils literal notranslate"><span class="pre">fiber_region()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing23background_fiber_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::background_fiber_region</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing23background_fiber_region23background_fiber_regionERK22fiber_region_init_dataNSt6size_tE"><code class="docutils literal notranslate"><span class="pre">background_fiber_region()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing20fiber_suspend_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_suspend_region</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing20fiber_suspend_region20fiber_suspend_regionEPKc"><code class="docutils literal notranslate"><span class="pre">fiber_suspend_region()</span></code></a></li>
 </ul>
@@ -2350,7 +2378,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 29, 2026.
+  Last updated on Dec 30, 2026.
   <br/>
 </p>
   </div>

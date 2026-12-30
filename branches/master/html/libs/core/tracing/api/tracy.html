@@ -52,7 +52,7 @@
     <link rel="prev" title="hpx/tracing/backends/empty_lock_context.hpp" href="empty_lock_context.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 30, 2026"/>
   </head>
   
   
@@ -1315,6 +1315,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../synchronization/api/full_api.html">synchronization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/recursive_mutex_hpx_recursive_mutex.html">hpx::recursive_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/barrier_hpx_barrier.html">hpx::barrier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/channel_spsc.html">hpx/synchronization/channel_spsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/shared_mutex_hpx_shared_mutex.html">hpx::shared_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/stop_token_hpx_nostopstate.html">hpx::nostopstate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/stop_token_hpx_stop_callback.html">hpx::stop_callback</a></li>
@@ -1333,6 +1334,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/channel_mpsc.html">hpx/synchronization/channel_mpsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/spinlock_hpx_spinlock.html">hpx::spinlock</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/sliding_semaphore.html">hpx/synchronization/sliding_semaphore.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/channel_mpmc.html">hpx/synchronization/channel_mpmc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/event.html">hpx/synchronization/event.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/once_hpx_once_flag.html">hpx::once_flag</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../synchronization/api/once_hpx_call_once.html">hpx::call_once</a></li>
@@ -1786,6 +1788,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing10mark_eventE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::mark_event</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing22fiber_region_init_dataE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_region_init_data</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing12fiber_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_region</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing23background_fiber_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::background_fiber_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing20fiber_suspend_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_suspend_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing22background_work_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::background_work_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing15task_timer_dataE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::task_timer_data</span></code></a></li>
@@ -1853,6 +1856,13 @@ document.write(`
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing12fiber_regionE">
 <span id="_CPPv3N3hpx7tracing12fiber_regionE"></span><span id="_CPPv2N3hpx7tracing12fiber_regionE"></span><span id="hpx::tracing::fiber_region"></span><span class="target" id="structhpx_1_1tracing_1_1fiber__region"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fiber_region</span></span></span><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="apex.html#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx7tracing23background_fiber_regionE">
+<span id="_CPPv3N3hpx7tracing23background_fiber_regionE"></span><span id="_CPPv2N3hpx7tracing23background_fiber_regionE"></span><span id="hpx::tracing::background_fiber_region"></span><span class="target" id="structhpx_1_1tracing_1_1background__fiber__region"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">background_fiber_region</span></span></span><br /></dt>
 <dd><div class="docutils container">
 <em>#include &lt;<a class="reference internal" href="apex.html#apex-8hpp"><span class="std std-ref">apex.hpp</span></a>&gt;</em></div>
 </dd></dl>
@@ -1937,6 +1947,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing10mark_eventE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::mark_event</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing22fiber_region_init_dataE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_region_init_data</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing12fiber_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_region</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing23background_fiber_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::background_fiber_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing20fiber_suspend_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::fiber_suspend_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing22background_work_regionE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::background_work_region</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx7tracing15task_timer_dataE"><code class="docutils literal notranslate"><span class="pre">hpx::tracing::task_timer_data</span></code></a></li>
@@ -1977,7 +1988,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 29, 2026.
+  Last updated on Dec 30, 2026.
   <br/>
 </p>
   </div>

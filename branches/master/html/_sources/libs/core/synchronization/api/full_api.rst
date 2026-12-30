@@ -22,6 +22,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 
    /libs/core/synchronization/api/recursive_mutex_hpx_recursive_mutex.rst
    /libs/core/synchronization/api/barrier_hpx_barrier.rst
+   /libs/core/synchronization/api/channel_spsc.rst
    /libs/core/synchronization/api/shared_mutex_hpx_shared_mutex.rst
    /libs/core/synchronization/api/stop_token_hpx_nostopstate.rst
    /libs/core/synchronization/api/stop_token_hpx_stop_callback.rst
@@ -40,6 +41,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /libs/core/synchronization/api/channel_mpsc.rst
    /libs/core/synchronization/api/spinlock_hpx_spinlock.rst
    /libs/core/synchronization/api/sliding_semaphore.rst
+   /libs/core/synchronization/api/channel_mpmc.rst
    /libs/core/synchronization/api/event.rst
    /libs/core/synchronization/api/once_hpx_once_flag.rst
    /libs/core/synchronization/api/once_hpx_call_once.rst

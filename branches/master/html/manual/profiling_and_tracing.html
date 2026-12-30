@@ -52,7 +52,7 @@
     <link rel="prev" title="Tuning HPX for a machine" href="tuning_hpx_for_a_machine.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 30, 2026"/>
   </head>
   
   
@@ -1315,6 +1315,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../libs/core/synchronization/api/full_api.html">synchronization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/recursive_mutex_hpx_recursive_mutex.html">hpx::recursive_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/barrier_hpx_barrier.html">hpx::barrier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_spsc.html">hpx/synchronization/channel_spsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/shared_mutex_hpx_shared_mutex.html">hpx::shared_mutex</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/stop_token_hpx_nostopstate.html">hpx::nostopstate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/stop_token_hpx_stop_callback.html">hpx::stop_callback</a></li>
@@ -1333,6 +1334,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_mpsc.html">hpx/synchronization/channel_mpsc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/spinlock_hpx_spinlock.html">hpx::spinlock</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/sliding_semaphore.html">hpx/synchronization/sliding_semaphore.hpp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/channel_mpmc.html">hpx/synchronization/channel_mpmc.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/event.html">hpx/synchronization/event.hpp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/once_hpx_once_flag.html">hpx::once_flag</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/core/synchronization/api/once_hpx_call_once.html">hpx::call_once</a></li>
@@ -1794,7 +1796,12 @@ document.write(`
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#profiling-distributed-runs">Profiling distributed runs</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reducing-the-overhead">Reducing the overhead</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#instrumenting-your-own-code">Instrumenting your own code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#instrumenting-your-own-code">Instrumenting your own code</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#names">Names</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#zones-in-tasks-that-wait">Zones in tasks that wait</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#how-much-to-instrument">How much to instrument</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intel-itt-api-and-vtune">Intel ITT API and VTune</a><ul class="nav section-nav flex-column">
@@ -1804,6 +1811,7 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#profiling-with-apex">APEX</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parcel-ids-in-the-mpi-messages">Parcel ids in the MPI messages</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
             </nav>
@@ -1882,7 +1890,12 @@ stores thread descriptions, so task names need no further CMake options (see
 </div>
 <p>You do not need to install Tracy first. At configure time, CMake downloads the
 Tracy client sources from <a class="reference external" href="https://github.com/wolfpld/tracy">github.com/wolfpld/tracy</a> and builds them together with <em>HPX</em>. The
-option <code class="docutils literal notranslate"><span class="pre">HPX_WITH_TRACY_TAG</span></code> selects the Tracy version (default <code class="docutils literal notranslate"><span class="pre">v0.14.1</span></code>).
+option <code class="docutils literal notranslate"><span class="pre">HPX_WITH_TRACY_TAG</span></code> selects the Tracy version (default <code class="docutils literal notranslate"><span class="pre">v0.14.1</span></code>),
+and <code class="docutils literal notranslate"><span class="pre">HPX_WITH_TRACY_REPOSITORY</span></code> another repository, for example a fork that
+also records the events of an accelerator. The fork has to be based on a
+version of Tracy that <em>HPX</em> supports (0.14). Do not put a password or token into
+the repository’s address, as it is printed and installed with <em>HPX</em>; use an SSH
+address or a Git credential helper instead.
 For builds without network access, point <code class="docutils literal notranslate"><span class="pre">FETCHCONTENT_SOURCE_DIR_TRACY</span></code> at a
 local Tracy source tree of the same version, and CMake uses it instead of the
 download.</p>
@@ -1928,8 +1941,9 @@ version.</p>
 <span class="gp">$ </span>cmake<span class="w"> </span>--build<span class="w"> </span>capture/build<span class="w"> </span>--config<span class="w"> </span>Release<span class="w"> </span>--parallel
 </pre></div>
 </div>
-<p>If you set <code class="docutils literal notranslate"><span class="pre">HPX_WITH_TRACY_TAG</span></code> to another tag, clone that tag instead, so
-the profiler and <em>HPX</em> use the same Tracy version.</p>
+<p>If you set <code class="docutils literal notranslate"><span class="pre">HPX_WITH_TRACY_REPOSITORY</span></code> or <code class="docutils literal notranslate"><span class="pre">HPX_WITH_TRACY_TAG</span></code>, clone that
+repository and tag instead, so the profiler and <em>HPX</em> use the same Tracy
+version.</p>
 <p>This builds <code class="docutils literal notranslate"><span class="pre">tracy-profiler</span></code>, the graphical viewer, and <code class="docutils literal notranslate"><span class="pre">tracy-capture</span></code> and
 <code class="docutils literal notranslate"><span class="pre">tracy-capture-daemon</span></code>, two command line tools that record traces to files.
 The configure step downloads further libraries, so it needs network access and
@@ -2195,21 +2209,40 @@ id that travels with it, and sends these messages:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Parcel</span> <span class="pre">Send:</span> <span class="pre">id=&lt;msb&gt;:&lt;lsb&gt;</span> <span class="pre">size=&lt;bytes&gt;</span> <span class="pre">to=L#&lt;locality&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Parcel</span> <span class="pre">Created:</span> <span class="pre">id=&lt;msb&gt;:&lt;lsb&gt;</span> <span class="pre">to=L#&lt;locality&gt;</span> <span class="pre">thread=0x&lt;thread&gt;</span>
+<span class="pre">action=&lt;name&gt;</span></code></p></td>
+<td><p>orange</p></td>
+<td><p>A parcel was created for sending (its id was assigned), before it is
+serialized. This is reported once, by the locality that created the
+parcel. If the parcel is routed through AGAS, <code class="docutils literal notranslate"><span class="pre">&lt;locality&gt;</span></code> is the one
+that created the id of the destination and sends the parcel on.
+<code class="docutils literal notranslate"><span class="pre">&lt;thread&gt;</span></code> is the parent of the <em>HPX</em> thread that created it, or 0 if
+<em>HPX</em> did not record it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Parcel</span> <span class="pre">Send:</span> <span class="pre">id=&lt;msb&gt;:&lt;lsb&gt;</span> <span class="pre">size=&lt;bytes&gt;</span> <span class="pre">to=L#&lt;locality&gt;</span></code></p></td>
 <td><p>blue</p></td>
 <td><p>A parcel was sent.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Parcel</span> <span class="pre">Recv:</span> <span class="pre">id=&lt;msb&gt;:&lt;lsb&gt;</span> <span class="pre">from=L#&lt;locality&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Parcel</span> <span class="pre">Recv:</span> <span class="pre">id=&lt;msb&gt;:&lt;lsb&gt;</span> <span class="pre">from=L#&lt;locality&gt;</span></code></p></td>
 <td><p>green</p></td>
 <td><p>A parcel arrived and its header was read.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Parcel</span> <span class="pre">Scheduled:</span> <span class="pre">id=&lt;msb&gt;:&lt;lsb&gt;</span> <span class="pre">from=L#&lt;locality&gt;</span> <span class="pre">thread=0x&lt;thread&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Parcel</span> <span class="pre">Scheduled:</span> <span class="pre">id=&lt;msb&gt;:&lt;lsb&gt;</span> <span class="pre">from=L#&lt;locality&gt;</span> <span class="pre">thread=0x&lt;thread&gt;</span></code></p></td>
 <td><p>purple</p></td>
 <td><p>The action of a parcel was put on the scheduler later than the receive,
 for example for zero-copy receives, for messages with more than one
 parcel, or for parcels that were routed through AGAS. <code class="docutils literal notranslate"><span class="pre">&lt;thread&gt;</span></code> is
 the parent of the <em>HPX</em> thread that sent the parcel, or 0 if <em>HPX</em> did
 not record it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Parcel</span> <span class="pre">Action</span> <span class="pre">Done:</span> <span class="pre">id=&lt;msb&gt;:&lt;lsb&gt;</span></code></p></td>
+<td><p>teal</p></td>
+<td><p>The action of a received parcel has run on the thread that handled the
+parcel. This is how direct actions run if that thread is an <em>HPX</em> thread
+with enough stack space, and on any thread during the startup, before
+the thread manager is running. Otherwise, for example if the TCP
+parcelport receives the parcel later, and for all other actions, the
+action runs as a task of its own and there is no such message.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2296,13 +2329,67 @@ at the end of the scope (ITT).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">HPX_TRACING_PAUSE()</span></code> and <code class="docutils literal notranslate"><span class="pre">HPX_TRACING_RESUME()</span></code> pause and resume the
 data collection of an ITT tool. They do nothing with the other backends.</p></li>
 </ul>
+<section id="names">
+<h4>Names<a class="headerlink" href="#names" title="Link to this heading">#</a></h4>
 <p>Use a string literal for <code class="docutils literal notranslate"><span class="pre">name</span></code> in both calls. Tracy uses the address of the
 string to tell frames apart, and for <code class="docutils literal notranslate"><span class="pre">HPX_TRACING_MARK_EVENT</span></code> the ITT backend
 reads the name only the first time a call site runs.</p>
+<p>Code that is only used with Tracy can also compute the name of a zone, for
+example to show which of several operations a loop runs. Tracy copies the name
+when the zone opens, so the string does not have to outlive the call:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">operations</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">HPX_TRACING_MARK_EVENT</span><span class="p">(</span><span class="n">op</span><span class="p">.</span><span class="n">name</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+<span class="w">    </span><span class="n">op</span><span class="p">.</span><span class="n">run</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>With ITT, all zones of this loop would have the name of the first operation.</p>
+</section>
+<section id="zones-in-tasks-that-wait">
+<h4>Zones in tasks that wait<a class="headerlink" href="#zones-in-tasks-that-wait" title="Link to this heading">#</a></h4>
+<p>With Tracy, a zone can stay open while its task is suspended, for example in
+<code class="docutils literal notranslate"><span class="pre">future::get()</span></code> or while it waits for an <code class="docutils literal notranslate"><span class="pre">hpx::mutex</span></code>. In a task that has a
+fiber row, the zone is on that row, and not on the row of the worker. It stays
+open there until the scope ends, also if the task continues on another worker.
+The time the task was suspended is a zone of its own inside it, named after the
+reason. The length of a zone is therefore the time that has passed, including
+the waiting, and not the time a worker was busy with it.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">hpx</span><span class="o">::</span><span class="n">future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hpx</span><span class="o">::</span><span class="n">async</span><span class="p">([]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">HPX_TRACING_MARK_EVENT</span><span class="p">(</span><span class="s">&quot;update&quot;</span><span class="p">);</span><span class="w">       </span><span class="c1">// both parts and the wait</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">HPX_TRACING_MARK_EVENT</span><span class="p">(</span><span class="s">&quot;receive&quot;</span><span class="p">);</span><span class="w">  </span><span class="c1">// mostly waiting</span>
+<span class="w">        </span><span class="n">receive_halo</span><span class="p">().</span><span class="n">get</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">compute</span><span class="p">();</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>A task that already runs when the profiler connects has no fiber row yet. It
+gets one the next time a worker switches to it, for example after it was
+suspended. The zones it opens before that are not recorded. The zones of
+stackless tasks, which never suspend, are on the row of the worker.</p>
+<p>The ITT backend has no rows for tasks, and records the start and the end of
+such an event on the thread that runs the task at that moment. With ITT, end an
+event before the task waits.</p>
+<p>Zones of a task have to be nested: the one opened last has to end first. The
+macro ensures this, as its zones end with their scopes. A zone belongs to the
+task that opened it. To measure something that starts in one task and ends in
+another, open a zone in each of them.</p>
+</section>
+<section id="how-much-to-instrument">
+<h4>How much to instrument<a class="headerlink" href="#how-much-to-instrument" title="Link to this heading">#</a></h4>
+<p><em>HPX</em> already shows a task as a zone, with its description as the name. If your
+zone would cover a whole task, name the task instead (see
+<a class="reference internal" href="#tracy-task-names"><span class="std std-ref">Naming your tasks</span></a>). Zones of your own are most useful for the parts of a
+long task. In code that runs very often, put the zone around the loop and not
+inside it: while a profiler is connected, every zone sends its start, its name
+and its end.</p>
 <p>The examples <code class="docutils literal notranslate"><span class="pre">work_stealing_smoke</span></code>, <code class="docutils literal notranslate"><span class="pre">causal_chain_smoke</span></code>,
 <code class="docutils literal notranslate"><span class="pre">causal_exception_smoke</span></code> and <code class="docutils literal notranslate"><span class="pre">background_work_smoke</span></code> in
 <code class="docutils literal notranslate"><span class="pre">examples/quickstart</span></code> use this API and describe in their comments what to
 look for in Tracy.</p>
+</section>
 </section>
 </section>
 <section id="intel-itt-api-and-vtune">
@@ -2381,12 +2468,17 @@ every task is recorded.</p></li>
 <li><p><strong>Parcels</strong>: the parcel layer records the events <code class="docutils literal notranslate"><span class="pre">send_parcel</span></code>,
 <code class="docutils literal notranslate"><span class="pre">recv_parcel</span></code> and <code class="docutils literal notranslate"><span class="pre">parcel_scheduled</span></code> (see <em>Events</em> below). With
 <a class="reference internal" href="building_hpx.html#cmdoption-arg-HPX_WITH_PARCEL_PROFILING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_PARCEL_PROFILING</span></code></a><code class="docutils literal notranslate"><span class="pre">=ON</span></code>, <em>HPX</em> also records a marker
-for each parcel: <code class="docutils literal notranslate"><span class="pre">parcel_send</span></code> when its write completed, <code class="docutils literal notranslate"><span class="pre">parcel_recv</span></code>
-when it arrived, and <code class="docutils literal notranslate"><span class="pre">parcel_scheduled</span></code> when its action was put on the
-scheduler later than the receive. Each marker has the parcel id as the
-metadata <code class="docutils literal notranslate"><span class="pre">parcel_id_msb</span></code> and <code class="docutils literal notranslate"><span class="pre">parcel_id_lsb</span></code>. <code class="docutils literal notranslate"><span class="pre">parcel_send</span></code> also has
-<code class="docutils literal notranslate"><span class="pre">size</span></code> and <code class="docutils literal notranslate"><span class="pre">target_locality</span></code>, <code class="docutils literal notranslate"><span class="pre">parcel_recv</span></code> has <code class="docutils literal notranslate"><span class="pre">source_locality</span></code>,
-and <code class="docutils literal notranslate"><span class="pre">parcel_scheduled</span></code> has <code class="docutils literal notranslate"><span class="pre">source_locality</span></code> and <code class="docutils literal notranslate"><span class="pre">source_thread</span></code>. A
+for each parcel: <code class="docutils literal notranslate"><span class="pre">parcel_created</span></code> when it was created for sending,
+<code class="docutils literal notranslate"><span class="pre">parcel_send</span></code> when its write completed, <code class="docutils literal notranslate"><span class="pre">parcel_recv</span></code> when it arrived,
+<code class="docutils literal notranslate"><span class="pre">parcel_scheduled</span></code> when its action was put on the scheduler later than the
+receive, and <code class="docutils literal notranslate"><span class="pre">parcel_action_done</span></code> when its action has run on the thread
+that handled the parcel. Each marker has the parcel id as the metadata
+<code class="docutils literal notranslate"><span class="pre">parcel_id_msb</span></code> and <code class="docutils literal notranslate"><span class="pre">parcel_id_lsb</span></code>. <code class="docutils literal notranslate"><span class="pre">parcel_created</span></code> also has
+<code class="docutils literal notranslate"><span class="pre">target_locality</span></code>, <code class="docutils literal notranslate"><span class="pre">parent_thread</span></code> and the name of the action as the
+string <code class="docutils literal notranslate"><span class="pre">action</span></code>,
+<code class="docutils literal notranslate"><span class="pre">parcel_send</span></code> has <code class="docutils literal notranslate"><span class="pre">size</span></code> and <code class="docutils literal notranslate"><span class="pre">target_locality</span></code>,
+<code class="docutils literal notranslate"><span class="pre">parcel_recv</span></code> has <code class="docutils literal notranslate"><span class="pre">source_locality</span></code>, and <code class="docutils literal notranslate"><span class="pre">parcel_scheduled</span></code> has
+<code class="docutils literal notranslate"><span class="pre">source_locality</span></code> and <code class="docutils literal notranslate"><span class="pre">source_thread</span></code>. A
 locality that is not known yet is left out. To follow a parcel, match the id
 of a <code class="docutils literal notranslate"><span class="pre">parcel_send</span></code> marker with a <code class="docutils literal notranslate"><span class="pre">parcel_recv</span></code> marker in the trace of the
 other locality, using both halves of the id.</p></li>
@@ -2415,12 +2507,44 @@ Huck <em>et al.</em><a class="footnote-reference brackets" href="#footcite-2015-
 <li><p>set <code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_APEX=ON</span></code> to let CMake download APEX and build it
 together with <em>HPX</em>. <code class="docutils literal notranslate"><span class="pre">HPX_WITH_APEX_TAG</span></code> selects the version (default
 <code class="docutils literal notranslate"><span class="pre">hpx_v2.1.0</span></code>) and <code class="docutils literal notranslate"><span class="pre">HPX_WITH_APEX_REPOSITORY</span></code> the repository (default
-<code class="docutils literal notranslate"><span class="pre">https://github.com/TheHPXProject/apex.git</span></code>), or</p></li>
+<code class="docutils literal notranslate"><span class="pre">https://github.com/TheHPXProject/apex.git</span></code>; do not put a password or token
+into its address, as it is installed with <em>HPX</em>), or</p></li>
 <li><p>set <code class="docutils literal notranslate"><span class="pre">Apex_ROOT</span></code> to an existing APEX installation.</p></li>
 </ul>
 <p>Optionally, add <code class="docutils literal notranslate"><span class="pre">Tau_ROOT=$PATH_TO_TAU</span></code> as well. With APEX enabled,
 <a class="reference internal" href="building_hpx.html#cmdoption-arg-HPX_WITH_PARCEL_PROFILING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_PARCEL_PROFILING</span></code></a> is <code class="docutils literal notranslate"><span class="pre">ON</span></code> by default. Please see the
 <a class="reference external" href="https://uo-oaciss.github.io/apex/usage/#hpx-louisiana-state-university">APEX <em>HPX</em> documentation</a> for detailed instructions on using <a class="reference external" href="http://uo-oaciss.github.io/apex">APEX</a> with <em>HPX</em>.</p>
+</section>
+<section id="parcel-ids-in-the-mpi-messages">
+<span id="parcel-ids-in-mpi-messages"></span><h2>Parcel ids in the MPI messages<a class="headerlink" href="#parcel-ids-in-the-mpi-messages" title="Link to this heading">#</a></h2>
+<p>With <a class="reference internal" href="building_hpx.html#cmdoption-arg-HPX_WITH_PARCEL_PROFILING"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_PARCEL_PROFILING</span></code></a><code class="docutils literal notranslate"><span class="pre">=ON</span></code>, the MPI parcelport writes the
+id of the first parcel of a message and the number of parcels in the message
+into the header of the message. This does not depend on the tracing backend, and
+also works without one. A tool that records the MPI messages inside the MPI
+library can use it to link a message to its parcels.</p>
+<p>The header message has the MPI tag 0. It contains three 64-bit integers in the
+byte order of the machine:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Byte offset</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>Upper half of the id of the first parcel (<code class="docutils literal notranslate"><span class="pre">msb</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p>Lower half of the id of the first parcel (<code class="docutils literal notranslate"><span class="pre">lsb</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>24</p></td>
+<td><p>Number of parcels in the message</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The header also holds the MPI tag of the further messages of the same parcels,
+for example their zero-copy chunks, as an <code class="docutils literal notranslate"><span class="pre">int</span></code> at byte offset 4.</p>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
@@ -2496,7 +2620,12 @@ together with <em>HPX</em>. <code class="docutils literal notranslate"><span cla
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#profiling-distributed-runs">Profiling distributed runs</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reducing-the-overhead">Reducing the overhead</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#instrumenting-your-own-code">Instrumenting your own code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#instrumenting-your-own-code">Instrumenting your own code</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#names">Names</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#zones-in-tasks-that-wait">Zones in tasks that wait</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#how-much-to-instrument">How much to instrument</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intel-itt-api-and-vtune">Intel ITT API and VTune</a><ul class="nav section-nav flex-column">
@@ -2506,6 +2635,7 @@ together with <em>HPX</em>. <code class="docutils literal notranslate"><span cla
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#profiling-with-apex">APEX</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parcel-ids-in-the-mpi-messages">Parcel ids in the MPI messages</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
   </nav></div>
@@ -2540,7 +2670,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 29, 2026.
+  Last updated on Dec 30, 2026.
   <br/>
 </p>
   </div>
