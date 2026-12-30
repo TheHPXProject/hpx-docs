@@ -52,7 +52,7 @@
     <link rel="prev" title="Releases" href="../releases.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 30, 2026"/>
   </head>
   
   
@@ -2187,6 +2187,10 @@ CMake projects. On Linux and macOS, code that includes
 <code class="docutils literal notranslate"><span class="pre">hpx/hpx_main.hpp</span></code> has to link <code class="docutils literal notranslate"><span class="pre">HPX::wrap_main</span></code> (or
 <code class="docutils literal notranslate"><span class="pre">HPX::auto_wrap_main</span></code>), which was previously avoidable by setting the
 option to <code class="docutils literal notranslate"><span class="pre">OFF</span></code>.</p></li>
+<li><p>The CMake option <code class="docutils literal notranslate"><span class="pre">HPX_WITH_RUN_MAIN_EVERYWHERE</span></code>, deprecated since V1.11.0,
+has been removed. Define <code class="docutils literal notranslate"><span class="pre">HPX_HAVE_RUN_MAIN_EVERYWHERE</span></code> for the targets that
+should run <code class="docutils literal notranslate"><span class="pre">hpx_main</span></code> on all localities instead, for instance with
+<code class="docutils literal notranslate"><span class="pre">target_compile_definitions(my_app</span> <span class="pre">PRIVATE</span> <span class="pre">HPX_HAVE_RUN_MAIN_EVERYWHERE)</span></code>.</p></li>
 <li><p>Every binary built against <em>HPX</em> now refers to the symbol
 <code class="docutils literal notranslate"><span class="pre">hpx_check_version_2_1_0</span></code> of the core library, on all platforms. On
 platforms with SONAMEs (not Windows and Android), the SONAME of the <em>HPX</em>
@@ -2426,6 +2430,11 @@ of <code class="docutils literal notranslate"><span class="pre">hpx::supervision
 60 s. <code class="docutils literal notranslate"><span class="pre">await_terminal()</span></code> waiters are now completed each on a thread of
 their own, so a continuation that blocks no longer holds up the other
 waiters, among them the failure detector’s (<a class="reference external" href="https://github.com/TheHPXProject/hpx/pull/8875">PR #8875</a>).</p></li>
+<li><p>The new setting <code class="docutils literal notranslate"><span class="pre">hpx.startup_timeout</span></code> (in seconds, off by default, also
+through the environment variable <code class="docutils literal notranslate"><span class="pre">HPX_STARTUP_TIMEOUT</span></code>) limits how long a
+locality that connects to a running application may take to start. Without
+it, such a locality could wait forever if locality 0 was lost meanwhile. Now
+its process ends with exit code 70 once the time has passed.</p></li>
 </ul>
 </section>
 </section>
@@ -2525,7 +2534,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 29, 2026.
+  Last updated on Dec 30, 2026.
   <br/>
 </p>
   </div>

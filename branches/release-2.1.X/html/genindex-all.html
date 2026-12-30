@@ -49,7 +49,7 @@
     <link rel="search" title="Search" href="search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 30, 2026"/>
   </head>
   
   
@@ -2548,6 +2548,8 @@ document.write(`
 </li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_IO_POOL-BOOL">HPX_WITH_IO_POOL:BOOL</a>
 </li>
+        <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_ITERATION_FACTORS_FILE-FILEPATH">HPX_WITH_ITERATION_FACTORS_FILE:FILEPATH</a>
+</li>
         <li><a href="manual/building_hpx.html#cmdoption-arg-HPX_WITH_ITTNOTIFY">HPX_WITH_ITTNOTIFY</a>
 </li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_ITTNOTIFY-BOOL">HPX_WITH_ITTNOTIFY:BOOL</a>
@@ -2651,8 +2653,6 @@ document.write(`
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_PRECOMPILED_HEADERS-BOOL">HPX_WITH_PRECOMPILED_HEADERS:BOOL</a>
 </li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_PSEUDO_DEPENDENCIES-BOOL">HPX_WITH_PSEUDO_DEPENDENCIES:BOOL</a>
-</li>
-        <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_RUN_MAIN_EVERYWHERE-BOOL">HPX_WITH_RUN_MAIN_EVERYWHERE:BOOL</a>
 </li>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_SANITIZERS-BOOL">HPX_WITH_SANITIZERS:BOOL</a>
 </li>
@@ -4242,7 +4242,7 @@ document.write(`
 </li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support28remove_from_connection_cacheERKN6naming8gid_typeERKN9parcelset14endpoints_typeEb">hpx::components::server::runtime_support::remove_from_connection_cache (C++ function)</a>
 </li>
-      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support15remove_localityERKN3hpx7id_typeER10error_code">hpx::components::server::runtime_support::remove_locality (C++ function)</a>
+      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support15remove_localityERKN3hpx7id_typeEdR10error_code">hpx::components::server::runtime_support::remove_locality (C++ function)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support37remove_locality_from_connection_cacheERKN3hpx6naming8gid_typeERKN9parcelset14endpoints_typeEbb">hpx::components::server::runtime_support::remove_locality_from_connection_cache (C++ function)</a>
 </li>
@@ -4254,7 +4254,7 @@ document.write(`
 </li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support18set_component_typeE14component_type">hpx::components::server::runtime_support::set_component_type (C++ function)</a>
 </li>
-      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support8shutdownEdRKN3hpx7id_typeEb">hpx::components::server::runtime_support::shutdown (C++ function)</a>
+      <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support8shutdownEdRKN3hpx7id_typeEbd">hpx::components::server::runtime_support::shutdown (C++ function)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/server_runtime_support.html#_CPPv4N3hpx10components6server15runtime_support12shutdown_allEdb">hpx::components::server::runtime_support::shutdown_all (C++ function)</a>
 </li>
@@ -4390,11 +4390,11 @@ document.write(`
 </li>
       <li><a href="libs/full/runtime_distributed/api/stubs_runtime_support.html#_CPPv4N3hpx10components5stubs15runtime_support34remove_from_connection_cache_asyncERKN3hpx7id_typeERKN6naming8gid_typeERKN9parcelset14endpoints_typeE">hpx::components::stubs::runtime_support::remove_from_connection_cache_async (C++ function)</a>
 </li>
-      <li><a href="libs/full/runtime_distributed/api/stubs_runtime_support.html#_CPPv4N3hpx10components5stubs15runtime_support8shutdownERKN3hpx7id_typeEdb">hpx::components::stubs::runtime_support::shutdown (C++ function)</a>
+      <li><a href="libs/full/runtime_distributed/api/stubs_runtime_support.html#_CPPv4N3hpx10components5stubs15runtime_support8shutdownERKN3hpx7id_typeEdbd">hpx::components::stubs::runtime_support::shutdown (C++ function)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/stubs_runtime_support.html#_CPPv4N3hpx10components5stubs15runtime_support12shutdown_allERKN3hpx7id_typeEd">hpx::components::stubs::runtime_support::shutdown_all (C++ function)</a>, <a href="libs/full/runtime_distributed/api/stubs_runtime_support.html#_CPPv4N3hpx10components5stubs15runtime_support12shutdown_allEd">[1]</a>
 </li>
-      <li><a href="libs/full/runtime_distributed/api/stubs_runtime_support.html#_CPPv4N3hpx10components5stubs15runtime_support14shutdown_asyncERKN3hpx7id_typeEdb">hpx::components::stubs::runtime_support::shutdown_async (C++ function)</a>
+      <li><a href="libs/full/runtime_distributed/api/stubs_runtime_support.html#_CPPv4N3hpx10components5stubs15runtime_support14shutdown_asyncERKN3hpx7id_typeEdbd">hpx::components::stubs::runtime_support::shutdown_async (C++ function)</a>
 </li>
       <li><a href="libs/full/runtime_distributed/api/stubs_runtime_support.html#_CPPv4N3hpx10components5stubs15runtime_support9terminateERKN3hpx7id_typeE">hpx::components::stubs::runtime_support::terminate (C++ function)</a>
 </li>
@@ -5636,9 +5636,9 @@ document.write(`
 </li>
       <li><a href="libs/core/executors/api/execution_policy_hpx_execution_task.html#_CPPv4N3hpx9execution4taskE">hpx::execution::task (C++ member)</a>
 </li>
-      <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution24to_hierarchical_spawningE24parallel_policy_executorI6PolicyXL1EEER24parallel_policy_executorI6PolicyE">hpx::execution::to_hierarchical_spawning (C++ function)</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution24to_hierarchical_spawningE24parallel_policy_executorI6PolicyXL1EEERK24parallel_policy_executorI6PolicyE">[1]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution24to_hierarchical_spawningE24parallel_policy_executorI6PolicyXL1EEERR24parallel_policy_executorI6PolicyE">[2]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution24to_hierarchical_spawningE8ExecutorRR8Executor">[3]</a>, <a href="libs/core/executors/api/shared_suspending_fork_join_executor.html#_CPPv4N3hpx9execution24to_hierarchical_spawningERKN12experimental36shared_suspending_fork_join_executorE">[4]</a>, <a href="libs/core/executors/api/shared_suspending_fork_join_executor.html#_CPPv4N3hpx9execution24to_hierarchical_spawningERN12experimental36shared_suspending_fork_join_executorE">[5]</a>, <a href="libs/core/executors/api/shared_suspending_fork_join_executor.html#_CPPv4N3hpx9execution24to_hierarchical_spawningERRN12experimental36shared_suspending_fork_join_executorE">[6]</a>
+      <li><a href="libs/core/executors/api/annotating_executor.html#_CPPv4I0EN3hpx9execution24to_hierarchical_spawningEDaRR8Executor">hpx::execution::to_hierarchical_spawning (C++ function)</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution24to_hierarchical_spawningE24parallel_policy_executorI6PolicyXL1EEER24parallel_policy_executorI6PolicyE">[1]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution24to_hierarchical_spawningE24parallel_policy_executorI6PolicyXL1EEERK24parallel_policy_executorI6PolicyE">[2]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution24to_hierarchical_spawningE24parallel_policy_executorI6PolicyXL1EEERR24parallel_policy_executorI6PolicyE">[3]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution24to_hierarchical_spawningE8ExecutorRR8Executor">[4]</a>, <a href="libs/core/executors/api/shared_suspending_fork_join_executor.html#_CPPv4N3hpx9execution24to_hierarchical_spawningERKN12experimental36shared_suspending_fork_join_executorE">[5]</a>, <a href="libs/core/executors/api/shared_suspending_fork_join_executor.html#_CPPv4N3hpx9execution24to_hierarchical_spawningERN12experimental36shared_suspending_fork_join_executorE">[6]</a>, <a href="libs/core/executors/api/shared_suspending_fork_join_executor.html#_CPPv4N3hpx9execution24to_hierarchical_spawningERRN12experimental36shared_suspending_fork_join_executorE">[7]</a>
 </li>
-      <li><a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution28to_non_hierarchical_spawningE24parallel_policy_executorI6PolicyER24parallel_policy_executorI6PolicyXL1EEE">hpx::execution::to_non_hierarchical_spawning (C++ function)</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution28to_non_hierarchical_spawningE24parallel_policy_executorI6PolicyERK24parallel_policy_executorI6PolicyXL1EEE">[1]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution28to_non_hierarchical_spawningE24parallel_policy_executorI6PolicyERR24parallel_policy_executorI6PolicyXL1EEE">[2]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution28to_non_hierarchical_spawningE8ExecutorRR8Executor">[3]</a>
+      <li><a href="libs/core/executors/api/annotating_executor.html#_CPPv4I0EN3hpx9execution28to_non_hierarchical_spawningEDaRR8Executor">hpx::execution::to_non_hierarchical_spawning (C++ function)</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution28to_non_hierarchical_spawningE24parallel_policy_executorI6PolicyER24parallel_policy_executorI6PolicyXL1EEE">[1]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution28to_non_hierarchical_spawningE24parallel_policy_executorI6PolicyERK24parallel_policy_executorI6PolicyXL1EEE">[2]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution28to_non_hierarchical_spawningE24parallel_policy_executorI6PolicyERR24parallel_policy_executorI6PolicyXL1EEE">[3]</a>, <a href="libs/core/executors/api/parallel_executor.html#_CPPv4I0EN3hpx9execution28to_non_hierarchical_spawningE8ExecutorRR8Executor">[4]</a>
 </li>
       <li><a href="libs/core/execution_base/api/execution.html#_CPPv4N3hpx9execution25unsequenced_execution_tagE">hpx::execution::unsequenced_execution_tag (C++ struct)</a>
 </li>
@@ -8106,10 +8106,10 @@ document.write(`
 </li>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry5leaveERKN3hpx7id_typeENSt8uint64_tE">hpx::supervision::server::registry::leave (C++ function)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry4mtx_E">hpx::supervision::server::registry::mtx_ (C++ member)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry16next_generation_E">hpx::supervision::server::registry::next_generation_ (C++ member)</a>
 </li>
       <li><a href="components/supervision_dispatch/api/server_registry.html#_CPPv4N3hpx11supervision6server8registry10peer_entryE">hpx::supervision::server::registry::peer_entry (C++ struct)</a>
@@ -10374,6 +10374,10 @@ document.write(`
         <li><a href="libs/core/tracing/api/apex.html#_CPPv4N3hpx7tracing17annotation_handleE">(C++ type)</a>
 </li>
       </ul></li>
+      <li><a href="libs/core/tracing/api/apex.html#_CPPv4N3hpx7tracing23background_fiber_regionE">hpx::tracing::background_fiber_region (C++ struct)</a>, <a href="libs/core/tracing/api/empty.html#_CPPv4N3hpx7tracing23background_fiber_regionE">[1]</a>, <a href="libs/core/tracing/api/ittnotify.html#_CPPv4N3hpx7tracing23background_fiber_regionE">[2]</a>, <a href="libs/core/tracing/api/tracy.html#_CPPv4N3hpx7tracing23background_fiber_regionE">[3]</a>
+</li>
+      <li><a href="libs/core/tracing/api/apex.html#_CPPv4N3hpx7tracing23background_fiber_region23background_fiber_regionERK22fiber_region_init_dataNSt6size_tE">hpx::tracing::background_fiber_region::background_fiber_region (C++ function)</a>
+</li>
       <li><a href="libs/core/tracing/api/apex.html#_CPPv4N3hpx7tracing22background_work_regionE">hpx::tracing::background_work_region (C++ struct)</a>, <a href="libs/core/tracing/api/empty.html#_CPPv4N3hpx7tracing22background_work_regionE">[1]</a>, <a href="libs/core/tracing/api/ittnotify.html#_CPPv4N3hpx7tracing22background_work_regionE">[2]</a>, <a href="libs/core/tracing/api/tracy.html#_CPPv4N3hpx7tracing22background_work_regionE">[3]</a>
 </li>
       <li><a href="libs/core/tracing/api/apex.html#_CPPv4N3hpx7tracing22background_work_region22background_work_regionENSt6size_tE">hpx::tracing::background_work_region::background_work_region (C++ function)</a>
@@ -11992,6 +11996,8 @@ document.write(`
 </li>
       <li><a href="libs/core/util/api/sed_transform.html#_CPPv4N3hpx4util13sed_transform13sed_transformERKNSt6stringE">hpx::util::sed_transform::sed_transform (C++ function)</a>, <a href="libs/core/util/api/sed_transform.html#_CPPv4N3hpx4util13sed_transform13sed_transformERKNSt6stringENSt6stringE">[1]</a>
 </li>
+      <li><a href="libs/core/asio/api/asio_util.html#_CPPv4N3hpx4util17set_close_on_execEN4asio2ip3tcp6socket18native_handle_typeE">hpx::util::set_close_on_exec (C++ function)</a>
+</li>
       <li><a href="libs/core/testing/api/performance.html#_CPPv4N3hpx4util10test_name_E">hpx::util::test_name_ (C++ member)</a>
 </li>
       <li><a href="libs/core/threading_base/api/thread_description.html#_CPPv4N3hpx4util18thread_descriptionE">hpx::util::thread_description (C++ type)</a>
@@ -13172,6 +13178,13 @@ document.write(`
 </li>
       </ul></li>
       <li>
+    HPX_WITH_ITERATION_FACTORS_FILE:FILEPATH
+
+      <ul>
+        <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_ITERATION_FACTORS_FILE-FILEPATH">command line option</a>
+</li>
+      </ul></li>
+      <li>
     HPX_WITH_ITTNOTIFY
 
       <ul>
@@ -13533,13 +13546,6 @@ document.write(`
 
       <ul>
         <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_PSEUDO_DEPENDENCIES-BOOL">command line option</a>
-</li>
-      </ul></li>
-      <li>
-    HPX_WITH_RUN_MAIN_EVERYWHERE:BOOL
-
-      <ul>
-        <li><a href="manual/cmake_variables.html#cmdoption-arg-HPX_WITH_RUN_MAIN_EVERYWHERE-BOOL">command line option</a>
 </li>
       </ul></li>
       <li>
@@ -14103,7 +14109,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 29, 2026.
+  Last updated on Dec 30, 2026.
   <br/>
 </p>
   </div>

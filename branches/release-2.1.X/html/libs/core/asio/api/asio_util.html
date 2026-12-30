@@ -52,7 +52,7 @@
     <link rel="prev" title="asio" href="full_api.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 30, 2026"/>
   </head>
   
   
@@ -1788,6 +1788,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx4util13connect_beginERKNSt6stringENSt8uint16_tERN4asio10io_contextE"><code class="docutils literal notranslate"><span class="pre">connect_begin()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hpx4util13connect_beginEN6detail22endpoint_iterator_typeERK8LocalityRN4asio10io_contextE"><code class="docutils literal notranslate"><span class="pre">connect_begin()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx4util11connect_endEv"><code class="docutils literal notranslate"><span class="pre">connect_end()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx4util17set_close_on_execEN4asio2ip3tcp6socket18native_handle_typeE"><code class="docutils literal notranslate"><span class="pre">set_close_on_exec()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx4util23open_socket_for_connectERN4asio2ip3tcp6socketERKN4asio2ip3tcp8endpointERNSt10error_codeE"><code class="docutils literal notranslate"><span class="pre">open_socket_for_connect()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx4util12accept_beginERKNSt6stringENSt8uint16_tERN4asio10io_contextE"><code class="docutils literal notranslate"><span class="pre">accept_begin()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hpx4util12accept_beginEN6detail22endpoint_iterator_typeERK8LocalityRN4asio10io_contextE"><code class="docutils literal notranslate"><span class="pre">accept_begin()</span></code></a></li>
@@ -1852,9 +1853,17 @@ document.write(`
 <dd></dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hpx4util17set_close_on_execEN4asio2ip3tcp6socket18native_handle_typeE">
+<span id="_CPPv3N3hpx4util17set_close_on_execEN4asio2ip3tcp6socket18native_handle_typeE"></span><span id="_CPPv2N3hpx4util17set_close_on_execEN4asio2ip3tcp6socket18native_handle_typeE"></span><span id="hpx::util::set_close_on_exec__asio::ip::tcp::socket::native_handle_type"></span><span class="target" id="asio__util_8hpp_1a9bcdee5c30a44c41ab6633e8e262672a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_close_on_exec</span></span></span><span class="sig-paren">(</span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">asio</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ip</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">tcp</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">socket</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">native_handle_type</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">s</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hpx4util17set_close_on_execEN4asio2ip3tcp6socket18native_handle_typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Keeps programs started by this process from inheriting the given socket. </p>
+<p>Otherwise the socket stays open as long as such a program runs, also if this process has ended: the port of a listening socket stays in use, and connects to it still succeed although nobody accepts them.</p>
+<p>Asio can’t open or accept a socket this way in one step. A program that another thread starts right between that and this call inherits the socket nevertheless. </p>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hpx4util23open_socket_for_connectERN4asio2ip3tcp6socketERKN4asio2ip3tcp8endpointERNSt10error_codeE">
 <span id="_CPPv3N3hpx4util23open_socket_for_connectERN4asio2ip3tcp6socketERKN4asio2ip3tcp8endpointERNSt10error_codeE"></span><span id="_CPPv2N3hpx4util23open_socket_for_connectERN4asio2ip3tcp6socketERKN4asio2ip3tcp8endpointERNSt10error_codeE"></span><span id="hpx::util::open_socket_for_connect__asio::ip::tcp::socketR.asio::ip::tcp::endpointCR.std::error_codeR"></span><span class="target" id="asio__util_8hpp_1afeb31453da2a7b46c0e14e1ee2e81ae9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">open_socket_for_connect</span></span></span><span class="sig-paren">(</span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">asio</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ip</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">tcp</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">socket</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">s</span></span>, <span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">asio</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ip</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">tcp</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">endpoint</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">ep</span></span>, <a class="reference internal" href="../../coroutines/api/thread_id_type.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">error_code</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">ec</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hpx4util23open_socket_for_connectERN4asio2ip3tcp6socketERKN4asio2ip3tcp8endpointERNSt10error_codeE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Opens the given socket for a connection attempt to the given endpoint. </p>
+<dd><p>Opens the given socket for a connection attempt to the given endpoint. Programs started by this process don’t inherit it. </p>
 <p>On Windows, a connection attempt to a port nobody listens on is reset by the target, but the SYN is retransmitted after the reset (twice by default), so connect() reports connection_refused only after about two seconds. The socket is configured to not retransmit the SYN, callers are expected to retry failed connection attempts themselves. </p>
 </dd></dl>
 
@@ -1934,6 +1943,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx4util13connect_beginERKNSt6stringENSt8uint16_tERN4asio10io_contextE"><code class="docutils literal notranslate"><span class="pre">connect_begin()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hpx4util13connect_beginEN6detail22endpoint_iterator_typeERK8LocalityRN4asio10io_contextE"><code class="docutils literal notranslate"><span class="pre">connect_begin()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx4util11connect_endEv"><code class="docutils literal notranslate"><span class="pre">connect_end()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx4util17set_close_on_execEN4asio2ip3tcp6socket18native_handle_typeE"><code class="docutils literal notranslate"><span class="pre">set_close_on_exec()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx4util23open_socket_for_connectERN4asio2ip3tcp6socketERKN4asio2ip3tcp8endpointERNSt10error_codeE"><code class="docutils literal notranslate"><span class="pre">open_socket_for_connect()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hpx4util12accept_beginERKNSt6stringENSt8uint16_tERN4asio10io_contextE"><code class="docutils literal notranslate"><span class="pre">accept_begin()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hpx4util12accept_beginEN6detail22endpoint_iterator_typeERK8LocalityRN4asio10io_contextE"><code class="docutils literal notranslate"><span class="pre">accept_begin()</span></code></a></li>
@@ -1975,7 +1985,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 29, 2026.
+  Last updated on Dec 30, 2026.
   <br/>
 </p>
   </div>
