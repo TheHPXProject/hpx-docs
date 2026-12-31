@@ -40,6 +40,7 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    /libs/core/threading_base/api/print.rst
    /libs/core/threading_base/api/scheduler_tuning.rst
    /libs/core/threading_base/api/scheduler_base.rst
+   /libs/core/threading_base/api/unlock_guard_hpx_unlock_guard.rst
    /libs/core/threading_base/api/threading_base_fwd.rst
    /libs/core/threading_base/api/recording_tuner.rst
    /libs/core/threading_base/api/adaptive_spin_tuner.rst

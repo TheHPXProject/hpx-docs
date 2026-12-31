@@ -47,6 +47,7 @@ refer to the full documentation below.
    /libs/full/runtime_components/api/full_api.rst
    /libs/full/runtime_distributed/api/full_api.rst
    /libs/full/segmented_algorithms/api/full_api.rst
+   /libs/full/statistics/api/full_api.rst
    /libs/full/supervision/api/full_api.rst
    /libs/core/algorithms/api/full_api.rst
    /libs/core/allocator_support/api/full_api.rst
@@ -60,6 +61,7 @@ refer to the full documentation below.
    /libs/core/async_sycl/api/full_api.rst
    /libs/core/cache/api/full_api.rst
    /libs/core/checkpoint_base/api/full_api.rst
+   /libs/core/command_line_handling_local/api/full_api.rst
    /libs/core/compute_local/api/full_api.rst
    /libs/core/config/api/full_api.rst
    /libs/core/contracts/api/full_api.rst
