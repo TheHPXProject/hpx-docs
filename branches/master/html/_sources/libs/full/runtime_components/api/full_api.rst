@@ -20,13 +20,13 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
 .. toctree::
    :maxdepth: 1
 
-   /libs/full/runtime_components/api/create_component_helpers.rst
+   /libs/full/runtime_components/api/component_factory_HPX_REGISTER_COMPONENT.rst
    /libs/full/runtime_components/api/reflect_client.rst
-   /libs/full/runtime_components/api/macros.rst
+   /libs/full/runtime_components/api/create_component_helpers.rst
+   /libs/full/runtime_components/api/reflect_client_macros.rst
    /libs/full/runtime_components/api/component_registrar.rst
-   /libs/full/runtime_components/api/components_fwd.rst
+   /libs/full/runtime_components/api/macros.rst
    /libs/full/runtime_components/api/new_hpx_new.rst
    /libs/full/runtime_components/api/new_local_new.rst
-   /libs/full/runtime_components/api/reflect_client_macros.rst
+   /libs/full/runtime_components/api/components_fwd.rst
    /libs/full/runtime_components/api/component_registry.rst
-   /libs/full/runtime_components/api/component_factory_HPX_REGISTER_COMPONENT.rst

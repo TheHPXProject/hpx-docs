@@ -21,8 +21,9 @@ See :ref:`public_api` for a list of names and headers that are part of the publi
    :maxdepth: 1
 
    /libs/core/tracing/api/tracing.rst
-   /libs/core/tracing/api/apex.rst
-   /libs/core/tracing/api/empty.rst
    /libs/core/tracing/api/ittnotify.rst
+   /libs/core/tracing/api/apex.rst
    /libs/core/tracing/api/empty_lock_context.rst
    /libs/core/tracing/api/tracy.rst
+   /libs/core/tracing/api/empty_device_timeline.rst
+   /libs/core/tracing/api/empty.rst
