@@ -52,7 +52,7 @@
     <link rel="prev" title="Writing single-node applications" href="writing_single_node_hpx_applications.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Jan 01, 2027"/>
+    <meta name="docbuild:last-update" content="Jan 02, 2027"/>
   </head>
   
   
@@ -2142,8 +2142,9 @@ a single macro instead of the three-step process described above:</p>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">stoi</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="c1">// This single line replaces HPX_DEFINE_COMPONENT_ACTION,</span>
-<span class="w">        </span><span class="c1">// HPX_REGISTER_ACTION_DECLARATION, and HPX_REGISTER_ACTION.</span>
+<span class="w">        </span><span class="c1">// This single line replaces HPX_DEFINE_COMPONENT_ACTION and</span>
+<span class="w">        </span><span class="c1">// HPX_REGISTER_ACTION_DECLARATION. See below for</span>
+<span class="w">        </span><span class="c1">// HPX_REGISTER_ACTION.</span>
 <span class="w">        </span><span class="n">HPX_COMPONENT_ACTION</span><span class="p">(</span><span class="n">some_component</span><span class="p">,</span><span class="w"> </span><span class="n">some_member_function</span><span class="p">,</span>
 <span class="w">            </span><span class="n">some_member_action</span><span class="p">);</span>
 <span class="w">    </span><span class="p">};</span>
@@ -2153,7 +2154,10 @@ a single macro instead of the three-step process described above:</p>
 <p>The resulting <code class="docutils literal notranslate"><span class="pre">some_member_action</span></code> type can be used exactly like an action
 type created with <a class="reference internal" href="../libs/full/actions_base/api/component_action_HPX_DEFINE_COMPONENT_ACTION.html#c.HPX_DEFINE_COMPONENT_ACTION" title="HPX_DEFINE_COMPONENT_ACTION"><code class="xref c c-macro docutils literal notranslate"><span class="pre">HPX_DEFINE_COMPONENT_ACTION</span></code></a>, with <a class="reference internal" href="../libs/core/async_local/api/async_function_pointer_hpx_post.html#modules-async-function-pointer-hpx-post-api"><span class="std std-ref">hpx::post</span></a>,
 <a class="reference internal" href="../libs/core/async_local/api/async_function_pointer_hpx_async.html#modules-async-function-pointer-hpx-async-api"><span class="std std-ref">hpx::async</span></a>, and <a class="reference internal" href="../libs/core/async_base/api/sync_hpx_sync.html#modules-sync-hpx-sync-api"><span class="std std-ref">hpx::sync</span></a>, or by invoking it directly. No
-separate registration step is required in the source file.</p>
+separate registration step is required if the executable also sends the action.
+An executable that only receives the action needs
+<a class="reference internal" href="../libs/full/actions_base/api/basic_action_HPX_REGISTER_ACTION.html#c.HPX_REGISTER_ACTION" title="HPX_REGISTER_ACTION"><code class="xref c c-macro docutils literal notranslate"><span class="pre">HPX_REGISTER_ACTION</span></code></a>, or <a class="reference internal" href="../libs/full/actions_base/api/macros.html#c.HPX_REGISTER_ACTION_ID" title="HPX_REGISTER_ACTION_ID"><code class="xref c c-macro docutils literal notranslate"><span class="pre">HPX_REGISTER_ACTION_ID</span></code></a> instead, but
+never both.</p>
 </section>
 <section id="action-invocation">
 <span id="id5"></span><h3>Action invocation<a class="headerlink" href="#action-invocation" title="Link to this heading">#</a></h3>
@@ -3682,7 +3686,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Jan 01, 2027.
+  Last updated on Jan 02, 2027.
   <br/>
 </p>
   </div>

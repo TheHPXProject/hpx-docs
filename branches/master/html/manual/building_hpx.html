@@ -52,7 +52,7 @@
     <link rel="prev" title="Getting HPX" href="getting_hpx.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Jan 01, 2027"/>
+    <meta name="docbuild:last-update" content="Jan 02, 2027"/>
   </head>
   
   
@@ -2091,9 +2091,9 @@ the compiler targets and, unless cross-compiling, the configuring machine has it
 <p><code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR=OFF</span></code> turns the data-parallel support off whatever the default is. To use
 <code class="docutils literal notranslate"><span class="pre">EVE</span></code> where <code class="docutils literal notranslate"><span class="pre">std::experimental::simd</span></code> is supported, set <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_BACKEND=EVE</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">RVV</span></code> uses the library <a class="reference external" href="https://github.com/TheHPXProject/rvv">rvv</a>, an implementation of
-<code class="docutils literal notranslate"><span class="pre">std::experimental::simd</span></code> for the RISC-V vector extension (RVV 1.0). It is fetched with
-<code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_RVV=ON</span></code> (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_RVV_TAG</span></code> selects the tag or branch, default:
-<code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code>), otherwise
+<code class="docutils literal notranslate"><span class="pre">std::experimental::simd</span></code> for the RISC-V vector extension (RVV 1.0, and 0.7.1 with GCC 15). It is
+fetched with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_RVV=ON</span></code> (<code class="docutils literal notranslate"><span class="pre">HPX_WITH_RVV_TAG</span></code> selects the tag or branch, default:
+<code class="docutils literal notranslate"><span class="pre">v0.2.0</span></code>), otherwise
 <code class="docutils literal notranslate"><span class="pre">Rvv_ROOT</span></code> has to point to an installed one. It needs GCC 14 or later (or another compiler that supports
 <code class="docutils literal notranslate"><span class="pre">-mrvv-vector-bits=zvl</span></code>) and a vector length fixed at compile time, see
 <a class="reference internal" href="#cmdoption-arg-HPX_WITH_DATAPAR_ARCH"><code class="xref std std-option docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH</span></code></a>. Use it instead of <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> on RISC-V, where
@@ -2141,10 +2141,15 @@ doesn’t use the x87 unit.</p></li>
 vector length of SVE is chosen by the hardware, but the data-parallel backends need it at
 compile time, so the <code class="docutils literal notranslate"><span class="pre">SVE</span></code> values name it in bits (<code class="docutils literal notranslate"><span class="pre">-msve-vector-bits</span></code>); binaries compiled
 for one length don’t run correctly on a machine with another.</p></li>
-<li><p>RISC-V (64 bit): <code class="docutils literal notranslate"><span class="pre">RVV128</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV256</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV512</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV1024</span></code> and <code class="docutils literal notranslate"><span class="pre">AUTO</span></code>. They compile
-for <code class="docutils literal notranslate"><span class="pre">rv64gcv</span></code> with the named vector length in bits (<code class="docutils literal notranslate"><span class="pre">-mrvv-vector-bits=zvl</span></code>); binaries
-compiled for one length don’t run correctly on a machine with another. To use more extensions
-of a CPU, leave the option empty and set the flags, for instance
+<li><p>RISC-V (64 bit): <code class="docutils literal notranslate"><span class="pre">RVV128</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV256</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV512</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV1024</span></code>, <code class="docutils literal notranslate"><span class="pre">RVV0_7_1</span></code> and <code class="docutils literal notranslate"><span class="pre">AUTO</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">RVV</span></code> values compile for <code class="docutils literal notranslate"><span class="pre">rv64gcv</span></code> with the named vector length in bits
+(<code class="docutils literal notranslate"><span class="pre">-mrvv-vector-bits=zvl</span></code>); binaries compiled for one length don’t run correctly on a machine
+with another. <code class="docutils literal notranslate"><span class="pre">RVV0_7_1</span></code> is for CPUs with the version 0.7.1 of the vector extension and 128
+bits, such as the T-Head C920 (<code class="docutils literal notranslate"><span class="pre">-march=rv64gc_xtheadvector</span></code>). These can’t run code for
+<code class="docutils literal notranslate"><span class="pre">rv64gcv</span></code>. It needs the backend <code class="docutils literal notranslate"><span class="pre">RVV</span></code> and GCC 15, as GCC 14 and 16 don’t compile the library
+for it. It is experimental: the C920 sometimes gives wrong results for vector instructions, which
+<em>HPX</em> avoids in the known cases with <code class="docutils literal notranslate"><span class="pre">-mstringop-strategy=scalar</span></code>. <code class="docutils literal notranslate"><span class="pre">AUTO</span></code> doesn’t choose it.
+To use more extensions of a CPU, leave the option empty and set the flags, for instance
 <code class="docutils literal notranslate"><span class="pre">CMAKE_CXX_FLAGS=&quot;-mcpu=sifive-x280</span> <span class="pre">-mrvv-vector-bits=zvl&quot;</span></code>; code using <em>HPX</em> then needs the
 same flags.</p></li>
 <li><p>Every target, GCC and Clang only: <code class="docutils literal notranslate"><span class="pre">native</span></code> (<code class="docutils literal notranslate"><span class="pre">-march=native</span></code>).</p></li>
@@ -2152,7 +2157,7 @@ same flags.</p></li>
 <p><code class="docutils literal notranslate"><span class="pre">AUTO</span></code> runs a test program while configuring and picks the widest of the values for the
 target that the CPU and the operating system of the configuring machine support (on AArch64,
 SVE with the vector length of the machine on Linux, <code class="docutils literal notranslate"><span class="pre">NEON</span></code> otherwise; on RISC-V, the vector
-length of the machine); the binaries then need
+length of the machine if it has the version 1.0 of the vector extension); the binaries then need
 a machine with at least that instruction set (with SVE and RVV: the same vector length). It can’t be
 used when cross-compiling or with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_BUILD_BINARY_PACKAGE</span></code>. Unlike <code class="docutils literal notranslate"><span class="pre">native</span></code>, it sets
 only the vector instruction set, not the tuning for the CPU.</p>
@@ -2603,7 +2608,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Jan 01, 2027.
+  Last updated on Jan 02, 2027.
   <br/>
 </p>
   </div>

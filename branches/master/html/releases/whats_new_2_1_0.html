@@ -52,7 +52,7 @@
     <link rel="prev" title="Releases" href="../releases.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Jan 01, 2027"/>
+    <meta name="docbuild:last-update" content="Jan 02, 2027"/>
   </head>
   
   
@@ -1930,6 +1930,12 @@ the memory back where workers are rarely idle.</p>
 plain pointer: a handler may be removed at any time, when its locality is
 disconnected. Specializations of <code class="docutils literal notranslate"><span class="pre">hpx::traits::action_message_handler</span></code> have
 to return the same type.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hpx::ranges::remove</span></code>, <code class="docutils literal notranslate"><span class="pre">remove_if</span></code>, <code class="docutils literal notranslate"><span class="pre">unique</span></code>, and <code class="docutils literal notranslate"><span class="pre">rotate</span></code> now
+return <code class="docutils literal notranslate"><span class="pre">subrange_t&lt;Iter&gt;</span></code> instead of <code class="docutils literal notranslate"><span class="pre">subrange_t&lt;Iter,</span> <span class="pre">Sent&gt;</span></code> if the
+sentinel has a different type than the iterator, as the algorithms in
+<code class="docutils literal notranslate"><span class="pre">std::ranges</span></code> do. <code class="docutils literal notranslate"><span class="pre">result.end()</span></code> is therefore an iterator and not the
+sentinel anymore. Code that uses iterator pairs or common ranges is not
+affected.</p></li>
 <li><p>A <code class="docutils literal notranslate"><span class="pre">hpx::components::component_storage</span></code> client created from the id of a
 storage refers to that storage, like any other client. Before, it created a
 new storage, also where <em>HPX</em> creates clients from ids (<code class="docutils literal notranslate"><span class="pre">hpx::new_</span></code> for
@@ -1941,6 +1947,11 @@ Created from the id of a locality, it throws <code class="docutils literal notra
 <code class="docutils literal notranslate"><span class="pre">std::string</span></code> so unregistration cannot invalidate the result. Store the
 string before taking a <code class="docutils literal notranslate"><span class="pre">std::string_view</span></code> of it, and update explicitly
 typed member-function pointers to use the new return type.</p></li>
+<li><p>The scheduler mode <code class="docutils literal notranslate"><span class="pre">delay_exit</span></code> has been removed from
+<code class="docutils literal notranslate"><span class="pre">hpx::threads::policies::scheduler_mode</span></code>. The worker threads of a thread
+pool that is stopping now always stay until no work is left on any of them.
+Remove the flag where it was used; its bit (<code class="docutils literal notranslate"><span class="pre">0x4</span></code>) is ignored in
+<code class="docutils literal notranslate"><span class="pre">hpx.default_scheduler_mode</span></code>.</p></li>
 <li><p>The execution-policy overloads of <code class="docutils literal notranslate"><span class="pre">hpx::ranges::all_of</span></code>, <code class="docutils literal notranslate"><span class="pre">any_of</span></code>,
 <code class="docutils literal notranslate"><span class="pre">none_of</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code>, <code class="docutils literal notranslate"><span class="pre">count_if</span></code>, <code class="docutils literal notranslate"><span class="pre">contains</span></code>, <code class="docutils literal notranslate"><span class="pre">equal</span></code>,
 <code class="docutils literal notranslate"><span class="pre">starts_with</span></code>, <code class="docutils literal notranslate"><span class="pre">ends_with</span></code>, <code class="docutils literal notranslate"><span class="pre">contains_subrange</span></code>, <code class="docutils literal notranslate"><span class="pre">is_partitioned</span></code>,
@@ -1960,6 +1971,12 @@ need to use the corresponding <code class="docutils literal notranslate"><span c
 copyable search values in their asynchronous operation state. Noncopyable
 lvalues, including arrays, are borrowed and must remain valid until the
 returned future becomes ready, even if the future is discarded.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">par(task)</span></code>, the future returned by a parallel algorithm now also
+holds an <code class="docutils literal notranslate"><span class="pre">hpx::exception_list</span></code> if a function passed to the algorithm throws
+while the results of the tasks are combined, or while the size of the chunks
+is measured. Before, it could hold the original exception in these cases. Code
+that catches the original exception has to catch <code class="docutils literal notranslate"><span class="pre">hpx::exception_list</span></code>
+instead, as for <code class="docutils literal notranslate"><span class="pre">par</span></code>. <code class="docutils literal notranslate"><span class="pre">std::bad_alloc</span></code> is still passed on as it is.</p></li>
 <li><p>The task size facilities (<code class="docutils literal notranslate"><span class="pre">hpx::threads::task_size</span></code>,
 <code class="docutils literal notranslate"><span class="pre">hpx::task_size_duration</span></code>, <code class="docutils literal notranslate"><span class="pre">hpx::bulk_task_size</span></code>,
 <code class="docutils literal notranslate"><span class="pre">hpx::traits::get_task_size</span></code> and <code class="docutils literal notranslate"><span class="pre">hpx::traits::get_task_size_for</span></code>) moved
@@ -2090,7 +2107,9 @@ library <a class="reference external" href="https://github.com/TheHPXProject/rvv
 with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_FETCH_RVV=ON</span></code>. The vector length is fixed at compile time,
 for instance with <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH=RVV512</span></code>; unless cross-compiling,
 it is detected if it isn’t given. It is the default backend on RISC-V where
-the library is found or fetched and the vector length is known.</p></li>
+the library is found or fetched and the vector length is known. With GCC 15
+and <code class="docutils literal notranslate"><span class="pre">HPX_WITH_DATAPAR_ARCH=RVV0_7_1</span></code> it supports the version 0.7.1 of
+the vector extension as well, for instance on the T-Head C920 (experimental).</p></li>
 <li><p>Without C++26 <code class="docutils literal notranslate"><span class="pre">std::simd</span></code>, <code class="docutils literal notranslate"><span class="pre">STD_EXPERIMENTAL_SIMD</span></code> is the default backend
 of the data-parallel algorithms where the standard library supports
 <code class="docutils literal notranslate"><span class="pre">&lt;experimental/simd&gt;</span></code> (libstdc++, except on RISC-V). Otherwise it is
@@ -2389,7 +2408,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Jan 01, 2027.
+  Last updated on Jan 02, 2027.
   <br/>
 </p>
   </div>

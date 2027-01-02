@@ -52,7 +52,7 @@
     <link rel="prev" title="Using HPX on Compiler Explorer" href="using_hpx_on_compiler_explorer.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Jan 01, 2027"/>
+    <meta name="docbuild:last-update" content="Jan 02, 2027"/>
   </head>
   
   
@@ -3909,8 +3909,9 @@ automatically.</p>
 <p>The most important point: <strong>existing code using</strong> <code class="docutils literal notranslate"><span class="pre">HPX_PLAIN_ACTION</span></code>,
 <code class="docutils literal notranslate"><span class="pre">HPX_DEFINE_COMPONENT_ACTION</span></code>, and related macros requires zero source
 changes. When <code class="docutils literal notranslate"><span class="pre">HPX_WITH_CXX26_REFLECTION=ON</span></code>, these macros automatically
-use the reflection-based implementation internally. No
-<code class="docutils literal notranslate"><span class="pre">HPX_REGISTER_ACTION</span></code> calls are needed ? registration is automatic.</p>
+use the reflection-based implementation internally. Keep the existing
+registration calls. An executable that only receives an action needs
+<code class="docutils literal notranslate"><span class="pre">HPX_REGISTER_ACTION</span></code>, or <code class="docutils literal notranslate"><span class="pre">HPX_REGISTER_ACTION_ID</span></code> instead, but never both.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// This works unchanged with or without reflection enabled.</span>
 <span class="c1">// When HPX_WITH_CXX26_REFLECTION=ON, it automatically uses</span>
 <span class="c1">// reflect_action&lt;^^some_function&gt; internally.</span>
@@ -3921,13 +3922,16 @@ use the reflection-based implementation internally. No
 <section id="explicit-migration-plain-actions">
 <h3>Explicit migration: plain actions<a class="headerlink" href="#explicit-migration-plain-actions" title="Link to this heading">#</a></h3>
 <p>For new code or explicit migration, use <code class="docutils literal notranslate"><span class="pre">HPX_ACTION</span></code> or
-<code class="docutils literal notranslate"><span class="pre">reflect_action</span></code> directly:</p>
+<code class="docutils literal notranslate"><span class="pre">reflect_action</span></code> directly. These only define the action type. The factory of
+an action is registered by the code that sends it. An executable that only
+receives an action needs <code class="docutils literal notranslate"><span class="pre">HPX_REGISTER_ACTION</span></code>, or <code class="docutils literal notranslate"><span class="pre">HPX_REGISTER_ACTION_ID</span></code>
+instead, but never both. The same holds for the other reflection macros below:</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Before: three-step macro sequence</span>
-<span class="n">HPX_PLAIN_ACTION</span><span class="p">(</span><span class="n">app</span><span class="o">::</span><span class="n">compute</span><span class="p">,</span><span class="w"> </span><span class="n">compute_action</span><span class="p">)</span>
+<span class="n">HPX_DEFINE_PLAIN_ACTION</span><span class="p">(</span><span class="n">app</span><span class="o">::</span><span class="n">compute</span><span class="p">,</span><span class="w"> </span><span class="n">compute_action</span><span class="p">)</span>
 <span class="n">HPX_REGISTER_ACTION_DECLARATION</span><span class="p">(</span><span class="n">compute_action</span><span class="p">)</span>
 <span class="n">HPX_REGISTER_ACTION</span><span class="p">(</span><span class="n">compute_action</span><span class="p">)</span>
 
-<span class="c1">// After: single line, no registration required</span>
+<span class="c1">// After: single line</span>
 <span class="n">HPX_ACTION</span><span class="p">(</span><span class="n">app</span><span class="o">::</span><span class="n">compute</span><span class="p">,</span><span class="w"> </span><span class="n">compute_action</span><span class="p">)</span>
 
 <span class="c1">// Or equivalently, using the template directly:</span>
@@ -3954,7 +3958,7 @@ use the reflection-based implementation internally. No
 <section id="explicit-migration-direct-plain-actions">
 <h3>Explicit migration: direct plain actions<a class="headerlink" href="#explicit-migration-direct-plain-actions" title="Link to this heading">#</a></h3>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Before: three-step macro sequence</span>
-<span class="n">HPX_PLAIN_DIRECT_ACTION</span><span class="p">(</span><span class="n">app</span><span class="o">::</span><span class="n">compute</span><span class="p">,</span><span class="w"> </span><span class="n">compute_action</span><span class="p">)</span>
+<span class="n">HPX_DEFINE_PLAIN_DIRECT_ACTION</span><span class="p">(</span><span class="n">app</span><span class="o">::</span><span class="n">compute</span><span class="p">,</span><span class="w"> </span><span class="n">compute_action</span><span class="p">)</span>
 <span class="n">HPX_REGISTER_ACTION_DECLARATION</span><span class="p">(</span><span class="n">compute_action</span><span class="p">)</span>
 <span class="n">HPX_REGISTER_ACTION</span><span class="p">(</span><span class="n">compute_action</span><span class="p">)</span>
 
@@ -4158,7 +4162,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Jan 01, 2027.
+  Last updated on Jan 02, 2027.
   <br/>
 </p>
   </div>

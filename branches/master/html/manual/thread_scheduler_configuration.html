@@ -52,7 +52,7 @@
     <link rel="prev" title="HPX runtime and resources" href="hpx_runtime_and_resources.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Jan 01, 2027"/>
+    <meta name="docbuild:last-update" content="Jan 02, 2027"/>
   </head>
   
   
@@ -2094,7 +2094,13 @@ within a round of the spin instead of after a wake up, which takes a few
 microseconds on Linux and a millisecond or more on Windows. The sentinel isn’t
 counted as a spinning worker thread when deciding whom to wake up (see
 <a class="reference internal" href="#thread-scheduler-wake-up"><span class="std std-ref">Waking up worker threads</span></a>). It keeps one processing unit busy while the
-pool is idle.</p>
+pool is idle, which with several processes on a node is one processing unit
+per process. With the <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code> scheduler
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.idle_sentinel=0</span></code> turns the sentinel off, so that all
+idle worker threads sleep, and the <code class="docutils literal notranslate"><span class="pre">adaptive-spin</span></code> tuner turns it off and on
+by what it costs and saves if
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.adaptive-spin.tune_sentinel</span></code> is <code class="docutils literal notranslate"><span class="pre">1</span></code> (see
+<span class="xref std std-ref">ini_hpx_scheduler_policy</span> and <span class="xref std std-ref">ini_hpx_scheduler_tuner</span>).</p>
 <p>Creating new work wakes the sleeping worker threads; the local priority queue
 scheduler wakes at most one of them for a nano or small task (see
 <a class="reference internal" href="#thread-scheduler-wake-up"><span class="std std-ref">Waking up worker threads</span></a>). A worker thread woken this way may steal once
@@ -2236,42 +2242,37 @@ background work.</p></td>
 <td><p>Worker threads lower their operating system thread priority when they
 start.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">delay_exit</span></code> (<code class="docutils literal notranslate"><span class="pre">0x4</span></code>)</p></td>
-<td><p>on</p></td>
-<td><p>During shutdown, worker threads keep looking for work for a while before
-they exit.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fast_idle_mode</span></code> (<code class="docutils literal notranslate"><span class="pre">0x8</span></code>)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fast_idle_mode</span></code> (<code class="docutils literal notranslate"><span class="pre">0x8</span></code>)</p></td>
 <td><p>off (always on for the work-requesting schedulers)</p></td>
 <td><p>Idle workers steal staged tasks right away, without the early minima,
 and go to sleep sooner (see <a class="reference internal" href="#thread-scheduler-find-work"><span class="std std-ref">How a worker thread finds work</span></a>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable_elasticity</span></code> (<code class="docutils literal notranslate"><span class="pre">0x10</span></code>)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enable_elasticity</span></code> (<code class="docutils literal notranslate"><span class="pre">0x10</span></code>)</p></td>
 <td><p>off</p></td>
 <td><p>New work is not placed on suspended worker threads. Required for
 suspending and resuming worker threads of a pool.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enable_stealing</span></code> (<code class="docutils literal notranslate"><span class="pre">0x20</span></code>)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable_stealing</span></code> (<code class="docutils literal notranslate"><span class="pre">0x20</span></code>)</p></td>
 <td><p>on</p></td>
 <td><p>Idle workers steal work from other workers.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable_stealing_numa</span></code> (<code class="docutils literal notranslate"><span class="pre">0x40</span></code>)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enable_stealing_numa</span></code> (<code class="docutils literal notranslate"><span class="pre">0x40</span></code>)</p></td>
 <td><p>on</p></td>
 <td><p>Idle workers also steal across NUMA domains; cleared if
 <code class="docutils literal notranslate"><span class="pre">hpx.numa_sensitive</span></code> is <code class="docutils literal notranslate"><span class="pre">2</span></code> (see <a class="reference internal" href="#thread-scheduler-numa"><span class="std std-ref">NUMA domains</span></a>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assign_work_round_robin</span></code> (<code class="docutils literal notranslate"><span class="pre">0x80</span></code>), <code class="docutils literal notranslate"><span class="pre">assign_work_thread_parent</span></code>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assign_work_round_robin</span></code> (<code class="docutils literal notranslate"><span class="pre">0x80</span></code>), <code class="docutils literal notranslate"><span class="pre">assign_work_thread_parent</span></code>
 (<code class="docutils literal notranslate"><span class="pre">0x100</span></code>), <code class="docutils literal notranslate"><span class="pre">steal_high_priority_first</span></code> (<code class="docutils literal notranslate"><span class="pre">0x200</span></code>),
 <code class="docutils literal notranslate"><span class="pre">steal_after_local</span></code> (<code class="docutils literal notranslate"><span class="pre">0x400</span></code>)</p></td>
 <td><p>on, off, off, on</p></td>
 <td><p>Used by the shared priority scheduler only: place new work round robin
 or on the creating worker thread, and the order in which it steals.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable_idle_backoff</span></code> (<code class="docutils literal notranslate"><span class="pre">0x800</span></code>)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enable_idle_backoff</span></code> (<code class="docutils literal notranslate"><span class="pre">0x800</span></code>)</p></td>
 <td><p>on</p></td>
 <td><p>Idle worker threads sleep (see <a class="reference internal" href="#thread-scheduler-idle-backoff"><span class="std std-ref">Idle backoff</span></a>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">do_background_work_only</span></code> (<code class="docutils literal notranslate"><span class="pre">0x1000</span></code>)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">do_background_work_only</span></code> (<code class="docutils literal notranslate"><span class="pre">0x1000</span></code>)</p></td>
 <td><p>off</p></td>
 <td><p>The static scheduler only does background work (used by some
 parcelports for their own thread pools).</p></td>
@@ -2536,7 +2537,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Jan 01, 2027.
+  Last updated on Jan 02, 2027.
   <br/>
 </p>
   </div>

@@ -52,7 +52,7 @@
     <link rel="prev" title="Starting the HPX runtime" href="starting_the_hpx_runtime.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Jan 01, 2027"/>
+    <meta name="docbuild:last-update" content="Jan 02, 2027"/>
   </head>
   
   
@@ -2644,6 +2644,7 @@ performance counters
 <span class="na">wake_if_nobody_spins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_POLICY_WAKE_IF_NOBODY_SPINS:1}</span>
 <span class="na">wake_one_unless_placed_by_caller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_POLICY_WAKE_ONE_UNLESS_PLACED_BY_CALLER:1}</span>
 <span class="na">free_pass_after_wake</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_POLICY_FREE_PASS_AFTER_WAKE:1}</span>
+<span class="na">idle_sentinel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_POLICY_IDLE_SENTINEL:1}</span>
 </pre></div>
 </div>
 <div class="pst-scrollable-table-container"><table class="table" id="ini-hpx-scheduler-policy">
@@ -2697,6 +2698,18 @@ creating worker thread wakes up a sleeping worker thread.</p></td>
 <td><p>If <code class="docutils literal notranslate"><span class="pre">1</span></code>, a worker thread woken up by new work may steal once without
 the early minima (see <a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-pending-steal"><span class="std std-ref">Stealing pending threads</span></a>).</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.idle_sentinel</span></code></p></td>
+<td><p>If <code class="docutils literal notranslate"><span class="pre">1</span></code> (the default), an idle worker thread that would sleep spins
+through its backoff period instead, as the sentinel, if no other
+worker thread of the pool does (see
+<a class="reference internal" href="thread_scheduler_configuration.html#thread-scheduler-idle-backoff"><span class="std std-ref">Idle backoff</span></a>). New work is then found within a
+round of the spin instead of after a wake up, but the sentinel keeps
+one processing unit busy while the pool is idle. If <code class="docutils literal notranslate"><span class="pre">0</span></code>, idle worker
+threads sleep. With
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.adaptive-spin.tune_sentinel=1</span></code> the
+<code class="docutils literal notranslate"><span class="pre">adaptive-spin</span></code> tuner changes it while the scheduler runs. The other
+schedulers always have a sentinel.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -2722,6 +2735,7 @@ defaults, they are set with a <code class="docutils literal notranslate"><span c
 <span class="na">spin_weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_TUNER_ADAPTIVE_SPIN_SPIN_WEIGHT:0.25}</span>
 <span class="na">max_age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_TUNER_ADAPTIVE_SPIN_MAX_AGE:0}</span>
 <span class="na">tune_rounds_scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_TUNER_ADAPTIVE_SPIN_TUNE_ROUNDS_SCALE:0}</span>
+<span class="na">tune_sentinel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_TUNER_ADAPTIVE_SPIN_TUNE_SENTINEL:0}</span>
 
 <span class="k">[hpx.scheduler_tuner.polling-rule]</span>
 <span class="na">period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">${HPX_SCHEDULER_TUNER_POLLING_RULE_PERIOD:10}</span>
@@ -2800,37 +2814,53 @@ and may sleep at once, which made a fine-grained distributed program
 the tuner leaves the scale as configured and chooses the spin time
 only.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.period</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.adaptive-spin.tune_sentinel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">adaptive-spin</span></code>: if <code class="docutils literal notranslate"><span class="pre">1</span></code>, the tuner also decides whether the pool
+has a sentinel (<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.idle_sentinel</span></code>). At every
+update it weighs the time the sentinel spun
+(<code class="docutils literal notranslate"><span class="pre">sentinel_spun_&lt;step&gt;</span></code>, at <code class="docutils literal notranslate"><span class="pre">spin_weight</span></code> per microsecond) against
+the wake ups its finds saved (<code class="docutils literal notranslate"><span class="pre">sentinel_found_work_&lt;step&gt;</span></code>, at
+<code class="docutils literal notranslate"><span class="pre">wake_cost</span></code> each), summed over the worker threads of the pool. It
+turns the sentinel off once the saving was less than 95% of the cost
+in 4 updates in a row, and then turns it on for one update every 16
+updates: if it paid in that update, it stays on, otherwise it is
+turned off again. Like fast idle mode, it weighs processor time, not
+latency: where the sentinel spins long for each task it finds, for
+instance tasks a few milliseconds apart, it is turned off, and such a
+task waits for a worker thread to wake up. The default is <code class="docutils literal notranslate"><span class="pre">0</span></code>: the
+tuner leaves the sentinel as configured.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.period</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polling-rule</span></code>: the time between two of its updates, in
 milliseconds (greater than <code class="docutils literal notranslate"><span class="pre">0</span></code>). The default is <code class="docutils literal notranslate"><span class="pre">10</span></code>; the margins
 below are counts per update, so they go with this period.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.window</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.window</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polling-rule</span></code>: the number of updates it sums up before it decides
 (at least <code class="docutils literal notranslate"><span class="pre">1</span></code>). The default is <code class="docutils literal notranslate"><span class="pre">4</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.busy</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.busy</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polling-rule</span></code>: the polls of the network per holder and update, in
 the polls of a free holder, below which the holders’ tasks keep them
 from polling (at least <code class="docutils literal notranslate"><span class="pre">0</span></code>). The default is <code class="docutils literal notranslate"><span class="pre">0.75</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.free</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.free</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polling-rule</span></code>: the polls per holder and update, in the polls of a
 free holder, from which the holders wait for the network, so that
 fewer of them suffice (more than
 <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.busy</span></code>). The default is <code class="docutils literal notranslate"><span class="pre">0.9</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.target</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polling-rule</span></code>: how often the holders together poll at least per
 update, in the polls of a free holder (at least <code class="docutils literal notranslate"><span class="pre">0</span></code>). The default
 is <code class="docutils literal notranslate"><span class="pre">2</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.max</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.max</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polling-rule</span></code>: the most worker threads it lets hold the role at
 once. If <code class="docutils literal notranslate"><span class="pre">0</span></code> (the default), the number of worker threads of the
 pool that do background work (see <code class="docutils literal notranslate"><span class="pre">hpx.max_background_threads</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.lower_after</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.polling-rule.lower_after</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polling-rule</span></code>: the windows in a row that have to ask for fewer
 holders of the polling role before it lowers their number (at least
 <code class="docutils literal notranslate"><span class="pre">1</span></code>). The default is <code class="docutils literal notranslate"><span class="pre">4</span></code>.</p></td>
@@ -2872,7 +2902,9 @@ four 18,000 to 20,000 times together.</p>
 backoff steps (of 1, 2, 4, … microseconds) it spins through before it
 sleeps and, in fast idle mode with <code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.adaptive-spin.tune_rounds_scale</span></code>,
 how many empty scheduling loop iterations it runs before each step
-(<code class="docutils literal notranslate"><span class="pre">hpx.idle_backoff_rounds_scale</span></code>). Every period it adds
+(<code class="docutils literal notranslate"><span class="pre">hpx.idle_backoff_rounds_scale</span></code>), and, with
+<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_tuner.adaptive-spin.tune_sentinel</span></code>, whether the pool has a
+sentinel (<code class="docutils literal notranslate"><span class="pre">hpx.scheduler_policy.idle_sentinel</span></code>). Every period it adds
 the new counts of <code class="docutils literal notranslate"><span class="pre">spin_found_work_&lt;step&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">woken_up_&lt;step&gt;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">sentinel_found_work_&lt;step&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">rounds_found_work_&lt;step&gt;</span></code> (see below),
 the idle periods that ended in each step or in the iterations before it, to
@@ -2959,23 +2991,25 @@ ended by a notification or ran out (see
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spin_found_work_&lt;step&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">going_to_sleep_&lt;step&gt;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">woken_up_&lt;step&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">sentinel_found_work_&lt;step&gt;</span></code>,
-<code class="docutils literal notranslate"><span class="pre">rounds_found_work_&lt;step&gt;</span></code></p></td>
+<code class="docutils literal notranslate"><span class="pre">rounds_found_work_&lt;step&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">sentinel_spun_&lt;step&gt;</span></code></p></td>
 <td><p>By the step of the idle backoff (<code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">10</span></code>; the steps last 1, 2,
 4, … microseconds, and <code class="docutils literal notranslate"><span class="pre">10</span></code> also counts the later steps): a spin
 through the step found work, a worker thread went to sleep for the
 step, a notification woke up a worker thread that slept for it, the
 sentinel, spinning through the step instead of sleeping, found work,
-and, in fast idle mode, a worker thread found work in the empty
-scheduling loop iterations before the step. An
+in fast idle mode a worker thread found work in the empty scheduling
+loop iterations before the step, and a worker thread spun through the
+step as the sentinel, whether or not it found work. An
 idle period that ended in step <code class="docutils literal notranslate"><span class="pre">i</span></code> below <code class="docutils literal notranslate"><span class="pre">10</span></code> lasted, nominally,
 about <code class="docutils literal notranslate"><span class="pre">2^i</span> <span class="pre">-</span> <span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">2^(i+1)</span> <span class="pre">-</span> <span class="pre">1</span></code> microseconds, one that ended in
 step <code class="docutils literal notranslate"><span class="pre">10</span></code> at least about <code class="docutils literal notranslate"><span class="pre">2^10</span> <span class="pre">-</span> <span class="pre">1</span></code>. The steps are counted, not
 timed, with one exception: a worker thread of
 <code class="docutils literal notranslate"><span class="pre">local-priority-tuned-fifo</span></code> without a spin sleeps for the longest
 step at once, so <code class="docutils literal notranslate"><span class="pre">going_to_sleep_&lt;step&gt;</span></code> counts the step it went to
-sleep in, while <code class="docutils literal notranslate"><span class="pre">woken_up_&lt;step&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">sentinel_found_work_&lt;step&gt;</span></code>
-count the step its idle period would have ended in by the time it
-lasted; the two can name different steps for the same sleep.</p></td>
+sleep in, while <code class="docutils literal notranslate"><span class="pre">woken_up_&lt;step&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">sentinel_found_work_&lt;step&gt;</span></code>
+and <code class="docutils literal notranslate"><span class="pre">sentinel_spun_&lt;step&gt;</span></code> count the step its idle period would have
+ended in by the time it lasted; the two can name different steps for
+the same sleep.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stolen_&lt;size&gt;</span></code></p></td>
 <td><p>Threads stolen from the pending queues of other worker threads, by
@@ -5827,7 +5861,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Jan 01, 2027.
+  Last updated on Jan 02, 2027.
   <br/>
 </p>
   </div>

@@ -52,7 +52,7 @@
     <link rel="prev" title="Using the LCW parcelport" href="using_the_lcw_parcelport.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Jan 01, 2027"/>
+    <meta name="docbuild:last-update" content="Jan 02, 2027"/>
   </head>
   
   
@@ -1820,7 +1820,8 @@ document.write(`
 <p>The OpenSHMEM parcelport transports parcels with <a class="reference external" href="http://openshmem.org">OpenSHMEM</a>. Every locality
 is one OpenSHMEM processing element (PE). Parcels are moved as pages with
 one-sided puts into ring buffers allocated in the symmetric heap of the
-receiving PE.</p>
+receiving PE. A page is written straight from the parcel’s data, without a
+copy on the sending side.</p>
 <p>The parcelport supports the OpenSHMEM implementation of <a class="reference external" href="https://www.open-mpi.org">Open MPI</a> (OSHMEM).
 It requests <code class="docutils literal notranslate"><span class="pre">SHMEM_THREAD_MULTIPLE</span></code>; if the implementation provides only
 <code class="docutils literal notranslate"><span class="pre">SHMEM_THREAD_SERIALIZED</span></code>, one thread at a time calls OpenSHMEM: one of the
@@ -1900,22 +1901,23 @@ are not part of the build:</p>
 <span class="w">    </span>--hpx:ini<span class="o">=</span>hpx.parcel.lci.enable!<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--hpx:ini<span class="o">=</span>hpx.parcel.lcw.enable!<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--hpx:ini<span class="o">=</span>hpx.parcel.tcp.enable!<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--hpx:ini<span class="o">=</span>hpx.parcel.gasnet.enable!<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--hpx:ini<span class="o">=</span>hpx.max_idle_loop_count<span class="o">=</span><span class="m">0</span>
+<span class="w">    </span>--hpx:ini<span class="o">=</span>hpx.parcel.gasnet.enable!<span class="o">=</span><span class="m">0</span>
 </pre></div>
 </div>
-<p>Pass each setting in its own <code class="docutils literal notranslate"><span class="pre">--hpx:ini</span></code> option. Parcels arriving through
-OpenSHMEM do not wake idle worker threads; <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_loop_count=0</span></code> keeps
-them polling, which avoids a delay of about 80 ms per message for applications
-with many round trips.</p>
+<p>Pass each setting in its own <code class="docutils literal notranslate"><span class="pre">--hpx:ini</span></code> option. Idle worker threads go on
+polling the parcelport while they back off, so the idle settings need no
+change. Don’t set <code class="docutils literal notranslate"><span class="pre">hpx.max_idle_loop_count=0</span></code>: every round without work then
+takes a step of the backoff, which made a message between two localities on
+one node take about 0.5 ms instead of 4 us.</p>
 <p><code class="docutils literal notranslate"><span class="pre">oshrun</span></code> accepts the options of Open MPI’s <code class="docutils literal notranslate"><span class="pre">mpirun</span></code> (host lists, mapping and
 binding, <code class="docutils literal notranslate"><span class="pre">-x</span></code> to forward environment variables). The size of the symmetric
 heap of every PE is set with the environment variable <code class="docutils literal notranslate"><span class="pre">SMA_SYMMETRIC_SIZE</span></code>
 (for example <code class="docutils literal notranslate"><span class="pre">-x</span> <span class="pre">SMA_SYMMETRIC_SIZE=1G</span></code>); Open MPI’s default is 256 MiB.
-In a job of <code class="docutils literal notranslate"><span class="pre">n</span></code> PEs, the parcelport takes <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">n</span> <span class="pre">*</span> <span class="pre">slots</span> <span class="pre">*</span> <span class="pre">mtu</span></code> bytes for its
+In a job of <code class="docutils literal notranslate"><span class="pre">n</span></code> PEs, the parcelport takes <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">*</span> <span class="pre">slots</span> <span class="pre">*</span> <span class="pre">mtu</span></code> bytes for its
 ring buffers and <code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">*</span> <span class="pre">n</span> <span class="pre">*</span> <span class="pre">n</span></code> bytes for counters from the heap of every PE, so
 large jobs or a large <code class="docutils literal notranslate"><span class="pre">mtu</span></code> need a larger heap. For example, two PEs with 8
-slots and an <code class="docutils literal notranslate"><span class="pre">mtu</span></code> of 1 MiB need slightly more than 32 MiB.</p>
+slots and an <code class="docutils literal notranslate"><span class="pre">mtu</span></code> of 1 MiB need slightly more than 16 MiB, with the 64 KiB
+selected on one node about 1 MiB.</p>
 <p><code class="docutils literal notranslate"><span class="pre">hpxrun.py</span></code> supports the parcelport with <code class="docutils literal notranslate"><span class="pre">-p</span> <span class="pre">openshmem</span> <span class="pre">-r</span> <span class="pre">oshrun</span></code>:</p>
 <div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>hpxrun.py<span class="w"> </span>./my_hpx_application<span class="w"> </span>-l<span class="w"> </span><span class="m">4</span><span class="w"> </span>-t<span class="w"> </span><span class="m">8</span><span class="w"> </span>-p<span class="w"> </span>openshmem<span class="w"> </span>-r<span class="w"> </span>oshrun
 </pre></div>
@@ -2036,10 +2038,12 @@ launchers based on PMI or PMIx.</p>
 <dt class="sig sig-object std" id="cmdoption-1">
 <span class="sig-name descname"><span class="pre">--hpx:ini</span></span><span class="sig-prename descclassname"><span class="pre">=hpx.parcel.openshmem.mtu=&lt;bytes&gt;</span></span><a class="headerlink" href="#cmdoption-1" title="Link to this definition">#</a></dt>
 <dd><p>Size of a page, the unit in which parcels are transferred. <code class="docutils literal notranslate"><span class="pre">0</span></code> selects it
-automatically: as large as 1 MiB, but smaller for large jobs, so that the
-ring buffers stay within 128 MiB of the symmetric heap. It is never smaller
-than 64 KiB, though: with 8 slots, the ring buffers of jobs with more than
-128 localities take more than 128 MiB (1 MiB for each locality). Any other
+automatically. If all localities share a node, 64 KiB: the receiver copies
+a page once all of it has arrived, so smaller pages let it copy while the
+sender writes the next ones. Otherwise as large as 1 MiB, but smaller for
+large jobs, so that the ring buffers stay within 64 MiB of the symmetric
+heap. It is never smaller than 64 KiB, though: with 8 slots, the ring buffers of jobs with more than
+128 localities take more than 64 MiB (512 KiB for each locality). Any other
 value must be a multiple of 64 and at least 4096. A message can have at most
 1048576 pages. The default value is <code class="docutils literal notranslate"><span class="pre">HPX_WITH_PARCELPORT_OPENSHMEM_MTU</span></code>.</p>
 </dd></dl>
@@ -2055,7 +2059,12 @@ a power of two, <code class="docutils literal notranslate"><span class="pre">0</
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-3">
 <span class="sig-name descname"><span class="pre">--hpx:ini</span></span><span class="sig-prename descclassname"><span class="pre">=hpx.parcel.openshmem.checksum=&lt;0|1&gt;</span></span><a class="headerlink" href="#cmdoption-3" title="Link to this definition">#</a></dt>
-<dd><p>Verify a checksum over every received page. The default value is <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+<dd><p>Verify a checksum over every received page. The default value is <code class="docutils literal notranslate"><span class="pre">0</span></code>:
+OpenSHMEM delivers each page completely before the counter that publishes it,
+and the headers of the pages are checked in any case. The checksum costs a
+pass over every page on the sending and on the receiving side (about
+160 us per MiB on each side on a Skylake core); turn it on to look for
+damaged pages.</p>
 </dd></dl>
 
 <dl class="std option">
@@ -2236,7 +2245,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Jan 01, 2027.
+  Last updated on Jan 02, 2027.
   <br/>
 </p>
   </div>

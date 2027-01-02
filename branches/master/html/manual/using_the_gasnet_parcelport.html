@@ -52,7 +52,7 @@
     <link rel="prev" title="Using the OpenSHMEM parcelport" href="using_the_openshmem_parcelport.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="Jan 01, 2027"/>
+    <meta name="docbuild:last-update" content="Jan 02, 2027"/>
   </head>
   
   
@@ -2021,7 +2021,12 @@ a power of two, <code class="docutils literal notranslate"><span class="pre">0</
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-1">
 <span class="sig-name descname"><span class="pre">--hpx:ini</span></span><span class="sig-prename descclassname"><span class="pre">=hpx.parcel.gasnet.checksum=&lt;0|1&gt;</span></span><a class="headerlink" href="#cmdoption-1" title="Link to this definition">#</a></dt>
-<dd><p>Verify a checksum over every received page. The default value is <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+<dd><p>Verify a checksum over every received page. The default value is <code class="docutils literal notranslate"><span class="pre">0</span></code>:
+GASNet delivers each page completely before the counter that publishes it,
+and the headers of the pages are checked in any case. The checksum costs a
+pass over every page on the sending and on the receiving side (about
+160 us per MiB on each side on a Skylake core); turn it on to look for
+damaged pages.</p>
 </dd></dl>
 
 <dl class="std option">
@@ -2186,7 +2191,7 @@ By The HPX project
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Jan 01, 2027.
+  Last updated on Jan 02, 2027.
   <br/>
 </p>
   </div>
